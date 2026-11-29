@@ -1,0 +1,31 @@
+# CLAUDE.md — Sa Bàn Giao Thông
+
+Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam nhìn từ trên xuống và xuất video dọc 1080×1920, 60 hình/giây, dạy luật giao thông. Chủ dự án dùng **tiếng Việt**: trả lời, viết giao diện và thông báo bằng tiếng Việt.
+
+## Đọc trước khi làm bất cứ việc gì
+1. `00_AI_MEMORY/START_HERE.md` (bản đồ nhanh, lệnh cần nhớ)
+2. `00_AI_MEMORY/AI_HANDOFF.md` (kiến trúc, quy trình sửa, **quy tắc bắt buộc**)
+3. Các file còn lại trong `00_AI_MEMORY/` khi cần: PROJECT_OVERVIEW, GAME_DESIGN, CURRENT_STATUS, TASK_ROADMAP, DEVELOPMENT_LOG.
+
+## Quy tắc cốt lõi
+- `app/sa-ban-giao-thong.html` là **file được sinh ra**. Không sửa tay. Sửa `src/modules/*.js`, hoặc thêm `sub()`/`cut()` vào `src/build/patch.py` cho phần bản nền `src/base/app_v5.html`.
+- Dựng trong thư mục tạm, không dựng trong repo:
+  ```bash
+  B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
+  ```
+  Chưa sửa gì thì `cmp "$B/app.html" app/sa-ban-giao-thong.html` phải giống hệt.
+- Kiểm tra nhanh: `NODE_PATH=$(npm root -g) node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (phải 0 lỗi JS).
+- Mọi hàm và biến là **toàn cục**: grep trùng tên trước khi thêm.
+- Thứ tự lớp: tiêu đề, popup mẹo, khung phóng to > đèn tín hiệu > hiệu ứng > xe.
+- Không truyền `shade()` vào `paint()`. Hàm làm lại thao tác là `redo_` (`redo` là "chạy lại cảnh").
+- Trường mới trong `S`: đặt mặc định trong `migrate()` để file cũ vẫn mở được.
+- Hình vẽ theo thời gian dùng `T` và hàm băm, không dùng `Math.random()`. Âm thanh phải đi qua `playBuf()`.
+- Giữ offline: không thêm CDN hay gọi mạng.
+- Không tự làm đề xuất khi chưa được đồng ý. Nội dung luật là tóm tắt, không có mức phạt.
+- Không xoá, đổi tên hay di chuyển file trong `history/`, `deliverables/`, `reference_from_user/`.
+
+## Sau mỗi lần thay đổi
+Giao bản mới:
+1. Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là v9).
+2. Copy bản dựng vào `app/` và `deliverables/`.
+3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.
