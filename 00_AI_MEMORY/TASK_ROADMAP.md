@@ -10,6 +10,17 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 ## B. Đề xuất đã đưa ra nhưng CHƯA làm
 - [ ] **Chế độ đố vui**: dừng hình, hiện đáp án A/B/C, đếm ngược rồi giải đáp. Đã được nêu là mục nên làm trước. **Cần người dùng xác nhận chi tiết trước khi làm.**
 
+## B2. Đề xuất rút ra khi dựng cảnh theo video "Đèn đỏ, mũi tên rẽ phải xanh" (đã gửi người dùng, CHƯA làm)
+- [ ] **Chấm lỗi theo mũi tên làn**: xe rẽ phải từ làn chỉ được đi thẳng hoặc rẽ trái hiện **không bị chấm lỗi vượt đèn đỏ**, vì `effState` thấy mũi tên phải xanh. Ngoài ra chưa có lỗi "đi sai làn theo mũi tên".
+- [ ] **Phân đoạn và phát lại trong một video**: "phần 1 làm sai → chuyển cảnh → phần 2 làm đúng". Hiện phải giả lập bằng hai xe và đèn đỏ kéo dài.
+- [ ] **Hiệu ứng chuyển cảnh**: tối dần, chớp trắng.
+- [ ] **Bong bóng chữ trên xe**: "?!", "#@!", lời thoại.
+- [ ] **Highlight làm tối toàn khung** trừ xe được chọn.
+- [ ] **Xe chính đổi theo mốc thời gian**, để app tự chấm lỗi cho từng phần.
+- [ ] **Tuỳ chọn ẩn dải báo lỗi** trong video.
+- [ ] **Kiểu popup tối**, nhãn tự đặt (ví dụ "LUẬT NÓI GÌ?") và dòng chân trang.
+- [ ] **Kiểu vỉa hè lát gạch, đảo bo tròn đầu vạch đi bộ**.
+
 ## C. Hướng cải thiện (chưa ai yêu cầu; chỉ đề xuất)
 - [ ] Xe tự tránh sang lề hoặc dừng khi xe ưu tiên hú còi tới gần.
 - [ ] Tự phanh tránh va chạm thông minh hơn, có thứ tự ưu tiên ở giao lộ.

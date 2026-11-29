@@ -16,6 +16,13 @@
 | Bộ test Python `tests/*.py` | **Chưa chạy được ở cloud**: thiếu gói `playwright` cho Python. Kết quả "đạt" bên dưới là theo tài liệu gốc. |
 | Xuất MP4 | **Chưa chạy lại** trong phiên này. |
 
+## Cảnh JSON đã giao trong phiên tiếp quản
+| File | Nội dung | Kiểm chứng |
+|---|---|---|
+| `deliverables/den_do_mui_ten_re_phai.json` | Cảnh theo video mẫu "Đèn đỏ, mũi tên rẽ phải xanh", 39,2 giây. Phần 1: xe xanh bóp còi, lách làn, vượt đèn đỏ (✗). Phần 2: xe xanh chờ, đèn xanh mới rẽ phải. Ô tô đỏ được ✓. Có khung phóng to đèn và popup luật cuối. | Nạp qua nút Mở file: 20 xe, 0 va chạm, 0 lỗi JS. Xuất MP4 1080×1920 60 hình/giây, 2.352 khung, H.264 + Opus. **Người dùng chưa xem.** |
+
+Tạo lại hoặc chỉnh cảnh: `NODE_PATH=$(npm root -g) node 00_AI_MEMORY/tools/scenes/den_do_mui_ten_re_phai.js`.
+
 ## Kết quả test lần cuối (theo tài liệu gốc, chưa chạy lại)
 smoke.py (4 cảnh chạy 45 giây, không lỗi, không va chạm); uit.py, beh.py, t7.py, t9.py, t11.py, t12.py đạt; xuất MP4 60 hình/giây đủ khung, ffmpeg giải mã không lỗi.
 

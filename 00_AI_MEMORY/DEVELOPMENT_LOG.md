@@ -14,6 +14,17 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 6 | v7 → v8 | Va chạm tuỳ chỉnh (kèm tự phanh thử nghiệm); bảng hiệu sáng khi tối; đèn pha hình thang; Xem thử → Dừng; vị trí tiêu đề; xe quân sự; kéo popup; mẫu vị trí popup | extra |
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
+| — | (phiên tiếp quản) | Dựng cảnh JSON theo video mẫu "Đèn đỏ, mũi tên rẽ phải xanh" (`reference_from_user/5dea9ec7-…mp4`) → `deliverables/den_do_mui_ten_re_phai.json`, script dựng `00_AI_MEMORY/tools/scenes/den_do_mui_ten_re_phai.js`. Đã nạp qua nút Mở file và xuất MP4 39,2 giây 60 hình/giây, không lỗi, không va chạm. **Không đổi mã game.** | — |
+
+## Ghi chú khi dựng cảnh JSON theo video (bài học)
+- Dựng cảnh bằng chính hàm của app trong Playwright (`newHead`, `lamp`, `newPopup`, `newZoom`), rồi `S=keepLib(cảnh_mới); migrate(); reset()`. **`keepLib(n)` sửa và trả về chính `n`**: gọi `keepLib(S)` sẽ trả về cảnh cũ.
+- Sau `migrate()`, đọc lại object qua `S.lights[...]`, không giữ tham chiếu cũ.
+- Gọi `step()` trực tiếp khi chưa khởi tạo âm thanh thì `synth` lỗi `sampleRate`. Đặt `seeking=true` như `seek()` khi mô phỏng trong script.
+- Nút "Mở file" (`#fin`) chỉ có khi tab File/Video đang mở.
+- Đèn ngã tư: chu kỳ = `gv+gh+2y+2ar`; hướng dọc đỏ từ `gv+y` đến hết chu kỳ. Ví dụ `gv30 gh26 y3 ar1 off33` → hướng đi lên đỏ 31 giây đầu rồi xanh.
+- Cụm đèn hướng đi lên tại vạch dừng `y=11,9` được vẽ lệch khỏi toạ độ điều khiển (8,8; 11,9); mũi tên phải nằm khoảng (10,5; 13,2). Khung phóng to nhắm (9,6; 11,6), phóng 2 lần.
+- Đường đi được làm mượt nên xe ôm cua sớm. Muốn lách gắt thì phải chừa quãng dài hơn và để cách xe khác ≥ 0,5 m, nếu không sẽ va chạm.
+- Dải báo lỗi đỏ (`flash`) luôn hiện trong video khi **xe chính** phạm lỗi. Muốn không có dải này thì đặt xe chính là xe không phạm lỗi, rồi gắn ✗ bằng hiệu ứng tay.
 
 ## Quyết định thiết kế đã thống nhất
 - Một file HTML offline; giao diện tiếng Việt; mọi thứ có tuỳ chọn.
