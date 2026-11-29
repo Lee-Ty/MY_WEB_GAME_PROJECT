@@ -1,0 +1,66 @@
+/* ---------- mặt đường, vạch kẻ, dải phân cách ---------- */
+const medH=r=>r.median&&r.median!='none'?Math.max(.2,+r.medW||(r.median=='large'?3:.6))/2:0;
+const hw=r=>r.lanes*LW+.4+medH(r);
+const roadDef=r=>{const d={center:'double',centerNear:false,lane:'auto',median:'none',medW:.6,medStyle:'concrete',medOpen:'',openW:7,stopStyle:'single',boxLen:4,boxText:true,busA:'none',busB:'none',busLine:'solid',busFill:true};for(const k in d)if(r[k]===undefined)r[k]=d[k];return r};
+const YELLOW='#f4c232',WH='#eef0f0',ASPHALT='#53565d';
+const roadCuts=(r,I)=>I.filter(i=>i.v==r||i.h==r).map(i=>({c:r.dir=='v'?i.y:i.x,d:hw(r.dir=='v'?i.h:i.v)+CW,I:i})).sort((a,b)=>a.c-b.c);
+function roadSegs(r,cuts){let from=r.a;const segs=[];for(const k of cuts){segs.push([from,Math.max(from,k.c-k.d)]);from=Math.max(from,k.c+k.d)}segs.push([from,r.b]);return segs.filter(s=>s[1]-s[0]>.05)}
+// đoạn trước vạch dừng, phía xe chiều side đi tới
+const approachZone=(r,k,side,len)=>{const sg=r.dir=='v'?-side:side,e=k.c-sg*k.d,s=e-sg*len;return[Math.min(e,s),Math.max(e,s)]};
+const nearJunction=(r,cuts,w)=>cuts.some(k=>{const d=Math.abs(w-k.c);return d>=k.d-.1&&d<=k.d+ +r.solid});
+const openings=r=>String(r.medOpen||'').split(/[,;\s]+/).map(Number).filter((v,i,a)=>isFinite(v)&&String(r.medOpen).trim()!=='');
+function medSegs(r,cuts){let segs=roadSegs(r,cuts);for(const o of openings(r)){const h=+r.openW/2;segs=segs.flatMap(([a,b])=>o+h<=a||o-h>=b?[[a,b]]:[[a,Math.max(a,o-h)],[Math.min(b,o+h),b]].filter(s=>s[1]-s[0]>.3))}return segs}
+const busBand=(r,side)=>{const c=side>0?r.busA:r.busB;if(!c||c=='none')return null;const idx=c=='inner'?0:r.lanes-1;return{idx,u0:medH(r)+idx*LW,u1:medH(r)+(idx+1)*LW}};
+// vạch tim: xe đang ở phía side có được đè qua tại vị trí w không
+function centerAllows(r,cuts,side,w){if(r.centerNear&&nearJunction(r,cuts,w))return false;const c=r.center||'double';return c=='dash'||c=='none'||(c=='mixR'&&side>0)||(c=='mixL'&&side<0)}
+const laneSolidAt=(r,cuts,side,w)=>r.lane=='solid'||((r.lane||'auto')=='auto'&&cuts.some(k=>{const [a,b]=approachZone(r,k,side,+r.solid);return w>=a&&w<=b}));
+function roadText(g,x,y,ang,text,size,color,stretch=1.35){g.save();g.translate(x,y);g.rotate(ang);g.scale(1,stretch);g.fillStyle=color;g.font=`bold ${size}px Arial,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';String(text).split('\n').forEach((s,i,a)=>g.fillText(s,0,(i-(a.length-1)/2)*size*1.1));g.restore()}
+function roadMoto(g,x,y,ang,s,c){g.save();g.translate(x,y);g.rotate(ang);g.scale(s/50,s/50*1.35);bike(g,c,true);g.restore()}
+function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();g.translate(r.dir=='v'?r.c:0,r.dir=='v'?0:r.c);if(r.dir=='h')g.transform(0,1,1,0,0,0);
+ // sau phép biến đổi: trục x là bề ngang dải, trục y chạy dọc đường
+ g.fillStyle='#00000033';rr(g,-h+.18,a+.2,2*h,b-a,Math.min(h,.8));
+ if(st=='fence'){g.fillStyle='#8f959e';rr(g,-h,a,2*h,b-a,Math.min(h,.4));line(g,0,a+.4,0,b-.4,.16,'#e9edf2');for(let y=a+.5;y<b-.3;y+=1.6){g.fillStyle='#f4f6f8';g.beginPath();g.arc(0,y,.17,0,7);g.fill()}}
+ else{g.fillStyle='#d8d9d4';rr(g,-h,a,2*h,b-a,Math.min(h,.8));
+  if(st!='concrete'&&h>.45){g.fillStyle='#6fa65a';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
+  else line(g,0,a+.4,0,b-.4,Math.min(.2,h*.5),'#b9bbb4')}
+ for(const y of [a+.35,b-.35]){g.fillStyle=YELLOW;g.beginPath();g.arc(0,y,Math.min(.28,h*.7),0,7);g.fill()}
+ g.restore()}
+function hatchRect(g,x,y,w,h,col,gap=1.5){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let d=-h;d<w+h;d+=gap){line(g,x+d,y,x+d+h,y+h,.13,col);line(g,x+d,y+h,x+d+h,y,.13,col)}g.restore();g.strokeStyle=col;g.lineWidth=.28;g.strokeRect(x,y,w,h)}
+function drawRoads(g){
+ for(const r of S.roads){roadDef(r);const w=hw(r)+2.2;g.fillStyle='#c4b296';r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
+ if(S.map&&S.map.tiles)for(const r of S.roads){const w=hw(r),L=r.b-r.a;for(const s of [-1,1]){for(let k=0;k<=2.2;k+=.73){const u=s*(w+k);r.dir=='v'?line(g,r.c+u,r.a,r.c+u,r.b,.04,'#a8967a'):line(g,r.a,r.c+u,r.b,r.c+u,.04,'#a8967a')}for(let t=r.a;t<=r.a+L;t+=1.1)r.dir=='v'?line(g,r.c+s*w,t,r.c+s*(w+2.2),t,.04,'#a8967a'):line(g,t,r.c+s*w,t,r.c+s*(w+2.2),.04,'#a8967a')}}
+ for(const r of S.roads){const w=hw(r);g.fillStyle=ASPHALT;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
+ const I=inters();
+ for(const i of I)if(i.L.box){const w=hw(i.v),h=hw(i.h);hatchRect(g,i.x-w+.25,i.y-h+.25,2*w-.5,2*h-.5,YELLOW,2.1)}
+ for(const r of S.roads){
+  const L=(u,s0,s1,w,c,d)=>{if(s1-s0<.05)return;r.dir=='v'?line(g,r.c+u,s0,r.c+u,s1,w,c,d):line(g,s0,r.c+u,s1,r.c+u,w,c,d)};
+  const RECT=(u0,u1,s0,s1,c)=>{g.fillStyle=c;r.dir=='v'?g.fillRect(r.c+u0,s0,u1-u0,s1-s0):g.fillRect(s0,r.c+u0,s1-s0,u1-u0)};
+  const cuts=roadCuts(r,I),segs=roadSegs(r,cuts),m=medH(r);
+  for(const [a,b] of segs){
+   for(const side of [-1,1]){const bb=busBand(r,side);if(bb&&r.busFill)RECT(Math.min(side*bb.u0,side*bb.u1),Math.max(side*bb.u0,side*bb.u1),a,b,'#a8483a66')}
+   // vạch tim
+   if(!m){const c=r.center,dash=[3,2];
+    if(c=='double'){L(-.18,a,b,.14,YELLOW);L(.18,a,b,.14,YELLOW)}else if(c=='solid')L(0,a,b,.16,YELLOW);else if(c=='dash')L(0,a,b,.16,YELLOW,dash);
+    else if(c=='mixR'){L(-.18,a,b,.14,YELLOW);L(.18,a,b,.14,YELLOW,dash)}else if(c=='mixL'){L(.18,a,b,.14,YELLOW);L(-.18,a,b,.14,YELLOW,dash)}
+    if(r.centerNear&&c!='double')for(const k of cuts)for(const side of [-1,1]){const [p,q]=approachZone(r,k,side,+r.solid),lo=Math.max(a,p),hi=Math.min(b,q);if(hi>lo){L(0,lo,hi,.5,ASPHALT);L(-.18,lo,hi,.14,YELLOW);L(.18,lo,hi,.14,YELLOW)}}}
+   else for(const side of [-1,1])L(side*(m+.17),a,b,.13,YELLOW);
+   // mép đường và vạch phân làn
+   for(const side of [-1,1]){L(side*(hw(r)-.35),a,b,.13,WH);const bb=busBand(r,side);
+    for(let n=1;n<r.lanes;n++){const u=side*(m+n*LW);if(bb&&(n==bb.idx||n==bb.idx+1))continue;L(u,a,b,.13,WH,r.lane=='solid'?null:[2.5,2.5]);
+     if((r.lane||'auto')=='auto')for(const k of cuts){const [p,q]=approachZone(r,k,side,+r.solid),lo=Math.max(a,p),hi=Math.min(b,q);if(hi>lo){L(u,lo,hi,.24,ASPHALT);L(u,lo,hi,.17,'#fff')}}}
+    if(bb){for(const [u,edge] of [[bb.u0,bb.idx==0],[bb.u1,bb.idx==r.lanes-1]])if(!edge)L(side*u,a,b,.26,YELLOW,r.busLine=='dash'?[2.5,2]:null);
+     const mid=side*(bb.u0+bb.u1)/2,sg=r.dir=='v'?-side:side,ang=r.dir=='v'?(sg<0?0:Math.PI):(sg>0?Math.PI/2:-Math.PI/2);
+     for(let s=a+9;s<b-5;s+=26)roadText(g,r.dir=='v'?r.c+mid:s,r.dir=='v'?s:r.c+mid,ang,'XE\nBUÝT',1.25,YELLOW,1.7)}}}
+  if(m)for(const [a,b] of medSegs(r,cuts))drawMedian(g,r,a,b)}
+ for(const a of APS){const r=a.road,st=r.stopStyle||'single',len=+r.boxLen||4,m=medH(r),u0=Math.max(.3,m),u1=a.w-.35,ang=Math.atan2(a.dy,a.dx)+Math.PI/2;
+  const bar=(from,to,back,w=.45)=>line(g,a.x+a.rx*from-a.dx*back,a.y+a.ry*from-a.dy*back,a.x+a.rx*to-a.dx*back,a.y+a.ry*to-a.dy*back,w,'#f2f2f2');
+  const P_=(u,back)=>[a.x+a.rx*u-a.dx*back,a.y+a.ry*u-a.dy*back];
+  if(st=='motoBox'){bar(u0,u1,0);bar(u0,u1,len);
+   if(r.boxText){const mid=(u0+u1)/2,wid=u1-u0;if(wid>5){roadText(g,...P_(mid,len*.28),ang,'LÀN CHỜ',Math.min(1.05,wid/6),'#e8e8e8');roadText(g,...P_(mid,len*.68),ang,'XE 02 BÁNH',Math.min(1.05,wid/6.6),'#e8e8e8')}else roadMoto(g,...P_(mid,len/2),ang,2.4,'#e8e8e8')}}
+  else if(st=='stagger'){const split=Math.max(u0,a.w-.4-LW);bar(split,u1,0);if(split>u0+.3){bar(u0,split,len);bar(split,split+.001,0)}line(g,...P_(split,0),...P_(split,len),.16,'#f2f2f2');
+   if(r.boxText){roadMoto(g,...P_((split+u1)/2,len*.5),ang,2.2,'#e8e8e8');if(split>u0+2)roadText(g,...P_((u0+split)/2,len+2),ang,'Ô TÔ',1,'#e8e8e8')}}
+  else bar(.3,u1,0);
+  for(let u=-a.w+.8;u<a.w-.5;u+=1.3){const bx=a.I.x+a.rx*u,by=a.I.y+a.ry*u,off=(a.x-a.I.x)*a.dx+(a.y-a.I.y)*a.dy;
+   line(g,bx+a.dx*(off+.7),by+a.dy*(off+.7),bx+a.dx*(off+3.5),by+a.dy*(off+3.5),.62,'#f2f2f2')}}
+ // vạch dừng của đèn đặt riêng
+ for(const C of CTRL)if(!C.ap&&C.ctrl&&((C.obj&&C.obj.line!==false)||C.gantry))line(g,C.x+C.rx*C.lo,C.y+C.ry*C.lo,C.x+C.rx*C.hi,C.y+C.ry*C.hi,.45,'#f2f2f2')}

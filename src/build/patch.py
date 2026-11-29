@@ -1,0 +1,151 @@
+import re,sys
+src=open('app_v5.html',encoding='utf-8').read()
+def read(n): return open(n,encoding='utf-8').read()
+def sub(old,new,count=1):
+    global src
+    assert src.count(old)>=1, 'missing: '+old[:80]
+    src=src.replace(old,new,count)
+def cut(start,end,new=''):
+    """replace from start marker (inclusive) to end marker (exclusive)"""
+    global src
+    i=src.index(start); j=src.index(end,i)
+    src=src[:i]+new+src[j:]
+
+# ---- CSS và HTML ----
+sub('#tabs{display:flex;gap:4px;padding:6px}#tabs button{flex:1;padding:6px 2px}',
+ '#tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px}#tabs button{flex:1 1 22%;padding:5px 2px}\ndetails{border:1px solid #353b48;border-radius:8px;margin:8px 0;padding:0 8px}details[open]{padding-bottom:8px}summary{cursor:pointer;color:#7fe0ad;font-weight:600;padding:7px 0}details details{margin:6px 0;background:#ffffff08}details details summary{color:#cfe9dc;font-weight:500}\ntextarea{font:inherit;color:inherit;background:#2a2e38;border:1px solid #444a58;border-radius:7px;padding:6px 8px;width:100%;resize:vertical}.ta{margin:6px 0}\n.hrow{display:flex;gap:6px;align-items:center}.hrow label{flex:1}.hrow label select{width:190px}\n.sgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:260px;overflow:auto;margin:6px 0}.sgrid2 small{grid-column:1/-1}\n#camSel{max-width:150px;padding:6px 4px}')
+sub('<button id="bCam">🎥 Theo xe</button>','<button id="bCam">🎥 Theo xe</button><select id="camSel" title="Camera theo xe nào"></select><button id="bTl" title="Hiện hoặc ẩn thanh thời gian">🕒 Thời gian</button>')
+sub('<div id="stage"><canvas id="cv"></canvas>','<div id="stage"><canvas id="cv"></canvas><canvas id="tl"></canvas>')
+sub('canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}','canvas#cv{position:absolute;left:0;top:0;width:100%;height:calc(100% - 104px);touch-action:none}#tl{position:absolute;left:0;bottom:0;width:100%;height:104px;border-top:1px solid #333;touch-action:none;display:block}body.tloff canvas#cv{height:100%}body.tloff #tl{display:none}')
+sub('#pad{position:absolute;left:0;right:0;bottom:8px;','#pad{position:absolute;left:0;right:0;bottom:112px;')
+sub('</style>','body.tloff #pad{bottom:8px}\n</style>')
+sub('<button data-h="1">📢</button>','<button data-s="H">⚠</button><button data-h="1">📢</button>')
+sub("bus:{n:'Xe buýt',l:9,w:2.5}};","bus:{n:'Xe buýt',l:9,w:2.5},bike:{n:'Xe đạp',l:1.75,w:.65},ped:{n:'Người đi bộ',l:.6,w:.65},army:{n:'Xe quân sự',l:6.8,w:2.4},police:{n:'Xe công an',l:4.7,w:1.9},ambulance:{n:'Xe cứu thương',l:5.4,w:2.05},fire:{n:'Xe cứu hỏa',l:8.4,w:2.5}};")
+
+# ---- cảnh mẫu: thêm một popup mẫu ----
+sub("const s={title:'MUỐN RẼ PHẢI Ở NGÃ TƯ?',tip:'',mainId:main.id,",
+ "const s={title:'MUỐN RẼ PHẢI Ở NGÃ TƯ?',tip:'',mainId:main.id,popups:[{id:'demo1',on:true,t:0,dur:0,atEnd:true,pos:'bottom',theme:'tip',title:'MẸO KHI RẼ PHẢI',signs:[],law:'',autoLaw:true,body:'Bật xi nhan phải sớm, chuyển sang làn phải khi vạch còn đứt, rồi mới rẽ.',size:1,bar:false}],")
+
+# ---- hình học ----
+sub("const hw=r=>r.lanes*LW+.4;\n","")
+
+# ---- đường đi ----
+sub("const AXLE={car:{f:.31,r:.31},","const AXLE={bike:{f:.33,r:.33},ped:{f:0,r:0},army:{f:.34,r:.27},police:{f:.31,r:.31},ambulance:{f:.32,r:.28},fire:{f:.34,r:.27},car:{f:.31,r:.31},")
+sub("function buildPath(pts,ext=0){\n const key=ext+'|'+","function buildPath(pts,ext=0,smooth=1.1,corner=6){\n const key=ext+'|'+smooth+'|'+corner+'|'+")
+sub("k=Math.min(6,d1/2,d2/2);","k=Math.min(corner,d1/2,d2/2);")
+sub("const SG=1.1/step,","const SG=smooth/step,")
+sub("const pathOf=v=>buildPath(v.pts,frontOff(v));","const pathOf=v=>v.type=='ped'?buildPath(v.pts,0,.3,1):v.type=='bike'?buildPath(v.pts,frontOff(v),.8,4):buildPath(v.pts,frontOff(v));")
+sub("function followPath(o){","function followPath(o){if(o.v.type=='ped'){const q=at(o.path,o.s);o.x=q.x;o.y=q.y;o.h=q.h;o.wheel=0;return}\n ")
+
+# ---- âm thanh ghi lại khi xuất từng khung, vòng lặp ----
+sub("{if(!AC||!buf)return;if(!loop&&offset>=buf.duration)return;","{if(!AC||!buf)return;if(capture){capture.push({buf,at:T-capFrom,offset,dur,vol,loop});return}if(!loop&&offset>=buf.duration)return;")
+sub("function startAudio(){audioOn=true;","function startAudio(){audioOn=true;resumeLoops();")
+sub("function loop(now){acc+=","function loop(now){if(exporting){last=now;requestAnimationFrame(loop);return}acc+=")
+sub("while(acc>=DT){step();acc-=DT}}","while(acc>=DT){step();acc-=DT}if(recording&&recStop>0&&T>=recStop-1e-6){endRec();playing=false;say('Đã quay xong đoạn đã chọn');ui()}}")
+# ---- mô phỏng ----
+sub("runFx=[];stopAudio();APS=approaches();","runFx=[];stopAudio();APS=approaches();CTRL=buildCtrls();popClosed=new Set();popEnd=null;")
+sub("if(mode=='drive'){const m=mainSim();if(m){m.manual=true;m.visible=true;m.sig=''}}}","if(mode=='drive'){const m=mainSim();if(m){m.manual=true;m.visible=true;m.sig=''}}\n camReset()}")
+cut("function ahead(o){","function stepAuto(o){", r"""function ahead(o){ // khoảng trống tới vật cản phía trước: xe cùng chiều, và người đi bộ đang hoặc sắp bước vào làn
+ let best=1e9;const avoidOn=!!(S.crash&&S.crash.avoid),c=Math.cos(o.h),s=Math.sin(o.h),A=TYPES[o.v.type],walker=o.v.type=='ped';
+ for(const q of sim){if(q===o||!q.visible)continue;const ped=q.v.type=='ped';if(walker&&!ped)continue;const cut=!walker&&!ped&&avoidOn&&Math.cos(q.h-o.h)<.5,crossing=(ped&&!walker)||cut;if(!crossing&&Math.cos(q.h-o.h)<.5)continue;
+  const B=TYPES[q.v.type],lim=cut?(A.w+B.w)/2+.4:crossing?A.w/2+.9:(A.w+B.w)/2+(walker?0:.15);
+  for(const ahead_ of crossing?[0,.7,1.4]:[0]){const dx=q.x+Math.cos(q.h)*q.sp*ahead_-o.x,dy=q.y+Math.sin(q.h)*q.sp*ahead_-o.y,f=dx*c+dy*s,l=Math.abs(-dx*s+dy*c);
+   if(f>0&&l<lim)best=Math.min(best,f-(A.l+B.l)/2-(crossing?.5:0))}}return best}
+""")
+old_light=src[src.index(" if(v.obey)for(const a of APS){"):src.index(" if(v.keep){const g=ahead(o);")]
+sub("let target=Math.max(0,+v.pts[o.i+1].v/3.6);const BR=4;","let target=Math.max(0,+v.pts[o.i+1].v/3.6)*envSpeed(v);const BR=envBR();")
+sub("target=Math.min(target,Math.sqrt(2*BR*Math.max(0,g-1.2)))","target=Math.min(target,Math.sqrt(2*BR*Math.max(0,g-1.2-envGap())))")
+sub(old_light,""" if(v.obey&&!sirenOn(o))for(const C of CTRL){const d=stopDist(C,o,o.x,o.y,o.h);if(d===null||d<-.3||d>40)continue;const st=effState(C,turnOf(o,C,d),T);
+  if(st.c=='R'||(st.c=='Y'&&d>o.sp*o.sp/(2*BR)))target=Math.min(target,Math.sqrt(2*BR*Math.max(0,d-.4)));else if(st.c=='F'&&d<12&&v.type!='ped')target=Math.min(target,20/3.6)}
+""")
+sub("const front=TYPES[v.type].l/2,fx=o.x+Math.cos(o.h)*front,fy=o.y+Math.sin(o.h)*front;\n","") if "const front=TYPES[v.type].l/2,fx=o.x+Math.cos(o.h)*front,fy=o.y+Math.sin(o.h)*front;\n" in src else None
+sub("function stepManual(o){\n",r"""function stepManual(o){
+ if(o.v.type=='ped'){let acc=keys.up?3:-2.5;if(keys.down)acc=-8;o.sp=clamp(o.sp+acc*DT,0,7/3.6);o.h+=((keys.right?1:0)-(keys.left?1:0))*2.4*DT;o.x+=Math.cos(o.h)*o.sp*DT;o.y+=Math.sin(o.h)*o.sp*DT;o.wheel=0;o.sig='';
+  o.trace.push([+o.x.toFixed(3),+o.y.toFixed(3),+o.h.toFixed(4),+o.sp.toFixed(2),'',0,0]);o.honk=false;return}
+""")
+sub("o.sp=clamp(o.sp+acc*DT,0,60/3.6);","o.sp=clamp(o.sp+acc*DT,0,(o.v.type=='bike'?25:60)/3.6);")
+cut("function judge(o,px,py){","/* ---------- vẽ ---------- */",r"""function judge(o,px,py){ // chỉ chấm lỗi cho xe chính
+ if(!o||!o.visible)return;const I=inters(),ped=o.v.type=='ped';
+ const once=(key,on,msg)=>{if(on&&!o.hit[key])violate(msg);o.hit[key]=on};
+ // đổi làn, đè vạch, dải phân cách, làn xe buýt
+ let cur=null;if(!ped)for(const r of S.roads){const u=r.dir=='v'?o.x-r.c:o.y-r.c,w=r.dir=='v'?o.y:o.x,al=Math.abs(r.dir=='v'?Math.sin(o.h):Math.cos(o.h));
+  if(Math.abs(u)<hw(r)&&w>r.a&&w<r.b&&al>.8&&!I.some(i=>(i.v==r||i.h==r)&&Math.abs(w-(r.dir=='v'?i.y:i.x))<hw(r.dir=='v'?i.h:i.v)+CW)){const m=medH(r);cur={r,w,u,side:u<0?-1:1,n:clamp(Math.floor((Math.abs(u)-m)/LW),0,r.lanes-1)};break}}
+ const p=o.lane;if(cur){const r=cur.r,m=medH(r),cuts=roadCuts(r,I),
+   // chiều xe đúng với phần đường đang đi (đi bên phải)
+   rightSide=(r.dir=='v'?-Math.sin(o.h)*cur.side:Math.cos(o.h)*cur.side)>0;
+  once('median',m>0&&Math.abs(cur.u)<m&&!openings(r).some(y=>Math.abs(cur.w-y)<+r.openW/2),'Đi đè lên dải phân cách');
+  if(p&&p.r==r){
+   if(p.side!=cur.side){if(!m){if(rightSide){if(o.sig!=='R')violate('Trở về làn của mình không bật xi nhan phải')}
+      else if(!centerAllows(r,cuts,p.side,cur.w))violate('Đè vạch liền chia hai chiều');else if(o.sig!=='L')violate('Lấn sang chiều ngược lại không bật xi nhan trái')}}
+   else if(p.n!=cur.n){
+    // làn ngoài (số lớn) nằm bên phải của chiều đi đúng
+    const need=(cur.n>p.n)==rightSide?'R':'L',bb=busBand(r,cur.side);
+    if(laneSolidAt(r,cuts,cur.side,cur.w))violate('Chuyển làn đè lên vạch liền');else if(o.sig!==need&&!(bb&&r.busLine=='solid'))violate('Chuyển làn không bật đúng xi nhan')}}
+  const bb=busBand(r,cur.side);if(bb&&r.busLine!='dash'&&cur.n==bb.idx&&o.v.type!='bus')o.busT=(o.busT||0)+DT;else o.busT=0;once('bus',o.busT>1.2,'Đi vào làn dành riêng cho xe buýt')}
+ else once('median',false,'');
+ o.lane=cur;
+ if(!ped){const here={x:o.x,y:o.y},inBox=I.some(i=>i.L.box&&Math.abs(o.x-i.x)<hw(i.v)-.3&&Math.abs(o.y-i.y)<hw(i.h)-.3)||S.objs.some(a=>a.k=='yellowbox'&&hitArea(a,here));
+  o.boxT=inBox&&o.sp<.3?(o.boxT||0)+DT:0;once('box',o.boxT>1,'Dừng xe trên vạch mắt võng');
+  once('chevron',S.objs.some(a=>a.k=='chevron'&&hitArea(a,here,-.2)),'Đè vạch kênh hóa (xương cá)')}
+ // vượt đèn đỏ
+ for(const C of CTRL){const d0=stopDist(C,o,px,py,o.h),d1=stopDist(C,o,o.x,o.y,o.h);if(d0===null||d1===null||!(d0>0&&d1<=0))continue;
+  if(effState(C,turnOf(o,C,0),T).c=='R'&&!sirenOn(o))violate(ped?'Sang đường khi đèn người đi bộ đỏ':setback(C,o.v.type,C.lo+.1)?'Vượt đèn đỏ (qua vạch dừng ô tô)':'Vượt đèn đỏ')}
+ for(const q of sim){if(q===o||!q.visible)continue;const h=overlap(o,q);if(h&&!o.hit[q.v.id])violate('Va chạm với '+q.v.name);o.hit[q.v.id]=h}}
+function step(){const m=mainSim(),px=m?m.x:0,py=m?m.y:0,t0=T;for(const o of sim){o.pv=[o.x,o.y,o.h,o.wheel];o.psp=o.sp}T+=DT;cueAudio(t0);for(const o of sim)o.manual?stepManual(o):o.crashed?(o.sp=0):stepAuto(o);judge(m,px,py);detectCrash();popTrackEnd();camStep();cueBlink(t0);cueSiren(t0);cueEnv(t0);trackTrails(t0)}
+
+""")
+
+# ---- vẽ ----
+cut("function drawRoads(g){","function drawObj(g,o){")
+cut("function drawVehicle(g,o,t){","/* bản ghi cũ không lưu góc lái")
+sub("function wantsSpeed(o){const m=VIEW().speed;return o.visible&&(m=='all'||","function wantsSpeed(o){const m=VIEW().speed;return o.visible&&((m=='all'&&o.v.type!='ped')||")
+sub("function speedTags(g,W,H,c,k){for(const o of sim){","function speedTags(g,W,H,c,k0){const k=k0*clamp(+VIEW().speedScale||1,.5,2.5);for(const o of sim){")
+sub("-(TYPES[o.v.type].l/2+1.6+lift)*c.z-12*k;","-(TYPES[o.v.type].l/2+1.6+lift)*c.z-12*k0-31*(k-k0);")
+sub("if(x<-100||x>W+100||y<-50||y>H+50)continue;","if(x<-100||x>W+100||y<-50||y>H+50)continue;x=dodgeLamps(x,y,98*k,31*k,W,H,c);")
+sub("const x=W/2+(o.x-c.x)*c.z,hn=","let x=W/2+(o.x-c.x)*c.z;const hn=")
+sub("function wantsSpeed(o){","""// nếu bảng tốc độ chạm cụm đèn thì dịch sang ngang
+function dodgeLamps(x,y,hwid,hh,W,H,c){const ls=+VIEW().lightScale||1,ns=+VIEW().numScale||1;
+ for(let pass=0;pass<2;pass++)for(const C of CTRL){if(C.head.hide)continue;const q=C.gantry?gantryLamp(C.gantry,C.panel):{x:C.lx,y:C.ly},k=C.gantry?.75:ls,
+   lx=W/2+(q.x-c.x)*c.z,l=lx-1.5*k*c.z,r=lx+(['L','S','R'].some(m=>C.head[m]&&C.head[m].mode!='none')?3.4:1.5)*k*c.z,t=H/2+(q.y-c.y-2.4*k-2.6*ns)*c.z,b=H/2+(q.y-c.y+2.4*k)*c.z;
+   if(x+hwid>l&&x-hwid<r&&y+hh>t&&y-hh<b)x=x<(l+r)/2?l-hwid-4:r+hwid+4}
+ return x}
+function wantsSpeed(o){""")
+cut("const LC={G:'#2ee66b',Y:'#ffd21f',R:'#ff3b3b'};\nfunction drawLights","let last=performance.now()",read('render.js'))
+
+# ---- biển báo: nội dung luật ----
+sub(" const rv=review()[k]||{};\n"," const rv=review()[k]||{};\n h+=lawBox(d,signUI.variant);\n") if " const rv=review()[k]||{};\n" in src else sub("  const rv=review()[k]||{};\n","  const rv=review()[k]||{};\n  h+=lawBox(d,signUI.variant);\n")
+sub("function readImg(file){",r"""function lawBox(d,variant){const k=signKey(d,variant),e=lawEntry(d,variant),box={t:e.text};
+ return sec('law','Nội dung luật của biển này',field('',box,'t','area','rows="4" placeholder="Nhập nội dung quy định"',v=>{S.lawEdit=S.lawEdit||{};delete S.lawEdit[k];if(v.trim()&&v.trim()!=lawEntry(d,variant).text)S.lawEdit[k]=v.trim();save();ui()})+`<small>${LAWNOTE[e.src]}</small>`+row(btn('💡 Tạo popup luật từ biển này',()=>popupFromSign(d,variant,'')),e.src=='edit'?btn('↺ Dùng lại nội dung có sẵn',()=>{delete S.lawEdit[k];save();ui()}):''))}
+function readImg(file){""")
+
+# ---- hiệu ứng ----
+sub("horn:{n:'📢 Bóp còi',dur:.9}};","horn:{n:'📢 Bóp còi',dur:.9},hazard:{n:'⚠ Đèn khẩn cấp',dur:4}};")
+sub("runFx.push(f);if(!seeking)playFx(f)}","runFx.push(f);if(!seeking)playFx(f,S.vehicles.find(v=>v.id==vid))}")
+sub("v.fx.push({type:val,t:+(T>0?T:+v.start+.5).toFixed(1),dur:FXT[val].dur,snd:''})}","v.fx.push({type:val,t:+(T>0?T:+v.start+.5).toFixed(1),dur:FXT[val].dur,snd:''});if(val=='cam')camFxDef(v.fx.at(-1))}")
+
+# ---- âm thanh ----
+cut("function synth(type){","function playBuf(")
+cut("function playFx(f){","function playTrack(")
+a=src.index("// gọi sau mỗi bước mô phỏng: phát những gì bắt đầu"); b=src.index("function seek(t){",a)
+src=src[:a]+src[b:]
+cut("/* bảng điều khiển hiệu ứng và âm thanh */","function addAudioFiles(files){",r"""/* bảng điều khiển hiệu ứng */
+function fxPanel(v){const ped=v.type=='ped';let h=`<h4>Hiệu ứng đi theo xe này</h4><div class="row">${Object.entries(FXT).filter(([k])=>(!ped||(k!='horn'&&k!='hazard'))&&(k!='siren'||isPrio(v))).map(([k,t])=>`<button data-act="addfx" data-v="${k}">+ ${t.n}</button>`).join('')}</div><small>Hiệu ứng mới bắt đầu tại thời điểm đang xem. Để chọn đúng lúc: bấm Chạy, bấm Dừng, rồi thêm.</small>`;
+ const q=()=>{stopAudio();save();ui()};
+ (v.fx||[]).forEach((f,i)=>{h+=`<div class="fxbox"><b>${FXT[f.type].n}</b>`+field('Bắt đầu (giây)',f,'t','number','min="0" step="0.1"',x=>{f.t=Math.max(0,x);q()})+field('Kéo dài (giây)',f,'dur','number','min="0.2" step="0.1"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='hazard'?'':f.type=='siren'?select('Kiểu còi hú',f,'snd',sndFiles(Object.assign({'':'Theo loại xe (tab Âm thanh)'},SIRENS)),q):f.type=='cam'?select('Âm thanh camera',f,'snd',sndFiles({'':'Theo tab Âm thanh',synth:'Tiếng bíp khi quay + tiếng chụp',shutter:'Chỉ tiếng chụp',none:'Tắt tiếng'}),q):select(f.type=='horn'?'Tiếng còi':'Âm thanh',f,'snd',sndFiles(f.type=='horn'?Object.assign({'':'Theo loại xe'},HORNS,{none:'Không tiếng'}):{'':'Mặc định',none:'Không tiếng',synth:'Tiếng có sẵn'}),q))
+  +(f.type=='cam'?(camFxDef(f),field('Tên vị trí camera',f,'loc','text','',q)+field('Ngày giờ (dd/mm/yyyy hh:mm:ss)',f,'when','text','',q)+field('Chụp sau (giây)',f,'snap','number','min="0" step="0.1"',q)+field('Chữ trên khung xe (trống = loại xe + tốc độ)',f,'label','text','',q)+field('Chữ sau khi chụp',f,'verdict','text','',q)+field('Hiện chấm đỏ quỹ đạo',f,'dots','check','',q)):'')+`<div class="row">${pvBtn('fx'+v.id+i,()=>fxClick('viewfx',i))}<button data-act="delfx" data-v="${i}" class="red">Xóa</button></div></div>`});return h}
+""")
+sub("delete S.audio[val];delete buffers[val];","delete S.audio[val];delete buffers[val];for(const k in S.horns||{})if(S.horns[k]==val)delete S.horns[k];if(S.blink&&S.blink.sound==val)S.blink.sound='tingtong';")
+
+sub("popClosed=new Set();popEnd=null;","popClosed=new Set();popEnd=null;crashes=[];pairHit={};")
+sub("g.globalAlpha=al;for(const [lw,col] of [[.3,'#2a2410']","g.globalAlpha=al*clamp(+VIEW().hornAlpha||.6,.1,1);for(const [lw,col] of [[.3,'#2a2410']")
+sub("let saveT;function save(){clearTimeout(saveT);","let saveT;function save(){clearTimeout(saveT);if(typeof histQueue=='function')histQueue();")
+sub('<button id="bReset">⟲ Về đầu</button>','<button id="bReset">⟲ Về đầu</button><button id="bUndo" title="Hoàn tác (Ctrl+Z)">↶</button><button id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>')
+sub('</style>','button:disabled{opacity:.4;cursor:default}\n</style>')
+# ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
+i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','camera.js','popups.js','audio2.js','env.js','prio.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','ui.js','templates.js','events.js'])
+src=src[:i]+mods+src[j:]
+open('app.html','w',encoding='utf-8').write(src)
+js=src[src.index('<script>')+8:src.index('</script>')]
+open('combined.js','w',encoding='utf-8').write(js)
+print('ok',len(src))

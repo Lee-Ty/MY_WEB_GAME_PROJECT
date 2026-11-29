@@ -1,0 +1,12 @@
+load []
+{'car': {'slipRear_pct': 0.001, 'slipFront_pct': 0.001, 'maxSteerDeg': 26.4, 'maxSteerStepDeg': 0.66, 'maxYawJumpDegPerFrame': 0.161, 'end': [60, 5.3]}, 'moto': {'slipRear_pct': 0.003, 'slipFront_pct': 0.003, 'maxSteerDeg': 13.7, 'maxSteerStepDeg': 0.48, 'maxYawJumpDegPerFrame': 0.188, 'end': [60, 5.3]}, 'truck': {'slipRear_pct': 0.001, 'slipFront_pct': 0.001, 'maxSteerDeg': 37.4, 'maxSteerStepDeg': 0.77, 'maxYawJumpDegPerFrame': 0.137, 'end': [60, 5.3]}, 'bus': {'slipRear_pct': 0.001, 'slipFront_pct': 0.001, 'maxSteerDeg': 43.8, 'maxSteerStepDeg': 0.72, 'maxYawJumpDegPerFrame': 0.124, 'end': [60, 5.3]}}
+{'err': [], 'ov': []}
+fx [['focus', 0.3], ['horn', 3], ['v', 12.6], ['x', 5]] T giữ 5.0
+4
+audio [['beep.wav'], ['1.00']]
+sfx True 1
+rec [60, 106, 1]
+replay horn 1
+rec7_video-giao-thong.webm
+reload [4, 1, 1]
+errors []

@@ -1,0 +1,99 @@
+# CODE INDEX (tự sinh từ source, không chỉnh tay)
+Danh sách hàm/biến cấp cao nhất theo từng file module trong `src/modules/` và phần nền `src/base/app_v5.html` (các đoạn không bị patch.py thay thế).
+
+## src/modules/actors.js (33 dòng, 4 KB)
+
+`PEDSTYLE`, `headTop`, `MODEL.ped`, `MODEL.bike`, `hazardOn`, `sigOf`, `blinkRate`, `blinkLit`, `drawVehicle`
+
+## src/modules/areas.js (124 dòng, 16 KB)
+
+`ROT`, `AREA`, `hash`, `rng`, `newArea`, `toLocal`, `hitArea`, `footprint`, `gateLocal`, `drawParking`, `drawBuilding`, `drawArea`, `drawLampPost`, `gantryAlongX`, `gantryPoint`, `gantryLamp`, `ICONS`, `newPanel`, `newGantry`, `gantryAuto`, `drawPanelBoard`, `drawGantry`, `boxHit`, `roadBox`, `cityFill`
+
+## src/modules/audio2.js (39 dòng, 5 KB)
+
+`HORNS`, `hornCfg`, `blinkCfg`, `HORNDEF`, `synth`, `playHorn`, `playFx`, `playBlink`, `blinkWanted`, `previewSound`, `cueAudio`, `cueBlink`
+
+## src/modules/camera.js (18 dòng, 2 KB)
+
+`camCfg`, `CAMMODE`, `camRT`, `camCueAt`, `camTarget`, `camPose`, `camReset`, `camSnap`, `camStep`, `followedId`
+
+## src/modules/camfx.js (29 dòng, 3 KB)
+
+`camFxDef`, `pad2`, `camClock`, `trackTrails`, `drawCamFx`, `playCamSound`
+
+## src/modules/env.js (51 dòng, 6 KB)
+
+`envCfg`, `DARK`, `envDark`, `envSpeed`, `envBR`, `envGap`, `lightsOn`, `frac`, `lightningAt`, `envC`, `frontPt`, `cone`, `blob`, `lampHead`, `coneLen`, `drawEnv`, `cueEnv`
+
+## src/modules/events.js (164 dòng, 20 KB)
+
+`migrate`, `keepLib`, `changed`, `stop`, `lastTrace`, `NONNEG`, `download`, `fit`, `fitStart`, `endRec`, `ptrs`, `world`, `r1`, `objRank`, `hitObj`, `pickObj`, `roadAt`, `dirAt`, `DEG`, `placeTool`, `up`, `KM`, `toggleSig`, `honk`, `seen`
+
+## src/modules/export.js (97 dòng, 9 KB)
+
+`exporting`, `MX`, `MATRIX`, `mp4Mux`, `toU8`, `sceneQuiet`, `exportBusy`
+
+## src/modules/extra.js (56 dòng, 7 KB)
+
+`crashCfg`, `crashes`, `playCrash`, `detectCrash`, `crashShake`, `drawCrash`, `crashPanel`, `pvKey`, `pvBtn`, `titleCfg`, `titlePanel`, `popPresets`, `savePresets`, `presetUI`, `MODEL.army`, `beam`, `blinkPts`
+
+## src/modules/extra2.js (33 dòng, 5 KB)
+
+`HIST`, `histSnap`, `histQueue`, `histCommit`, `histBtns`, `histApply`, `undo`, `newZoom`, `zoomPath`, `drawZooms`, `zoomPanel`
+
+## src/modules/law.js (139 dòng, 9 KB)
+
+`LAWTEXT`, `LAW`, `LAW_NAMED`, `lawEntry`, `LAWNOTE`
+
+## src/modules/more.js (19 dòng, 1 KB)
+
+`SOLID`, `objHalf`, `pushOutScene`, `shiftForMedian`, `recCfg`, `recStop`
+
+## src/modules/popups.js (40 dòng, 5 KB)
+
+`PTHEME`, `newPopup`, `popClosed`, `popStart`, `popTrackEnd`, `popActive`, `popSigns`, `popLawText`, `wrapLines`, `F`, `popLayout`, `popCard`, `drawPopups`
+
+## src/modules/prio.js (53 dòng, 5 KB)
+
+`PRIO`, `isPrio`, `PRIOCOL`, `SIRENS`, `SIRCYC`, `sirenCfg`, `sirenOn`, `beaconOn`, `sirenCache`, `sirenBuf`, `sirenId`, `playSiren`, `sirCycle`, `cueSiren`, `resumeLoops`, `lightbar`, `MODEL.police`, `MODEL.ambulance`, `MODEL.fire`, `drawBeaconGlow`
+
+## src/modules/render.js (62 dòng, 7 KB)
+
+`drawScene`, `drawTop`, `drawEdit`, `wrap`, `drawTitle`, `drawFlash`, `overlay`, `out`, `framed`, `popView`, `renderVideo`, `camZ0`, `followCam`, `render`
+
+## src/modules/roads.js (66 dòng, 8 KB)
+
+`medH`, `hw`, `roadDef`, `YELLOW`, `roadCuts`, `roadSegs`, `approachZone`, `nearJunction`, `openings`, `medSegs`, `busBand`, `centerAllows`, `laneSolidAt`, `roadText`, `roadMoto`, `drawMedian`, `hatchRect`, `drawRoads`
+
+## src/modules/signals.js (98 dòng, 9 KB)
+
+`DIRN`, `DIRV`, `dirKey`, `is4w`, `lamp`, `newHead`, `MAINMODE`, `ARRMODE`, `mod`, `lampState`, `headStates`, `effState`, `CTRL`, `buildCtrls`, `turnOf`, `setback`, `stopDist`, `LC`, `lampColor`, `countBox`, `bulb`, `arrowIcon`, `pedIcon`, `drawHead`, `drawSignals`, `tapSignal`, `storeHead`
+
+## src/modules/templates.js (79 dòng, 8 KB)
+
+`putSign`, `putArea`, `putArrow`, `own`, `baseScene`, `tplCity`, `tplBoulevard`, `tplParking`, `tplPriority`, `TEMPLATES`, `buildTemplate`, `loadTemplate`
+
+## src/modules/timeline.js (38 dòng, 5 KB)
+
+`tlC`, `TLROWS`, `tlLabelW`, `tlLen`, `tlX`, `tlDraw`, `tlHit`, `tlPos`, `tlGet`, `tlSet`, `tlScrub`, `tlUp`
+
+## src/modules/ui.js (181 dòng, 35 KB)
+
+`TABS`, `binds`, `bind`, `field`, `select`, `btn`, `row`, `redo`, `mut`, `openSec`, `sec`, `SIG`, `OBJ`, `objName`, `DEFSPEED`, `carPanel`, `roadPanel`, `findSign`, `ctrlName`, `gantryPanel`, `objPanel`, `toolBtn`, `mapPanel`, `COLN`, `lampEditor`, `headEditor`, `lightPanel`, `popQ`, `popupFromSign`, `popSignResults`, `popupPanel`, `cameraPanel`, `soft2`, `camRefresh`, `addCue`, `sndFiles`, `soundPanel`, `filePanel`, `recPanel`, `PANELS`, `ui`
+
+## src/base/app_v5.html — các khối (marker) theo thứ tự
+
+- cảnh mẫu
+- hình học đường & đèn
+- đường đi của xe
+- mô phỏng
+- vẽ
+- mô hình xe (đầu xe hướng lên, đơn vị mét): bánh vẽ trước, thân xe che lên
+- biển báo (danh mục theo QCVN 41:2024/BGTVT)
+- hình vẽ cho toàn bộ danh mục
+- hiệu ứng đi theo xe
+- âm thanh
+- bảng điều khiển
+- chuột, cảm ứng, bàn phím
+
+Hàm/biến cấp cao nhất trong bản nền: `LW`, `$`, `uid`, `clamp`, `esc`, `TYPES`, `P`, `V`, `demo`, `say`, `hw`, `inters`, `approaches`, `lightState`, `DS`, `AXLE`, `wrapA`, `pathCache`, `buildPath`, `at`, `frontOff`, `pathOf`, `wheelBase`, `placeOnStart`, `followPath`, `T`, `keys`, `reset`, `mainSim`, `ahead`, `stepAuto`, `stepManual`, `violate`, `corners`, `overlap`, `judge`, `step`, `cam`, `rr`, `line`, `drawRoads`, `drawObj`, `VIEW`, `shade`, `qp`, `tyre`, `paint`, `body`, `shell`, `lamps`, `wheels`, `MODEL`, `shiftY`, `drawVehicle`, `recSteer`, `turnWheel`, `wantsSpeed`, `speedTags`, `LC`, `drawLights`, `drawScene`, `wrap`, `overlay`, `out`, `render`, `last`, `loop`, `renderSmooth`, `SIGN_GROUPS`, `CATALOG`, `SIGNS`, `norm`, `RED`, `poly`, `disc`, `stroke`, `arr`, `txt`, `ring`, `slash`, `blue`, `tri`, `square`, `car`, `truck`, `bus`, `bike`, `man`, `A`, `banned`, `limit`, `endSign`, `endBars`, `twoCars`, `warn`, `arrowW`, `DRAW`, `DEFVAL`, `signDef`, `signKey`, `signCode`, `imgCache`, `userImg`, `hasArt`, `paintSign`, `thumbCache`, `thumb`, `drawSign`, `GUESS`, `GREEN`, `put`, `at2`, `wheel`, `ell`, `IC`, `icon`, `circ`, `tw`, `box`, `plate`, `lines`, `tile`, `uturn`, `turnU`, `W2`, `ic`, `L`, `flip`, `tilt`, `zig`, `narrowL`, `cross`, `pri`, `upW`, `bend`, `gate`, `train`, `water`, `cliffR`, `rock`, `dual`, `xrail`, `obst`, `wa`, `bs`, `RA`, `pass`, `R403`, `road`, `R412`, `lane`, `town`, `zone`, `noPark`, `tunnel`, `sq`, `deadEnd`, `uw`, `busLane`, `guide`, `whiteTri`, `steps`, `info`, `wrench`, `scale_`, `pump`, `cup`, `cutlery`, `bed`, `umbrella`, `tent`, `motorway`, `PLACES`, `inter`, `loops`, `sp`, `pt`, `both`, `SD`, `prio`, `ex`, `exV`, `merge`, `obs`, `VNAME`, `vn`, `vname`, `signUI`, `plain`, `review`, `flag`, `signList`, `signGrid`, `reviewText`, `signPanel`, `readImg`, `allKeys`, `FXT`, `runFx`, `allFx`, `addRunFx`, `backOut`, `activeFx`, `carBox`, `brackets`, `bigMark`, `drawFx`, `AC`, `buffers`, `audioInit`, `loadAudio`, `synth`, `playBuf`, `playFx`, `playTrack`, `stopAudio`, `startAudio`, `cueAudio`, `seek`, `sndOptions`, `fxPanel`, `soundPanel`, `addAudioFiles`, `fxClick`, `TABS`, `field`, `select`, `binds`, `SIG`, `OBJ`, `ui`, `keepLib`, `changed`, `stop`, `lastTrace`, `download`, `fit`, `endRec`, `ptrs`, `world`, `r1`, `up`, `KM`, `toggleSig`, `honk`, `seen`
