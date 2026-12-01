@@ -15,5 +15,5 @@ function shiftForMedian(r,beforeMed,beforeHW){const dm=medH(r)-beforeMed,oldW=be
  if(auto){for(const o of S.objs)if(o.k=='gantry'&&gantryAlongX(o)==(r.dir=='v')&&Math.abs((r.dir=='v'?o.x:o.y)-r.c)<hw(r))gantryAuto(o);pushOutScene()}}
 
 /* ---------- cài đặt quay video ---------- */
-const recCfg=()=>{S.rec=S.rec||{};const d={from:0,to:0,restart:true,fps:60,rate:12};for(const k in d)if(S.rec[k]===undefined)S.rec[k]=d[k];return S.rec};
+const recCfg=()=>{S.rec=S.rec||{};const d={from:0,to:0,restart:true,fps:60,rate:12,frame:'doc'};for(const k in d)if(S.rec[k]===undefined)S.rec[k]=d[k];return S.rec};
 let recStop=0;

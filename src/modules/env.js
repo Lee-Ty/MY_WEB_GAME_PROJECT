@@ -32,13 +32,13 @@ function drawEnv(g,W,H,c,k){const e=envCfg(),dark=envDark(),rain=e.rain,world=x=
  // ánh đèn cộng sáng
  world(g);g.globalCompositeOperation='lighter';const night=dark>0;
  for(const o of vis){if(!lightsOn(o))continue;const t=o.v.type;beam(g,o,coneLen(t),`rgba(255,236,170,${night?.28:.07})`,'rgba(255,236,170,0)');
-  const A=TYPES[t],bx=o.x-Math.cos(o.h)*A.l/2,by=o.y-Math.sin(o.h)*A.l/2,brake=o.psp!=null&&o.sp<o.psp-.004,r=brake?2.2:1.3;
+  const A=TYPES[t],[bx,by]=tailPt(o),brake=o.psp!=null&&o.sp<o.psp-.004,r=brake?2.2:1.3;
   blob(g,bx,by,r,`rgba(255,40,40,${(brake?.55:.3)*(night?1:.55)})`,'rgba(255,40,40,0)')}
  if(night||rain!='none')for(const o of vis)for(const [x,y] of blinkPts(o))blob(g,x,y,(1.4+1.8*dark)*.7,`rgba(255,170,30,${.3+.45*dark})`,'rgba(255,170,30,0)');
  if(night&&e.lamps)for(const o of near)if(o.k=='lamp'){const [x,y]=lampHead(o);blob(g,x,y,7.5,'rgba(255,214,140,.22)','rgba(255,214,140,0)')}
  g.globalCompositeOperation='source-over';g.setTransform(1,0,0,1,0,0);
  // mưa: vệt mưa và tia nước bắn, tính theo thời gian để video xuất ra giống hệt khi xem
- if(rain!='none'){const area=W*H/(1080*1920),n=Math.min(1400,Math.round((rain=='heavy'?620:260)*area)),s=W/1080;
+ if(rain!='none'){const area=W*H/(1080*1920),n=Math.min(1400,Math.round((rain=='heavy'?620:260)*area)),s=Math.min(W,H)/1080;
   g.strokeStyle=`rgba(214,226,246,${rain=='heavy'?.42:.34})`;g.lineWidth=1.7*s;g.beginPath();
   for(let i=0;i<n;i++){const sp=.75+h1(i*3+1)*.6,y=mod(h1(i)*H*1.25+T*H*1.5*sp,H*1.25)-H*.12,x=mod(h1(i*7+2)*W*1.1+y*.16,W*1.1)-W*.05,len=(rain=='heavy'?36:24)*s*sp;g.moveTo(x,y);g.lineTo(x-len*.16,y-len)}g.stroke();
   const m=Math.round((rain=='heavy'?150:60)*area);g.strokeStyle='rgba(225,235,250,.5)';g.lineWidth=1.3*s;g.beginPath();

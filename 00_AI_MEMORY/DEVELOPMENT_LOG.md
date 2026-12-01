@@ -15,6 +15,30 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 01/12/2026: khung hình đăng dọc/ngang (bản trước lưu `history/app_v9.html`)
+- `render.js`: `FRAMES`, `frameDim()`, `frameLock`, `syncOut()`. Xuất và quay khoá cỡ khung bằng `frameLock`.
+- Cỡ chữ, mưa, khung phóng to tính theo **cạnh ngắn** (`Math.min(W,H)`), nên khung dọc không đổi. Popup đặt "trên" ở khung ngang hạ xuống dưới tiêu đề.
+- Máy Windows: `patch.py` ghi ra CRLF, phải `tr -d ''` trước khi so sánh hoặc giao. Cần `PYTHONUTF8=1`.
+
+## 01/12/2026: chế độ Khung xuất, vị trí riêng từng khung (bản trước lưu `history/app_v10.html`)
+- `render.js`: `renderFrameView`, `frameViewOn`, `frameFree`, `frameCam`, `switchFrame`/`swapLayout`, `drawPathLine`, `mapRects`; `renderVideo(preview,{cam,edit})`. `events.js`: `saveFrameCue`, thanh `#frameBar`, kéo tiêu đề. `patch.py`: nút `#bFrame`.
+- Cách làm vị trí riêng: trường đang dùng (`dx`, `px`, `size`…) luôn là của khung đang chọn, khung kia cất trong `.layouts`; nên mã đọc/ghi cũ không phải đổi. Thêm trường vị trí mới thì bổ sung vào `LAYKEYS`.
+- Lỗi đã sửa khi thử: thẻ popup đang chọn hiện thêm để chỉnh đã che khung phóng to.
+
+## 01/12/2026: container, lên xe buýt (bản trước lưu `history/app_v11.html`)
+- Module mới `trailer.js` (sau `actors.js`): `trailStep`, `boxesOf`, `reachOf`, `tailPt`, `MODEL.container`, `boardCheck`, `boardSkip`, `aheadSkip`, `holdBus`.
+- Xe nhiều hộp: va chạm, giữ khoảng cách, khung camera phạt nguội dùng `boxesOf()`. Thêm tính năng xét hình dạng xe thì dùng hàm này, đừng chỉ dùng `TYPES[...].l`.
+- Có sẵn từ trước (chưa sửa): `playCrash` lỗi nếu va chạm xảy ra khi `AC` chưa được tạo.
+
+## 01/12/2026: thoại, ✓/✗ trên đèn, bóng đổ, vệt đường đi, bán tải (bản trước `history/app_v12.html`)
+- Quyết định của người dùng: dấu ✓/✗ nằm trên đèn tín hiệu (né cụm đèn bằng `dodgeLamps`).
+- `scenefx.js`: `drawShadow`, `drawBubbles`, `drawMarks`, `drawPathGuides`, `futurePoses` (chạy thử `followPath` trên bản sao xe).
+
+## 01/12/2026: bong bóng vẽ lại, popup mẹo đẹp hơn (bản trước `history/app_v13.html`)
+- Bong bóng: `inkFill(g,u,parts)` là cách viền chung; mỗi hình là một hàm dựng đường đi. Thêm kiểu mới thì thêm một `parts.push`.
+- Popup: `PTHEME` có thêm `d` (màu đậm cho gradient) và `soft` (nền khối luật). `rrPath` (scenefx.js) dùng để vẽ viền card.
+- Lỗi đã sửa khi thử: kích thước đám mây bị tính sai làm chữ tràn; nhãn lặp trên popup.
+
 ## Quyết định thiết kế đã thống nhất
 - Một file HTML offline; giao diện tiếng Việt; mọi thứ có tuỳ chọn.
 - Thứ tự lớp: tiêu đề, mẹo, khung phóng to > đèn tín hiệu > hiệu ứng > xe. Lịch sử: giai đoạn 3 đèn nằm dưới xe → giai đoạn 4 đèn trên cùng → giai đoạn 7 tiêu đề và mẹo lên trên đèn.

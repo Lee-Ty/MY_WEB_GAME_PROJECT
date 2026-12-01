@@ -17,7 +17,7 @@ function drawCamFx(g,W,H,c,k){const A=activeFx().filter(e=>e.f.type=='cam');if(!
   // vệt chấm đỏ quỹ đạo
   if(f.dots)for(const [x,y,t] of o.trail||[]){if(t<+f.t-.05)continue;const [sx,sy]=S_(x,y);g.fillStyle='#ff2b2b';g.beginPath();g.arc(sx,sy,6*k,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=1.5*k;g.stroke()}
   // khung bám xe
-  const P=corners(o).map(([x,y])=>S_(x,y)),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),p=12*k,x0=Math.min(...xs)-p,x1=Math.max(...xs)+p,y0=Math.min(...ys)-p,y1=Math.max(...ys)+p;
+  const P=boxesOf(o).flatMap(corners).map(([x,y])=>S_(x,y)),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),p=12*k,x0=Math.min(...xs)-p,x1=Math.max(...xs)+p,y0=Math.min(...ys)-p,y1=Math.max(...ys)+p;
   g.strokeStyle=col;g.lineWidth=4*k;g.strokeRect(x0,y0,x1-x0,y1-y0);g.lineWidth=8*k;const q=Math.min(26*k,(x1-x0)/3);for(const [x,y,sx,sy] of [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){g.beginPath();g.moveTo(x,y+sy*q);g.lineTo(x,y);g.lineTo(x+sx*q,y);g.stroke()}
   const lab=(f.label||`${TYPES[o.v.type].n.toUpperCase()}  ${Math.round(o.sp*3.6)} KM/H`);g.font=`bold ${30*k}px system-ui,sans-serif`;const lw=g.measureText(lab).width+24*k;g.fillStyle=col;g.fillRect(x0,y0-40*k,lw,36*k);g.fillStyle=snapped?'#fff':'#062b12';g.fillText(lab,x0+12*k,y0-21*k);
   if(snapped&&f.verdict){g.font=`bold ${30*k}px system-ui,sans-serif`;const vw=g.measureText(f.verdict).width+36*k,vx=clamp((x0+x1)/2-vw/2,10,W-vw-10),vy=y1+16*k,pop=1+.25*Math.max(0,1-sa/.25);g.save();g.translate(vx+vw/2,vy+26*k);g.scale(pop,pop);g.fillStyle='#d91e2a';rr(g,-vw/2,-26*k,vw,52*k,10*k);g.fillStyle='#fff';g.textAlign='center';g.fillText(f.verdict,0,1*k);g.restore();g.textAlign='left'}

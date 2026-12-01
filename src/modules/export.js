@@ -48,11 +48,11 @@ function sceneQuiet(){if(popEnd==null&&mainSim())return false;if(!mainSim()&&sim
 function exportBusy(){if(exporting){exporting.cancel=true;say('Đang hủy…')}return!!exporting}
 async function exportVideo(){if(exportBusy())return;
  if(!window.VideoEncoder||!window.VideoFrame){say('Trình duyệt này chưa hỗ trợ xuất từng khung. Hãy dùng Chrome hoặc Edge mới.');return}
- const R=recCfg(),fps=+R.fps==30?30:60,per=60/fps,W_=1080,H_=1920;
+ const R=recCfg(),fps=+R.fps==30?30:60,per=60/fps,F_=frameDim(),W_=F_.w,H_=F_.h;
  let vcfg=null;for(const codec of ['avc1.64002A','avc1.640028','avc1.4D402A','avc1.42E02A']){const c={codec,width:W_,height:H_,bitrate:(+R.rate||12)*1e6,framerate:fps,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
  if(!vcfg){say('Máy này không mã hóa được H.264. Hãy dùng nút Quay video.');return}
  audioInit();try{await AC.resume()}catch(e){}loadAudio();for(let i=0;i<50&&Object.keys(S.audio||{}).some(k=>!buffers[k]||!buffers[k].buf);i++)await new Promise(r=>setTimeout(r,100));
- const job=exporting={cancel:false};stop();playing=false;
+ const job=exporting={cancel:false};stop();playing=false;frameLock=F_;
  const startT=R.restart?Math.max(0,+R.from):T;reset();if(startT>0)seek(startT);
  const endT=+R.to>startT?+R.to:null,maxT=startT+(endT?1e9:150);
  const vs=[];let vdesc=null,err=null;
@@ -64,7 +64,7 @@ async function exportVideo(){if(exportBusy())return;
   while(true){renderVideo(false);const fr=new VideoFrame(out,{timestamp:Math.round(n*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(fr,{keyFrame:n%(fps*2)==0});fr.close();n++;
    if(err)throw err;
    while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,1));
-   if(n%12==0){const el=T-startT;say(`Đang xuất ${el.toFixed(1)}s${endT?' / '+(endT-startT).toFixed(1)+'s':''} · bấm "Hủy xuất" để dừng`);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const s=Math.min(cv.width/1080,cv.height/1920);ctx.drawImage(out,(cv.width-1080*s)/2,(cv.height-1920*s)/2,1080*s,1920*s);$('#clock').textContent=T.toFixed(1)+'s';await new Promise(r=>setTimeout(r,0))}
+   if(n%12==0){const el=T-startT;say(`Đang xuất ${el.toFixed(1)}s${endT?' / '+(endT-startT).toFixed(1)+'s':''} · bấm "Hủy xuất" để dừng`);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const s=Math.min(cv.width/W_,cv.height/H_);ctx.drawImage(out,(cv.width-W_*s)/2,(cv.height-H_*s)/2,W_*s,H_*s);$('#clock').textContent=T.toFixed(1)+'s';await new Promise(r=>setTimeout(r,0))}
    if(job.cancel)throw'cancel';
    for(let s=0;s<per;s++)step();
    if(endT!=null){if(T>=endT-1e-6)break}else{if(sceneQuiet()){if(quiet==null)quiet=T;if(T-quiet>=1.2)break}else quiet=null;if(T>=maxT){say('Cảnh chưa tự kết thúc, đã dừng ở 150 giây. Có thể đặt giây kết thúc.');break}}}
@@ -74,10 +74,10 @@ async function exportVideo(){if(exportBusy())return;
   say('Đang ghép tệp MP4…');await new Promise(r=>setTimeout(r,0));
   const vdur=60000/fps;
   const V={width:W_,height:H_,desc:vdesc,samples:vs.map((x,i)=>({data:x.data,dur:vdur,key:x.key,cto:Math.round(x.ts*60000/1e6)-i*vdur}))};
-  const blob=mp4Mux(V,A);download(blob,`video-giao-thong-${fps}fps.mp4`);
+  const blob=mp4Mux(V,A);download(blob,`video-giao-thong-${W_>H_?'ngang':'doc'}-${fps}fps.mp4`);
   say(`Đã xuất ${dur.toFixed(1)} giây, ${fps} hình/giây (${(blob.size/1048576).toFixed(1)} MB) trong ${((performance.now()-t0)/1000).toFixed(0)} giây`)}
  catch(e){if(e!='cancel'){console.error(e);say('Xuất video lỗi: '+(e&&e.message||e))}else say('Đã hủy xuất video');try{enc.close()}catch(_){}}
- finally{capture=null;exporting=null;seeking=false;reset();if(startT>0)seek(startT);ui()}}
+ finally{capture=null;exporting=null;frameLock=null;seeking=false;reset();if(startT>0)seek(startT);ui()}}
 // dựng lại toàn bộ âm thanh theo thời gian rồi mã hóa
 async function renderAudio(events,dur){const sr=48000,len=Math.max(1,Math.ceil(dur*sr)),oac=new OfflineAudioContext(2,len,sr);
  for(const e of events){if(e.at>=dur)continue;const s=oac.createBufferSource(),gn=oac.createGain();s.buffer=e.buf;s.loop=!!e.loop;gn.gain.value=e.vol??1;s.connect(gn);gn.connect(oac.destination);
