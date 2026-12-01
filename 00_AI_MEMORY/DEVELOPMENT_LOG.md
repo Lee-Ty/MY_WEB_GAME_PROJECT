@@ -178,3 +178,20 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 - `scenefx.js`: ARW_LMIN=.48, ARW_LMAX=2.4 (40%).
 - Đo: quãng đường lớn nhất 2,76 m; không lỗi console.
 - Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 24): gương chiếu hậu (bản trước lưu `history/app_v38.html`)
+- `render.js`: `drawScene(g,W,H,c,editing,mat)`, `drawTop(g,W,H,c,mat)`, `drawMirror(g,W,H)`. Gương dùng ma trận quay (trục xuống = hướng tiến, camera 7 m phía sau, rộng 22 m), lật ngang. Gọi trong `render` và `renderVideo`.
+- `ui.js` (`carPanel`): bật/tắt, cỡ, vị trí ngang/dọc (VIEW().mirror, mirrorSize, mirrorX, mirrorY).
+- Đã kiểm tra: không lỗi; hướng gương đúng bằng ảnh chụp.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 25): gương hông trái/phải; mũi tên chậm dần (bản trước lưu `history/app_v39.html`)
+- `render.js`: `drawMirror` → hai gương hông (`drawSideMirror`), nhìn về phía sau, lệch ±2 m, nén mặt đất theo KY=.6. VIEW: mirrorL, mirrorR, mirrorSize, mirrorLX, mirrorRX, mirrorY.
+- `scenefx.js`: mũi tên ease-out: a.age, a.p, a.d = L(1-(1-p)²), T = .8+.8·ga. ARW_REL đã bỏ.
+- Đã đo: tốc độ giảm đều tới 0 tại L.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 26): sửa bóng chói ở đầu thẻ mẹo (bản trước lưu `history/app_v40.html`)
+- `popups.js` (`popCard`): thêm `g.clip()` sau khi tô gradient đầu thẻ, để vòng trang trí không tràn ra ngoài thẻ.
+- Đã kiểm tra: vẽ thẻ ở độ phóng lớn, vòng nằm trong đầu thẻ. Không lỗi console.
+- Chưa commit. Người dùng chưa xác nhận.

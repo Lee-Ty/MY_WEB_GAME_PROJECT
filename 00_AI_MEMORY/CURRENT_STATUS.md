@@ -1,6 +1,28 @@
 # CURRENT STATUS (01/12/2026)
 
-## Mới nhất (02/12/2026, lần 23): bỏ đường cong mờ, quãng đường mũi tên còn 40%
+## Mới nhất (02/12/2026, lần 26): sửa bóng chói ở đầu thẻ mẹo
+- Nguyên nhân: đầu thẻ mẹo (`popups.js`, `popCard`) tô gradient nhưng không cắt theo hình đầu thẻ, nên hai vòng trang trí `#ffffff12` (bán kính 190 và 120) tràn ra ngoài thẻ, vào vùng cảnh phía sau.
+- Sửa: thêm `g.clip()` ngay sau khi tô gradient, để vòng trang trí chỉ nằm trong đầu thẻ.
+- Đã thử: vẽ thẻ ở độ phóng lớn cho thấy vòng nằm gọn trong đầu thẻ; không lỗi console.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v40.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 25): gương hông trái/phải; mũi tên chậm dần đến điểm dừng
+- Gương (`render.js`): thay gương nhìn từ trên xuống bằng hai gương hông (`drawMirror` gọi `drawSideMirror`). Mỗi gương nhìn về phía sau và lệch 2 m sang bên của nó (camera 6 m phía sau), mặt đất nén theo chiều dọc `KY = .6` để có cảm giác nhìn chếch. Bật/tắt riêng `VIEW().mirrorL` và `mirrorR`; cỡ `mirrorSize` (mặc định 22%), vị trí ngang `mirrorLX` (22%) và `mirrorRX` (78%), dọc `mirrorY` (3%).
+- Mũi tên (`scenefx.js`): chuyển sang ease-out. Mỗi mũi tên có `age`, `p = age/T`, quãng đường `d = L(1-(1-p)²)`, `T = .8 + .8·ga`. Tốc độ giảm đều từ khoảng 3 m/s xuống gần 0, dừng đúng tại `L`. Mờ dần theo `(1-p²)`.
+- Đã thử: tốc độ mũi tên giảm đều đến 0 tại 2,75 m (đo một mũi tên); ảnh chụp thấy hai gương ở trên, không lỗi console.
+- **Chưa thử**: nhìn gương trong cảnh chạy; xuất MP4 có gương; chiều của gương trái/phải có khớp với cảm nhận của người dùng không.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v39.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 24): gương chiếu hậu (mặc định tắt, đặt ở trên)
+- Gương (`drawMirror`, `render.js`): vẽ lại cảnh bằng ma trận quay về phía sau xe, camera cách xe 7 m phía sau, cửa sổ rộng 22 m; lật ngang như gương thật (bên phải xe ở bên phải gương). Cắt trong khung bo góc, có ánh kính nhẹ và viền.
+- `drawScene` và `drawTop` nhận thêm tham số `mat` (ma trận tuỳ chọn), mặc định không đổi.
+- Gọi ở màn hình chính (`render`) và khi xuất video (`renderVideo`).
+- Tab Xe: "Gương chiếu hậu" Tắt/Bật; "Cỡ gương" (% chiều rộng khung, mặc định 30); "Vị trí ngang" (% khung, mặc định 50); "Vị trí dọc" (% khung, mặc định 3 = sát trên).
+- Đã thử: không lỗi; ảnh chụp cho thấy bên phải xe ở bên phải gương, phía sau ở trên.
+- **Chưa thử**: xuất MP4 có gương; hiệu năng (cảnh được vẽ thêm một lần mỗi khung); gương hông (chờ người dùng chọn).
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v38.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 23): bỏ đường cong mờ, quãng đường mũi tên còn 40%
 - Bỏ khối vẽ đường cong mờ (tim hiển thị) trong `drawMotionArrows`. Cung theo góc lái (`arrowPose`) vẫn giữ.
 - Quãng đường: `ARW_LMIN = .48`, `ARW_LMAX = 2.4` (40% của 1,2 và 6). Tối đa 2,88 m khi ga = 100%.
 - Đã thử: quãng đường lớn nhất 2,76 m (ga đang giữ); không lỗi console; không còn nét phụ quanh mũi tên.

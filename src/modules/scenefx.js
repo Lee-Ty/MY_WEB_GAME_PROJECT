@@ -174,16 +174,16 @@ function motionPath(m,len,dirIn){const dir=dirIn||(m.sp>0?1:-1),L=wheelBase(m),t
 // vệt bánh xe và mũi tên chạy theo xe chính; mũi tên dày, dài, thưa theo bàn đạp ga (bật/tắt ở Xe > Hiển thị)
 // mũi tên ga: phát ra liên tục khi nhấn ga, đi thẳng theo hướng lái và dừng khi hết quãng đường đã định.
 // Quãng đường tính theo lực ga lúc phát (ARW_LMIN..ARW_LMIN+ARW_LMAX). Trạng thái cập nhật trong step() nên tua và xuất video vẫn đúng.
-const ARW_REL=3,ARW_GAP=.35,ARW_LMIN=.48,ARW_LMAX=2.4;
+const ARW_GAP=.35,ARW_LMIN=.48,ARW_LMAX=2.4,ARW_TMIN=.8,ARW_TMAX=.8;
 function throttleOf(m){if(m.manual)return(m.gear=='P'||m.gear=='N')?0:clamp(m.pedal||0,0,1);return clamp(((m.sp-(m.psp==null?m.sp:m.psp))/DT)/3,0,1)}
-// mũi tên gắn với xe: phát ra ngay trước đầu xe (sau đuôi khi lùi) khi nhấn ga, trôi ra phía trước với tốc độ ARW_REL so với xe,
-// dừng khi đạt quãng đường L = ARW_LMIN + ARW_LMAX × ga lúc phát. Nhả ga thì mũi tên đang đi vẫn đi tiếp đến hết.
+// mũi tên gắn với xe: phát ra ngay trước đầu xe (sau đuôi khi lùi) khi nhấn ga. Mỗi mũi tên đi nhanh lúc đầu rồi chậm dần (ease-out),
+// tới quãng đường L = ARW_LMIN + ARW_LMAX × ga thì dừng hẳn sau thời gian T. Nhả ga thì mũi tên đang đi vẫn đi tiếp đến hết.
 function arrowStep(m){if(!m||!m.visible)return;m.arr=m.arr||[];
  const fwd=m.manual?(m.gear!='R'):m.sp>=0;
- for(const a of m.arr)a.d+=ARW_REL*DT;
- m.arr=m.arr.filter(a=>a.d<a.L);
+ for(const a of m.arr){a.age+=DT;a.p=Math.min(1,a.age/a.T);a.d=a.L*(1-(1-a.p)*(1-a.p))}
+ m.arr=m.arr.filter(a=>a.age<a.T);
  m.arrT=(m.arrT||0)-DT;const ga=throttleOf(m);
- if(ga>.04&&m.arrT<=0&&!(m.manual&&(m.gear=='P'||m.gear=='N'))){m.arrT=ARW_GAP;m.arr.push({d:0,L:ARW_LMIN+ARW_LMAX*ga,k:ga,f:fwd,w:clamp(m.wheel||0,-.75,.75)})}}
+ if(ga>.04&&m.arrT<=0&&!(m.manual&&(m.gear=='P'||m.gear=='N'))){m.arrT=ARW_GAP;m.arr.push({age:0,p:0,d:0,T:ARW_TMIN+ARW_TMAX*ga,L:ARW_LMIN+ARW_LMAX*ga,k:ga,f:fwd,w:clamp(m.wheel||0,-.75,.75)})}}
 // vị trí mũi tên theo cung tròn ứng với góc lái lúc phát (a.w): hệ "hướng đi" của mũi tên là hướng tiến (hoặc lùi) của xe
 function arrowPose(m,a,base,L){const ht=m.h+(a.f?0:Math.PI),kt=(a.f?1:-1)*Math.tan(a.w)/L,s0=a.f?base:-base,ox=m.x+Math.cos(m.h)*s0,oy=m.y+Math.sin(m.h)*s0;
  const d=Math.max(0,a.d),xt=Math.abs(kt)<1e-6?d:Math.sin(kt*d)/kt,yt=Math.abs(kt)<1e-6?0:(1-Math.cos(kt*d))/kt;
@@ -191,7 +191,7 @@ function arrowPose(m,a,base,L){const ht=m.h+(a.f?0:Math.PI),kt=(a.f?1:-1)*Math.t
 function drawMotionArrows(g){if(VIEW().hud!='on'||VIEW().arrows=='off')return;const m=mainSim();if(!m||!m.visible||!m.arr)return;
  const A=TYPES[m.v.type],base=A.l/2+.05,L=wheelBase(m);
  g.save();g.lineCap='round';g.lineJoin='round';
- for(const a of m.arr){const fade=Math.max(0,Math.min(1,a.d/.25,(a.L-a.d)/Math.max(.4,a.L*.4))),sc=.5+.25*a.k,lw=.12+.12*a.k,col=a.f?'#6ee7b7':'#fca5a5',al=fade*(.2+.4*a.k);
+ for(const a of m.arr){const fade=Math.min(1,a.age/.12)*(1-a.p*a.p),sc=.5+.25*a.k,lw=.12+.12*a.k,col=a.f?'#6ee7b7':'#fca5a5',al=fade*(.2+.4*a.k);
   const p=arrowPose(m,a,base,L);
   g.save();g.translate(p.x,p.y);g.rotate(p.ang);
   // viền tối rất mờ bên dưới để mũi tên đọc được trên mặt đường, rồi tới màu chính
