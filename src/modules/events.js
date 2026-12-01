@@ -162,7 +162,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(frameViewOn())frameFree=tr
 const KM={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
 const toggleSig=s=>userSig=userSig==s?'':s;
 function honk(){const m=mainSim();if(m&&mode=='drive'){m.honk=true;addRunFx(m.v.id,'horn',.8)}}
-addEventListener('keydown',e=>{if(mode!='drive'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(KM[e.code]){keys[KM[e.code]]=true;e.preventDefault()}if(!e.repeat){if(e.code=='KeyH')honk();if(e.code=='KeyQ')toggleSig('L');if(e.code=='KeyE')toggleSig('R');if(e.code=='KeyX')toggleSig('H')}});
+addEventListener('keydown',e=>{if(mode!='drive'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(KM[e.code]){keys[KM[e.code]]=true;e.preventDefault()}if(!e.repeat){if(e.code=='KeyH')honk();if(e.code=='KeyQ')toggleSig('L');if(e.code=='KeyE')toggleSig('R');if(e.code=='KeyX')toggleSig('H');if(GEARKEYS[e.code])setGear(GEARKEYS[e.code])}});
 addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;

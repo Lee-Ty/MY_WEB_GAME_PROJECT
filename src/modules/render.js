@@ -9,6 +9,7 @@ function drawScene(g,W,H,c,editing){
  if(editing&&tab=='car')drawPathLine(g);
  for(const o of S.objs)if(o.k=='lamp')drawLampPost(g,o);
  drawPathGuides(g);
+ drawMotionArrows(g);
  for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))drawVehicle(g,o,T);
  for(const o of S.objs)if(o.k=='sign')drawSign(g,o);
  for(const o of S.objs)if(o.k=='gantry')drawGantry(g,o);
@@ -52,7 +53,7 @@ function switchFrame(from,to){if(from==to)return;for(const p of S.popups||[])swa
 // xem trước đúng khung video
 const framed=()=>!frameViewOn()&&!recording&&!!VIEW().frame916&&mode!='drive'&&(playing||T>0);
 let popView=null;
-function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawPopups(og,W,H,1,preview);
+function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawHud(og,W,H);drawPopups(og,W,H,1,preview);
  ghostShown=false;
  if(o&&o.edit&&!playing&&tab=='popup'&&!(S.zooms||[]).some(z=>z.on&&T>=z.t&&T<=z.t+(+z.dur||3))){const p=(S.popups||[]).find(p=>p.id==sel.pop);if(p&&!popActive().some(a=>a.p===p)){popCard(og,p,W,H,1,9,99,false);ghostShown=true}}}
 // đổi vùng bấm từ toạ độ khung video sang toạ độ canvas xem trước

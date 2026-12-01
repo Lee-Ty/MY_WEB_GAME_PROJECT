@@ -1,5 +1,44 @@
 # CURRENT STATUS (01/12/2026)
 
+## Mới nhất (02/12/2026, lần 5): bàn đạp ga có mức, nhãn hết lái theo góc tới hạn
+- Bàn đạp ga (`patch.py`, nhánh lái thủ công): `o.pedal` tăng 1,5/s khi giữ tiến, giảm 3/s khi nhả; gia tốc = pedal × 4 m/s² (D), ga nhẹ thì xe nhích chậm.
+- Mũi tên: theo `m.pedal` (làm mượt `m.gaS`): ga nhẹ thì gần và mảnh, ga mạnh thì thưa và dày. Hiện cả khi xe gần đứng yên; ẩn ở số P, N.
+- Nhãn lái: "Hết lái trái/phải" chỉ khi đang giữ phím lái và vô lăng chạm góc tới hạn `clamp(.6−|sp|·.027, .12, .6)`; vô lăng tự trả về vẫn báo "Lái trái/phải X°"; về 0 là "Thẳng lái".
+- Đã thử: chụp ga nhẹ, ga mạnh, lùi và nhãn khi giữ lái ở góc tới hạn; không lỗi JS. Video mẫu: chỉ xem được vài khung (ga nhẹ "làm lại", ga đều), chưa đo được khoảng cách theo tốc độ.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v20.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 4): nhãn lái theo phím, mũi tên theo ga có nút tắt mở
+- Nhãn lái (`drawHud`): đang giữ phím lái → "Lái trái/phải X°"; thả phím (xe tay) hoặc vô lăng đang về giữa → "Hết lái trái/phải"; về đúng giữa → "Thẳng lái".
+- Mũi tên (`drawMotionArrows`): ga (`m.gaS`, làm mượt; xe tay theo phím tiến/lùi, xe theo lịch trình theo gia tốc) quyết định độ dày (0,2–0,44 m), độ dài và khoảng cách (1,2–2,6 m). Nút bật/tắt: Xe > Hiển thị > "Mũi tên tiến/lùi" (mặc định Bật).
+- Đã thử: chụp khi giữ lái, thả lái, và về giữa; không lỗi JS.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v19.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 3): nhãn hết lái, mũi tên mảnh hơn
+- Nhãn lái (`drawHud`): khi vô lăng đang về giữa sau khi đánh lái, hiện "Hết lái trái" hoặc "Hết lái phải"; về 0 thì "Lái thẳng". Theo dõi bằng `m.hudPrev` và `m.hudSide`.
+- Mũi tên (`drawMotionArrows`): mảnh (nét 0,3 m, không viền đen), cách nhau 1,9 m, chạy chậm 0,5 m/s, số lượng theo ga.
+- Đã thử: chụp khi tiến, rẽ và lúc vô lăng đang về giữa; không lỗi JS.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v18.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 2): vệt bánh và mũi tên theo ga
+- Vệt bánh xe của xe điều khiển tay (`motionPath` trong `drawMotionArrows`): đi theo góc lái hiện tại, cả khi tiến và lùi.
+- Mũi tên: sát đầu xe (hoặc đuôi khi lùi), dài theo ga (suy ra từ gia tốc `(sp-psp)/DT`). Xanh khi tiến, đỏ khi lùi. Không ga thì không có mũi tên.
+- Vô lăng quay đúng chiều rẽ; nhãn lái ghi cả góc, ví dụ "Lái trái 7°", "Lái thẳng".
+- Đã thử bằng Edge: chụp khi tiến, lùi và rẽ; kiểm tra phím 1–4 và logic số. Chưa thử: xuất MP4; trên điện thoại.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v17.html`.
+
+## Mới nhất trước đó (02/12/2026): số P N R D, phím 1–4, mũi tên tiến/lùi, vỉa hè bo tròn
+- Số P N R D (`scenefx.js`: `setGear`, `drawHud`; `patch.py`: nhánh lái thủ công): P giữ xe đứng yên, R lùi (ga tối đa 12 km/h), N không truyền động (xe trôi chậm), D tiến. Chỉ đổi sang P, R, D khi xe đã dừng. Phím: 1 = P, 2 = R, 3 = N, 4 = D (chỉ khi Tự lái).
+- Bảng số kiểu video mẫu (vô lăng bên trái, hàng số bên phải), nút TIẾN (xanh) / LÙI (đỏ) giữa phía dưới; mũi tên xanh phía trước khi tiến, đỏ phía sau khi lùi (`drawMotionArrows`). Đều bật ở Tab Xe > Hiển thị.
+- Vỉa hè (`roads.js`): góc khối vỉa hè và góc mép đường bo tròn; viền đá trắng dọc mép và ở cung góc.
+- Đã thử: logic số qua mô phỏng (P đứng yên, R lùi, D không đổi khi đang lùi, N không tăng tốc); phím 1–4; chụp tiến/lùi/vỉa hè. Chưa thử: xuất MP4; trên điện thoại.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v16.html`.
+
+## Mới nhất trước đó (02/12/2026): vệt đường đi nét hơn, bảng số và vô lăng
+- Vệt đường đi (`scenefx.js`, `drawPathGuides`): nét liền, vùng phủ là dải giữa hai mép thân xe, mẫu vị trí mỗi 0,1 m (`futurePoses`).
+- Bảng số P R N D và vô lăng (`drawHud`, gọi trong `renderVideo` trước popup): tắt mặc định, bật ở Tab Xe > Hiển thị > "Bảng số và vô lăng". Số D khi xe đang chạy, N khi dừng, P khi đã đi hết; chữ "Lái thẳng/trái/phải" theo `m.wheel`.
+- Đã thử bằng Edge: chụp vệt đường và bảng lái; chưa thử xuất MP4 và chưa thử trên điện thoại.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v15.html`.
+
 ## Mới nhất (01/12/2026): màu vỉa hè và đèn tín hiệu vẽ lại
 - Vỉa hè: `S.map.sideColor` (mặc định `#c4b296`, đặt trong `migrate()`), chỉnh ở tab Map: ô màu + 4 màu mẫu. Màu vạch gạch lấy theo màu vỉa hè (`roads.js`, `drawRoads`).
 - Đèn (`signals.js`): `housing()` vỏ kim loại có gradient; `bulb()` có gradient, quầng sáng, phản chiếu kính, mái che; `countBox()` số đếm có viền và quầng màu. Kích thước và vị trí không đổi.
