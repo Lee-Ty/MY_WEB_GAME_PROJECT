@@ -1,0 +1,1036 @@
+{
+ "title": "",
+ "titleDur": 0,
+ "tip": "",
+ "mainId": "r3",
+ "roads": [
+  {
+   "id": "v1",
+   "dir": "v",
+   "c": 0,
+   "a": -110,
+   "b": 110,
+   "lanes": 2,
+   "solid": 20,
+   "center": "double",
+   "centerNear": false,
+   "lane": "auto",
+   "median": "none",
+   "medW": 0.6,
+   "medStyle": "tree",
+   "medOpen": "",
+   "openW": 7,
+   "stopStyle": "single",
+   "boxLen": 4,
+   "boxText": true,
+   "busA": "none",
+   "busB": "none",
+   "busLine": "solid",
+   "busFill": true
+  },
+  {
+   "id": "h1",
+   "dir": "h",
+   "c": 0,
+   "a": -95,
+   "b": 95,
+   "lanes": 2,
+   "solid": 30,
+   "center": "double",
+   "centerNear": false,
+   "lane": "auto",
+   "median": "none",
+   "medW": 0.6,
+   "medStyle": "concrete",
+   "medOpen": "",
+   "openW": 7,
+   "stopStyle": "single",
+   "boxLen": 4,
+   "boxText": true,
+   "busA": "none",
+   "busB": "none",
+   "busLine": "solid",
+   "busFill": true
+  }
+ ],
+ "lights": {
+  "v1_h1": {
+   "on": true,
+   "box": false,
+   "gv": 10,
+   "gh": 10,
+   "y": 3,
+   "ar": 1,
+   "off": 0,
+   "num": true,
+   "heads": {
+    "up": {
+     "main": {
+      "mode": "red",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "L": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "S": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "R": {
+      "mode": "green",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "style": "3",
+     "orient": "v",
+     "ox": 0,
+     "oy": 0,
+     "hide": false,
+     "dark": "dark"
+    },
+    "down": {
+     "main": {
+      "mode": "red",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "L": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "S": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "R": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "style": "3",
+     "orient": "v",
+     "ox": 0,
+     "oy": 0,
+     "hide": false,
+     "dark": "dark"
+    },
+    "left": {
+     "main": {
+      "mode": "red",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "L": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "S": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "R": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "style": "3",
+     "orient": "v",
+     "ox": 0,
+     "oy": 0,
+     "hide": false,
+     "dark": "dark"
+    },
+    "right": {
+     "main": {
+      "mode": "red",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "L": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "S": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "R": {
+      "mode": "none",
+      "g": 15,
+      "y": 3,
+      "r": 20,
+      "off": 0,
+      "num": false,
+      "plan": []
+     },
+     "style": "3",
+     "orient": "v",
+     "ox": 0,
+     "oy": 0,
+     "hide": false,
+     "dark": "dark"
+    }
+   }
+  }
+ },
+ "objs": [
+  {
+   "id": "56a125",
+   "k": "tree",
+   "x": 9.9,
+   "y": 17,
+   "r": 0
+  },
+  {
+   "id": "2vfrb6",
+   "k": "tree",
+   "x": 9.9,
+   "y": 25,
+   "r": 0
+  },
+  {
+   "id": "cxi3hu",
+   "k": "tree",
+   "x": 9.9,
+   "y": 33,
+   "r": 0
+  },
+  {
+   "id": "u9jj2b",
+   "k": "tree",
+   "x": 9.9,
+   "y": 41,
+   "r": 0
+  },
+  {
+   "id": "rq8oyg",
+   "k": "tree",
+   "x": 9.9,
+   "y": -17,
+   "r": 0
+  },
+  {
+   "id": "a608c5",
+   "k": "tree",
+   "x": 9.9,
+   "y": -25,
+   "r": 0
+  },
+  {
+   "id": "l5q3o7",
+   "k": "tree",
+   "x": 9.9,
+   "y": -33,
+   "r": 0
+  },
+  {
+   "id": "g9xf6x",
+   "k": "tree",
+   "x": 9.9,
+   "y": -41,
+   "r": 0
+  },
+  {
+   "id": "juwyfm",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 15,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "pyu766",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 22.4,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#c9694f",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "4f1e6b",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 29.799999999999997,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#6f8fa8",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "pbt4bd",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 37.199999999999996,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#a8483a",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "3b29z7",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 44.599999999999994,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#8b9db0",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "u2rr9f",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 51.99999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "xnwq36",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 59.39999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "dunqmt",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -15,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#c9694f",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "f1sl04",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -22.4,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#6f8fa8",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "kzfets",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -29.799999999999997,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#a8483a",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "wsxmdw",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -37.199999999999996,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#8b9db0",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "cbgg6b",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -44.599999999999994,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "pla0wd",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -51.99999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "254d71",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -59.39999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#c9694f",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "sS1",
+   "k": "S",
+   "x": 1.75,
+   "y": 24,
+   "r": 0
+  },
+  {
+   "id": "sR1",
+   "k": "R",
+   "x": 5.25,
+   "y": 24,
+   "r": 0
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "r1",
+   "name": "Lần 1: đi thẳng qua đèn đỏ",
+   "type": "car",
+   "color": "#e8503a",
+   "start": 0.5,
+   "pts": [
+    {
+     "x": 1.75,
+     "y": 60,
+     "v": 34,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 1.75,
+     "y": -30,
+     "v": 34,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": false,
+   "keep": false,
+   "end": "hide",
+   "rec": null,
+   "fx": [
+    {
+     "type": "focus",
+     "t": 4.2,
+     "dur": 1.2,
+     "snd": ""
+    },
+    {
+     "type": "talk",
+     "t": 7.3,
+     "dur": 2.2,
+     "snd": "",
+     "text": "💢 #@!",
+     "style": "angry",
+     "side": "auto",
+     "size": 1,
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "type": "x",
+     "t": 7.9,
+     "dur": 2.2,
+     "snd": ""
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Lần 2: dừng vạch, chờ rồi vẫn rẽ sai",
+   "type": "car",
+   "color": "#e8503a",
+   "start": 8.0,
+   "pts": [
+    {
+     "x": 1.75,
+     "y": 60,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 1.75,
+     "y": 10,
+     "v": 18,
+     "wait": 3,
+     "sig": ""
+    },
+    {
+     "x": 4.5,
+     "y": 4.5,
+     "v": 14,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 9,
+     "y": 1.75,
+     "v": 18,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 60,
+     "y": 1.75,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": false,
+   "keep": false,
+   "end": "hide",
+   "rec": null,
+   "fx": [
+    {
+     "type": "focus",
+     "t": 12.8,
+     "dur": 1.2,
+     "snd": ""
+    },
+    {
+     "type": "talk",
+     "t": 22.7,
+     "dur": 2.2,
+     "snd": "",
+     "text": "???",
+     "style": "think",
+     "side": "auto",
+     "size": 1,
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "type": "x",
+     "t": 24.0,
+     "dur": 2.2,
+     "snd": ""
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "Lần 3: sang làn rẽ phải, theo mũi tên xanh",
+   "type": "car",
+   "color": "#e8503a",
+   "start": 20.0,
+   "pts": [
+    {
+     "x": 1.75,
+     "y": 60,
+     "v": 30,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 1.75,
+     "y": 55,
+     "v": 26,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 5.25,
+     "y": 49,
+     "v": 24,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 5.25,
+     "y": 7,
+     "v": 16,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 9,
+     "y": 5.25,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 60,
+     "y": 5.25,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": [
+    {
+     "type": "focus",
+     "t": 24.8,
+     "dur": 1.2,
+     "snd": ""
+    },
+    {
+     "type": "path",
+     "t": 25.1,
+     "dur": 8,
+     "snd": "",
+     "len": 16,
+     "color": "#37d67a",
+     "area": true,
+     "wheels": true,
+     "arrows": true,
+     "tag": true,
+     "tagText": "LÀN RẼ PHẢI"
+    },
+    {
+     "type": "v",
+     "t": 32.9,
+     "dur": 2.2,
+     "snd": ""
+    }
+   ]
+  },
+  {
+   "id": "w1",
+   "name": "Xe trắng rẽ phải (trước)",
+   "type": "car",
+   "color": "#f2f3f5",
+   "start": 10.0,
+   "pts": [
+    {
+     "x": 5.25,
+     "y": 60,
+     "v": 30,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 5.25,
+     "y": 12,
+     "v": 20,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 5.25,
+     "y": 7,
+     "v": 16,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 9,
+     "y": 5.25,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 60,
+     "y": 5.25,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "w2",
+   "name": "Xe trắng rẽ phải",
+   "type": "car",
+   "color": "#f2f3f5",
+   "start": 13.5,
+   "pts": [
+    {
+     "x": 5.25,
+     "y": 60,
+     "v": 30,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 5.25,
+     "y": 12,
+     "v": 20,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 5.25,
+     "y": 7,
+     "v": 16,
+     "wait": 0,
+     "sig": "R"
+    },
+    {
+     "x": 9,
+     "y": 5.25,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 60,
+     "y": 5.25,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "m0",
+   "name": "Xe máy đi xuống",
+   "type": "moto",
+   "color": "#3a6fd0",
+   "start": 1,
+   "pts": [
+    {
+     "x": -1.75,
+     "y": -60,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -1.75,
+     "y": 60,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "m1",
+   "name": "Xe máy đi xuống",
+   "type": "moto",
+   "color": "#16a085",
+   "start": 9,
+   "pts": [
+    {
+     "x": -5.25,
+     "y": -60,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -5.25,
+     "y": 60,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "m2",
+   "name": "Xe máy đi xuống",
+   "type": "moto",
+   "color": "#d35400",
+   "start": 16,
+   "pts": [
+    {
+     "x": -1.75,
+     "y": -60,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -1.75,
+     "y": 60,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  }
+ ],
+ "popups": [
+  {
+   "id": "p1",
+   "on": true,
+   "t": 8.3,
+   "dur": 4.2,
+   "atEnd": false,
+   "pos": "bottom",
+   "theme": "warn",
+   "title": "Đi thẳng khi đèn đỏ",
+   "signs": [],
+   "law": "",
+   "autoLaw": false,
+   "body": "Đèn đỏ thì phải dừng. Mũi tên xanh chỉ cho xe rẽ phải trong làn rẽ phải.",
+   "size": 1,
+   "bar": true
+  },
+  {
+   "id": "p2",
+   "on": true,
+   "t": 24.4,
+   "dur": 4.6,
+   "atEnd": false,
+   "pos": "bottom",
+   "theme": "law",
+   "title": "Dừng đúng vạch vẫn sai",
+   "signs": [],
+   "law": "Tóm tắt; cần đối chiếu văn bản gốc.",
+   "autoLaw": false,
+   "body": "Đã dừng đúng vạch nhưng xe đang ở làn đi thẳng, không được rẽ theo mũi tên của làn rẽ phải.",
+   "size": 1,
+   "bar": true
+  },
+  {
+   "id": "p3",
+   "on": true,
+   "t": 33.2,
+   "dur": 10,
+   "atEnd": false,
+   "pos": "bottom",
+   "theme": "law",
+   "title": "Muốn rẽ phải: sang làn rẽ phải",
+   "signs": [],
+   "law": "Tóm tắt; cần đối chiếu văn bản gốc.",
+   "autoLaw": false,
+   "body": "Mũi tên xanh chỉ dành cho làn rẽ phải. Đi làn thẳng thì theo đèn của làn thẳng.",
+   "size": 1,
+   "bar": true
+  }
+ ],
+ "popupsOn": true,
+ "zooms": [
+  {
+   "id": "zm3",
+   "on": true,
+   "t": 31.8,
+   "dur": 4.5,
+   "target": "point",
+   "x": 6.5,
+   "y": 6.5,
+   "mag": 2.2,
+   "shape": "circle",
+   "size": 30,
+   "px": 70,
+   "py": 34,
+   "color": "#ffd21f",
+   "line": true,
+   "caption": ""
+  }
+ ],
+ "camera": {
+  "zoom": 36,
+  "offY": 0,
+  "vid": "main",
+  "cues": [
+   {
+    "t": 0,
+    "mode": "point",
+    "x": 1.7,
+    "y": 22.0,
+    "zoom": 36,
+    "trans": 0
+   }
+  ]
+ },
+ "map": {
+  "tiles": true
+ },
+ "rec": {
+  "from": 0,
+  "to": 40.6,
+  "restart": true,
+  "fps": 60,
+  "rate": 12,
+  "frame": "doc"
+ },
+ "crash": {
+  "on": true,
+  "strength": 1,
+  "shake": 1,
+  "stop": true,
+  "avoid": false,
+  "sound": "synth",
+  "vol": 0.9
+ },
+ "horns": {
+  "car": "car1",
+  "moto": "moto1",
+  "truck": "truck1",
+  "bus": "bus1",
+  "bike": "bell",
+  "police": "car2",
+  "ambulance": "car1",
+  "fire": "truck2",
+  "army": "truck1"
+ },
+ "blink": {
+  "sound": "tingtong",
+  "who": "main",
+  "vol": 0.6
+ },
+ "siren": {
+  "police": "wail",
+  "ambulance": "hilo",
+  "fire": "yelp",
+  "army": "wail",
+  "vol": 0.45
+ },
+ "popPresets": [],
+ "view": {
+  "speed": "each",
+  "speedOn": "main",
+  "actorScale": 1.3,
+  "speedScale": 1,
+  "hornAlpha": 0.6,
+  "followId": "script",
+  "autoX": false,
+  "frame916": true
+ },
+ "env": {
+  "signGlow": true,
+  "time": "day",
+  "rain": "none",
+  "lights": true,
+  "lamps": true,
+  "slow": true,
+  "rainSound": true,
+  "thunder": true,
+  "windows": true,
+  "rainVol": 0.6
+ },
+ "titleStyle": {
+  "pos": "top",
+  "dx": 0,
+  "dy": 0,
+  "size": 1
+ }
+}
