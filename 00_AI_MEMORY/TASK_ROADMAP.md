@@ -27,7 +27,7 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 - [ ] Thử trên Safari và Firefox.
 
 ## D. Việc kỹ thuật nội bộ (đề xuất, không ảnh hưởng game)
-- [ ] Lần giao tiếp theo: lưu bản hiện tại thành `history/app_v15.html`.
+- [ ] Lần giao tiếp theo: lưu bản hiện tại thành `history/app_v21.html`.
 - [ ] Cập nhật `MANIFEST.md`: `00_START_HERE.md` đã thay đổi; chưa có `00_AI_MEMORY/`, `CLAUDE.md`.
 - [ ] Cân nhắc Git LFS cho video lớn (> 40 MB), hoặc đưa video ra ngoài repo.
 - [ ] Môi trường cloud: cài `pip install playwright` để chạy được `tests/*.py`. Các script này gọi `chromium.launch()` không có đường dẫn, nên có thể cần chỉnh `executablePath='/opt/pw-browsers/chromium'`. Chưa thử.

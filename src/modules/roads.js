@@ -26,12 +26,24 @@ function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();
  for(const y of [a+.35,b-.35]){g.fillStyle=YELLOW;g.beginPath();g.arc(0,y,Math.min(.28,h*.7),0,7);g.fill()}
  g.restore()}
 function hatchRect(g,x,y,w,h,col,gap=1.5){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let d=-h;d<w+h;d+=gap){line(g,x+d,y,x+d+h,y+h,.13,col);line(g,x+d,y+h,x+d+h,y,.13,col)}g.restore();g.strokeStyle=col;g.lineWidth=.28;g.strokeRect(x,y,w,h)}
+// bo tròn góc vỉa hè: góc ngoài của khối vỉa hè và góc mép đường đều là cung tròn, giống vỉa hè thật
+const GROUND_COL='#8dbb7f',SIDE_W=2.2,CORNER_OUT=5,CORNER_CURB=4.5;
+// viền vỉa đá trắng ở cung góc, theo chiều cung ngắn đi qua phía góc
+function curbArc(g,cx,cy,sx,sy,R){const Cx=cx+sx*R,Cy=cy+sy*R,a1=Math.atan2(-sy,0),a2=Math.atan2(0,-sx),ac=Math.atan2(-sy,-sx),norm=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+ const inc=norm(a2-a1),dc=norm(ac-a1);g.save();g.strokeStyle=WH;g.lineWidth=.32;g.beginPath();g.arc(Cx,Cy,R,a1,a2,!(dc<inc));g.stroke();g.restore()}
+function cornerFillet(g,cx,cy,sx,sy,R,col){g.save();g.beginPath();g.rect(Math.min(cx,cx+sx*R),Math.min(cy,cy+sy*R),R,R);g.clip();
+ g.beginPath();g.rect(cx,cy,sx*R,sy*R);g.moveTo(cx+sx*R+R,cy+sy*R);g.arc(cx+sx*R,cy+sy*R,R,0,Math.PI*2);g.fillStyle=col;g.fill('evenodd');g.restore()}
+function roundCorners(g,I){for(const i of I){const v=i.v,h=i.h,hv=hw(v),hh=hw(h),X=v.c,Y=h.c;
+ for(const sx of [-1,1])for(const sy of [-1,1]){cornerFillet(g,X+sx*(hv+SIDE_W),Y+sy*(hh+SIDE_W),-sx,-sy,CORNER_OUT,GROUND_COL);cornerFillet(g,X+sx*hv,Y+sy*hh,sx,sy,CORNER_CURB,ASPHALT);curbArc(g,X+sx*hv,Y+sy*hh,sx,sy,CORNER_CURB)}}}
 function drawRoads(g){
  const SIDE=(S.map&&S.map.sideColor)||'#c4b296',TILE=shade(SIDE,-.25);
  for(const r of S.roads){roadDef(r);const w=hw(r)+2.2;g.fillStyle=SIDE;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
  if(S.map&&S.map.tiles)for(const r of S.roads){const w=hw(r),L=r.b-r.a;for(const s of [-1,1]){for(let k=0;k<=2.2;k+=.73){const u=s*(w+k);r.dir=='v'?line(g,r.c+u,r.a,r.c+u,r.b,.04,TILE):line(g,r.a,r.c+u,r.b,r.c+u,.04,TILE)}for(let t=r.a;t<=r.a+L;t+=1.1)r.dir=='v'?line(g,r.c+s*w,t,r.c+s*(w+2.2),t,.04,TILE):line(g,t,r.c+s*w,t,r.c+s*(w+2.2),.04,TILE)}}
  for(const r of S.roads){const w=hw(r);g.fillStyle=ASPHALT;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
  const I=inters();
+ roundCorners(g,I);
+ // viền trắng dọc mép đường (mép vỉa hè), đoạn ngoài ngã tư
+ for(const r of S.roads){const segs=roadSegs(r,roadCuts(r,I));for(const [a,b] of segs)for(const s of [-1,1]){const u=s*hw(r);r.dir=='v'?line(g,r.c+u,a,r.c+u,b,.32,WH):line(g,a,r.c+u,b,r.c+u,.32,WH)}}
  for(const i of I)if(i.L.box){const w=hw(i.v),h=hw(i.h);hatchRect(g,i.x-w+.25,i.y-h+.25,2*w-.5,2*h-.5,YELLOW,2.1)}
  for(const r of S.roads){
   const L=(u,s0,s1,w,c,d)=>{if(s1-s0<.05)return;r.dir=='v'?line(g,r.c+u,s0,r.c+u,s1,w,c,d):line(g,s0,r.c+u,s1,r.c+u,w,c,d)};

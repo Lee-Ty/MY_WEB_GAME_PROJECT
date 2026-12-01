@@ -20,7 +20,7 @@
    - Module mới → thêm tên vào danh sách ghép trong `patch.py` (dòng `mods=...`), đúng thứ tự phụ thuộc.
 3. Dựng lại → `node --check combined.js` → chạy `node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (0 lỗi JS) → chạy test liên quan (mục 7).
 4. Giao bản mới:
-   - Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là **v15**).
+   - Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là **v21**).
    - Copy `app.html` vào `app/sa-ban-giao-thong.html` và `deliverables/sa-ban-giao-thong.html`.
    - Cập nhật `00_AI_MEMORY/` (STATUS, LOG, ROADMAP), và `CODE_INDEX.md`/`MANIFEST.md` nếu có thể.
 

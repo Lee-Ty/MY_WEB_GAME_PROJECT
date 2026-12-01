@@ -165,6 +165,10 @@ sub("if(age>.08)bigMark(g,ty,x,y,size*Math.max(0,backOut((age-.08)/.32))*(1+.035
 sub("(f.type=='hazard'?'':f.type=='siren'?","(f.type=='hazard'||f.type=='talk'||f.type=='path'?'':f.type=='siren'?")
 sub("+(f.type=='cam'?(camFxDef(f),","+fxExtraUI(f,q)+(f.type=='cam'?(camFxDef(f),")
 sub("filter(([k])=>(!ped||(k!='horn'&&k!='hazard'))","filter(([k])=>(!ped||(k!='horn'&&k!='hazard'&&k!='path'))")
+# ---- số P R N D như xe thật; góc lái dùng tốc độ tuyệt đối khi lùi ----
+sub("clamp(.6-o.sp*.027,.12,.6)","clamp(.6-Math.abs(o.sp)*.027,.12,.6)")
+sub("o.sp=clamp(o.sp+acc*DT,0,(o.v.type=='bike'?25:60)/3.6);","o.pedal=clamp((o.pedal||0)+((keys.up&&!keys.down)?1.5:-3)*DT,0,1);\n const gr=o.gear||'D',mx=(o.v.type=='bike'?25:60)/3.6,mxR=(o.v.type=='bike'?8:12)/3.6,dirG=gr=='D'?1:gr=='R'?-1:0;\n if(gr=='P')o.sp=0;else{if(keys.down)o.sp=o.sp>0?Math.max(0,o.sp-8*DT):Math.min(0,o.sp+8*DT);else if(dirG&&(o.pedal||0)>.02)o.sp+=dirG*(heavy?1.6:4)*o.pedal*DT;else o.sp=o.sp>0?Math.max(0,o.sp-.6*DT):Math.min(0,o.sp+.6*DT);o.sp=clamp(o.sp,-mxR,mx)}")
+# ---- ngã tư: bo tròn góc vỉa hè ----
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
 mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','ui.js','templates.js','events.js'])

@@ -93,31 +93,96 @@ function drawMarks(g,W,H,c,k){const A=activeFx();if(!A.length)return;g.save();g.
 // tính trước các tư thế xe sẽ đi qua, bằng đúng mô hình lái đang dùng
 function futurePoses(o,len){const out=[],v=o.v,snap=q=>({x:q.x,y:q.y,h:q.h,th:q.th,v});out.push(snap(o));
  if(v.rec&&v.rec.length){const r=v.rec,hz=v.recHz||20;let i=Math.max(0,Math.floor((T-v.start)*hz)),d=0,last=o,tr={...o};
-  for(;i<r.length&&d<len;i++){const q={x:r[i][0],y:r[i][1],h:r[i][2]},step_=Math.hypot(q.x-last.x,q.y-last.y);if(step_<.25)continue;d+=step_;last=q;Object.assign(tr,q);if(v.type=='container')trailStep(tr);out.push(snap(tr))}return out}
+  for(;i<r.length&&d<len;i++){const q={x:r[i][0],y:r[i][1],h:r[i][2]},step_=Math.hypot(q.x-last.x,q.y-last.y);if(step_<.1)continue;d+=step_;last=q;Object.assign(tr,q);if(v.type=='container')trailStep(tr);out.push(snap(tr))}return out}
  if(!o.path||o.manual||o.done)return out;
  const q={...o,visible:true},end=Math.min(o.path.marks[o.path.marks.length-1],o.s+len);
- while(q.s<end-.01){q.s=Math.min(end,q.s+.25);followPath(q);if(v.type=='container')trailStep(q);out.push(snap(q))}return out}
+ while(q.s<end-.01){q.s=Math.min(end,q.s+.1);followPath(q);if(v.type=='container')trailStep(q);out.push(snap(q))}return out}
 const posePt=(p,fwd,side)=>[p.x+Math.cos(p.h)*fwd-Math.sin(p.h)*side,p.y+Math.sin(p.h)*fwd+Math.cos(p.h)*side];
 function strokeTrack(g,pts,width,color,dash){g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.setLineDash([])}
 // lớp mặt đất, nằm dưới xe; đang ở toạ độ map
 function drawPathGuides(g){for(const {o,f,age,left} of activeFx()){if(f.type!='path')continue;pathDef(f);const t=o.v.type;if(t=='ped')continue;const P=futurePoses(o,clamp(+f.len||16,3,80));if(P.length<2)continue;
   const A=TYPES[t],slim=t=='moto'||t=='bike',al=clamp(Math.min(age/.3,left/.3),0,1),front=AXLE[t].f*A.l,rear=-AXLE[t].r*A.l;
+  const R=P.slice(0,Math.max(2,Math.ceil(P.length*clamp(age/.6,0,1))));
   g.save();g.lineCap='round';g.lineJoin='round';
-  if(f.area){g.globalAlpha=al*.3;g.fillStyle=f.color;g.beginPath();
-   // gộp mọi hình chữ nhật thân xe thành một vùng tô đều màu
-   for(const p of P)for(const b of boxesOf(p)){const B=b.dim||A;corners({x:b.x,y:b.y,h:b.h,dim:{l:B.l,w:B.w},v:o.v}).forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath()}
-   g.fill('nonzero')}
-  if(f.wheels){const reveal=P.slice(0,Math.max(2,Math.ceil(P.length*clamp(age/.6,0,1)))),sides=slim?[0]:[-A.w*.42,A.w*.42];g.globalAlpha=al;
-   for(const s of sides){const F=reveal.map(p=>posePt(p,front,s)),R=reveal.map(p=>posePt(p,rear,s));
-    strokeTrack(g,F,.3,'#0d1a12aa',[]);strokeTrack(g,F,.18,f.color,[]);strokeTrack(g,R,.17,'#241a05cc',[.4,.55]);strokeTrack(g,R,.11,'#ffd23a',[.4,.55])}
-   if(t=='container')for(const s of [-1.07,1.07])strokeTrack(g,reveal.map(p=>{const b=boxesOf(p)[1];return posePt(b,-(b.dim.l*.32),s)}),.14,'#ff8a3d',[.28,.38])}
+  // vùng phủ: dải nằm giữa hai mép thân xe, tô một màu rồi viền mảnh ở hai mép
+  if(f.area){for(let c=0;c<boxesOf(R[0]).length;c++){const L=[],Rt=[];for(const p of R){const b=boxesOf(p)[c],hw=(b.dim||A).w/2;L.push(posePt(b,0,-hw));Rt.push(posePt(b,0,hw))}
+   const path=()=>{g.beginPath();L.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=Rt.length-1;i>=0;i--)g.lineTo(...Rt[i]);g.closePath()};
+   g.globalAlpha=al*.26;g.fillStyle=f.color;path();g.fill();
+   g.globalAlpha=al*.8;g.strokeStyle=f.color;g.lineWidth=.07;path();g.stroke()}}
+  // vệt bánh: nét liền, viền tối mỏng bên ngoài để nổi trên mặt đường
+  if(f.wheels){g.globalAlpha=al;const sides=slim?[0]:[-A.w*.42,A.w*.42];
+   for(const s of sides){const F=R.map(p=>posePt(p,front,s)),Ra=R.map(p=>posePt(p,rear,s));
+    strokeTrack(g,F,.25,'#0d1a12cc',[]);strokeTrack(g,F,.13,f.color,[]);
+    strokeTrack(g,Ra,.2,'#3b2a06cc',[]);strokeTrack(g,Ra,.09,'#ffd23a',[])}
+   if(t=='container')for(const s of [-1.07,1.07])strokeTrack(g,R.map(p=>{const b=boxesOf(p)[1];return posePt(b,-(b.dim.l*.32),s)}),.12,'#ff8a3d',[])}
+  // mũi tên hướng đi: chevron trắng viền tối, chạy dần theo thời gian
   if(f.arrows){g.globalAlpha=al;const gap=2.6;let d=0,next=A.l/2-front+((T*2.5)%gap)+.6;
-   for(let i=1;i<P.length;i++){const a=posePt(P[i-1],front,0),b=posePt(P[i],front,0),seg=Math.hypot(b[0]-a[0],b[1]-a[1]);if(seg<1e-6)continue;
+   for(let i=1;i<R.length;i++){const a=posePt(R[i-1],front,0),b=posePt(R[i],front,0),seg=Math.hypot(b[0]-a[0],b[1]-a[1]);if(seg<1e-6)continue;
     while(next<=d+seg){const u=(next-d)/seg,ang=Math.atan2(b[1]-a[1],b[0]-a[0]);g.save();g.translate(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u);g.rotate(ang);
-     for(const [lw,col] of [[.34,'#0d1a12cc'],[.18,'#fff']]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(-.28,-.42);g.lineTo(.22,0);g.lineTo(-.28,.42);g.stroke()}g.restore();next+=gap}d+=seg}
-   // mũi tên lớn ở cuối đoạn đường
-   const e=posePt(P[P.length-1],A.l/2,0),h=P[P.length-1].h;g.translate(...e);g.rotate(h);g.fillStyle=f.color;g.strokeStyle='#fff';g.lineWidth=.16;g.beginPath();g.moveTo(1.5,0);g.lineTo(0,-.9);g.lineTo(.35,0);g.lineTo(0,.9);g.closePath();g.fill();g.stroke()}
+     for(const [lw,col] of [[.3,'#0d1a12dd'],[.15,'#ffffff']]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(-.28,-.42);g.lineTo(.22,0);g.lineTo(-.28,.42);g.stroke()}g.restore();next+=gap}d+=seg}
+   // mũi tên lớn ở đầu đoạn đường
+   const e=posePt(R[R.length-1],A.l/2,0),h=R[R.length-1].h;g.save();g.translate(e[0],e[1]);g.rotate(h);g.fillStyle=f.color;g.strokeStyle='#ffffff';g.lineWidth=.14;g.beginPath();g.moveTo(1.5,0);g.lineTo(0,-.9);g.lineTo(.35,0);g.lineTo(0,.9);g.closePath();g.fill();g.stroke();g.restore()}
   g.restore()}}
+// phím số: 1 = P, 2 = R, 3 = N, 4 = D; chỉ đổi sang P, R, D khi xe đã dừng (như xe thật)
+const GEARKEYS={Digit1:'P',Digit2:'R',Digit3:'N',Digit4:'D'};
+const GEARTXT={P:'đỗ xe',R:'lùi',N:'không truyền động',D:'tiến'};
+function setGear(gr){const m=mainSim();if(!m||!m.manual)return;
+ if(gr!='N'&&Math.abs(m.sp)>.5){say('Dừng xe rồi mới đổi sang số '+gr);return}
+ m.gear=gr;say('Số '+gr+': '+GEARTXT[gr])}
+// bảng số và vô lăng của xe chính, góc trái dưới khung video (Tab Xe > Hiển thị), kiểu video mẫu
+function drawHud(g,W,H){if(VIEW().hud!='on')return;const m=mainSim();if(!m||!m.visible)return;
+ const k=Math.min(W,H)/1080,gear=m.manual?(m.gear||'D'):(m.done?'P':m.sp>.2?'D':'N'),wh=clamp(m.wheel||0,-.75,.75),
+  pw=330*k,ph=132*k,px=40*k,py=H-40*k-ph,moving=Math.abs(m.sp)>.3,fwd=m.sp>0;
+ g.save();g.setTransform(1,0,0,1,0,0);
+ g.fillStyle='#0c0e13e8';rr(g,px,py,pw,ph,26*k);
+ // vô lăng bên trái, xoay theo góc lái
+ const cx=px+78*k,cy=py+ph*.52,r=40*k;
+ g.save();g.translate(cx,cy);g.rotate(wh*2.4);g.strokeStyle='#eceff4';g.lineCap='round';g.lineWidth=7*k;g.beginPath();g.arc(0,0,r,0,7);g.stroke();
+ g.lineWidth=5.5*k;g.beginPath();g.moveTo(-r*.92,0);g.lineTo(r*.92,0);g.moveTo(0,0);g.lineTo(0,r*.92);g.stroke();
+ g.fillStyle='#eceff4';g.beginPath();g.arc(0,0,6*k,0,7);g.fill();g.restore();
+ // hàng số P R N D bên phải; số đang dùng sáng
+ const gx=px+150*k,gap=(pw-150*k-24*k)/3;
+ g.textAlign='center';g.textBaseline='middle';g.font=`bold ${32*k}px system-ui,Arial,sans-serif`;
+ ['P','R','N','D'].forEach((c,i)=>{g.fillStyle=c==gear?'#ffffff':'#4b5160';g.fillText(c,gx+i*gap,py+38*k)});
+ // dòng trạng thái lái
+ g.fillStyle='#ffffff';g.font=`bold ${26*k}px system-ui,Arial,sans-serif`;
+ const deg=Math.round(Math.abs(wh)*180/Math.PI);
+ // đang giữ phím lái và vô lăng chạm góc tới hạn (theo tốc độ): Hết lái; vô lăng tự trả về: vẫn báo góc
+ const held=!!m.manual&&(keys.left||keys.right)&&!(keys.left&&keys.right);
+ const lim=m.manual?clamp(.6-Math.abs(m.sp)*.027,.12,.6):.6;
+ const atLim=held&&Math.abs(wh)>=lim-.01;
+ const lbl=atLim?(wh<0?'Hết lái trái':'Hết lái phải'):deg<1?'Thẳng lái':(wh>0?'Lái phải ':'Lái trái ')+deg+'°';
+ g.fillText(lbl,gx+1.5*gap,py+ph*.72);
+ // nút TIẾN (xanh) hoặc LÙI (đỏ) ở giữa phía dưới khi xe đang chạy
+ if(moving){const bw=250*k,bh=80*k,bx=W/2-bw/2,by=H-40*k-bh;g.fillStyle=fwd?'#22c55e':'#ef4444';rr(g,bx,by,bw,bh,bh/2);
+  g.fillStyle='#ffffff';g.font=`bold ${36*k}px system-ui,Arial,sans-serif`;g.fillText(fwd?'TIẾN ▶':'◀ LÙI',W/2,by+bh/2+1*k)}
+ g.restore()}
+// đường đi dự đoán của xe chính theo góc lái hiện tại, tiến hoặc lùi; mỗi 0,1 m một điểm
+function motionPath(m,len,dirIn){const dir=dirIn||(m.sp>0?1:-1),L=wheelBase(m),tw=Math.tan(clamp(m.wheel||0,-.75,.75)),n=Math.max(2,Math.round(len/.1));
+ let x=m.x,y=m.y,h=m.h;const out=[{x,y,h}];
+ for(let i=0;i<n;i++){const d=.1*dir;x+=Math.cos(h)*d;y+=Math.sin(h)*d;h+=d*tw/L;out.push({x,y,h})}
+ return out}
+// vệt bánh xe và mũi tên chạy theo xe chính; mũi tên dày, dài, thưa theo bàn đạp ga (bật/tắt ở Xe > Hiển thị)
+function drawMotionArrows(g){if(VIEW().hud!='on')return;const m=mainSim();if(!m||!m.visible)return;
+ const moving=Math.abs(m.sp)>=.3,acc=(m.sp-(m.psp==null?m.sp:m.psp))/DT,
+  fwd=m.manual?(m.gear!='R'):m.sp>=0,A=TYPES[m.v.type],col=fwd?'#22c55e':'#ef4444',
+  slim=m.v.type=='moto'||m.v.type=='bike',front=AXLE[m.v.type].f*A.l,rear=-AXLE[m.v.type].r*A.l;
+ // mức ga: bàn đạp (xe tay; số P, N không có ga) hoặc gia tốc (xe theo lịch trình); làm mượt cho đỡ giật
+ const tgt=m.manual?((m.gear=='P'||m.gear=='N')?0:clamp(m.pedal||0,0,1)):clamp(acc/3,0,1);
+ m.gaS=(m.gaS||0)+(tgt-(m.gaS||0))*.25;const ga=m.gaS;
+ g.save();g.lineCap='round';g.lineJoin='round';
+ // vệt bánh xe: nét liền theo đường đi dự đoán, khi xe đang chạy (tiến hoặc lùi)
+ if(moving){const P=motionPath(m,14);const sides=slim?[0]:[-A.w*.42,A.w*.42];g.globalAlpha=.85;
+  for(const s of sides){const F=P.map(p=>posePt(p,front,s)),Ra=P.map(p=>posePt(p,rear,s));
+   strokeTrack(g,F,.25,'#0d1a12cc',[]);strokeTrack(g,F,.13,col,[]);strokeTrack(g,Ra,.22,'#0d1a12aa',[]);strokeTrack(g,Ra,.1,col,[])}}
+ // mũi tên: sát đầu xe (hoặc đuôi khi lùi); ga càng mạnh càng dày và dài, khoảng cách càng rộng
+ if(VIEW().arrows!='off'&&ga>.04&&m.gear!='P'){const P2=motionPath(m,10,fwd?1:-1);
+  const len=1.2+ga*4.6,spc=1.2+1.4*ga,lw=.2+.24*ga,sc=.8+.4*ga,off=(T*.5)%spc;
+  for(let s=off;s<len;s+=spc){const k=Math.min(P2.length-1,Math.round(s/.1)),p=P2[k],q=posePt(p,fwd?A.l/2+.2:-(A.l/2+.2),0),ang=fwd?p.h:p.h+Math.PI,fade=1-s/len;
+   g.save();g.translate(q[0],q[1]);g.rotate(ang);g.globalAlpha=(.35+.65*fade)*Math.min(1,ga*1.3);
+   g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(-.45*sc,-.5*sc);g.lineTo(.4*sc,0);g.lineTo(-.45*sc,.5*sc);g.stroke();
+   g.restore()}}
+ g.restore()}
 /* ---------- ô chỉnh của thoại và vệt đường đi ---------- */
 function fxExtraUI(f,q){
  if(f.type=='talk'){talkDef(f);return field('Lời thoại',f,'text','text','',q)+row(...TALK_QUICK.map(t=>btn(t,()=>{f.text=t;q()})))+select('Kiểu bong bóng',f,'style',BUBBLES,q)+select('Vị trí quanh xe',f,'side',{auto:'Tự chọn chỗ trống',tr:'Trên phải',tl:'Trên trái',br:'Dưới phải',bl:'Dưới trái'},q)+field('Cỡ (1 = chuẩn)',f,'size','number','min="0.5" max="2" step="0.1"',q)+field('Dịch ngang (m)',f,'dx','number','step="0.5"',q)+field('Dịch dọc (m, âm = lên trên)',f,'dy','number','step="0.5"',q)}
