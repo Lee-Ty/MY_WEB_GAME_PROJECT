@@ -6,12 +6,14 @@ function drawScene(g,W,H,c,editing){
  const order={parking:0,driveway:1};
  for(const o of S.objs.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))AREA[o.k]?drawArea(g,o):drawObj(g,o);
  for(const o of S.objs){if(o.k=='building')drawArea(g,o);else if(o.k=='house'||o.k=='tree')drawObj(g,o)}
- if(editing&&tab=='car'){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
+ if(editing&&tab=='car')drawPathLine(g);
  for(const o of S.objs)if(o.k=='lamp')drawLampPost(g,o);
+ drawPathGuides(g);
  for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))drawVehicle(g,o,T);
  for(const o of S.objs)if(o.k=='sign')drawSign(g,o);
  for(const o of S.objs)if(o.k=='gantry')drawGantry(g,o);
  g.setTransform(1,0,0,1,0,0)}
+function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
 // đèn tín hiệu là lớp trên cùng của cảnh: không bị xe, biển hay hiệu ứng che
 function drawTop(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);drawSignals(g,T);g.setTransform(1,0,0,1,0,0)}
 function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
@@ -26,18 +28,45 @@ function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
    const ax=q.obj.x+q.dx*3.2,ay=q.obj.y+q.dy*3.2;g.beginPath();g.moveTo(q.obj.x,q.obj.y);g.lineTo(ax,ay);g.lineTo(ax-q.dx+q.rx*.7,ay-q.dy+q.ry*.7);g.moveTo(ax,ay);g.lineTo(ax-q.dx-q.rx*.7,ay-q.dy-q.ry*.7);g.stroke()}}
  g.setTransform(1,0,0,1,0,0)}
 function wrap(g,text,x,y,maxW,lh){const lines=[];for(const para of String(text).split('\n')){let l='';for(const w of para.split(' ')){const t=l?l+' '+w:w;if(g.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}lines.push(l)}lines.forEach((l,i)=>g.fillText(l,x,y+i*lh));return lines.length}
-// tiêu đề, thông báo lỗi trên khung video dọc
-function drawTitle(g,W,H){const k=W/1080;if(!S.title||(+S.titleDur>0&&T>=+S.titleDur))return;const st=titleCfg(),sz=clamp(+st.size||1,.6,1.8);g.textAlign='center';g.textBaseline='middle';g.font=`bold ${46*k*sz}px system-ui,sans-serif`;
+// khung hình đăng: dọc 9:16 hoặc ngang 16:9 (S.rec.frame); cỡ chữ tính theo cạnh ngắn (1080 ở cả hai khung)
+const FRAMES={doc:{w:1080,h:1920,n:'Dọc 9:16',use:'1080×1920 · TikTok, YouTube Shorts, Facebook Reels.'},ngang:{w:1920,h:1080,n:'Ngang 16:9',use:'1920×1080 · YouTube, Facebook, TikTok.'}};
+let frameLock=null; // giữ nguyên cỡ khung trong lúc xuất hoặc quay
+const frameDim=()=>frameLock||FRAMES[recCfg().frame]||FRAMES.doc;
+function syncOut(){const F_=frameDim();if(out.width!=F_.w||out.height!=F_.h){out.width=F_.w;out.height=F_.h}return F_}
+// tiêu đề, thông báo lỗi trên khung video
+function drawTitle(g,W,H){const k=Math.min(W,H)/1080;if(!S.title||(+S.titleDur>0&&T>=+S.titleDur))return;const st=titleCfg(),sz=clamp(+st.size||1,.6,1.8);g.textAlign='center';g.textBaseline='middle';g.font=`bold ${46*k*sz}px system-ui,sans-serif`;
  const lines=wrapLines(g,S.title,900*k),lh=58*k*sz,bh=Math.max(150*k*sz,lines.length*lh+60*k*sz),bw=960*k;let y=st.pos=='middle'?(H-bh)/2:st.pos=='bottom'?H-bh-120*k:90*k;y=clamp(y+(+st.dy||0)*H/100,4,Math.max(4,H-bh-4));const cx=W/2+(+st.dx||0)*W/100;
- g.fillStyle='#0f1116dd';rr(g,cx-bw/2,y,bw,bh,34*k);g.fillStyle='#fff';lines.forEach((t,i)=>g.fillText(t,cx,y+bh/2+(i-(lines.length-1)/2)*lh))}
-function drawFlash(g,W,H){const k=W/1080;g.textAlign='center';g.textBaseline='middle';
- if(flash&&T-flash.t<2.5){g.fillStyle='#c62832ee';rr(g,70*k,H*.72,940*k,130*k,30*k);g.fillStyle='#fff';g.font=`bold ${44*k}px system-ui,sans-serif`;g.fillText('✗  '+flash.msg,W/2,H*.72+65*k,900*k)}}
+ g.fillStyle='#0f1116dd';rr(g,cx-bw/2,y,bw,bh,34*k);g.fillStyle='#fff';lines.forEach((t,i)=>g.fillText(t,cx,y+bh/2+(i-(lines.length-1)/2)*lh));popRects.push({title:true,box:[cx-bw/2,y,bw,bh],fw:W,fh:H})}
+function drawFlash(g,W,H){const k=Math.min(W,H)/1080;g.textAlign='center';g.textBaseline='middle';
+ if(flash&&T-flash.t<2.5){g.fillStyle='#c62832ee';rr(g,W/2-470*k,H*.72,940*k,130*k,30*k);g.fillStyle='#fff';g.font=`bold ${44*k}px system-ui,sans-serif`;g.fillText('✗  '+flash.msg,W/2,H*.72+65*k,900*k)}}
 const overlay=(g,W,H)=>{drawTitle(g,W,H);drawFlash(g,W,H)};
 const out=document.createElement('canvas');out.width=1080;out.height=1920;const og=out.getContext('2d');
-// xem trước đúng khung video dọc
-const framed=()=>!recording&&!!VIEW().frame916&&mode!='drive'&&(playing||T>0);
+// chế độ "Khung xuất": sửa cảnh ngay trên khung sẽ xuất. frameFree = đang chỉnh góc nhìn, chưa theo camera của video
+let frameView=false,frameFree=false,frameCam=null,ghostShown=false;
+try{frameView=localStorage.getItem('sabanFrameView')=='1'}catch(e){}
+const frameViewOn=()=>frameView&&mode!='drive'&&!recording;
+// vị trí và cỡ riêng cho từng khung: trường đang dùng luôn là của khung đang chọn, khung kia cất trong .layouts
+const LAYKEYS={pop:['pos','dx','dy','wpct','size'],zoom:['px','py','size'],title:['pos','dx','dy','size']};
+function swapLayout(o,keys,from,to){const L=o.layouts||(o.layouts={}),cur={};for(const k of keys)if(o[k]!==undefined)cur[k]=o[k];L[from]=cur;const n=L[to];if(n){for(const k of keys)delete o[k];Object.assign(o,n)}}
+function switchFrame(from,to){if(from==to)return;for(const p of S.popups||[])swapLayout(p,LAYKEYS.pop,from,to);for(const z of S.zooms||[])swapLayout(z,LAYKEYS.zoom,from,to);swapLayout(titleCfg(),LAYKEYS.title,from,to)}
+// xem trước đúng khung video
+const framed=()=>!frameViewOn()&&!recording&&!!VIEW().frame916&&mode!='drive'&&(playing||T>0);
 let popView=null;
-function renderVideo(preview){const c=camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W:1080,H:1920};popRects=[];drawScene(og,1080,1920,c,false);drawEnv(og,1080,1920,c,1);drawFx(og,1080,1920,c,1);drawCrash(og,1080,1920,c,1);speedTags(og,1080,1920,c,1);drawTop(og,1080,1920,c);drawFlash(og,1080,1920);drawCamFx(og,1080,1920,c,1);drawZooms(og,1080,1920,c,1,preview&&!playing&&tab=='popup');drawTitle(og,1080,1920);drawPopups(og,1080,1920,1,preview)}
+function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawPopups(og,W,H,1,preview);
+ ghostShown=false;
+ if(o&&o.edit&&!playing&&tab=='popup'&&!(S.zooms||[]).some(z=>z.on&&T>=z.t&&T<=z.t+(+z.dur||3))){const p=(S.popups||[]).find(p=>p.id==sel.pop);if(p&&!popActive().some(a=>a.p===p)){popCard(og,p,W,H,1,9,99,false);ghostShown=true}}}
+// đổi vùng bấm từ toạ độ khung video sang toạ độ canvas xem trước
+const mapRects=(ox,oy,s,d)=>popRects.map(q=>q.box?{...q,box:[ox+q.box[0]*s,oy+q.box[1]*s,q.box[2]*s,q.box[3]*s],fw:q.fw*s,fh:q.fh*s}:{id:q.id,x:ox+q.x*s,y:oy+q.y*s,r:Math.max(18*d,q.r*s)});
+// bên trong khung là đúng hình sẽ xuất, bên ngoài là map làm mờ
+function renderFrameView(W,H,d){const F_=frameDim(),s=Math.min(W*.94/F_.w,H*.9/F_.h),ox=(W-F_.w*s)/2,oy=(H-F_.h*s)/2,editing=mode=='edit'&&!playing;
+ if(playing)frameFree=false;
+ if(!frameFree&&!drag){const q=camPose();cam.x=q.x;cam.y=q.y;cam.z=q.z*s/d}
+ frameCam={x:cam.x,y:cam.y,z:cam.z*d/s};renderVideo(false,{cam:frameFree||drag?frameCam:null,edit:editing});
+ const ec={x:popView.c.x,y:popView.c.y,z:popView.c.z*s};drawScene(ctx,W,H,ec,false);drawTop(ctx,W,H,ec);ctx.fillStyle='rgba(8,10,14,.62)';ctx.fillRect(0,0,W,H);
+ ctx.drawImage(out,ox,oy,F_.w*s,F_.h*s);ctx.strokeStyle=frameFree?'#ffb020':'#22c95a';ctx.lineWidth=2*d;ctx.strokeRect(ox-d,oy-d,F_.w*s+2*d,F_.h*s+2*d);
+ if(editing){if(tab=='car'){ctx.setTransform(ec.z,0,0,ec.z,W/2-ec.x*ec.z,H/2-ec.y*ec.z);drawPathLine(ctx);ctx.setTransform(1,0,0,1,0,0)}drawEdit(ctx,W,H,ec)}
+ ctx.font=`bold ${12*d}px system-ui,sans-serif`;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=frameFree?'#ffb020':'#22c95a';ctx.fillText(F_.n+(frameFree?' · đang chỉnh góc nhìn':ghostShown?' · đang hiện thêm mẹo đã chọn để chỉnh':' · đúng như video'),8*d,8*d);
+ popRects=mapRects(ox,oy,s,d)}
 let camZ0=null;
 function followCam(rect){if(!follow)return;
  if(mode=='drive'){const m=mainSim();if(m){cam.x=m.x;cam.y=m.y}return}
@@ -45,14 +74,15 @@ function followCam(rect){if(!follow)return;
  if(f!='script'){const o=sim.find(o=>o.v.id==(f=='main'?S.mainId:f))||mainSim();if(o){cam.x=o.x;cam.y=o.y}return}
  const q=camPose(),cue=camRT&&camRT.cue;cam.x=q.x;cam.y=q.y+(cue&&cue.mode=='follow'&&!playing&&T==0?+camCfg().offY:0);
  // lệnh "chuyển tới khung đã chọn" có độ phóng riêng; hết lệnh thì trả lại độ phóng đang dùng
- if(cue&&cue.mode=='point'){if(camZ0==null)camZ0=cam.z;cam.z=q.z*Math.min(rect.width,rect.height*9/16)/1080}else if(camZ0!=null&&cue&&cue.mode=='follow'){cam.z=camZ0;camZ0=null}}
+ if(cue&&cue.mode=='point'){if(camZ0==null)camZ0=cam.z;const F_=frameDim();cam.z=q.z*Math.min(rect.width/F_.w,rect.height/F_.h)}else if(camZ0!=null&&cue&&cue.mode=='follow'){cam.z=camZ0;camZ0=null}}
 function render(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
- const m=mainSim();
- if(recording||framed()){renderVideo(!recording);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const s=Math.min(W/1080,H/1920),ox=(W-1080*s)/2,oy=(H-1920*s)/2;ctx.drawImage(out,ox,oy,1080*s,1920*s);
-  popRects=popRects.map(q=>q.box?{...q,box:[ox+q.box[0]*s,oy+q.box[1]*s,q.box[2]*s,q.box[3]*s],fw:q.fw*s,fh:q.fh*s}:{id:q.id,x:ox+q.x*s,y:oy+q.y*s,r:Math.max(18*d,q.r*s)})}
+ const m=mainSim(),bar=$('#frameBar');if(bar)bar.style.display=frameViewOn()&&frameFree&&!playing?'flex':'none';
+ if(frameViewOn())renderFrameView(W,H,d);
+ else if(recording||framed()){renderVideo(!recording);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const ow=out.width,oh=out.height,s=Math.min(W/ow,H/oh),ox=(W-ow*s)/2,oy=(H-oh*s)/2;ctx.drawImage(out,ox,oy,ow*s,oh*s);
+  popRects=mapRects(ox,oy,s,d)}
  else{followCam(r);const sk0=crashShake(),c={x:cam.x+sk0[0],y:cam.y+sk0[1],z:cam.z*d},editing=mode=='edit'&&!playing,running=playing||T>0||mode=='drive';popView={c,W,H};drawScene(ctx,W,H,c,editing);drawEnv(ctx,W,H,c,.5*d);
   if(running){drawFx(ctx,W,H,c,.5*d);drawCrash(ctx,W,H,c,.5*d);speedTags(ctx,W,H,c,.45*d)}
-  drawTop(ctx,W,H,c);if(running)drawCamFx(ctx,W,H,c,Math.min(W/1080,.5*d));if(editing)drawEdit(ctx,W,H,c);
+  drawTop(ctx,W,H,c);if(running){drawMarks(ctx,W,H,c,.5*d);drawBubbles(ctx,W,H,c,.5*d)}if(running)drawCamFx(ctx,W,H,c,Math.min(W/1080,.5*d));if(editing)drawEdit(ctx,W,H,c);
   if(flash&&T-flash.t<2.5){ctx.fillStyle='#c62832ee';rr(ctx,10,10,W-20,40*d,10*d);ctx.fillStyle='#fff';ctx.font=`bold ${16*d}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✗ '+flash.msg,W/2,10+20*d,W-40)}
   if(m&&mode=='drive'){const parts=[VIEW().speed=='off'?'':Math.round(m.sp*3.6)+' km/h',userSig=='L'?'⇦ xi nhan':userSig=='R'?'xi nhan ⇨':userSig=='H'?'⚠ khẩn cấp':''].filter(Boolean).join('  ');if(parts){ctx.fillStyle='#000a';rr(ctx,10,60*d,220*d,32*d,8*d);ctx.fillStyle='#fff';ctx.font=`bold ${15*d}px system-ui`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(parts,20,76*d)}}
   const k=Math.min(W/1080,H/1350,.62*d);

@@ -15,6 +15,9 @@ car Ô tô 4,4×1,9 · moto Xe máy 2×0,8 · truck Xe tải 7×2,4 · bus Xe bu
 - Xe ưu tiên (`PRIO`): police, ambulance, fire. Xe quân sự là ưu tiên khi `prio=true`. Luôn kiểm tra bằng `isPrio(vehicle)`.
 
 ## Tab Xe
+- Hiệu ứng **💬 Thoại** và **🛞 Vệt đường đi**; **Bóng đổ của xe** (Vừa / Nhẹ / Tắt); loại xe **bán tải** (`pickup`).
+- **Xe container** (`container`): thùng 20/40 feet, màu thùng riêng; rơ-moóc cắt vào trong cua; tăng tốc và phanh chậm hơn.
+- **Lên xe buýt** (người đi bộ): chọn xe buýt; khi xe dừng và người tới cửa bên phải thì biến vào xe, không tính va chạm.
 - Mỗi xe: tên, loại, màu, giây xuất phát (`start`), tự dừng đèn đỏ/vàng (`obey`), giữ khoảng cách và nhường người đi bộ (`keep`), hết lịch trình thì đứng lại hoặc biến mất (`end:'stop'|'hide'`). Có đặt xe chính ★ (`S.mainId`), nhân bản, xoá.
 - **Lịch trình** `pts:[{x,y,v (km/h),wait (giây),sig}]`. Kéo số trên map để sửa điểm. `sig`: tắt / trái / phải / khẩn cấp. Có thể thay lịch trình bằng lượt tự lái đã ghi (`rec`, `recHz=60`).
 - Người đi bộ và xe đạp có kiểu (`PEDSTYLE`): người lớn, nón lá, trẻ em, mũ bảo hiểm. Vẽ to 1,3 lần (chỉnh được, chỉ ảnh hưởng hình).
@@ -67,7 +70,12 @@ car Ô tô 4,4×1,9 · moto Xe máy 2×0,8 · truck Xe tải 7×2,4 · bus Xe bu
 - Nạp tệp âm thanh riêng (dưới 12 MB, lưu base64 trong dự án) và đặt theo giây (`tracks`), có âm lượng và lặp.
 - Mọi tiếng có sẵn đều **tổng hợp bằng mã** (`synth` trong `audio2.js`), không cần tệp ngoài.
 
+## Tab Map (cập nhật 01/12/2026)
+- **Màu vỉa hè** (`S.map.sideColor`): ô màu và 4 màu mẫu.
+
 ## Tab File/Video
+- **🖼 Khung xuất** (thanh công cụ): xem và sửa ngay trên khung sẽ xuất. Vị trí/cỡ mẹo, khung phóng to, tiêu đề nhớ riêng cho dọc và ngang.
+- **Khung hình đăng** (`S.rec.frame`, `FRAMES`): Dọc 9:16 1080×1920 (mặc định) hoặc Ngang 16:9 1920×1080. Áp dụng cho xem trước, xuất MP4 và quay trực tiếp.
 - Tiêu đề video, thời gian hiện (0 = suốt video), vị trí tiêu đề (trên/giữa/dưới, dịch, cỡ, lưu mặc định vào localStorage `sabanTitle`).
 - 💾 Lưu file / 📂 Mở file (JSON), Cảnh mẫu, Map trống. "Dùng lượt vừa lái cho xe chính".
 - Quay: chạy lại từ đầu (tuỳ chọn), giây bắt đầu, giây kết thúc (0 = tự dừng).

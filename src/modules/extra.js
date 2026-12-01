@@ -3,7 +3,7 @@ const crashCfg=()=>{S.crash=S.crash||{};const d={on:true,strength:1,shake:1,stop
 let crashes=[],pairHit={};
 function playCrash(){const C=crashCfg(),id=C.sound;if(id=='none')return;if((S.audio||{})[id]){const b=buffers[id]&&buffers[id].buf;if(b)playBuf(b,{vol:+C.vol});return}playBuf(synth('crash'),{vol:+C.vol})}
 function detectCrash(){for(let a=0;a<sim.length;a++){const A=sim[a];if(!A.visible)continue;for(let b=a+1;b<sim.length;b++){const B=sim[b];if(!B.visible)continue;
- if(Math.hypot(A.x-B.x,A.y-B.y)>(TYPES[A.v.type].l+TYPES[B.v.type].l)/2+2)continue;const k=A.v.id+'|'+B.v.id,h=overlap(A,B);
+ if(Math.hypot(A.x-B.x,A.y-B.y)>reachOf(A)+reachOf(B)+2)continue;const k=A.v.id+'|'+B.v.id,h=!boardSkip(A,B)&&overlap(A,B);
  if(h&&!pairHit[k]&&!(A.v.type=='ped'&&B.v.type=='ped')){crashes.push({t:T,x:(A.x+B.x)/2,y:(A.y+B.y)/2,seed:crashes.length+1});const C=crashCfg();if(C.stop)A.crashed=B.crashed=true;if(!seeking&&C.on)playCrash()}pairHit[k]=h}}}
 function crashShake(){const C=crashCfg();if(!C.on||!(+C.shake))return[0,0];let x=0,y=0;for(const e of crashes){const a=T-e.t;if(a<0||a>.6)continue;const m=.45*C.shake*C.strength*Math.exp(-a*7);x+=Math.sin(a*71+e.seed)*m;y+=Math.cos(a*53+e.seed*2)*m}return[x,y]}
 function drawCrash(g,W,H,c,k){const C=crashCfg();if(!C.on||!crashes.length)return;const st=clamp(+C.strength||1,.3,2);g.save();g.setTransform(1,0,0,1,0,0);g.lineCap='round';
@@ -26,7 +26,7 @@ const pvBtn=(key,start)=>{const on=playing&&pvKey==key;return btn(on?'⏹ Dừng
 /* ---------- vị trí tiêu đề ---------- */
 const titleCfg=()=>{if(!S.titleStyle){let d=null;try{d=JSON.parse(localStorage.getItem('sabanTitle'))}catch(e){}S.titleStyle=Object.assign({pos:'top',dx:0,dy:0,size:1},d||{})}return S.titleStyle};
 function titlePanel(){const TS=titleCfg();return sec('ttl','Vị trí tiêu đề',select('Vị trí',TS,'pos',{top:'Trên',middle:'Giữa',bottom:'Dưới'},soft)+field('Dịch ngang (% khung, âm = sang trái)',TS,'dx','number','min="-40" max="40" step="1"',soft)+field('Dịch dọc (% khung, âm = lên trên)',TS,'dy','number','min="-80" max="80" step="1"',soft)+field('Cỡ chữ (1 = chuẩn)',TS,'size','number','min="0.6" max="1.8" step="0.05"',soft)+
- row(btn('💾 Lưu làm mặc định',()=>{try{localStorage.setItem('sabanTitle',JSON.stringify({pos:TS.pos,dx:+TS.dx||0,dy:+TS.dy||0,size:+TS.size||1}))}catch(e){}say('Đã lưu vị trí tiêu đề. Cảnh và map mẫu mở sau sẽ dùng vị trí này.')}),btn('👁 Xem trong khung video',()=>{VIEW().frame916=true;if(T==0)seek(.05);ui()})))}
+ row(btn('💾 Lưu làm mặc định',()=>{try{const D=recCfg().frame!='doc'&&TS.layouts&&TS.layouts.doc||TS;localStorage.setItem('sabanTitle',JSON.stringify({pos:D.pos||'top',dx:+D.dx||0,dy:+D.dy||0,size:+D.size||1}))}catch(e){}say('Đã lưu vị trí tiêu đề. Cảnh và map mẫu mở sau sẽ dùng vị trí này.')}),btn('👁 Xem trong khung video',()=>{VIEW().frame916=true;if(T==0)seek(.05);ui()})))}
 
 /* ---------- mẫu vị trí popup ---------- */
 function popPresets(){if(!Array.isArray(S.popPresets)){let d=[];try{d=JSON.parse(localStorage.getItem('sabanPopPresets'))||[]}catch(e){}S.popPresets=d}return S.popPresets}
@@ -45,7 +45,7 @@ MODEL.army=(g,w,l,col,a,o)=>{const bw=w*.9;
  body(g,g=>shell(bw*1.04,l*.66,.25,.18)(shiftY(g,l*.15)),paint(g,bw,col));g.fillStyle='#0000001f';rr(g,-bw*.52,-l*.18,bw*1.04,l*.66,.25);
  for(let i=0;i<6;i++){const y=-l*.15+.25+i*(l*.64)/6;line(g,-bw*.5,y,bw*.5,y,.08,'#00000030')}
  line(g,0,-l*.17,0,l*.47,.06,'#00000022');
- g.fillStyle='#e9e3c8';g.font='bold .55px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('★',0,l*.15);
+ 
  lamps(g,bw,l);if(o&&o.v&&o.v.prio)lightbar(g,-l*.36,bw*.6,'police',o)};
 
 /* ---------- đèn pha hình thang, xi nhan sáng khi tối ---------- */
@@ -53,4 +53,4 @@ function beam(g,o,len,inner,outer){const t=o.v.type;if(t=='moto'||t=='bike')retu
  const A=TYPES[t],c=Math.cos(o.h),s=Math.sin(o.h),rx=-s,ry=c,l=A.l/2-.1,hw_=A.w*.42,fx=o.x+c*l,fy=o.y+s*l,far=hw_+Math.tan(.36)*len,ex=fx+c*len,ey=fy+s*len;
  const gr=g.createLinearGradient(fx,fy,ex,ey);gr.addColorStop(0,inner);gr.addColorStop(1,outer);g.fillStyle=gr;g.beginPath();g.moveTo(fx+rx*hw_,fy+ry*hw_);g.lineTo(ex+rx*far,ey+ry*far);g.lineTo(ex-rx*far,ey-ry*far);g.lineTo(fx-rx*hw_,fy-ry*hw_);g.closePath();g.fill()}
 function blinkPts(o){const sg=sigOf(o);if(!sg||!blinkLit(o.v,T))return[];const t=o.v.type,A=TYPES[t],narrow=t=='moto'||t=='bike',a=o.h+Math.PI/2,ca=Math.cos(a),sa=Math.sin(a),out=[];
- for(const sx of [-1,1])if(sg=='H'||sg==(sx<0?'L':'R'))for(const y of narrow?[-A.l/2+.14,A.l/2-.14]:[-A.l/2+.2,A.l/2-.2]){const x=sx*(narrow?.24:A.w*.44);out.push([o.x+x*ca-y*sa,o.y+x*sa+y*ca])}return out}
+ for(const sx of [-1,1])if(sg=='H'||sg==(sx<0?'L':'R'))for(const [x,y] of blinkLocal(o,sx))out.push([o.x+x*ca-y*sa,o.y+x*sa+y*ca]);return out}

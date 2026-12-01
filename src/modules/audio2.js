@@ -1,6 +1,6 @@
 /* --- còi theo loại xe, tiếng xi nhan --- */
 const HORNS={car1:'Ô tô: còi đôi',car2:'Ô tô: bíp bíp',moto1:'Xe máy: tít',moto2:'Xe máy: tít tít',truck1:'Xe tải: còi hơi trầm',truck2:'Xe tải: còi hơi hai hồi',bus1:'Xe buýt: còi hai nốt',bell:'Xe đạp: chuông kính coong'};
-const hornCfg=()=>{const d={car:'car1',moto:'moto1',truck:'truck1',bus:'bus1',bike:'bell',police:'car2',ambulance:'car1',fire:'truck2',army:'truck1'};S.horns=S.horns||{};for(const k in d)if(S.horns[k]===undefined)S.horns[k]=d[k];return S.horns};
+const hornCfg=()=>{const d={car:'car1',moto:'moto1',truck:'truck1',pickup:'car1',container:'truck1',bus:'bus1',bike:'bell',police:'car2',ambulance:'car1',fire:'truck2',army:'truck1'};S.horns=S.horns||{};for(const k in d)if(S.horns[k]===undefined)S.horns[k]=d[k];return S.horns};
 const blinkCfg=()=>{S.blink=S.blink||{};const b=S.blink;if(!b.sound)b.sound='tingtong';if(!b.who)b.who='main';if(b.vol===undefined)b.vol=.6;return b};
 const HORNDEF={car1:{f:[420,525],h:6,amp:.14,loop:true},car2:{f:[440,550],h:6,amp:.15,on:[[0,.16],[.25,.5]],dur:.55},moto1:{f:[640,805],h:3,amp:.17,odd:true,loop:true},moto2:{f:[640,805],h:3,amp:.17,odd:true,on:[[0,.13],[.2,.38]],dur:.42},
  truck1:{f:[175,220,262],h:10,amp:.1,loop:true},truck2:{f:[165,208,247],h:10,amp:.11,on:[[0,.42],[.56,1.2]],dur:1.25},bus1:{f:[300,370],h:8,amp:.13,loop:true}};
@@ -22,7 +22,7 @@ function synth(type){if(synthCache[type])return synthCache[type];const sr=AC.sam
  return synthCache[type]=b}
 function playHorn(f,v){const type=(v&&v.type)||'car';if(type=='ped'&&!f.snd)return;let id=f.snd&&f.snd!='synth'?f.snd:hornCfg()[type]||'car1';if(id=='none')return;
  if((S.audio||{})[id]){const b=buffers[id]&&buffers[id].buf;if(b)playBuf(b,{dur:+f.dur});return}if(!HORNS[id])id='car1';const H=HORNDEF[id];playBuf(synth(id),H&&H.loop?{loop:true,dur:+f.dur}:{})}
-function playFx(f,v){if(!AC)return;if(f.type=='horn')return playHorn(f,v);if(f.type=='hazard'||f.type=='siren')return;if(f.type=='cam')return playCamSound(f,'start');let id=f.snd||((S.sfx||{})[f.type])||(f.type=='focus'?'none':'synth');if(id=='none')return;if(id!='synth'&&!(S.audio||{})[id])id='synth';
+function playFx(f,v){if(!AC)return;if(f.type=='horn')return playHorn(f,v);if(f.type=='hazard'||f.type=='siren'||f.type=='talk'||f.type=='path')return;if(f.type=='cam')return playCamSound(f,'start');let id=f.snd||((S.sfx||{})[f.type])||(f.type=='focus'?'none':'synth');if(id=='none')return;if(id!='synth'&&!(S.audio||{})[id])id='synth';
  if(id=='synth')playBuf(synth(f.type));else if(buffers[id]&&buffers[id].buf)playBuf(buffers[id].buf)}
 function playBlink(rise){const B=blinkCfg(),id=B.sound;if(id=='none')return;if((S.audio||{})[id]){if(rise&&buffers[id]&&buffers[id].buf)playBuf(buffers[id].buf,{vol:+B.vol,dur:.6});return}
  playBuf(synth(id=='relay'?(rise?'tick':'tock'):(rise?'ting':'tong')),{vol:+B.vol})}

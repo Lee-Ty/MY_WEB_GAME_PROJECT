@@ -27,8 +27,9 @@ function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();
  g.restore()}
 function hatchRect(g,x,y,w,h,col,gap=1.5){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let d=-h;d<w+h;d+=gap){line(g,x+d,y,x+d+h,y+h,.13,col);line(g,x+d,y+h,x+d+h,y,.13,col)}g.restore();g.strokeStyle=col;g.lineWidth=.28;g.strokeRect(x,y,w,h)}
 function drawRoads(g){
- for(const r of S.roads){roadDef(r);const w=hw(r)+2.2;g.fillStyle='#c4b296';r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
- if(S.map&&S.map.tiles)for(const r of S.roads){const w=hw(r),L=r.b-r.a;for(const s of [-1,1]){for(let k=0;k<=2.2;k+=.73){const u=s*(w+k);r.dir=='v'?line(g,r.c+u,r.a,r.c+u,r.b,.04,'#a8967a'):line(g,r.a,r.c+u,r.b,r.c+u,.04,'#a8967a')}for(let t=r.a;t<=r.a+L;t+=1.1)r.dir=='v'?line(g,r.c+s*w,t,r.c+s*(w+2.2),t,.04,'#a8967a'):line(g,t,r.c+s*w,t,r.c+s*(w+2.2),.04,'#a8967a')}}
+ const SIDE=(S.map&&S.map.sideColor)||'#c4b296',TILE=shade(SIDE,-.25);
+ for(const r of S.roads){roadDef(r);const w=hw(r)+2.2;g.fillStyle=SIDE;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
+ if(S.map&&S.map.tiles)for(const r of S.roads){const w=hw(r),L=r.b-r.a;for(const s of [-1,1]){for(let k=0;k<=2.2;k+=.73){const u=s*(w+k);r.dir=='v'?line(g,r.c+u,r.a,r.c+u,r.b,.04,TILE):line(g,r.a,r.c+u,r.b,r.c+u,.04,TILE)}for(let t=r.a;t<=r.a+L;t+=1.1)r.dir=='v'?line(g,r.c+s*w,t,r.c+s*(w+2.2),t,.04,TILE):line(g,t,r.c+s*w,t,r.c+s*(w+2.2),.04,TILE)}}
  for(const r of S.roads){const w=hw(r);g.fillStyle=ASPHALT;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
  const I=inters();
  for(const i of I)if(i.L.box){const w=hw(i.v),h=hw(i.h);hatchRect(g,i.x-w+.25,i.y-h+.25,2*w-.5,2*h-.5,YELLOW,2.1)}

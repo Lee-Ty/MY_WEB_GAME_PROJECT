@@ -3,6 +3,15 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] Xác nhận màu vỉa hè (tab Map) và đèn tín hiệu vẽ lại (01/12/2026).
+- [ ] Xem cảnh "Rẽ phải sai và đúng" (deliverables/tinh_huong_re_phai_sai_va_dung_lan.json, 01/12/2026): mở bằng 📂 Mở file, xem lại, xuất MP4 nếu ưng.
+- [x] Bong bóng thoại vẽ lại và popup mẹo mới: người dùng xác nhận ổn (01/12/2026).
+- [x] Bong bóng thoại, dấu ✓/✗ trên đèn, bóng đổ, vệt đường đi, xe bán tải: người dùng xác nhận ổn (01/12/2026).
+- [ ] Xác nhận xe container, người đi bộ lên xe buýt, xe quân sự bỏ sao (01/12/2026).
+- [ ] Đề xuất chưa được đồng ý: người đi bộ xuống xe buýt tại trạm.
+- [x] Chế độ "🖼 Khung xuất" và vị trí riêng từng khung: người dùng xác nhận ổn (01/12/2026).
+- [x] Tính năng "Khung hình đăng" dọc/ngang: người dùng xác nhận ổn (01/12/2026).
+- [ ] Đề xuất chưa được đồng ý: khung 4:5 và 1:1 cho bảng tin Facebook; đường kẻ vùng an toàn khi xem trước.
 - [ ] Phản hồi về bản cuối (va chạm, khung phóng to, hoàn tác, đèn pha, tiêu đề và mẹo trên cùng).
 - [ ] **Danh sách biển báo cần sửa**. Người dùng lấy bằng nút "📋 Lấy danh sách cần sửa" trong app (định dạng `MÃ: ghi chú`, mỗi biển một dòng), hoặc duyệt bằng `docs_assets/bang_kiem_tra_bien_bao.pdf`.
   - Cách sửa: hình biển nằm trong `DRAW[...]` ở phần "biển báo" của `src/base/app_v5.html`. Thêm `sub()` vào `patch.py` (không sửa bản nền trực tiếp), hoặc hướng dẫn người dùng nạp ảnh thay.
@@ -18,7 +27,7 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 - [ ] Thử trên Safari và Firefox.
 
 ## D. Việc kỹ thuật nội bộ (đề xuất, không ảnh hưởng game)
-- [ ] Lưu bản hiện tại thành `history/app_v9.html` trước lần giao tiếp theo (quy ước: lưu bản trước thành `app_vN.html`).
+- [ ] Lần giao tiếp theo: lưu bản hiện tại thành `history/app_v15.html`.
 - [ ] Cập nhật `MANIFEST.md`: `00_START_HERE.md` đã thay đổi; chưa có `00_AI_MEMORY/`, `CLAUDE.md`.
 - [ ] Cân nhắc Git LFS cho video lớn (> 40 MB), hoặc đưa video ra ngoài repo.
 - [ ] Môi trường cloud: cài `pip install playwright` để chạy được `tests/*.py`. Các script này gọi `chromium.launch()` không có đường dẫn, nên có thể cần chỉnh `executablePath='/opt/pw-browsers/chromium'`. Chưa thử.

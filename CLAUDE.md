@@ -16,7 +16,7 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
   Chưa sửa gì thì `cmp "$B/app.html" app/sa-ban-giao-thong.html` phải giống hệt.
 - Kiểm tra nhanh: `NODE_PATH=$(npm root -g) node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (phải 0 lỗi JS).
 - Mọi hàm và biến là **toàn cục**: grep trùng tên trước khi thêm.
-- Thứ tự lớp: tiêu đề, popup mẹo, khung phóng to > đèn tín hiệu > hiệu ứng > xe.
+- Thứ tự lớp (người dùng đổi 01/12/2026): tiêu đề, popup mẹo, khung phóng to > bong bóng thoại > dấu ✓/✗ và nhãn đầu xe > đèn tín hiệu > hiệu ứng khác > xe > vệt đường đi.
 - Không truyền `shade()` vào `paint()`. Hàm làm lại thao tác là `redo_` (`redo` là "chạy lại cảnh").
 - Trường mới trong `S`: đặt mặc định trong `migrate()` để file cũ vẫn mở được.
 - Hình vẽ theo thời gian dùng `T` và hàm băm, không dùng `Math.random()`. Âm thanh phải đi qua `playBuf()`.
@@ -26,6 +26,6 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là v9).
+1. Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là v15).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

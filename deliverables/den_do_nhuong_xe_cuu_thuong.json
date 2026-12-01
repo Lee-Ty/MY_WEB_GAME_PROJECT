@@ -1,0 +1,1955 @@
+{
+ "title": "",
+ "titleDur": 0,
+ "tip": "",
+ "mainId": "xm1",
+ "roads": [
+  {
+   "id": "v1",
+   "dir": "v",
+   "c": 0,
+   "a": -110,
+   "b": 110,
+   "lanes": 2,
+   "solid": 30,
+   "center": "double",
+   "centerNear": false,
+   "lane": "solid",
+   "median": "large",
+   "medW": 2.6,
+   "medStyle": "tree",
+   "medOpen": "",
+   "openW": 7,
+   "stopStyle": "single",
+   "boxLen": 4,
+   "boxText": true,
+   "busA": "none",
+   "busB": "none",
+   "busLine": "solid",
+   "busFill": true
+  },
+  {
+   "id": "h1",
+   "dir": "h",
+   "c": 0,
+   "a": -95,
+   "b": 95,
+   "lanes": 2,
+   "solid": 30,
+   "center": "double",
+   "centerNear": false,
+   "lane": "auto",
+   "median": "none",
+   "medW": 0.6,
+   "medStyle": "concrete",
+   "medOpen": "",
+   "openW": 7,
+   "stopStyle": "single",
+   "boxLen": 4,
+   "boxText": true,
+   "busA": "none",
+   "busB": "none",
+   "busLine": "solid",
+   "busFill": true
+  }
+ ],
+ "lights": {
+  "v1_h1": {
+   "on": true,
+   "box": false,
+   "gv": 20,
+   "gh": 35,
+   "y": 3,
+   "ar": 1,
+   "off": 23,
+   "num": true
+  }
+ },
+ "objs": [
+  {
+   "id": "9yv4j7",
+   "k": "S",
+   "x": 3.05,
+   "y": 24,
+   "r": 0
+  },
+  {
+   "id": "rnl2xv",
+   "k": "S",
+   "x": -3.05,
+   "y": -24,
+   "r": 180
+  },
+  {
+   "id": "56a125",
+   "k": "tree",
+   "x": 9.9,
+   "y": 17,
+   "r": 0
+  },
+  {
+   "id": "2vfrb6",
+   "k": "tree",
+   "x": 9.9,
+   "y": 25,
+   "r": 0
+  },
+  {
+   "id": "cxi3hu",
+   "k": "tree",
+   "x": 9.9,
+   "y": 33,
+   "r": 0
+  },
+  {
+   "id": "u9jj2b",
+   "k": "tree",
+   "x": 9.9,
+   "y": 41,
+   "r": 0
+  },
+  {
+   "id": "rq8oyg",
+   "k": "tree",
+   "x": 9.9,
+   "y": -17,
+   "r": 0
+  },
+  {
+   "id": "a608c5",
+   "k": "tree",
+   "x": 9.9,
+   "y": -25,
+   "r": 0
+  },
+  {
+   "id": "l5q3o7",
+   "k": "tree",
+   "x": 9.9,
+   "y": -33,
+   "r": 0
+  },
+  {
+   "id": "g9xf6x",
+   "k": "tree",
+   "x": 9.9,
+   "y": -41,
+   "r": 0
+  },
+  {
+   "id": "juwyfm",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 15,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "pyu766",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 22.4,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#c9694f",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "4f1e6b",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 29.799999999999997,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#6f8fa8",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "pbt4bd",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 37.199999999999996,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#a8483a",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "3b29z7",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 44.599999999999994,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#8b9db0",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "u2rr9f",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 51.99999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "xnwq36",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": 59.39999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "dunqmt",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -15,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#c9694f",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "f1sl04",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -22.4,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#6f8fa8",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "kzfets",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -29.799999999999997,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#a8483a",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "wsxmdw",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -37.199999999999996,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#8b9db0",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "cbgg6b",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -44.599999999999994,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "pla0wd",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -51.99999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#b5533c",
+   "sign": "",
+   "front": 1
+  },
+  {
+   "id": "254d71",
+   "k": "building",
+   "x": 14.100000000000001,
+   "y": -59.39999999999999,
+   "r": 0,
+   "w": 6.2,
+   "len": 7,
+   "color": "#c9694f",
+   "sign": "",
+   "front": 1
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "do1",
+   "name": "Ô tô đỏ (làm sai)",
+   "type": "car",
+   "color": "#e8503a",
+   "start": 0,
+   "pts": [
+    {
+     "x": 3.05,
+     "y": 14.6,
+     "v": 30,
+     "wait": 13.4,
+     "sig": ""
+    },
+    {
+     "x": 3.05,
+     "y": -20,
+     "v": 35,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 3.05,
+     "y": -95,
+     "v": 60,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": false,
+   "keep": false,
+   "end": "hide",
+   "rec": null,
+   "fx": [
+    {
+     "type": "x",
+     "t": 5.6,
+     "dur": 1.4,
+     "snd": ""
+    },
+    {
+     "type": "focus",
+     "t": 7,
+     "dur": 1.5,
+     "snd": ""
+    },
+    {
+     "type": "focus",
+     "t": 13.4,
+     "dur": 1.4,
+     "snd": ""
+    },
+    {
+     "type": "x",
+     "t": 14.8,
+     "dur": 3.4,
+     "snd": ""
+    }
+   ],
+   "showSpeed": true
+  },
+  {
+   "id": "cc1",
+   "name": "Xe cứu thương 1",
+   "type": "ambulance",
+   "color": "#f6f7f9",
+   "start": 0,
+   "pts": [
+    {
+     "x": 3.05,
+     "y": 62,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 3.05,
+     "y": -95,
+     "v": 60,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": [
+    {
+     "type": "siren",
+     "t": 2.5,
+     "dur": 16,
+     "snd": ""
+    }
+   ],
+   "beacon": "on"
+  },
+  {
+   "id": "do2",
+   "name": "Ô tô đỏ (làm đúng)",
+   "type": "car",
+   "color": "#e8503a",
+   "start": 19.6,
+   "pts": [
+    {
+     "x": 3.05,
+     "y": 14.6,
+     "v": 30,
+     "wait": 5.6,
+     "sig": ""
+    },
+    {
+     "x": 3.65,
+     "y": 11.6,
+     "v": 8,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 4.75,
+     "y": 9.6,
+     "v": 8,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.15,
+     "y": 8.2,
+     "v": 5,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": false,
+   "keep": false,
+   "end": "stop",
+   "rec": null,
+   "fx": [
+    {
+     "type": "focus",
+     "t": 19.700000000000003,
+     "dur": 1.6,
+     "snd": ""
+    },
+    {
+     "type": "hazard",
+     "t": 24.8,
+     "dur": 14,
+     "snd": ""
+    },
+    {
+     "type": "v",
+     "t": 33.6,
+     "dur": 4.4,
+     "snd": ""
+    }
+   ],
+   "showSpeed": true
+  },
+  {
+   "id": "cc2",
+   "name": "Xe cứu thương 2",
+   "type": "ambulance",
+   "color": "#f6f7f9",
+   "start": 19.6,
+   "pts": [
+    {
+     "x": 3.05,
+     "y": 40,
+     "v": 35,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 3.05,
+     "y": 21.4,
+     "v": 30,
+     "wait": 5.8,
+     "sig": ""
+    },
+    {
+     "x": 2.45,
+     "y": 15,
+     "v": 14,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 2.45,
+     "y": 4,
+     "v": 22,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 3.05,
+     "y": -15,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 3.05,
+     "y": -95,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": false,
+   "keep": false,
+   "end": "hide",
+   "rec": null,
+   "fx": [
+    {
+     "type": "siren",
+     "t": 20,
+     "dur": 19,
+     "snd": ""
+    }
+   ],
+   "beacon": "on"
+  },
+  {
+   "id": "xm1",
+   "name": "Xe máy 1",
+   "type": "moto",
+   "color": "#3a6fd0",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 13.3,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm2",
+   "name": "Xe máy 2",
+   "type": "moto",
+   "color": "#2c3e50",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 14.5,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm3",
+   "name": "Xe máy 3",
+   "type": "moto",
+   "color": "#1e272e",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 13.3,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm4",
+   "name": "Xe máy 4",
+   "type": "moto",
+   "color": "#f2a21c",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 15.700000000000001,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm5",
+   "name": "Xe máy 5",
+   "type": "moto",
+   "color": "#7f8c8d",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 16.900000000000002,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm6",
+   "name": "Xe máy 6",
+   "type": "moto",
+   "color": "#c0392b",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 15.700000000000001,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm7",
+   "name": "Xe máy 7",
+   "type": "moto",
+   "color": "#d35400",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 18.1,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm8",
+   "name": "Xe máy 8",
+   "type": "moto",
+   "color": "#b5462f",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 19.3,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm9",
+   "name": "Xe máy 9",
+   "type": "moto",
+   "color": "#8a4fd0",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 18.1,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm10",
+   "name": "Xe máy 10",
+   "type": "moto",
+   "color": "#e84393",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 20.5,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm11",
+   "name": "Xe máy 11",
+   "type": "moto",
+   "color": "#25a95a",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 21.7,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm12",
+   "name": "Xe máy 12",
+   "type": "moto",
+   "color": "#16a085",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 20.5,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm13",
+   "name": "Xe máy 13",
+   "type": "moto",
+   "color": "#3a6fd0",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 22.9,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm14",
+   "name": "Xe máy 14",
+   "type": "moto",
+   "color": "#2c3e50",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 24.099999999999998,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm15",
+   "name": "Xe máy 15",
+   "type": "moto",
+   "color": "#1e272e",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 22.9,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm16",
+   "name": "Xe máy 16",
+   "type": "moto",
+   "color": "#f2a21c",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 25.3,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm17",
+   "name": "Xe máy 17",
+   "type": "moto",
+   "color": "#7f8c8d",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 26.5,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm18",
+   "name": "Xe máy 18",
+   "type": "moto",
+   "color": "#c0392b",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 25.3,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm19",
+   "name": "Xe máy 19",
+   "type": "moto",
+   "color": "#d35400",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 27.7,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm20",
+   "name": "Xe máy 20",
+   "type": "moto",
+   "color": "#b5462f",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 28.9,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm21",
+   "name": "Xe máy 21",
+   "type": "moto",
+   "color": "#8a4fd0",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 27.7,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm22",
+   "name": "Xe máy 22",
+   "type": "moto",
+   "color": "#e84393",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 30.1,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm23",
+   "name": "Xe máy 23",
+   "type": "moto",
+   "color": "#25a95a",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 31.3,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm24",
+   "name": "Xe máy 24",
+   "type": "moto",
+   "color": "#16a085",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 30.1,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm25",
+   "name": "Xe máy 25",
+   "type": "moto",
+   "color": "#3a6fd0",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 32.5,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm26",
+   "name": "Xe máy 26",
+   "type": "moto",
+   "color": "#2c3e50",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 33.7,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm27",
+   "name": "Xe máy 27",
+   "type": "moto",
+   "color": "#1e272e",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 32.5,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm28",
+   "name": "Xe máy 28",
+   "type": "moto",
+   "color": "#f2a21c",
+   "start": 0,
+   "pts": [
+    {
+     "x": 5.5,
+     "y": 34.9,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 5.5,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm29",
+   "name": "Xe máy 29",
+   "type": "moto",
+   "color": "#7f8c8d",
+   "start": 0,
+   "pts": [
+    {
+     "x": 6.55,
+     "y": 36.1,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 6.55,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xm30",
+   "name": "Xe máy 30",
+   "type": "moto",
+   "color": "#c0392b",
+   "start": 0,
+   "pts": [
+    {
+     "x": 7.6,
+     "y": 34.9,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 7.6,
+     "y": -95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "taiNguoc",
+   "name": "Xe tải xanh (chiều ngược)",
+   "type": "truck",
+   "color": "#2f5fb8",
+   "start": 0,
+   "pts": [
+    {
+     "x": -3.05,
+     "y": -17,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -3.05,
+     "y": 95,
+     "v": 35,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "stop",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xeNguoc",
+   "name": "Ô tô trắng (chiều ngược)",
+   "type": "car",
+   "color": "#eef0f4",
+   "start": 0,
+   "pts": [
+    {
+     "x": -3.05,
+     "y": -25.5,
+     "v": 30,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -3.05,
+     "y": 95,
+     "v": 35,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "stop",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xmNguoc1",
+   "name": "Xe máy ngược 1",
+   "type": "moto",
+   "color": "#c0392b",
+   "start": 0,
+   "pts": [
+    {
+     "x": -6.55,
+     "y": -13.4,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -6.55,
+     "y": 95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "stop",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "xmNguoc2",
+   "name": "Xe máy ngược 2",
+   "type": "moto",
+   "color": "#25a95a",
+   "start": 0,
+   "pts": [
+    {
+     "x": -5.55,
+     "y": -15.6,
+     "v": 20,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -5.55,
+     "y": 95,
+     "v": 25,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "stop",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n1",
+   "name": "Xe tải trắng",
+   "type": "truck",
+   "color": "#e7e9ee",
+   "start": 2.2,
+   "pts": [
+    {
+     "x": 60,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n2",
+   "name": "Ô tô xanh dương",
+   "type": "car",
+   "color": "#3770d4",
+   "start": 2.8,
+   "pts": [
+    {
+     "x": -60,
+     "y": 1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 90,
+     "y": 1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n3",
+   "name": "Xe máy ngang 1",
+   "type": "moto",
+   "color": "#b5462f",
+   "start": 3.6,
+   "pts": [
+    {
+     "x": -60,
+     "y": 5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 90,
+     "y": 5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n4",
+   "name": "Xe máy ngang 2",
+   "type": "moto",
+   "color": "#2c3e50",
+   "start": 4.4,
+   "pts": [
+    {
+     "x": 60,
+     "y": -5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n5",
+   "name": "Ô tô trắng",
+   "type": "car",
+   "color": "#eef0f4",
+   "start": 5.6,
+   "pts": [
+    {
+     "x": 60,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n6",
+   "name": "Xe máy ngang 3",
+   "type": "moto",
+   "color": "#8a4fd0",
+   "start": 6.8,
+   "pts": [
+    {
+     "x": -60,
+     "y": 5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 90,
+     "y": 5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n7",
+   "name": "Xe máy ngang 4",
+   "type": "moto",
+   "color": "#b5462f",
+   "start": 15.6,
+   "pts": [
+    {
+     "x": 60,
+     "y": -5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n8",
+   "name": "Ô tô xanh dương 2",
+   "type": "car",
+   "color": "#3770d4",
+   "start": 19.5,
+   "pts": [
+    {
+     "x": -60,
+     "y": 1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 90,
+     "y": 1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n9",
+   "name": "Xe tải trắng 2",
+   "type": "truck",
+   "color": "#e7e9ee",
+   "start": 20.3,
+   "pts": [
+    {
+     "x": 60,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n10",
+   "name": "Xe máy ngang 5",
+   "type": "moto",
+   "color": "#16a085",
+   "start": 22,
+   "pts": [
+    {
+     "x": -60,
+     "y": 5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": 90,
+     "y": 5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n11",
+   "name": "Xe máy ngang 6",
+   "type": "moto",
+   "color": "#2c3e50",
+   "start": 23.4,
+   "pts": [
+    {
+     "x": 60,
+     "y": -5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -5.4,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  },
+  {
+   "id": "n12",
+   "name": "Ô tô trắng 2",
+   "type": "car",
+   "color": "#eef0f4",
+   "start": 26.5,
+   "pts": [
+    {
+     "x": 60,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    },
+    {
+     "x": -90,
+     "y": -1.75,
+     "v": 40,
+     "wait": 0,
+     "sig": ""
+    }
+   ],
+   "obey": true,
+   "keep": true,
+   "end": "hide",
+   "rec": null,
+   "fx": []
+  }
+ ],
+ "popups": [
+  {
+   "id": "0msk9v",
+   "on": true,
+   "t": 34.2,
+   "dur": 4,
+   "atEnd": false,
+   "pos": "top",
+   "theme": "law",
+   "title": "Hết chỗ nhường: nhích lên, chếch sang, bật khẩn cấp",
+   "signs": [],
+   "law": "Luật TTATGTĐB 2024, Điều 27 khoản 5 (trích theo video mẫu, cần đối chiếu văn bản gốc).",
+   "autoLaw": false,
+   "body": "Nhích qua vạch vừa đủ chừa khe cho xe ưu tiên, đừng lao qua nút. Nhường trong tình thế cấp thiết: CSGT cho biết không phạt.",
+   "size": 1,
+   "bar": false
+  }
+ ],
+ "popupsOn": true,
+ "zooms": [],
+ "camera": {
+  "zoom": 46,
+  "offY": 6,
+  "vid": "main",
+  "cues": [
+   {
+    "t": 0,
+    "mode": "point",
+    "vid": "main",
+    "x": 3.9,
+    "y": 8.6,
+    "zoom": 46,
+    "trans": 0
+   },
+   {
+    "t": 13.6,
+    "mode": "follow",
+    "vid": "do1",
+    "x": 0,
+    "y": 0,
+    "zoom": 46,
+    "trans": 1.2
+   },
+   {
+    "t": 19.6,
+    "mode": "point",
+    "vid": "main",
+    "x": 3.9,
+    "y": 8.6,
+    "zoom": 46,
+    "trans": 0
+   },
+   {
+    "t": 25,
+    "mode": "point",
+    "vid": "main",
+    "x": 3.9,
+    "y": 4.4,
+    "zoom": 40,
+    "trans": 1.5
+   }
+  ]
+ },
+ "map": {
+  "tiles": true
+ },
+ "rec": {
+  "from": 0,
+  "to": 38,
+  "restart": true,
+  "fps": 60,
+  "rate": 12
+ },
+ "crash": {
+  "on": true,
+  "strength": 1,
+  "shake": 1,
+  "stop": true,
+  "avoid": false,
+  "sound": "synth",
+  "vol": 0.9
+ },
+ "horns": {
+  "car": "car1",
+  "moto": "moto1",
+  "truck": "truck1",
+  "bus": "bus1",
+  "bike": "bell",
+  "police": "car2",
+  "ambulance": "car1",
+  "fire": "truck2",
+  "army": "truck1"
+ },
+ "blink": {
+  "sound": "tingtong",
+  "who": "main",
+  "vol": 0.6
+ },
+ "siren": {
+  "police": "wail",
+  "ambulance": "hilo",
+  "fire": "yelp",
+  "army": "wail",
+  "vol": 0.45
+ },
+ "popPresets": [],
+ "view": {
+  "speed": "each",
+  "speedOn": "main",
+  "actorScale": 1.3,
+  "speedScale": 1,
+  "hornAlpha": 0.6,
+  "followId": "script",
+  "autoX": false,
+  "frame916": true
+ },
+ "env": {
+  "signGlow": true,
+  "time": "day",
+  "rain": "none",
+  "lights": true,
+  "lamps": true,
+  "slow": true,
+  "rainSound": true,
+  "thunder": true,
+  "windows": true,
+  "rainVol": 0.6
+ },
+ "titleStyle": {
+  "pos": "top",
+  "dx": 0,
+  "dy": 0,
+  "size": 1
+ }
+}

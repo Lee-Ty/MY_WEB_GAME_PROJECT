@@ -14,7 +14,7 @@ def cut(start,end,new=''):
 # ---- CSS và HTML ----
 sub('#tabs{display:flex;gap:4px;padding:6px}#tabs button{flex:1;padding:6px 2px}',
  '#tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px}#tabs button{flex:1 1 22%;padding:5px 2px}\ndetails{border:1px solid #353b48;border-radius:8px;margin:8px 0;padding:0 8px}details[open]{padding-bottom:8px}summary{cursor:pointer;color:#7fe0ad;font-weight:600;padding:7px 0}details details{margin:6px 0;background:#ffffff08}details details summary{color:#cfe9dc;font-weight:500}\ntextarea{font:inherit;color:inherit;background:#2a2e38;border:1px solid #444a58;border-radius:7px;padding:6px 8px;width:100%;resize:vertical}.ta{margin:6px 0}\n.hrow{display:flex;gap:6px;align-items:center}.hrow label{flex:1}.hrow label select{width:190px}\n.sgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:260px;overflow:auto;margin:6px 0}.sgrid2 small{grid-column:1/-1}\n#camSel{max-width:150px;padding:6px 4px}')
-sub('<button id="bCam">🎥 Theo xe</button>','<button id="bCam">🎥 Theo xe</button><select id="camSel" title="Camera theo xe nào"></select><button id="bTl" title="Hiện hoặc ẩn thanh thời gian">🕒 Thời gian</button>')
+sub('<button id="bCam">🎥 Theo xe</button>','<button id="bCam">🎥 Theo xe</button><select id="camSel" title="Camera theo xe nào"></select><button id="bFrame" title="Xem và sửa đúng khung sẽ xuất">🖼 Khung xuất</button><button id="bTl" title="Hiện hoặc ẩn thanh thời gian">🕒 Thời gian</button>')
 sub('<div id="stage"><canvas id="cv"></canvas>','<div id="stage"><canvas id="cv"></canvas><canvas id="tl"></canvas>')
 sub('canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}','canvas#cv{position:absolute;left:0;top:0;width:100%;height:calc(100% - 104px);touch-action:none}#tl{position:absolute;left:0;bottom:0;width:100%;height:104px;border-top:1px solid #333;touch-action:none;display:block}body.tloff canvas#cv{height:100%}body.tloff #tl{display:none}')
 sub('#pad{position:absolute;left:0;right:0;bottom:8px;','#pad{position:absolute;left:0;right:0;bottom:112px;')
@@ -141,9 +141,33 @@ sub("g.globalAlpha=al;for(const [lw,col] of [[.3,'#2a2410']","g.globalAlpha=al*c
 sub("let saveT;function save(){clearTimeout(saveT);","let saveT;function save(){clearTimeout(saveT);if(typeof histQueue=='function')histQueue();")
 sub('<button id="bReset">⟲ Về đầu</button>','<button id="bReset">⟲ Về đầu</button><button id="bUndo" title="Hoàn tác (Ctrl+Z)">↶</button><button id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>')
 sub('</style>','button:disabled{opacity:.4;cursor:default}\n</style>')
+# ---- xe container và người đi bộ lên xe buýt ----
+sub("truck:{n:'Xe tải',l:7,w:2.4},","truck:{n:'Xe tải',l:7,w:2.4},container:{n:'Xe container',l:6.2,w:2.5},")
+sub("truck:{f:.34,r:.28},bus:{f:.34,r:.28}","truck:{f:.34,r:.28},container:{f:.32,r:.27},bus:{f:.34,r:.28}")
+sub("v.type=='bike'?buildPath(v.pts,frontOff(v),.8,4):","v.type=='bike'?buildPath(v.pts,frontOff(v),.8,4):v.type=='container'?buildPath(v.pts,frontOff(v),2,9):")
+sub("o.sp+=clamp(target-o.sp,-9*DT,3*DT);","o.sp+=clamp(target-o.sp,(v.type=='container'?-5:-9)*DT,(v.type=='container'?1.4:3)*DT);")
+sub("const BR=envBR();","const BR=envBR()*(v.type=='container'?.6:1);")
+sub("let acc=keys.up?4:-0.6;if(keys.down)acc=-8;","const heavy=o.v.type=='container';let acc=keys.up?(heavy?1.6:4):-0.6;if(keys.down)acc=heavy?-5:-8;")
+sub("if(o.waitLeft>0){o.waitLeft-=DT;o.sp=0;return}","if(o.waitLeft>0){o.waitLeft-=DT;if(v.type=='bus'&&holdBus(o))o.waitLeft=Math.max(o.waitLeft,DT*2);o.sp=0;return}")
+sub("for(const q of sim){if(q===o||!q.visible)continue;const ped=q.v.type=='ped';if(walker","for(const q0 of sim){if(q0===o||!q0.visible||aheadSkip(o,q0))continue;for(const q of boxesOf(q0)){const ped=q.v.type=='ped';if(walker")
+sub("const B=TYPES[q.v.type],lim=cut","const B=q.dim||TYPES[q.v.type],lim=cut")
+sub("best=Math.min(best,f-(A.l+B.l)/2-(crossing?.5:0))}}return best}","best=Math.min(best,f-(A.l+B.l)/2-(crossing?.5:0))}}}return best}")
+sub("function corners(o){const A=TYPES[o.v.type],","function corners(o){const A=o.dim||TYPES[o.v.type],")
+sub("function overlap(a,b){","function overlap(a,b){return boxesOf(a).some(p=>boxesOf(b).some(q=>overlapBox(p,q)))}\nfunction overlapBox(a,b){")
+sub("const h=overlap(o,q);if(h&&!o.hit[q.v.id])","const h=!boardSkip(o,q)&&overlap(o,q);if(h&&!o.hit[q.v.id])")
+sub("for(const o of sim)o.manual?stepManual(o):o.crashed?(o.sp=0):stepAuto(o);","for(const o of sim){if(o.boardT!=null){boardStep(o);continue}o.manual?stepManual(o):o.crashed?(o.sp=0):stepAuto(o);if(o.v.type=='container')trailStep(o)}boardCheck();")
+sub("if(mode=='drive'){const m=mainSim();if(m){m.manual=true;","for(const o of sim)if(o.v.type=='container')trailInit(o);\n if(mode=='drive'){const m=mainSim();if(m){m.manual=true;")
+sub("g.beginPath();g.rect(-w/2,-h/2,w,h)}","g.beginPath();g.rect(-w/2,-h/2,w,h);if(o.v.type=='container'){const z=c.z*scale;g.translate(0,KP*c.z);g.rotate(bendOf(o));g.rect(-(2.5+pad)*z/2,-(FRONT+pad/2)*z,(2.5+pad)*z,(contDim(o.v).len+pad)*z)}}")
+# ---- xe bán tải, thoại, vệt đường đi, dấu ✓/✗ trên đèn ----
+sub("container:{n:'Xe container',l:6.2,w:2.5},","pickup:{n:'Xe bán tải',l:5.3,w:1.95},container:{n:'Xe container',l:6.2,w:2.5},")
+sub("container:{f:.32,r:.27},","container:{f:.32,r:.27},pickup:{f:.31,r:.29},")
+sub("if(age>.08)bigMark(g,ty,x,y,size*Math.max(0,backOut((age-.08)/.32))*(1+.035*Math.sin(age*6)));","")
+sub("(f.type=='hazard'?'':f.type=='siren'?","(f.type=='hazard'||f.type=='talk'||f.type=='path'?'':f.type=='siren'?")
+sub("+(f.type=='cam'?(camFxDef(f),","+fxExtraUI(f,q)+(f.type=='cam'?(camFxDef(f),")
+sub("filter(([k])=>(!ped||(k!='horn'&&k!='hazard'))","filter(([k])=>(!ped||(k!='horn'&&k!='hazard'&&k!='path'))")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','camera.js','popups.js','audio2.js','env.js','prio.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
 open('app.html','w',encoding='utf-8').write(src)
 js=src[src.index('<script>')+8:src.index('</script>')]

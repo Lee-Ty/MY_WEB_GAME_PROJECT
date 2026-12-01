@@ -20,11 +20,13 @@
    - Module mới → thêm tên vào danh sách ghép trong `patch.py` (dòng `mods=...`), đúng thứ tự phụ thuộc.
 3. Dựng lại → `node --check combined.js` → chạy `node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (0 lỗi JS) → chạy test liên quan (mục 7).
 4. Giao bản mới:
-   - Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là **v9**).
+   - Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là **v15**).
    - Copy `app.html` vào `app/sa-ban-giao-thong.html` và `deliverables/sa-ban-giao-thong.html`.
    - Cập nhật `00_AI_MEMORY/` (STATUS, LOG, ROADMAP), và `CODE_INDEX.md`/`MANIFEST.md` nếu có thể.
 
 > Sửa thẳng `app/sa-ban-giao-thong.html` thì `src/` không còn khớp. **Không làm vậy.** Nếu người dùng gửi lại file HTML đã tự sửa, đối chiếu với `app/` trước: khác nhau thì hỏi người dùng.
+
+> **Máy Windows của người dùng** (01/12/2026): Python 3.12 ở `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`, chưa có Node. Dùng `PYTHONUTF8=1`; bỏ CR khỏi `app.html` (`tr -d ''`) trước khi `cmp` hoặc giao. Kiểm tra JS bằng Edge headless thay cho `node --check`.
 
 ## 3. Bản đồ mã nguồn
 ### Bản nền `src/base/app_v5.html`, các khối theo thứ tự
@@ -40,6 +42,8 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 3 | roads.js | `hw`, `roadDef`, vạch, dải phân cách, làn buýt, `drawRoads`, `laneSolidAt` |
 | 4 | areas.js | `AREA` (vật vùng), giá long môn, `cityFill`, `rng`, `hash` |
 | 5 | actors.js | `MODEL.ped/bike`, `PEDSTYLE`, **`drawVehicle`** (bản đang dùng), xi nhan |
+| 5b | trailer.js | Xe container (`boxesOf`, `trailStep`) và người đi bộ lên xe buýt |
+| 16b | scenefx.js | Bóng đổ, `MODEL.pickup`, bong bóng thoại, dấu ✓/✗ trên đèn, vệt đường đi (sau timeline.js) |
 | 6 | camera.js | `camCfg`, `CAMMODE`, `camStep`, `camPose` |
 | 7 | popups.js | `PTHEME`, `newPopup`, `popLayout`, `drawPopups` |
 | 8 | audio2.js | `HORNS`, **`synth`** (mọi tiếng), `playHorn`, `cueAudio`, `cueBlink` |
@@ -77,7 +81,7 @@ Tra tên hàm theo file: `CODE_INDEX.md` ở thư mục gốc.
 
 ## 6. QUY TẮC BẮT BUỘC (đã từng gây lỗi)
 1. **Không sửa tay `app/sa-ban-giao-thong.html`.** Sửa trong `src/` rồi dựng lại.
-2. **Thứ tự lớp**: tiêu đề, popup mẹo, khung phóng to trên cùng → đèn tín hiệu → hiệu ứng → xe. Popup tốc độ phải né cụm đèn.
+2. **Thứ tự lớp** (đổi 01/12/2026): tiêu đề, popup mẹo, khung phóng to > bong bóng thoại > dấu ✓/✗ và nhãn đầu xe > đèn tín hiệu > hiệu ứng khác > xe > vệt đường đi. Popup tốc độ phải né cụm đèn.
 3. **Không truyền kết quả `shade()` vào `paint()`**, vì xe sẽ bị đen. `paint()` chỉ nhận hex 6 chữ số.
 4. `redo` trong ui.js nghĩa là "lưu và chạy lại cảnh". Hàm làm lại thao tác tên là **`redo_`**.
 5. `S` được gán lại khi mở file, mở map mẫu và khi hoàn tác. Không giữ tham chiếu cũ; sau khi gán luôn gọi `migrate()`; giữ thư viện bằng `keepLib()`.
