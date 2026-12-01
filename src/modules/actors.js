@@ -24,9 +24,12 @@ const hazardOn=o=>!!(o.v.hazAlways||(o.v.fx||[]).some(f=>f.type=='hazard'&&T>=f.
 const sigOf=o=>o.v.type=='ped'?'':hazardOn(o)?'H':o.sig;
 const blinkRate=v=>clamp(+v.blinkRate||1.5,.5,4);
 const blinkLit=(v,t)=>(t*blinkRate(v))%1<.5;
+// đang phanh: giảm tốc hơn 1,2 m/s² so với bước trước (ga nhả hoặc giảm chậm thì không tính)
+const brakingOf=o=>o.psp!=null&&(o.psp-o.sp)/DT>1.2;
 function drawVehicle(g,o,t){const A=TYPES[o.v.type],l=A.l,w=A.w,col=o.v.color,a=clamp(o.wheel||0,-.75,.75),ty=o.v.type;
  g.save();if(o.fade!=null)g.globalAlpha*=o.fade;drawShadow(g,o);g.translate(o.x,o.y);g.rotate(o.h+Math.PI/2);
   // người đi bộ và xe đạp được vẽ to hơn kích thước thật một chút cho dễ nhìn (chỉ ảnh hưởng hình vẽ)
+ lampBrake=brakingOf(o);
  if(ty=='ped'||ty=='bike'){const k=clamp(+VIEW().actorScale||1.3,.8,2.2);g.save();g.scale(k,k);MODEL[ty](g,w,l,col,a,o);g.restore()}else MODEL[ty](g,w,l,col,a,o);
  if(o.v.id&&isPrio(o.v))drawBeaconGlow(g,o,w,l);
  const sg=o.v.id?sigOf(o):o.sig;

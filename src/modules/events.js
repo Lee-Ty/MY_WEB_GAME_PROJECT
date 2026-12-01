@@ -1,6 +1,6 @@
 /* ---------- thao tác trên bảng và thanh công cụ ---------- */
 function migrate(){S.popups=S.popups||[];S.map=S.map||{};if(!S.map.sideColor)S.map.sideColor='#c4b296';if(S.tip){S.popups.push(newPopup({atEnd:true,dur:0,bar:false,title:'MẸO GHI NHỚ',body:S.tip}));S.tip=''}
- if(S.popupsOn===undefined)S.popupsOn=true;S.zooms=S.zooms||[];envCfg();recCfg();sirenCfg();crashCfg();titleCfg();{let loc=[];try{loc=JSON.parse(localStorage.getItem('sabanPopPresets'))||[]}catch(e){}const L=popPresets();for(const q of loc)if(!L.some(x=>x.name==q.name))L.push(q)}S.map=S.map||{};if(S.sfx)delete S.sfx.horn;S.objs=S.objs||[];S.roads.forEach(roadDef);camCfg();hornCfg();blinkCfg()}
+ if(S.popupsOn===undefined)S.popupsOn=true;S.zooms=S.zooms||[];envCfg();recCfg();sirenCfg();crashCfg();titleCfg();{let loc=[];try{loc=JSON.parse(localStorage.getItem('sabanPopPresets'))||[]}catch(e){}const L=popPresets();for(const q of loc)if(!L.some(x=>x.name==q.name))L.push(q)}S.map=S.map||{};if(S.map.hideNames===undefined)S.map.hideNames=false;if(S.sfx)delete S.sfx.horn;S.objs=S.objs||[];S.roads.forEach(roadDef);camCfg();hornCfg();blinkCfg()}
 const keepLib=n=>{for(const k of ['audio','sfx','horns','blink','siren','popPresets','signImg','custom','review','lawEdit'])if(S[k]!==undefined)n[k]=S[k];n.view=VIEW();return n};
 function changed(){save();reset();ui()}
 function stop(){playing=false;if(recording)endRec();if(mode=='drive'){const m=mainSim();if(m&&m.trace.length>10)lastTrace=m.trace.slice();mode='edit'}}
@@ -173,4 +173,12 @@ $('#bUndo').onclick=()=>{undo();$('#bUndo').blur()};$('#bRedo').onclick=()=>{red
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||exporting)return;const ctl=e.ctrlKey||e.metaKey;
  if(ctl&&e.code=='KeyZ'){e.preventDefault();e.shiftKey?redo_():undo();return}if(ctl&&e.code=='KeyY'){e.preventDefault();redo_();return}
  if(e.code=='Space'&&!ctl&&mode!='drive'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement.tagName=='BUTTON')document.activeElement.blur();$('#bPlay').click()}});
+// chế độ Đơn giản/Nâng cao (nhớ trong trình duyệt) và bảng phím tắt
+try{if(localStorage.getItem('sabanAdv')=='1')document.body.classList.add('adv')}catch(e){}
+$('#bMode').onclick=()=>{document.body.classList.toggle('adv');try{localStorage.setItem('sabanAdv',document.body.classList.contains('adv')?'1':'0')}catch(e){}ui()};
+document.body.insertAdjacentHTML('beforeend',HELP_HTML);
+const helpOff=()=>$('#help').classList.remove('on');
+$('#bHelp').onclick=()=>$('#help').classList.toggle('on');
+$('#help').onclick=e=>{if(e.target.id=='help'||e.target.id=='helpX')helpOff()};
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=='Escape')helpOff();else if(e.key=='?')$('#help').classList.toggle('on')});
 migrate();histLast=histSnap();reset();ui();follow=false;requestAnimationFrame(()=>{fitStart();requestAnimationFrame(loop)});

@@ -26,7 +26,7 @@ function drawParking(g,o){const w=+o.w,len=+o.len,R=rng(o.id),x0=-w/2,y0=-len/2;
  for(const [cx,face] of cols){for(let y=y0+.8;y+sw<=len/2-.6;y+=sw){const g_=gateLocal(o);if(Math.hypot(cx+sd/2-g_[0],y+sw/2-g_[1])<sd/2+2.6)continue;
   line(g,cx,y,cx+sd,y,.1,'#dfe2e6');line(g,cx,y+sw,cx+sd,y+sw,.1,'#dfe2e6');
   if(R()*100<+o.fill){const t=car_?'car':'moto',A=TYPES[t],col=['#e8ebf0','#2f6fd0','#c9352f','#262a31','#9aa3ad','#1f9d62','#e8a317'][R()*7|0];
-   g.save();g.translate(cx+sd/2,y+sw/2);g.rotate(face*Math.PI/2);const k=car_?1:.95;g.scale(k,k);MODEL[t](g,A.w,A.l,col,0,{parked:true});g.restore()}}}
+   g.save();g.translate(cx+sd/2,y+sw/2);g.rotate(face*Math.PI/2);const k=car_?1:.95;g.scale(k,k);lampBrake=false;MODEL[t](g,A.w,A.l,col,0,{parked:true});g.restore()}}}
  // tường rào, chừa cổng
  const gp=gateLocal(o),side=o.gate||'left';g.strokeStyle='#d9d2c2';g.lineWidth=.45;
  for(const [s,ax,ay,bx,by] of [['top',x0,y0,-x0,y0],['bottom',x0,-y0,-x0,-y0],['left',x0,y0,x0,-y0],['right',-x0,y0,-x0,-y0]]){
@@ -50,7 +50,7 @@ function drawBuilding(g,o){const R=rng(o.id),w=+o.w,len=+o.len,col=/^#[0-9a-f]{6
   else if(t<.82){g.fillStyle='#23415f';g.fillRect(x-1.2,y-.8,2.4,1.6);for(let k=-.8;k<=.9;k+=.8)line(g,x+k,y-.8,x+k,y+.8,.06,'#7d9bbb')}
   else{g.fillStyle=shade(col,-.3);g.fillRect(x-1,y-.9,2,1.8);g.fillStyle=shade(col,.25);g.fillRect(x-.85,y-.75,1.7,1.5)}}
  if(o.front){const x=o.front>0?w/2:-w/2-.8;for(let y=-len/2+.2,i=0;y<len/2-.5;y+=.9,i++){g.fillStyle=i%2?'#f1ede4':shade(col,.05);g.fillRect(x,y,.8,Math.min(.9,len/2-y-.2))}}
- if(o.sign){g.save();g.rotate(-(o.r||0)*Math.PI/180);g.font='bold 1.1px Arial';const tw=Math.min(w-.6,g.measureText(o.sign).width+.8);g.fillStyle='#fff';rr(g,-tw/2,-.8,tw,1.6,.3);txt(g,o.sign,0,.05,1.1,'#223',tw-.4);g.restore()}}
+ if(o.sign&&!(S.map||{}).hideNames){g.save();g.rotate(-(o.r||0)*Math.PI/180);g.font='bold 1.1px Arial';const tw=Math.min(w-.6,g.measureText(o.sign).width+.8);g.fillStyle='#fff';rr(g,-tw/2,-.8,tw,1.6,.3);txt(g,o.sign,0,.05,1.1,'#223',tw-.4);g.restore()}}
 function drawArea(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);const w=+o.w,len=+o.len;
  if(o.k=='yellowbox')hatchRect(g,-w/2,-len/2,w,len,YELLOW,1.7);
  else if(o.k=='chevron'){const col=o.color=='yellow'?YELLOW:WH,w2=+o.w2,half=y=>(w2+(w-w2)*(y+len/2)/len)/2;

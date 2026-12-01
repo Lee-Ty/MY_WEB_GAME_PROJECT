@@ -3,6 +3,8 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] Xác nhận giao diện mới (02/12/2026): thanh công cụ nhóm, tab có biểu tượng, chế độ Đơn giản/Nâng cao, bảng phím tắt.
+- [ ] Xác nhận lần 7 (02/12/2026): góc vỉa hè ngã tư, bóng râm cây, cây và nhà nằm trên xe, ẩn tên toà nhà, bỏ viền đen đèn. Mái che đen của bóng đèn đã bỏ ở lần 8 (02/12/2026).
 - [ ] Xác nhận màu vỉa hè (tab Map) và đèn tín hiệu vẽ lại (01/12/2026).
 - [ ] Xem cảnh "Rẽ phải sai và đúng" (deliverables/tinh_huong_re_phai_sai_va_dung_lan.json, 01/12/2026): mở bằng 📂 Mở file, xem lại, xuất MP4 nếu ưng.
 - [x] Bong bóng thoại vẽ lại và popup mẹo mới: người dùng xác nhận ổn (01/12/2026).
@@ -17,6 +19,7 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
   - Cách sửa: hình biển nằm trong `DRAW[...]` ở phần "biển báo" của `src/base/app_v5.html`. Thêm `sub()` vào `patch.py` (không sửa bản nền trực tiếp), hoặc hướng dẫn người dùng nạp ảnh thay.
 
 ## B. Đề xuất đã đưa ra nhưng CHƯA làm
+- [ ] Gộp 7 tab thành 4 mục theo việc (Dựng cảnh, Luật & Mẹo, Hình ảnh & Âm thanh, Xuất). Đề xuất 02/12/2026, chưa làm; giao diện hiện tại chỉ đổi tên và xếp lưới.
 - [ ] **Chế độ đố vui**: dừng hình, hiện đáp án A/B/C, đếm ngược rồi giải đáp. Đã được nêu là mục nên làm trước. **Cần người dùng xác nhận chi tiết trước khi làm.**
 
 ## C. Hướng cải thiện (chưa ai yêu cầu; chỉ đề xuất)

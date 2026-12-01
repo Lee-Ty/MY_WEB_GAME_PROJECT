@@ -1,12 +1,32 @@
 /* ---------- bảng điều khiển ---------- */
-const TABS={car:'Xe',map:'Map',light:'Đèn',popup:'Mẹo',camera:'Camera',sound:'Âm thanh',file:'File/Video'};
+const TABS={car:'🚗 Xe',map:'🗺 Map',light:'🚦 Đèn',popup:'💬 Mẹo',camera:'🎥 Camera',sound:'🔊 Âm thanh',file:'💾 Tệp & xuất'};
+// mục chỉnh nâng cao: chỉ hiện khi bật chế độ "Nâng cao" (body.adv). Thêm khoá ở đây để ẩn một ô.
+const ADV=new Set(['actorScale','speedScale','hornAlpha','shadow','lightScale','numScale','blinkRate','blinkGlow','blinkSound','offY','ox','oy','hide','stopBack','ctrl','boxLen','boxText','centerNear','size','medW','medStyle','busLine','busFill','hzIcon','hazAlways']);
+const advCls=k=>ADV.has(k)?' x-adv':'';
+// bảng phím tắt (nút ⌨ Phím tắt và phím ?)
+const HELP_HTML=`<div id="help" role="dialog" aria-label="Phím tắt"><div>
+<h4>Phím tắt</h4><table>
+<tr><td><kbd>Space</kbd></td><td>Chạy hoặc dừng cảnh</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Hoàn tác</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Làm lại</td></tr>
+<tr><td><kbd>?</kbd> hoặc <kbd>Esc</kbd></td><td>Mở, đóng bảng này</td></tr></table>
+<h4>Tự lái (bấm 🎮 Tự lái trước)</h4><table>
+<tr><td><kbd>W</kbd> hoặc <kbd>↑</kbd></td><td>Ga. Ở số R thì xe lùi</td></tr>
+<tr><td><kbd>S</kbd> hoặc <kbd>↓</kbd></td><td>Phanh</td></tr>
+<tr><td><kbd>A</kbd> <kbd>D</kbd> hoặc <kbd>←</kbd> <kbd>→</kbd></td><td>Đánh lái trái, phải</td></tr>
+<tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td><td>Số P, R, N, D (chỉ đổi khi xe đã dừng)</td></tr>
+<tr><td><kbd>Q</kbd> <kbd>E</kbd></td><td>Xi nhan trái, phải</td></tr>
+<tr><td><kbd>X</kbd></td><td>Đèn khẩn cấp</td></tr>
+<tr><td><kbd>H</kbd></td><td>Bóp còi</td></tr></table>
+<small>Trên map: lăn chuột để phóng to, kéo nền để di chuyển.</small>
+<div style="text-align:right;margin-top:10px"><button id="helpX">Đóng</button></div></div></div>`;
 let binds={},acts={};
 const bind=(obj,key,type,after)=>{const id=uid()+uid();binds[id]=[obj,key,type,after];return id};
 const field=(lab,obj,key,type='number',extra='',after)=>{const id=bind(obj,key,type,after);
- if(type=='check')return`<label>${lab}<input type="checkbox" data-b="${id}" ${obj[key]?'checked':''}></label>`;
- if(type=='area')return`<div class="ta">${lab}<textarea data-b="${id}" rows="3" ${extra}>${esc(obj[key]??'')}</textarea></div>`;
- return`<label>${lab}<input type="${type}" data-b="${id}" value="${esc(obj[key]??'')}" ${extra}></label>`};
-const select=(lab,obj,key,opts,after)=>{const id=bind(obj,key,'select',after);return`<label>${lab}<select data-b="${id}">${Object.entries(opts).map(([k,n])=>`<option value="${esc(k)}" ${String(obj[key])==k?'selected':''}>${n}</option>`).join('')}</select></label>`};
+ if(type=='check')return`<label class="${advCls(key).trim()}">${lab}<input type="checkbox" data-b="${id}" ${obj[key]?'checked':''}></label>`;
+ if(type=='area')return`<div class="ta${advCls(key)}">${lab}<textarea data-b="${id}" rows="3" ${extra}>${esc(obj[key]??'')}</textarea></div>`;
+ return`<label class="${advCls(key).trim()}">${lab}<input type="${type}" data-b="${id}" value="${esc(obj[key]??'')}" ${extra}></label>`};
+const select=(lab,obj,key,opts,after)=>{const id=bind(obj,key,'select',after);return`<label class="${advCls(key).trim()}">${lab}<select data-b="${id}">${Object.entries(opts).map(([k,n])=>`<option value="${esc(k)}" ${String(obj[key])==k?'selected':''}>${n}</option>`).join('')}</select></label>`};
 const btn=(label,fn,cls='')=>{const id=uid()+uid();acts[id]=fn;return`<button data-fn="${id}" class="${cls}">${label}</button>`};
 const row=(...a)=>`<div class="row">${a.join('')}</div>`;
 // thay đổi cảnh: đưa về giây 0; chỉnh nhẹ: giữ nguyên thời điểm đang xem
@@ -20,7 +40,7 @@ const objName=o=>OBJ[o.k]||AREA[o.k]?.n||{sign:'Biển báo',signal:'Đèn đặ
 
 /* --- tab Xe --- */
 const DEFSPEED={ped:5,bike:14};
-function carPanel(){const V_=VIEW();if(!V_.hud)V_.hud='off';if(!V_.arrows)V_.arrows='on';if(!V_.actorScale)V_.actorScale=1.3;if(!V_.speedScale)V_.speedScale=1;if(V_.hornAlpha===undefined)V_.hornAlpha=.6;if(!V_.shadow)V_.shadow='medium';let h=`<h4>Hiển thị</h4>`+select('Popup tốc độ',V_,'speed',{off:'Tắt',main:'Chỉ xe chính',all:'Tất cả xe',each:'Chọn từng xe'},v=>{if(v!='off')V_.speedOn=v;soft()})+field('Cỡ popup tốc độ (1 = chuẩn)',V_,'speedScale','number','min="0.5" max="2.5" step="0.1"',soft)+select('Bóng đổ của xe',V_,'shadow',SHADOWS,soft)+field('Cỡ vẽ người đi bộ, xe đạp (1 = thật)',V_,'actorScale','number','min="0.8" max="2.2" step="0.1"',soft)+field('Tự hiện ✗ khi xe chính mắc lỗi',V_,'autoX','check','',soft)+select('Bảng số và vô lăng (góc trái dưới video)',V_,'hud',{off:'Tắt',on:'Bật'},soft)+select('Mũi tên tiến/lùi (dày, thưa theo ga)',V_,'arrows',{on:'Bật',off:'Tắt'},soft)+field('Độ đậm hiệu ứng còi (0,1–1)',V_,'hornAlpha','number','min="0.1" max="1" step="0.05"',soft)+crashPanel()+'<h4>Xe và người</h4>';
+function carPanel(){const V_=VIEW();if(!V_.hud)V_.hud='off';if(!V_.arrows)V_.arrows='on';if(!V_.actorScale)V_.actorScale=1.3;if(!V_.speedScale)V_.speedScale=1;if(V_.hornAlpha===undefined)V_.hornAlpha=.6;if(!V_.shadow)V_.shadow='medium';let h=`<h4>Hiển thị</h4>`+select('Popup tốc độ',V_,'speed',{off:'Tắt',main:'Chỉ xe chính',all:'Tất cả xe',each:'Chọn từng xe'},v=>{if(v!='off')V_.speedOn=v;soft()})+field('Cỡ popup tốc độ (1 = chuẩn)',V_,'speedScale','number','min="0.5" max="2.5" step="0.1"',soft)+select('Bóng đổ của xe và cây',V_,'shadow',SHADOWS,soft)+field('Cỡ vẽ người đi bộ, xe đạp (1 = thật)',V_,'actorScale','number','min="0.8" max="2.2" step="0.1"',soft)+field('Tự hiện ✗ khi xe chính mắc lỗi',V_,'autoX','check','',soft)+select('Bảng số và vô lăng (góc trái dưới video)',V_,'hud',{off:'Tắt',on:'Bật'},soft)+select('Mũi tên tiến/lùi (dày, thưa theo ga)',V_,'arrows',{on:'Bật',off:'Tắt'},soft)+field('Độ đậm hiệu ứng còi (0,1–1)',V_,'hornAlpha','number','min="0.1" max="1" step="0.05"',soft)+crashPanel()+'<h4>Xe và người</h4>';
  if(!S.vehicles.some(v=>v.id==sel.veh))sel.veh=S.mainId;const v=S.vehicles.find(v=>v.id==sel.veh)||S.vehicles[0];if(v)sel.veh=v.id;
  h+=`<div class="row"><select id="vsel" style="flex:1">${S.vehicles.map(q=>`<option value="${q.id}" ${q.id==sel.veh?'selected':''}>${q.id==S.mainId?'★ ':''}${esc(q.name)}</option>`).join('')}</select></div><div class="row">${Object.entries(TYPES).map(([k,t])=>`<button data-act="addv" data-v="${k}">+ ${t.n}</button>`).join('')}</div>`;
  if(!v)return h;const ped=v.type=='ped';
@@ -68,14 +88,14 @@ function gantryPanel(o){let h=select('Chiều xe đi qua giá',o,'dir',DIRN)+fie
  if((o.panels||[]).some(p=>p.light=='own'))h+=field('Đèn trên giá điều khiển xe',o,'ctrl','check')+field('Vạch dừng lùi trước giá (m)',o,'stopBack');
  return h}
 function objPanel(o){if(o.k=='sign'){const d=signDef(o);let h=`<h4>Biển đang chọn: ${d?esc(signCode(d,o.variant)):''}</h4><small>${d?esc(vname(d,o.variant)):''}</small>`;if(o.value===undefined)o.value='';if(o.plate===undefined)o.plate='';if(!o.size)o.size=3.2;
-  const k=d&&signKey(d,o.variant);if(k&&DEFVAL[k]&&!(S.signImg&&S.signImg[k]))h+=field('Số trên biển',o,'value','text',`placeholder="${DEFVAL[k]}"`);return h+field('Cỡ biển (m)',o,'size','number','min="1" max="12" step="0.4"')+field('Chữ biển phụ',o,'plate','text')+row(d?btn('💡 Tạo popup luật từ biển này',()=>popupFromSign(d,o.variant,o.value)):'','<button data-act="delo" class="red">Xóa biển</button>')}
+  const k=d&&signKey(d,o.variant);if(k&&DEFVAL[k]&&!(S.signImg&&S.signImg[k]))h+=field('Số trên biển',o,'value','text',`placeholder="${DEFVAL[k]}"`);return h+field('Cỡ biển (m)',o,'size','number','min="1" max="12" step="0.4"')+field('Chữ biển phụ',o,'plate','text')+field('Biển phụ: lệch ngang (m, 0 = mặc định)',o,'plateX','number','step="0.1"',soft)+field('Biển phụ: lệch dọc (m, 0 = mặc định)',o,'plateY','number','step="0.1"',soft)+row(d?btn('💡 Tạo popup luật từ biển này',()=>popupFromSign(d,o.variant,o.value)):'','<button data-act="delo" class="red">Xóa biển</button>')}
  if(o.k=='signal')return'<h4>Đèn đặt riêng</h4><small>Chỉnh đèn này ở tab Đèn.</small>'+row(btn('Mở tab Đèn',()=>{tab='light';sel.sig=o.id;openSec.add('sigsel');ui()}),'<button data-act="delo" class="red">Xóa đèn</button>');
  let h=`<h4>${objName(o)} đang chọn</h4>`;
  if(o.k=='gantry')return h+gantryPanel(o);
  const A=AREA[o.k];if(A){h+=select('Góc xoay',o,'r',ROT);for(const [lab,key,t] of A.f){if(o[key]===undefined)o[key]=A.d[key];h+=typeof t=='object'?select(lab,o,key,t):t=='check'?field(lab,o,key,'check'):t=='text'?field(lab,o,key,'text'):field(lab,o,key,'number','step="0.5"')}}
  return h+row('<button data-act="rot">↻ Xoay 45°</button>',btn('Nhân bản',mut(()=>{const n=JSON.parse(JSON.stringify(o));n.id=uid();n.x+=3;n.y+=3;delete n.gen;S.objs.push(n);sel.obj=n.id})),'<button data-act="delo" class="red">Xóa</button>')}
 const toolBtn=(k,n)=>`<button data-act="tool" data-v="${k}" class="${tool==k?'on':''}">${n}</button>`;
-function mapPanel(){S.map=S.map||{};if(!S.map.sideColor)S.map.sideColor='#c4b296';let h=`<div class="row"><button data-act="addr" data-v="v">+ Đường dọc</button><button data-act="addr" data-v="h">+ Đường ngang</button></div><small>Bấm vào đường hoặc vật để chọn, kéo để di chuyển. Đơn vị là mét.</small>`+sec('side','Màu vỉa hè',field('Màu vỉa hè',S.map,'sideColor','color','',soft)+'<small>Chọn nhanh:</small><div class="row">'+[['Vàng nhạt (mặc định)','#c4b296'],['Bê tông xám','#a9adb3'],['Gạch đỏ','#b8664a'],['Đá sáng','#e3dccb']].map(([n,c])=>btn(n,keep(()=>{S.map.sideColor=c}))).join('')+'</div>');
+function mapPanel(){S.map=S.map||{};if(!S.map.sideColor)S.map.sideColor='#c4b296';let h=field('Ẩn tên các toà nhà (bảng hiệu trên mái)',S.map,'hideNames','check','',soft)+`<div class="row"><button data-act="addr" data-v="v">+ Đường dọc</button><button data-act="addr" data-v="h">+ Đường ngang</button></div><small>Bấm vào đường hoặc vật để chọn, kéo để di chuyển. Đơn vị là mét.</small>`+sec('side','Màu vỉa hè',field('Màu vỉa hè',S.map,'sideColor','color','',soft)+'<small>Chọn nhanh:</small><div class="row">'+[['Vàng nhạt (mặc định)','#c4b296'],['Bê tông xám','#a9adb3'],['Gạch đỏ','#b8664a'],['Đá sáng','#e3dccb']].map(([n,c])=>btn(n,keep(()=>{S.map.sideColor=c}))).join('')+'</div>');
  const r=S.roads.find(r=>r.id==sel.road);if(r)h+=sec('road',`Đường ${r.dir=='v'?'dọc':'ngang'} đang chọn`,roadPanel(r));
  const o=S.objs.find(o=>o.id==sel.obj);if(o)h+=sec('objsel','Vật đang chọn',objPanel(o));
  const mark=Object.entries(AREA).filter(a=>a[1].g=='mark').map(([k,a])=>toolBtn(k,a.n)).join('')+['S','L','R','SL','SR'].map(k=>toolBtn(k,OBJ[k])).join('');
@@ -98,7 +118,7 @@ function headEditor(head,store,id){const after=()=>{store&&store();redo()},numDe
  if(head.style!='ped'){for(const [m,n] of [['L','Mũi tên rẽ trái'],['S','Mũi tên đi thẳng'],['R','Mũi tên rẽ phải']]){const l=head[m]||(head[m]=lamp('none'));h+=sec(`ar${id}${m}`,`${n}: ${ARRMODE[l.mode]}`,select('Cách điều khiển',l,'mode',ARRMODE,v=>numDefault(v)(l))+lampEditor(l,after))}
   h+=select('Khi mũi tên không xanh',head,'dark',{dark:'Tắt, đi theo đèn chính',red:'Sáng mũi tên đỏ (cấm hướng đó)'},after)}
  return h+field('Dịch cụm đèn ngang (m)',head,'ox','number','step="0.5"',after)+field('Dịch cụm đèn dọc (m)',head,'oy','number','step="0.5"',after)+field('Ẩn hình đèn (vẫn điều khiển xe)',head,'hide','check','',after)}
-function lightPanel(){const V_=VIEW();if(!V_.lightScale)V_.lightScale=1;if(!V_.numScale)V_.numScale=1;let h='<h4>Kích thước hiển thị</h4>'+field('Cỡ cụm đèn (1 = chuẩn)',V_,'lightScale','number','min="0.5" max="2.5" step="0.1"',soft)+field('Cỡ số đếm giây (1 = chuẩn)',V_,'numScale','number','min="0.5" max="3" step="0.1"',soft);
+function lightPanel(){const V_=VIEW();if(!V_.lightScale)V_.lightScale=1;if(!V_.numScale)V_.numScale=1;let h='<div class="x-adv"><h4>Kích thước hiển thị</h4>'+field('Cỡ cụm đèn (1 = chuẩn)',V_,'lightScale','number','min="0.5" max="2.5" step="0.1"',soft)+field('Cỡ số đếm giây (1 = chuẩn)',V_,'numScale','number','min="0.5" max="3" step="0.1"',soft)+'</div>';
  const I=inters();if(!I.some(i=>i.k==sel.light))sel.light=I[0]&&I[0].k;
  if(I.length){h+=`<h4>Đèn ngã tư</h4><div class="row">${I.map((i,n)=>`<button data-act="sell" data-v="${i.k}" class="${i.k==sel.light?'on':''}">Giao lộ ${n+1}</button>`).join('')}</div>`;
   const L=S.lights[sel.light];h+=field('Bật đèn',L,'on','check')+field('Kẻ vạch mắt võng giữa giao lộ',L,'box','check')+sec('phase','Pha chung của ngã tư',field('Hiện số đếm giây',L,'num','check')+field('Xanh hướng dọc (giây)',L,'gv','number','min="1"')+field('Xanh hướng ngang (giây)',L,'gh','number','min="1"')+field('Vàng (giây)',L,'y','number','min="0"')+field('Đỏ cả hai hướng (giây)',L,'ar','number','min="0"')+field('Lệch pha (giây)',L,'off')+`<small>Chu kỳ: ${+L.gv+ +L.gh+2*+L.y+2*+L.ar} giây. Tại giây 0 (lệch pha 0), hướng dọc bắt đầu xanh.</small>`);
@@ -176,8 +196,10 @@ function recPanel(){const R=recCfg(),was=R.frame;return select('Khung hình đă
  '<h4>Quay trực tiếp</h4><small>Nút ⏺ Quay video trên thanh công cụ ghi lại màn hình theo thời gian thực, dùng được khi muốn tự lái hoặc bấm đèn bằng tay lúc đang quay. Máy chậm có thể bị giật.</small>'}
 const PANELS={car:carPanel,map:mapPanel,light:lightPanel,popup:()=>popupPanel()+zoomPanel(),camera:cameraPanel,sound:soundPanel,file:filePanel};
 function ui(){binds={};acts={};$('#tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${n}</button>`).join('');
+ $('#panel').classList.toggle('full',tab=='light'); // tab Đèn luôn hiện đủ mọi mục, kể cả ở chế độ Đơn giản
  $('#panel').innerHTML=PANELS[tab]();
  $('#camSel').innerHTML=[['script','Theo kịch bản'],['main','★ Xe chính'],...S.vehicles.map(v=>[v.id,esc(v.name)])].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#camSel').value=VIEW().followId||'script';if(!$('#camSel').value)$('#camSel').value=VIEW().followId='script';
+ $('#bMode').textContent=document.body.classList.contains('adv')?'⚙ Nâng cao':'⚙ Đơn giản';
  $('#bPlay').textContent=playing?'⏸ Dừng':'▶ Chạy';$('#bDrive').className=mode=='drive'?'on':'';$('#bCam').className=follow&&!camLive?'on':'';$('#bCam').textContent=recording?(camLive?'🎥 Theo tiếp':'🎥 Dừng theo'):follow?'🎥 Đang theo':'🎥 Theo xe';$('#bRec').className=recording?'red':'';$('#bRec').textContent=recording?'⏹ Dừng quay':'⏺ Quay video';
  {const on=VIEW().speed!='off';$('#bSpeed').textContent=on?'🏷 Tốc độ: Bật':'🏷 Tốc độ: Tắt';$('#bSpeed').className=on?'on':''}
  histBtns();

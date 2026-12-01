@@ -1,7 +1,8 @@
 /* ---------- va chạm ---------- */
 const crashCfg=()=>{S.crash=S.crash||{};const d={on:true,strength:1,shake:1,stop:true,avoid:false,sound:'synth',vol:.9};for(const k in d)if(S.crash[k]===undefined)S.crash[k]=d[k];return S.crash};
 let crashes=[],pairHit={};
-function playCrash(){const C=crashCfg(),id=C.sound;if(id=='none')return;if((S.audio||{})[id]){const b=buffers[id]&&buffers[id].buf;if(b)playBuf(b,{vol:+C.vol});return}playBuf(synth('crash'),{vol:+C.vol})}
+function playCrash(){if(!AC)return; // chưa có âm thanh (chưa bấm lần nào): bỏ qua, tránh lỗi synth()
+ const C=crashCfg(),id=C.sound;if(id=='none')return;if((S.audio||{})[id]){const b=buffers[id]&&buffers[id].buf;if(b)playBuf(b,{vol:+C.vol});return}playBuf(synth('crash'),{vol:+C.vol})}
 function detectCrash(){for(let a=0;a<sim.length;a++){const A=sim[a];if(!A.visible)continue;for(let b=a+1;b<sim.length;b++){const B=sim[b];if(!B.visible)continue;
  if(Math.hypot(A.x-B.x,A.y-B.y)>reachOf(A)+reachOf(B)+2)continue;const k=A.v.id+'|'+B.v.id,h=!boardSkip(A,B)&&overlap(A,B);
  if(h&&!pairHit[k]&&!(A.v.type=='ped'&&B.v.type=='ped')){crashes.push({t:T,x:(A.x+B.x)/2,y:(A.y+B.y)/2,seed:crashes.length+1});const C=crashCfg();if(C.stop)A.crashed=B.crashed=true;if(!seeking&&C.on)playCrash()}pairHit[k]=h}}}

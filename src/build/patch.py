@@ -169,6 +169,53 @@ sub("filter(([k])=>(!ped||(k!='horn'&&k!='hazard'))","filter(([k])=>(!ped||(k!='
 sub("clamp(.6-o.sp*.027,.12,.6)","clamp(.6-Math.abs(o.sp)*.027,.12,.6)")
 sub("o.sp=clamp(o.sp+acc*DT,0,(o.v.type=='bike'?25:60)/3.6);","o.pedal=clamp((o.pedal||0)+((keys.up&&!keys.down)?1.5:-3)*DT,0,1);\n const gr=o.gear||'D',mx=(o.v.type=='bike'?25:60)/3.6,mxR=(o.v.type=='bike'?8:12)/3.6,dirG=gr=='D'?1:gr=='R'?-1:0;\n if(gr=='P')o.sp=0;else{if(keys.down)o.sp=o.sp>0?Math.max(0,o.sp-8*DT):Math.min(0,o.sp+8*DT);else if(dirG&&(o.pedal||0)>.02)o.sp+=dirG*(heavy?1.6:4)*o.pedal*DT;else o.sp=o.sp>0?Math.max(0,o.sp-.6*DT):Math.min(0,o.sp+.6*DT);o.sp=clamp(o.sp,-mxR,mx)}")
 # ---- ngã tư: bo tròn góc vỉa hè ----
+# ---- giao diện v21: thanh công cụ có nhóm, tab lưới, chế độ đơn giản, phím tắt ----
+cut('<div id="top">','<div id="main">',r"""<div id="top">
+<div class="grp"><button id="bPlay" class="pri" title="Chạy hoặc dừng cảnh (Space)">▶ Chạy</button><button id="bReset" title="Đưa cảnh về giây 0">⟲ Về đầu</button><button id="bDrive" title="Tự lái bằng bàn phím (W A S D, số 1–4)">🎮 Tự lái</button></div>
+<div class="grp"><button id="bUndo" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button><button id="bRedo" title="Làm lại (Ctrl+Y)">↷ Làm lại</button></div>
+<div class="grp"><button id="bFit" title="Thu toàn bộ map vừa khung hình">⛶ Toàn map</button><button id="bCam" title="Camera bám theo xe đã chọn">🎥 Theo xe</button><select id="camSel" title="Camera theo xe nào"></select><button id="bFrame" title="Xem và sửa đúng khung sẽ xuất">🖼 Khung xuất</button><button id="bSpeed" title="Hiện hoặc ẩn bảng tốc độ">🏷 Tốc độ</button><button id="bTl" title="Hiện hoặc ẩn thanh thời gian">🕒 Thanh thời gian</button></div>
+<div class="grp"><button id="bRec" title="Quay video trực tiếp">⏺ Quay video</button></div>
+<b id="clock">0.0 giây</b><span id="msg"></span>
+<div class="grp end"><button id="bMode" title="Đơn giản: ẩn các tuỳ chỉnh nâng cao. Bấm để đổi">⚙ Đơn giản</button><button id="bHelp" title="Phím tắt (phím ?)">⌨ Phím tắt</button></div>
+</div>
+""")
+sub('</style>', r"""/* ---- giao diện v21 ---- */
+#top{gap:6px}
+#top .grp{display:flex;gap:5px;align-items:center;padding-right:10px;margin-right:6px;border-right:1px solid #333a48}
+#top .grp:last-of-type{border-right:0}
+#top .grp.end{margin-left:auto;border-right:0;margin-right:0}
+#top button{padding:7px 10px;white-space:nowrap}
+#top button.pri{background:#1d8a55;border-color:#35c47d;font-weight:700}
+#top #clock{font:600 15px ui-monospace,Consolas,monospace;min-width:104px;text-align:right;padding:0 4px}
+#top #msg{flex:1 1 160px;min-width:0;font-size:13px;color:#ffd166;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side{width:360px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}
+#tabs button{flex:none;padding:8px 2px;font-size:13px}
+#tabs button.on{font-weight:700}
+small{font-size:12.5px;color:#bcc3d2}
+h4{font-size:15px}
+label{font-size:13.5px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #35c47d;outline-offset:1px}
+body:not(.adv) #panel:not(.full) .x-adv{display:none!important}
+body:not(.adv) #panel:not(.full) details[data-sec^=ar],body:not(.adv) #panel:not(.full) details[data-sec^=gp],body:not(.adv) #panel:not(.full) details[data-sec=rcenter],body:not(.adv) #panel:not(.full) details[data-sec=rlane],body:not(.adv) #panel:not(.full) details[data-sec=rstop],body:not(.adv) #panel:not(.full) details[data-sec=rbus],body:not(.adv) #panel:not(.full) details[data-sec=rmed],body:not(.adv) #panel:not(.full) details[data-sec=blink],body:not(.adv) #panel:not(.full) details[data-sec=appr]{display:none!important}
+#help{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:99;padding:12px}
+#help.on{display:flex}
+#help>div{background:#1c2029;border:1px solid #444a58;border-radius:12px;padding:14px 18px;width:min(480px,100%);max-height:100%;overflow:auto;line-height:1.5;font-size:14px}
+#help table{width:100%;border-collapse:collapse}
+#help td{padding:4px 6px;vertical-align:top}
+#help td:first-child{white-space:nowrap;width:44%}
+#help kbd{background:#2a2e38;border:1px solid #555d6e;border-radius:5px;padding:1px 6px;font:12px ui-monospace,Consolas,monospace}
+#help h4{margin-top:6px}
+</style>""")
+# ---- biển phụ: có thể lệch ngang/dọc (plateX, plateY tính bằng mét quanh tâm biển) ----
+sub(r""" if(o.plate){g.fillStyle=INK;rr(g,-50,76,100,30,3);g.fillStyle='#fff';rr(g,-48,78,96,26,2);txt(g,o.plate,0,92,17,INK,90)}g.restore()}""",
+ r""" if(o.plate){const px=(+o.plateX||0)*100/s,py=(+o.plateY||0)*100/s;g.fillStyle=INK;rr(g,-50+px,76+py,100,30,3);g.fillStyle='#fff';rr(g,-48+px,78+py,96,26,2);txt(g,o.plate,px,92+py,17,INK,90)}g.restore()}""")
+# ---- mũi tên ga: cập nhật trạng thái mũi tên trong mỗi bước mô phỏng (xem arrowStep trong scenefx.js) ----
+sub("if(o.v.type=='container')trailStep(o)}boardCheck();","if(o.v.type=='container')trailStep(o)}boardCheck();arrowStep(mainSim());")
+# ---- đèn phanh: đèn đuôi sáng đỏ khi xe đang phanh (psp đã có sẵn trong step()) ----
+sub(r"""function lamps(g,w,l){g.fillStyle='#fff3c4';for(const s of [-1,1])rr(g,s*w*.29-w*.11,-l/2+.07,w*.22,.15,.07);g.fillStyle='#b91c26';for(const s of [-1,1])rr(g,s*w*.3-w*.11,l/2-.18,w*.22,.12,.05)}""",
+ r"""let lampBrake=false; // đang phanh: đèn đuôi sáng đỏ (drawVehicle đặt trước khi vẽ mẫu xe)
+function lamps(g,w,l){g.fillStyle='#fff3c4';for(const s of [-1,1])rr(g,s*w*.29-w*.11,-l/2+.07,w*.22,.15,.07);g.fillStyle=lampBrake?'#ff3434':'#b91c26';for(const s of [-1,1])rr(g,s*w*.3-w*.11,l/2-.18,w*.22,.12,.05);if(lampBrake){g.fillStyle='#ffe0e0';for(const s of [-1,1])rr(g,s*w*.3-w*.07,l/2-.155,w*.14,.04,.02)}}""")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
 mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','ui.js','templates.js','events.js'])

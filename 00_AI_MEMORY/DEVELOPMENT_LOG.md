@@ -70,3 +70,111 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | Hiệu ứng va chạm quá nhỏ | Bán kính tối thiểu theo khung (34 × k). |
 | Chữ "LÀN CHỜ / XE 02 BÁNH" đảo dòng | Đổi vị trí hai dòng. |
 | Test cũ hỏng sau khi gom mục thu gọn | Cập nhật bộ chọn trong test (xem ghi chú test ở `AI_HANDOFF.md`). |
+
+## 02/12/2026: giao diện dễ dùng hơn, sửa playCrash (bản trước lưu `history/app_v21.html`)
+- Lý do: người dùng yêu cầu thiết kế lại giao diện để dễ dùng nhất, và kiểm tra lỗi kỹ thuật lẫn mỹ thuật. Đã duyệt phương án trước khi sửa.
+- `patch.py`: thay khối `<div id="top">` bằng `cut()` (4 nhóm, có ⚙ Đơn giản và ⌨ Phím tắt); thêm CSS cuối `</style>` (tab lưới 4 cột, `.x-adv`, `#help`).
+- `ui.js`: `TABS` có biểu tượng; `ADV` là tập khoá ẩn ở chế độ Đơn giản, `advCls()` gắn lớp `x-adv` vào `field()` và `select()`; `HELP_HTML` là nội dung bảng phím.
+- `events.js`: nút `#bMode` (lưu `localStorage` khoá `sabanAdv`), `#bHelp`, phím `?`/`Esc`.
+- `render.js`, `export.js`: đồng hồ hiện "● x,x giây" khi chạy.
+- `extra.js`: `playCrash` có `if(!AC)return`.
+- Quyết định: chưa gộp 7 tab thành 4 mục để giảm rủi ro; ghi vào `TASK_ROADMAP.md` mục B.
+- Kiểm tra: dựng từ `src/` bằng Python (`PYTHONUTF8=1`); phục vụ bản dựng qua `127.0.0.1` để công cụ trình duyệt đọc được console; bấm Chạy, tab Đèn, Phím tắt, chuyển chế độ: 0 lỗi console.
+- Bài học: trình duyệt tích hợp không đọc được trang `file://` (không chạy được công cụ trang); dùng `python -m http.server` trong thư mục tạm. Máy vẫn chưa có Node nên `node --check` và `quick_check.js` chưa chạy được.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 7): góc vỉa hè, bóng cây, thứ tự lớp, ẩn tên toà nhà, bỏ viền đèn (bản trước lưu `history/app_v22.html`)
+- Lỗi góc vỉa hè do `roundCorners` cũ: một cung bán kính 5 m có tâm lệch ra ngoài ngã tư, tô cỏ lên mặt đường (vẽ sau lớp nhựa) và tô nhựa lố sang vỉa hè. Sửa: `cornerPatch(g,tx,ty,ox,oy,col)` tô một phần vuông giữa góc đích và góc đối diện, trừ hình tròn bán kính `SIDE_W` tâm ở góc đối diện. Dùng hai lần mỗi góc: nhựa ở mép đường, màu vỉa hè ở góc ngoài.
+- Bài học: cách tô bù góc phải đi theo hình học của khối vỉa hè. Góc ngoài của khối vỉa hè ở ngã tư là góc LÕM của vỉa hè (vỉa hè đã nối hai dải), nên phải tô thêm màu vỉa hè ra ngoài, không tô cỏ vào trong.
+- Kiểm tra góc: vẽ `drawRoads` lên canvas 400 px rồi đo màu 8 điểm bằng `getImageData`, vì ảnh chụp trình duyệt tích hợp chỉ ~446 px và không phóng được.
+- `scenefx.js`: `drawTreeShade`. `render.js`: gọi bóng cây sau `drawRoads`, và chuyển cây/nhà/tòa nhà xuống sau vòng `drawVehicle`.
+- `areas.js`, `env.js`, `ui.js`, `events.js`: `S.map.hideNames`.
+- `signals.js`: bỏ nét viền của `housing()`.
+- `CLAUDE.md`: cập nhật dòng "Thứ tự lớp".
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 8): bỏ mái che đen của bóng đèn (bản trước lưu `history/app_v23.html`)
+- `signals.js`, `bulb()`: bỏ nét cung đen `#06070a` phía trên bóng đèn theo yêu cầu "Bỏ luôn".
+- Kiểm tra: đo pixel trên canvas tại vị trí cung cũ, không còn màu đen; không lỗi console.
+- Chưa commit. Người dùng chưa xác nhận bằng mắt.
+
+## 02/12/2026 (lần 9): lưới gạch và bờ trắng ở góc, tab Đèn hiện đủ mục (bản trước lưu `history/app_v24.html`)
+- Lưới gạch: `tileGrid` vẽ ô vuông cạnh `TILE_A = SIDE_W/3`. Mỗi đoạn đường lấy lưới từ hai đầu (mép đường cắt ngang), gặp nhau ở giữa đoạn. `pocketGrid` tiếp tục lưới trong phần cung ngoài của khối vỉa hè.
+- Thứ tự vẽ trong `drawRoads`: vỉa hè → `cornerOuter` (màu vỉa hè ở phần cung) → lưới gạch → lòng đường → `cornerRoad` (nhựa ở phần cung góc) → mép đường trắng → `cornerCurbs` (cung trắng).
+- Bài học: lỗi lần 7 (mất bờ trắng) do bỏ cung trắng mà không thay bằng gì. Khi bỏ một nét vẽ, phải kiểm tra xem nét đó có đang nối hai đoạn nào không.
+- Tab Đèn: `ui()` đặt `#panel.full`; CSS ẩn mục nâng cao chỉ áp dụng khi `#panel:not(.full)`.
+- Kiểm tra: đo 8 điểm pixel trên canvas; so số mục hiện thấy ở tab Đèn giữa hai chế độ (27 = 27).
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 10): cây nằm trên đèn tín hiệu và biển (bản trước lưu `history/app_v25.html`)
+- `render.js`: `drawTop` vẽ cây sau `drawSignals`. `drawScene` chỉ còn vẽ nhà và tòa nhà.
+- Đánh đổi: hiệu ứng thế giới (`drawFx`) vẽ trước `drawTop` nên nằm dưới cây. Đây là hệ quả bắt buộc khi cây phải nằm trên đèn mà đèn lại nằm trên hiệu ứng. Nếu muốn hiệu ứng nằm trên cây, cần đổi thứ tự `drawFx` và `drawTop`, và đèn sẽ nằm dưới hiệu ứng.
+- Kiểm tra: đo pixel tâm đèn có cây, màu tán cây.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 11): đường kẻ mép ngoài vỉa hè, bỏ lưới ngoài vỉa hè (bản trước lưu `history/app_v26.html`)
+- `tileGrid`: đường kẻ dọc theo đường lấy `m<=TILE_N`, tức có thêm mép ngoài của vỉa hè.
+- Xoá `pocketGrid` và lời gọi trong `drawRoads`. Lưới không còn nằm trong phần cung ngoài của khối vỉa hè.
+- Chưa tái tạo được khung xám người dùng thấy: thứ tự vẽ đặt lưới dưới nhựa nên không thể lố lên mặt đường. Cần người dùng chỉ rõ.
+- Đã đo pixel và chụp góc ở 120 px/m. Chưa commit.
+
+## 02/12/2026 (lần 12): ô chỉnh vị trí biển phụ (bản trước lưu `history/app_v27.html`)
+- `ui.js` `objPanel`: thêm `plateX`, `plateY` (mét). `ADV` bỏ `plate`, nên chữ biển phụ hiện ở chế độ Đơn giản.
+- `patch.py` `sub()` vào `drawSign` của bản nền: đổi toạ độ vẽ biển phụ theo `plateX/plateY * 100 / s`.
+- Đo: biển phụ xuất hiện đúng vị trí mới; ô nhập có trong bảng.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 13): cắt đường kẻ mép ngoài ở góc ngã tư (bản trước lưu `history/app_v28.html`)
+- Ảnh người dùng gửi không có chữ, khoanh đỏ 4 góc. Đọc là vẫn còn hình vuông nhạt ở góc, tức lỗi lần 11: đường kẻ mép ngoài đi thẳng vào phần cung bo.
+- `tileGrid`: mép ngoài (m = TILE_N) cắt bằng `crossCuts(r,I,2*SIDE_W)`, dừng ở điểm tiếp tuyến của cung.
+- Bài học: đường kẻ dọc theo mép phải dừng ở điểm tiếp tuyến của cung bo, không đi vào phần cung.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 14): hình vuông ở góc, dấu vô lăng, khoảng cách PRND (bản trước lưu `history/app_v29.html`)
+- Hình vuông còn lại là hai đường kẻ ngang m = TILE_N. Bỏ chúng trong `tileGrid` (`m !== TILE_N`). Ô lưới sát góc thành 1,47 m. Ghi nhận như đánh đổi, chưa có cách khác trong lưới 0,733 m.
+- `drawHud`: dấu hướng vàng trên vành và nan trên, mốc tam giác cố định phía trên vô lăng. PRND cách nhau 38 × k.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 15): logo vô lăng quay 1,6 vòng tới giới hạn (bản trước lưu `history/app_v30.html`)
+- `drawHud`: `spin = clamp(wh/lockNow,-1,1) * 1.6 * 2π`. Chỉ đổi hiển thị.
+- Đo: tại giới hạn 0,6 rad, điểm vàng ở đúng vị trí của 1,6 vòng. Không lỗi console.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 16): bỏ nan vàng giữa vô lăng (bản trước lưu `history/app_v31.html`)
+- `drawHud`: bỏ nét vàng từ tâm lên vành. Giữ chấm vàng trên vành và mốc tam giác cố định.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 17): bỏ vệt bánh xanh, mũi tên đẹp hơn (bản trước lưu `history/app_v32.html`)
+- `drawMotionArrows`: xoá khối `if(moving)` vẽ vệt bánh xe bằng `strokeTrack`. Mũi tên thêm viền tối mỏng.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 18): mũi tên trôi liên tục, đèn phanh sáng ban ngày (bản trước lưu `history/app_v33.html`)
+- `scenefx.js`: pha mũi tên `T*3` (m/s so với xe), trước là `T*0.5`.
+- `actors.js`: `brakingOf(o)` (giảm tốc > 1,2 m/s²), `drawVehicle` đặt `lampBrake`. `areas.js`: xe đỗ đặt `false`. `env.js`: quầng đỏ phanh vẽ kể cả khi đèn xe tắt.
+- `patch.py` (`sub`): `lamps()` có `lampBrake`, đèn đuôi đỏ sáng khi phanh.
+- Đã kiểm tra: `brakingOf`, màu đèn đuôi, mũi tên khác nhau giữa T và T+0,2 s, không lỗi console.
+- Ghi chú: `psp` đã được gán trong `step()` từ trước; không cần sửa.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 19): mũi tên phát ra liên tục theo ga, quầng phanh nhỏ hơn (bản trước lưu `history/app_v34.html`)
+- `scenefx.js`: `throttleOf`, `arrowStep` (trong `step()` qua `sub()`), `drawMotionArrows` vẽ `m.arr`. Hằng: ARW_V=6, ARW_GAP=.3, ARW_LMIN=4, ARW_LMAX=22.
+- `env.js`: quầng phanh r=1,5, alpha .42.
+- Video mẫu: reel Facebook 1496473378966405 (đã mở bằng trình duyệt tích hợp, không đăng nhập). Chevron xanh đi ra từ đầu xe, mờ dần.
+- Video trong `reference_from_user` (`5dea9ec7…`, `85e2bf1c…`): không có mũi tên theo ga rõ ràng; `5dea9ec7` là cảnh có mũi tên làn đường.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 21): mũi tên gắn với xe, ngay trước đầu xe khi nhấn ga (bản trước lưu `history/app_v35.html`)
+- Người dùng chọn kiểu reel 1. `scenefx.js`: ARW_REL=3, ARW_GAP=.35, ARW_LMIN=1.2, ARW_LMAX=6. Mũi tên lưu quãng đã đi `d`, vị trí tính từ pose xe mỗi khung.
+- Đo: cách tâm xe 2,7–3,9 m; sống 2,2 s sau khi nhả ga; không lỗi console.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 22): mũi tên gần xe, nhỏ, nhạt, đi theo cung lái lúc phát (bản trước lưu `history/app_v36.html`)
+- `scenefx.js`: `arrowPose(m,a,base,L)` tính vị trí theo cung tròn (độ cong tan(a.w)/L, lùi đảo dấu). Mốc phát base = A.l/2+.05. Màu #6ee7b7 / #fca5a5, độ đậm .2+.4k, kích thước .5+.25k. Đường cong hướng dẫn mờ (.18) vẽ từ lúc phát tới hết quãng đường.
+- Đo: cách tâm xe 3,2 m; góc quay cùng dấu góc lái; không lỗi console.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 02/12/2026 (lần 23): bỏ đường cong mờ, quãng đường mũi tên còn 40% (bản trước lưu `history/app_v37.html`)
+- `drawMotionArrows`: bỏ khối vẽ đường cong hướng dẫn mờ.
+- `scenefx.js`: ARW_LMIN=.48, ARW_LMAX=2.4 (40%).
+- Đo: quãng đường lớn nhất 2,76 m; không lỗi console.
+- Chưa commit. Người dùng chưa xác nhận.

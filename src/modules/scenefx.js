@@ -3,6 +3,9 @@ const SHADOWS={medium:'Vừa',light:'Nhẹ',off:'Tắt'};
 const shadowAlpha=()=>{const m=VIEW().shadow||'medium';if(m=='off')return 0;const e=envCfg();return(m=='light'?.2:.32)*(envDark()>0?.45:1)*(e.rain!='none'?.7:1)};
 const SHADOW_H={moto:.6,bike:.6,ped:.6,car:1,police:1,pickup:1.1,ambulance:1.2,truck:1.4,army:1.4,fire:1.5,bus:1.5,container:1.5};
 // vẽ trong toạ độ map, trước khi xoay theo xe
+// bóng râm của cây: cùng hướng nắng với bóng xe, vẽ trên mặt đường và dưới xe (theo lựa chọn "Bóng đổ" ở tab Xe)
+function drawTreeShade(g,o){const a=shadowAlpha();if(!a)return;const keep=g.globalAlpha,dx=.9,dy=1.1;
+ g.save();g.fillStyle='#000';for(let i=0;i<7;i++){const grow=.5-i*.08;g.globalAlpha=keep*a*(i<6?.2:.4);g.beginPath();g.arc(o.x+dx,o.y+dy,2+grow,0,7);g.fill()}g.restore()}
 function drawShadow(g,o){const a=shadowAlpha();if(!a)return;const t=o.v.type,h=SHADOW_H[t]||1,dx=.22*h,dy=.28*h,keep=g.globalAlpha;
  const ped=t=='ped',slim=t=='moto'||t=='bike',k=ped||t=='bike'?clamp(+VIEW().actorScale||1.3,.8,2.2):1;
  for(const b of boxesOf(o)){const A=b.dim||TYPES[t],w=(slim?.55:ped?.55:A.w*.93)*k,l=(slim?A.l*.92:ped?.42:A.l*.98)*k;
@@ -132,16 +135,22 @@ function setGear(gr){const m=mainSim();if(!m||!m.manual)return;
 // bảng số và vô lăng của xe chính, góc trái dưới khung video (Tab Xe > Hiển thị), kiểu video mẫu
 function drawHud(g,W,H){if(VIEW().hud!='on')return;const m=mainSim();if(!m||!m.visible)return;
  const k=Math.min(W,H)/1080,gear=m.manual?(m.gear||'D'):(m.done?'P':m.sp>.2?'D':'N'),wh=clamp(m.wheel||0,-.75,.75),
+  // góc lái tới hạn hiện tại (cùng công thức với nhãn "Hết lái" bên dưới); logo quay 1,6 vòng khi đạt giới hạn
+  lockNow=m.manual?clamp(.6-Math.abs(m.sp)*.027,.12,.6):.6,spin=clamp(wh/lockNow,-1,1)*1.6*2*Math.PI,
   pw=330*k,ph=132*k,px=40*k,py=H-40*k-ph,moving=Math.abs(m.sp)>.3,fwd=m.sp>0;
  g.save();g.setTransform(1,0,0,1,0,0);
  g.fillStyle='#0c0e13e8';rr(g,px,py,pw,ph,26*k);
  // vô lăng bên trái, xoay theo góc lái
  const cx=px+78*k,cy=py+ph*.52,r=40*k;
- g.save();g.translate(cx,cy);g.rotate(wh*2.4);g.strokeStyle='#eceff4';g.lineCap='round';g.lineWidth=7*k;g.beginPath();g.arc(0,0,r,0,7);g.stroke();
+ g.save();g.translate(cx,cy);g.rotate(spin);g.strokeStyle='#eceff4';g.lineCap='round';g.lineWidth=7*k;g.beginPath();g.arc(0,0,r,0,7);g.stroke();
  g.lineWidth=5.5*k;g.beginPath();g.moveTo(-r*.92,0);g.lineTo(r*.92,0);g.moveTo(0,0);g.lineTo(0,r*.92);g.stroke();
+ // dấu hướng: chỉ một chấm vàng trên vành, xoay cùng vô lăng (như vô lăng thật)
+ g.fillStyle='#ffd166';g.beginPath();g.arc(0,-r,6.5*k,0,7);g.fill();
  g.fillStyle='#eceff4';g.beginPath();g.arc(0,0,6*k,0,7);g.fill();g.restore();
+ // mốc cố định phía trên vô lăng: so với dấu vàng để thấy vô lăng đang lệch bao nhiêu
+ g.fillStyle='#ffd166';g.beginPath();g.moveTo(cx,cy-r-8*k);g.lineTo(cx-6*k,cy-r-17*k);g.lineTo(cx+6*k,cy-r-17*k);g.closePath();g.fill();
  // hàng số P R N D bên phải; số đang dùng sáng
- const gx=px+150*k,gap=(pw-150*k-24*k)/3;
+ const gx=px+150*k,gap=38*k;
  g.textAlign='center';g.textBaseline='middle';g.font=`bold ${32*k}px system-ui,Arial,sans-serif`;
  ['P','R','N','D'].forEach((c,i)=>{g.fillStyle=c==gear?'#ffffff':'#4b5160';g.fillText(c,gx+i*gap,py+38*k)});
  // dòng trạng thái lái
@@ -163,25 +172,33 @@ function motionPath(m,len,dirIn){const dir=dirIn||(m.sp>0?1:-1),L=wheelBase(m),t
  for(let i=0;i<n;i++){const d=.1*dir;x+=Math.cos(h)*d;y+=Math.sin(h)*d;h+=d*tw/L;out.push({x,y,h})}
  return out}
 // vệt bánh xe và mũi tên chạy theo xe chính; mũi tên dày, dài, thưa theo bàn đạp ga (bật/tắt ở Xe > Hiển thị)
-function drawMotionArrows(g){if(VIEW().hud!='on')return;const m=mainSim();if(!m||!m.visible)return;
- const moving=Math.abs(m.sp)>=.3,acc=(m.sp-(m.psp==null?m.sp:m.psp))/DT,
-  fwd=m.manual?(m.gear!='R'):m.sp>=0,A=TYPES[m.v.type],col=fwd?'#22c55e':'#ef4444',
-  slim=m.v.type=='moto'||m.v.type=='bike',front=AXLE[m.v.type].f*A.l,rear=-AXLE[m.v.type].r*A.l;
- // mức ga: bàn đạp (xe tay; số P, N không có ga) hoặc gia tốc (xe theo lịch trình); làm mượt cho đỡ giật
- const tgt=m.manual?((m.gear=='P'||m.gear=='N')?0:clamp(m.pedal||0,0,1)):clamp(acc/3,0,1);
- m.gaS=(m.gaS||0)+(tgt-(m.gaS||0))*.25;const ga=m.gaS;
+// mũi tên ga: phát ra liên tục khi nhấn ga, đi thẳng theo hướng lái và dừng khi hết quãng đường đã định.
+// Quãng đường tính theo lực ga lúc phát (ARW_LMIN..ARW_LMIN+ARW_LMAX). Trạng thái cập nhật trong step() nên tua và xuất video vẫn đúng.
+const ARW_REL=3,ARW_GAP=.35,ARW_LMIN=.48,ARW_LMAX=2.4;
+function throttleOf(m){if(m.manual)return(m.gear=='P'||m.gear=='N')?0:clamp(m.pedal||0,0,1);return clamp(((m.sp-(m.psp==null?m.sp:m.psp))/DT)/3,0,1)}
+// mũi tên gắn với xe: phát ra ngay trước đầu xe (sau đuôi khi lùi) khi nhấn ga, trôi ra phía trước với tốc độ ARW_REL so với xe,
+// dừng khi đạt quãng đường L = ARW_LMIN + ARW_LMAX × ga lúc phát. Nhả ga thì mũi tên đang đi vẫn đi tiếp đến hết.
+function arrowStep(m){if(!m||!m.visible)return;m.arr=m.arr||[];
+ const fwd=m.manual?(m.gear!='R'):m.sp>=0;
+ for(const a of m.arr)a.d+=ARW_REL*DT;
+ m.arr=m.arr.filter(a=>a.d<a.L);
+ m.arrT=(m.arrT||0)-DT;const ga=throttleOf(m);
+ if(ga>.04&&m.arrT<=0&&!(m.manual&&(m.gear=='P'||m.gear=='N'))){m.arrT=ARW_GAP;m.arr.push({d:0,L:ARW_LMIN+ARW_LMAX*ga,k:ga,f:fwd,w:clamp(m.wheel||0,-.75,.75)})}}
+// vị trí mũi tên theo cung tròn ứng với góc lái lúc phát (a.w): hệ "hướng đi" của mũi tên là hướng tiến (hoặc lùi) của xe
+function arrowPose(m,a,base,L){const ht=m.h+(a.f?0:Math.PI),kt=(a.f?1:-1)*Math.tan(a.w)/L,s0=a.f?base:-base,ox=m.x+Math.cos(m.h)*s0,oy=m.y+Math.sin(m.h)*s0;
+ const d=Math.max(0,a.d),xt=Math.abs(kt)<1e-6?d:Math.sin(kt*d)/kt,yt=Math.abs(kt)<1e-6?0:(1-Math.cos(kt*d))/kt;
+ return{x:ox+Math.cos(ht)*xt-Math.sin(ht)*yt,y:oy+Math.sin(ht)*xt+Math.cos(ht)*yt,ang:ht+kt*d,kt,ht,ox,oy}}
+function drawMotionArrows(g){if(VIEW().hud!='on'||VIEW().arrows=='off')return;const m=mainSim();if(!m||!m.visible||!m.arr)return;
+ const A=TYPES[m.v.type],base=A.l/2+.05,L=wheelBase(m);
  g.save();g.lineCap='round';g.lineJoin='round';
- // vệt bánh xe: nét liền theo đường đi dự đoán, khi xe đang chạy (tiến hoặc lùi)
- if(moving){const P=motionPath(m,14);const sides=slim?[0]:[-A.w*.42,A.w*.42];g.globalAlpha=.85;
-  for(const s of sides){const F=P.map(p=>posePt(p,front,s)),Ra=P.map(p=>posePt(p,rear,s));
-   strokeTrack(g,F,.25,'#0d1a12cc',[]);strokeTrack(g,F,.13,col,[]);strokeTrack(g,Ra,.22,'#0d1a12aa',[]);strokeTrack(g,Ra,.1,col,[])}}
- // mũi tên: sát đầu xe (hoặc đuôi khi lùi); ga càng mạnh càng dày và dài, khoảng cách càng rộng
- if(VIEW().arrows!='off'&&ga>.04&&m.gear!='P'){const P2=motionPath(m,10,fwd?1:-1);
-  const len=1.2+ga*4.6,spc=1.2+1.4*ga,lw=.2+.24*ga,sc=.8+.4*ga,off=(T*.5)%spc;
-  for(let s=off;s<len;s+=spc){const k=Math.min(P2.length-1,Math.round(s/.1)),p=P2[k],q=posePt(p,fwd?A.l/2+.2:-(A.l/2+.2),0),ang=fwd?p.h:p.h+Math.PI,fade=1-s/len;
-   g.save();g.translate(q[0],q[1]);g.rotate(ang);g.globalAlpha=(.35+.65*fade)*Math.min(1,ga*1.3);
-   g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(-.45*sc,-.5*sc);g.lineTo(.4*sc,0);g.lineTo(-.45*sc,.5*sc);g.stroke();
-   g.restore()}}
+ for(const a of m.arr){const fade=Math.max(0,Math.min(1,a.d/.25,(a.L-a.d)/Math.max(.4,a.L*.4))),sc=.5+.25*a.k,lw=.12+.12*a.k,col=a.f?'#6ee7b7':'#fca5a5',al=fade*(.2+.4*a.k);
+  const p=arrowPose(m,a,base,L);
+  g.save();g.translate(p.x,p.y);g.rotate(p.ang);
+  // viền tối rất mờ bên dưới để mũi tên đọc được trên mặt đường, rồi tới màu chính
+  g.beginPath();g.moveTo(-.45*sc,-.5*sc);g.lineTo(.4*sc,0);g.lineTo(-.45*sc,.5*sc);
+  g.globalAlpha=al*.3;g.strokeStyle='#0f172a';g.lineWidth=lw+.08;g.stroke();
+  g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=lw;g.stroke();
+  g.restore()}
  g.restore()}
 /* ---------- ô chỉnh của thoại và vệt đường đi ---------- */
 function fxExtraUI(f,q){

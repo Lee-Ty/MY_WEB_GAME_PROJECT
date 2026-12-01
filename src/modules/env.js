@@ -25,15 +25,16 @@ function drawEnv(g,W,H,c,k){const e=envCfg(),dark=envDark(),rain=e.rain,world=x=
   if(e.windows)for(const o of near)if(o.k=='building'||o.k=='house'){const R=rng('w'+o.id);if(R()<.55){blob(d,o.x+(R()-.5)*2,o.y+(R()-.5)*2,3.2,'rgba(0,0,0,.45)','rgba(0,0,0,0)')}}
   for(const C of CTRL)if(!C.head.hide&&inV(C.lx,C.ly))blob(d,C.lx,C.ly,3.2,'rgba(0,0,0,.7)','rgba(0,0,0,0)');
   for(const o of vis)for(const [x,y] of blinkPts(o))blob(d,x,y,1.33,'rgba(0,0,0,.9)','rgba(0,0,0,0)');
-  if(e.signGlow)for(const o of near){if(o.k=='sign')blob(d,o.x,o.y,(+o.size||3.2)*.85,'rgba(0,0,0,.85)','rgba(0,0,0,0)');else if(o.k=='building'&&o.sign)blob(d,o.x,o.y,3.4,'rgba(0,0,0,.8)','rgba(0,0,0,0)');
+  if(e.signGlow)for(const o of near){if(o.k=='sign')blob(d,o.x,o.y,(+o.size||3.2)*.85,'rgba(0,0,0,.85)','rgba(0,0,0,0)');else if(o.k=='building'&&o.sign&&!(S.map||{}).hideNames)blob(d,o.x,o.y,3.4,'rgba(0,0,0,.8)','rgba(0,0,0,0)');
    else if(o.k=='gantry')for(const p of o.panels||[]){const q=gantryPoint(o,p.u),al=gantryAlongX(o);blob(d,al?q.x:q.x-p.w/2-.75,al?q.y-p.h/2-.6:q.y,Math.max(+p.w,+p.h)*.8,'rgba(0,0,0,.85)','rgba(0,0,0,0)')}}
   for(const o of vis)if(beaconOn(o))blob(d,o.x,o.y,7,'rgba(0,0,0,.5)','rgba(0,0,0,0)');
   g.imageSmoothingEnabled=true;g.drawImage(envC,0,0,w2,h2,0,0,W,H)}
  // ánh đèn cộng sáng
  world(g);g.globalCompositeOperation='lighter';const night=dark>0;
- for(const o of vis){if(!lightsOn(o))continue;const t=o.v.type;beam(g,o,coneLen(t),`rgba(255,236,170,${night?.28:.07})`,'rgba(255,236,170,0)');
-  const A=TYPES[t],[bx,by]=tailPt(o),brake=o.psp!=null&&o.sp<o.psp-.004,r=brake?2.2:1.3;
-  blob(g,bx,by,r,`rgba(255,40,40,${(brake?.55:.3)*(night?1:.55)})`,'rgba(255,40,40,0)')}
+ // đèn pha khi bật; đèn phanh sáng đỏ ngay cả khi đèn xe tắt (ban ngày)
+ for(const o of vis){const on=lightsOn(o),br=brakingOf(o);if(!on&&!br)continue;const t=o.v.type;if(on)beam(g,o,coneLen(t),`rgba(255,236,170,${night?.28:.07})`,'rgba(255,236,170,0)');
+  const [bx,by]=tailPt(o),r=br?1.5:1.3;
+  blob(g,bx,by,r,br?'rgba(255,40,40,.42)':`rgba(255,40,40,${.3*(night?1:.55)})`,'rgba(255,40,40,0)')}
  if(night||rain!='none')for(const o of vis)for(const [x,y] of blinkPts(o))blob(g,x,y,(1.4+1.8*dark)*.7,`rgba(255,170,30,${.3+.45*dark})`,'rgba(255,170,30,0)');
  if(night&&e.lamps)for(const o of near)if(o.k=='lamp'){const [x,y]=lampHead(o);blob(g,x,y,7.5,'rgba(255,214,140,.22)','rgba(255,214,140,0)')}
  g.globalCompositeOperation='source-over';g.setTransform(1,0,0,1,0,0);

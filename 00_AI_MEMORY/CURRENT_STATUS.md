@@ -1,6 +1,140 @@
 # CURRENT STATUS (01/12/2026)
 
-## Mới nhất (02/12/2026, lần 5): bàn đạp ga có mức, nhãn hết lái theo góc tới hạn
+## Mới nhất (02/12/2026, lần 23): bỏ đường cong mờ, quãng đường mũi tên còn 40%
+- Bỏ khối vẽ đường cong mờ (tim hiển thị) trong `drawMotionArrows`. Cung theo góc lái (`arrowPose`) vẫn giữ.
+- Quãng đường: `ARW_LMIN = .48`, `ARW_LMAX = 2.4` (40% của 1,2 và 6). Tối đa 2,88 m khi ga = 100%.
+- Đã thử: quãng đường lớn nhất 2,76 m (ga đang giữ); không lỗi console; không còn nét phụ quanh mũi tên.
+- **Chưa thử**: nhìn bằng mắt; xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v37.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 22): mũi tên gần xe hơn, nhỏ, nhạt, đi theo cung lái lúc phát
+- Vị trí: mốc phát cách mũi xe 0,05 m (trước 0,2 m). Kích thước nhỏ hơn: `sc = .5+.25k`, `lw = .12+.12k`.
+- Màu: xanh bạc hà `#6ee7b7` (tiến), đỏ san hô nhạt `#fca5a5` (lùi); độ đậm `.2+.4k`; viền tối mờ `.3`.
+- Hướng dẫn lái: mỗi mũi tên lưu góc lái lúc phát (`a.w`). Mũi tên đi theo cung tròn với độ cong `tan(w)/L` (lùi: đảo dấu), và có một đường cong mờ (`.18`) từ lúc phát tới hết quãng đường để thể hiện hướng lái. `arrowPose` tính vị trí và góc.
+- Đã thử: mũi tên cách tâm xe 3,2 m (sau 0,95 m đi), góc quay cùng dấu với góc lái (21,7°); có điểm màu mint; không lỗi console.
+- **Chưa thử**: nhìn bằng mắt; xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v36.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 21): mũi tên gắn với xe, ngay trước đầu xe khi nhấn ga
+- Người dùng chọn kiểu reel 1: mũi tên phát ra ngay trước đầu xe khi nhấn ga (lùi thì sau đuôi). Mũi tên gắn với xe, trôi ra phía trước với 3 m/s so với xe, dừng khi đạt quãng đường `1,2 + 6 × ga` lúc phát. Nhả ga: mũi tên đang đi vẫn đi tiếp đến hết (khoảng 2,2 s).
+- `arrowStep` và `drawMotionArrows` (`scenefx.js`): mũi tên lưu `d` (quãng đã đi), `L`, `k`, `f`; vị trí tính từ pose hiện tại của xe, nên luôn bám theo đầu xe. Phát mỗi 0,35 s.
+- Đã thử: mũi tên cách tâm xe 2,7–3,9 m khi vừa phát; sống 2,2 s sau khi nhả ga; có điểm xanh khi giữ ga; không lỗi console.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v35.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 20): phân tích video mẫu về mũi tên (chưa sửa mã)
+- Reel 1496473378966405 (đỗ xe, lùi): khoảng 1–2 s có chevron xanh ">" ở đầu xe khi xe tiến, cùng mũi tên xám "→" ở vị trí khác. Độ phân giải thấp (360×640), không đếm được số chevron.
+- Reel 1644311733832038 (cua chữ S): 20–25 s chỉ có chấm và vạch xanh ngắn ("khe với lưng"), không phải dãy chevron. 50–61 s có dải xám viền xanh chạy theo đường cong S; chevron trắng/xanh xếp đều dọc đường đi, dịch chuyển giữa các khung.
+- Khác với mã hiện tại: chevron của video nằm trên đường đi cong (đúng theo đường rẽ), còn mũi tên hiện tại đi thẳng theo góc lái lúc phát nên có thể lệch khi vào cua.
+- Chờ người dùng chọn kiểu: (A) dải chevron theo đường đi như reel 2, hoặc (B) chevron rời phát từ đầu xe như reel 1.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v34.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 19): mũi tên phát ra liên tục theo ga, quầng phanh nhỏ hơn
+- Mũi tên ga (`scenefx.js`): `arrowStep(m)` chạy trong mỗi bước mô phỏng (`step()`, vá qua `sub()` trong `patch.py`). Khi giữ ga, cứ 0,3 s phát một mũi tên ở đầu xe (lùi thì ở đuôi). Mũi tên đi thẳng theo hướng lái với 6 m/s và dừng sau quãng đường `4 + 22 × ga` lúc phát, mờ dần ở đầu và cuối. Nhả ga thì mũi tên đang đi vẫn đi tiếp đến hết. `drawMotionArrows` chỉ vẽ trạng thái này.
+- Tham chiếu: video mẫu trên Facebook (reel 1496473378966405, kênh "Lái Xe Dễ Hiểu") có dãy chevron xanh đi ra từ đầu xe theo hướng chạy, mờ dần về cuối. Khớp với cách mới.
+- Quầng đèn phanh (`env.js`): bán kính 1,5 (trước 2,2), độ đậm .42 (đèn bật ở mức ngày .165, đêm .3).
+- Đã thử: giữ ga 2 s → 7 mũi tên đang đi; nhả ga → hết sau khoảng 3,15 s; về đầu → mũi tên bị xoá (`reset()` tạo lại `sim`); không lỗi console.
+- **Chưa thử**: nhìn bằng mắt trong cảnh thật; xuất MP4; cách đặt mũi tên khi xe quay vòng (chỉ xấp xỉ bằng góc lái hiện tại).
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v34.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 18): mũi tên trôi liên tục, đèn phanh sáng ban ngày
+- Mũi tên (`scenefx.js`): pha trôi `T*0,5` đổi thành `T*3` m/s so với xe, nên mũi tên trôi rõ kể cả khi xe đi đều (trước đây gần như đứng yên so với xe).
+- Đèn phanh: `brakingOf(o)` (`actors.js`) = giảm tốc > 1,2 m/s². Đèn đuôi trong `lamps()` (bản nền, vá qua `sub()`) đổi sang đỏ sáng khi phanh; `drawVehicle` đặt biến `lampBrake` trước khi vẽ mẫu xe (`areas.js` đặt `false` cho xe đỗ). `drawEnv` (`env.js`) vẽ quầng đỏ khi phanh cả khi đèn xe tắt (trước đây chỉ vẽ khi bật đèn).
+- Lưu ý: `psp` đã có sẵn trong `step()` (`patch.py`), không phải lỗi như tôi ban đầu nghĩ.
+- Đã thử: `brakingOf` (phanh gấp: đúng; nhả ga: sai); đèn đuôi 185,28,38 khi không phanh, sáng hơn khi phanh; mũi tên khác nhau giữa T và T+0,2 s; không lỗi console.
+- **Chưa thử**: quầng đỏ ban ngày nhìn bằng mắt; xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v33.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 17): bỏ vệt bánh xanh, mũi tên đẹp hơn
+- `drawMotionArrows` (`scenefx.js`): bỏ khối vẽ hai vệt bánh (đường xanh dọc, `strokeTrack`). Vệt bánh chỉ còn ở hiệu ứng "Vệt bánh" của "Vệt đường đi" (`drawPathGuides`), không đổi.
+- Mũi tên: chevron có viền tối mỏng bên dưới để nổi trên mặt đường. Hướng và độ mạnh ga giữ nguyên cách mã hoá (dài, dày, thưa theo ga; mờ dần về phía sau).
+- Đã thử: chụp mũi tên ở ga 100%; không còn vệt xanh; không lỗi console.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v32.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 16): bỏ nan vàng giữa vô lăng
+- `drawHud` (`scenefx.js`): bỏ nét vàng từ tâm lên vành. Chỉ còn chấm vàng trên vành (xoay theo vô lăng) và mốc tam giác cố định phía trên. Lý do: vô lăng thật không có nan vàng, chỉ có dấu trên vành.
+- Đã thử: chụp HUD ở góc lái 17°, không còn nét vàng giữa; không lỗi console.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v31.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 15): logo vô lăng quay 1,6 vòng tới giới hạn (chỉ hiển thị)
+- `drawHud` (`scenefx.js`): góc quay logo = `clamp(wh/lockNow, -1, 1) × 1,6 × 2π`, với `lockNow` là giới hạn lái hiện tại (cùng công thức nhãn "Hết lái"). Khi đạt giới hạn, logo đã quay 1,6 vòng tính từ giữa, khớp với xe thật. Lái thật (`m.wheel`, `lim`) không đổi.
+- Đã đo: ở giới hạn 0,6 rad lúc đứng yên, điểm vàng nằm đúng vị trí tính cho 1,6 vòng. Không lỗi console.
+- Lưu ý: giới hạn lái trong game giảm theo tốc độ (0,6 → 0,12 rad), nên ở tốc độ cao logo quay nhanh hơn theo góc lái. Đây là hệ quả của việc đồng bộ "1,6 vòng ↔ hết lái" ở mọi tốc độ.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v30.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 14): hình vuông ở góc, dấu hướng vô lăng, khoảng cách PRND
+- Hình vuông còn lại ở góc (người dùng khoanh 4 góc, ảnh 4 và ảnh 5): là hai đường kẻ ngang ở m = TILE_N (cách ngã tư đúng SIDE_W), vì đường kẻ dọc mép ngoài đã cắt ở lần 13 nhưng đường kẻ ngang vẫn đi tới. `tileGrid` (`roads.js`) bỏ `m === TILE_N` trong cả hai vòng `X(...)`. Hệ quả: ô lưới sát góc cao gấp đôi (khoảng 1,47 m). Đã đo 5 điểm và chụp góc ở 60 px/m: không còn hình vuông.
+- Vô lăng (`drawHud`, `scenefx.js`): nan trên tô vàng và có điểm vàng ở vành, xoay cùng vô lăng; thêm mốc tam giác cố định phía trên để so sánh góc lái.
+- Chữ P R N D: khoảng cách cố định 38 × k (trước đây dàn đều theo chiều rộng HUD).
+- Đã thử: HUD vẽ đúng khi góc lái 26°; không lỗi console.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v29.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 13): cắt đường kẻ mép ngoài ở góc ngã tư
+- Ảnh người dùng gửi (4 góc khoanh đỏ, không có chữ kèm) được đọc là vẫn còn hình vuông nhạt ở góc, đúng vấn đề lần 11 đã mô tả. Nguyên nhân: đường kẻ mép ngoài (`m = TILE_N`) chạy thẳng qua góc, đi vào phần cung bo ngoài của khối vỉa hè, nên thành hai cạnh của một hình vuông.
+- `tileGrid` (`roads.js`): mép ngoài chỉ vẽ trên đoạn `roadSegs(r, crossCuts(r,I,2*SIDE_W))`, dừng cách ngã tư 2×SIDE_W, đúng điểm tiếp tuyến của cung. Đường kẻ trong vỉa hè (m = 1, 2) và đường kẻ ngang vẫn như cũ.
+- Đã đo: 6 điểm pixel đúng (mép ngoài còn ở dải thẳng; trong phần cung là màu vỉa hè; asphalt và bờ trắng đúng). Chụp góc ở 60 px/m: đường kẻ dừng đúng ở tiếp tuyến, không còn hình vuông. Không lỗi console.
+- Chưa thử: xuất MP4; ngã tư có làn xe buýt.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v28.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 12): ô chỉnh vị trí biển phụ
+- Bảng biển (`objPanel`, `ui.js`): thêm "Biển phụ: lệch ngang (m)" và "lệch dọc (m)", lưu `o.plateX`, `o.plateY` (mét, 0 = vị trí mặc định dưới biển).
+- `drawSign` (`base/app_v5.html`, vá qua `sub()` trong `patch.py`): biển phụ dịch theo `plateX*100/s`, `plateY*100/s` đơn vị của biển.
+- Mục "Chữ biển phụ" bỏ khỏi `ADV`: hiện cả ở chế độ Đơn giản, để chỉnh được vị trí.
+- Đã đo: biển phụ xuất hiện đúng vị trí mới và biến mất khỏi vị trí cũ; hai ô hiện trong bảng; không lỗi console.
+- Chưa thử: xuất MP4; biển phụ dài nhiều chữ.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v27.html`.
+- Việc còn mở từ lần 11: khung xám lố ra mặt đường người dùng khoanh. Chưa rõ đường nào; đang chờ người dùng chỉ rõ.
+
+## Mới nhất trước đó (02/12/2026, lần 11): đường kẻ mép ngoài vỉa hè, bỏ lưới ngoài vỉa hè
+- Lưới gạch: thêm đường kẻ mép ngoài (m = TILE_N) dọc theo hai dải đường, khớp với nét đỏ người dùng vẽ. `tileGrid` dùng `m<=TILE_N`.
+- Bỏ `pocketGrid` (lưới trong phần cung ngoài của khối vỉa hè). Đây là phần lưới nằm ngoài vỉa hè, nghi là đường kẻ "ra ngoài" người dùng yêu cầu ẩn. Phần cung vẫn tô màu vỉa hè, không có lưới.
+- **Chưa xác định chắc**: khung xám trong ảnh người dùng nằm trên vùng nhựa gần bờ cong. Không tái tạo được trong cấu hình demo: thứ tự vẽ đặt lưới dưới mặt đường nên lưới không thể lố lên nhựa. Đang chờ người dùng chỉ rõ đường nào.
+- Đã đo: đường kẻ mép ngoài có màu lưới; phần cung ngoài là màu vỉa hè; bờ trắng và nhựa vẫn đúng. Không lỗi console.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v26.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 10): cây nằm trên đèn tín hiệu và biển
+- Cây được vẽ trong `drawTop` (`render.js`), sau đèn tín hiệu. `drawTop` là lớp trên cùng của cảnh và được gọi ở mọi đường vẽ: màn hình chính, xuất video, khung xem và kính lúp. Nhà và tòa nhà vẫn vẽ trong `drawScene`, dưới biển và đèn như trước.
+- Đo pixel: đặt một cây đúng vị trí đèn tín hiệu, tâm điểm có màu tán cây (`#68aa56`), không còn màu vỏ đèn. Không lỗi console.
+- Hệ quả: hiệu ứng thế giới (`drawFx`: còi, sóng...) giờ nằm dưới cây, vì `drawFx` vẽ trước `drawTop`. Bong bóng thoại, dấu ✓/✗ và popup vẫn ở trên cây.
+- **Chưa thử**: nhìn bằng mắt trong cảnh có cây và xe đi qua; xuất MP4.
+- Người dùng **chấp nhận** (02/12/2026), kể cả việc hiệu ứng thế giới nằm dưới cây. Chưa commit. Bản trước: `history/app_v25.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 9): lưới gạch và bờ trắng ở góc, tab Đèn hiện đủ mục
+- Lưới gạch vỉa hè (`roads.js`, `tileGrid`, `pocketGrid`): ô vuông cạnh 0,733 m (`SIDE_W/3`), áp dụng cho toàn bộ vỉa hè, không riêng góc. Lưới của hai dải đường khớp nhau tại góc: đường kẻ lấy từ mép đường cắt ngang; đoạn giữa hai ngã tư gặp nhau ở giữa đoạn, như mạch lát thật. Lưới cũ (ô 0,73 × 1,1 m, không khớp ở góc) đã bỏ.
+- Bờ trắng ở góc (`cornerCurbs`): cung bán kính 2,2 m (bằng bề rộng vỉa hè) nối hai mép đường trắng. Mép đường trắng giờ dừng ở đầu cung (`crossCuts(r,I,SIDE_W)`). Bán kính 4,5 m cũ làm cung tràn sang cỏ nên không dùng lại.
+- Tab Đèn: luôn hiện đủ mục, kể cả khi ở chế độ Đơn giản (`#panel.full`, `ui.js`; CSS ẩn trong `patch.py` chỉ áp dụng khi `#panel` không có `full`). Gồm kích thước cụm đèn và số đếm, dịch cụm đèn, ẩn hình đèn, điều khiển xe/người dừng, vạch dừng lùi, đèn riêng từng hướng và đèn rẽ, mũi tên.
+- Chế độ Đơn giản vẫn ẩn 10 mục nâng cao ở tab Xe (cỡ popup tốc độ, cỡ vẽ người, bóng đổ, độ đậm còi, mục xi nhan), và các mục vạch/làn/dải chi tiết ở tab Map. Người dùng chọn giữ ẩn (02/12/2026), không đổi mã.
+- Đã đo: 8 điểm pixel ở ngã tư (lưới trong góc, lưới dải thẳng, phần ngoài cung, bờ trắng, mặt đường, cỏ) khớp dự đoán. Tab Đèn ở chế độ Đơn giản và Nâng cao cùng có 27 mục.
+- **Chưa thử**: nhìn bằng mắt ở độ phóng lớn; ngã tư có làn xe buýt hoặc dải phân cách; xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v24.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 8): bỏ mái che đen của bóng đèn
+- `signals.js`, `bulb()`: bỏ nét cung đen (`#06070a`) phía trên mỗi bóng đèn. Vỏ đèn không còn viền đen, chỉ còn gradient.
+- Đã thử: dựng từ `src/`; đo điểm trên cung cũ trong canvas không còn màu đen; không lỗi console.
+- **Chưa thử**: nhìn bằng mắt trong cảnh thật; xuất MP4.
+- Người dùng yêu cầu bỏ ("Bỏ luôn"). Chưa commit. Bản trước: `history/app_v23.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 7): sửa góc vỉa hè, bóng cây, cây và nhà nằm trên xe, ẩn tên toà nhà, bỏ viền đèn
+- Góc vỉa hè ở ngã tư (`roads.js`, `cornerPatch`/`roundCorners`): bản cũ tô màu cỏ lố vào lòng đường và tô nhựa lố ra vỉa hè. Nay mỗi góc chỉ tô trong ô vuông vỉa hè bằng cung tròn bán kính `SIDE_W`; mép đường bo bằng nhựa, góc ngoài khối vỉa hè bo bằng màu vỉa hè. Đã đo pixel trên canvas: không còn màu cỏ trên mặt đường.
+- Bóng râm cho cây (`scenefx.js`, `drawTreeShade`): cùng hướng nắng với bóng xe, vẽ trên mặt đường và dưới xe. Theo lựa chọn "Bóng đổ của xe và cây" ở tab Xe (Tắt thì không có bóng).
+- Thứ tự vẽ (`render.js`, `drawScene`): cây, nhà và tòa nhà nằm trên xe và người đi bộ (xem CLAUDE.md, thứ tự lớp đã cập nhật). Biển báo, giá long môn và hiệu ứng vẫn trên cùng như trước.
+- Tuỳ chọn "Ẩn tên các toà nhà (bảng hiệu trên mái)" ở tab Map, lưu `S.map.hideNames` (mặc định tắt, khai báo trong `migrate()`). Ẩn cả phần sáng của bảng hiệu ở lớp môi trường (`env.js`).
+- Đèn tín hiệu: bỏ viền đen bao quanh vỏ đèn (`housing()` trong `signals.js`). Mái che đen trên mỗi bóng vẫn giữ.
+- Đã thử: dựng từ `src/`; đo màu 8 điểm trên canvas ở ngã tư (0,0) đúng như dự kiến; bật/tắt ẩn tên toà nhà với phố thử (81 toà nhà, 4 có bảng hiệu) không lỗi console; trình duyệt tích hợp tải bản mới không lỗi.
+- **Chưa thử**: xe đi qua cây để kiểm tra thứ tự lớp bằng mắt; vỉa hè góc ở ngã tư có làn xe buýt hoặc dải phân cách; xuất MP4; màn hình khác.
+- Chưa làm: viền đen trên mái che bóng đèn vẫn còn (chưa rõ người dùng có muốn bỏ không). Góc lõm (mép đường bo tròn trong lòng ngã tư) đã bỏ để tránh đè lên vỉa hè; có thể làm lại nếu cần.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v22.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 6): giao diện dễ dùng hơn (UI/UX)
+- Thanh công cụ chia 4 nhóm có nhãn: Phát (▶ Chạy, ⟲ Về đầu, 🎮 Tự lái) · Sửa (↶ Hoàn tác, ↷ Làm lại) · Xem (⛶ Toàn map, 🎥 Theo xe, 🖼 Khung xuất, 🏷 Tốc độ, 🕒 Thanh thời gian) · ⏺ Quay video. Đồng hồ hiện "● 6,2 giây" khi đang chạy.
+- Tab đổi tên có biểu tượng và xếp lưới 4 cột: 🚗 Xe, 🗺 Map, 🚦 Đèn, 💬 Mẹo, 🎥 Camera, 🔊 Âm thanh, 💾 Tệp & xuất. **Chưa gộp thành 4 mục** như đã đề xuất.
+- Chế độ ⚙ Đơn giản / ⚙ Nâng cao (lưu trong trình duyệt, mặc định Đơn giản). Ẩn các ô kỹ thuật: cỡ vẽ, bóng đổ, cỡ đèn, lệch cụm đèn, vạch đường nâng cao, khối vạch dừng và làn buýt, mục đèn xi nhan. Khoá ẩn khai báo trong `ADV` (`ui.js`); mục ẩn theo `data-sec` trong CSS của `patch.py`.
+- Nút ⌨ Phím tắt hoặc phím `?` mở bảng phím; `Esc` đóng.
+- Sửa `playCrash` (`extra.js`): bỏ qua nếu chưa có âm thanh (`AC` null), không còn ném lỗi.
+- Đã thử: dựng từ `src/` (Python); mở qua localhost trong trình duyệt tích hợp; 0 lỗi console; bấm Chạy, tab Đèn, Phím tắt, chuyển chế độ đều đúng; đồng hồ đúng.
+- **Chưa thử**: `node --check` và `quick_check.js` (máy chưa có Node); tự lái bằng phím sau khi đổi giao diện; xuất MP4; màn hình rộng; điện thoại.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v21.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 5): bàn đạp ga có mức, nhãn hết lái theo góc tới hạn
 - Bàn đạp ga (`patch.py`, nhánh lái thủ công): `o.pedal` tăng 1,5/s khi giữ tiến, giảm 3/s khi nhả; gia tốc = pedal × 4 m/s² (D), ga nhẹ thì xe nhích chậm.
 - Mũi tên: theo `m.pedal` (làm mượt `m.gaS`): ga nhẹ thì gần và mảnh, ga mạnh thì thưa và dày. Hiện cả khi xe gần đứng yên; ẩn ở số P, N.
 - Nhãn lái: "Hết lái trái/phải" chỉ khi đang giữ phím lái và vô lăng chạm góc tới hạn `clamp(.6−|sp|·.027, .12, .6)`; vô lăng tự trả về vẫn báo "Lái trái/phải X°"; về 0 là "Thẳng lái".
@@ -47,7 +181,7 @@
 
 ## Cảnh mới (01/12/2026): rẽ phải sai và đúng ở ngã tư đô thị
 - `deliverables/tinh_huong_re_phai_sai_va_dung_lan.json`: 3 cách sai (không xi nhan, rẽ vào làn trong, cắt sang làn ngược) rồi cách đúng; 27 xe, phần lớn xe máy; đèn dọc xanh 60 s. Mở bằng 📂 Mở file. Không có va chạm trong mô phỏng (đo bằng Edge). Chưa xuất MP4.
-- Lỗi có sẵn, chưa sửa: `playCrash` gọi `synth()` khi âm thanh chưa khởi tạo (`AC` = null) nên có thể ném lỗi nếu có va chạm trước khi bấm bất kỳ phím/chuột nào.
+- Đã sửa (02/12/2026): `playCrash` bỏ qua khi `AC` = null, không còn ném lỗi nếu va chạm xảy ra trước khi bấm phím/chuột lần nào.
 
 ## Mới nhất: bong bóng thoại vẽ lại, popup mẹo đẹp hơn
 - Bong bóng (`scenefx.js`): mỗi kiểu một hình rõ ràng: lời nói (khung bo tròn + đuôi), bực mình (sao nổ đều cánh, không đuôi), suy nghĩ (đám mây ghép vòng tròn + 2 chấm nối). Viền vẽ bằng `inkFill()`: nét đậm rồi tô trắng, nên đuôi không có vệt nối.
