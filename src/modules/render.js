@@ -20,26 +20,6 @@ function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.l
 // đèn tín hiệu là lớp trên cùng của cảnh: không bị xe, biển hay hiệu ứng che
 // lớp trên cùng của cảnh: đèn tín hiệu, rồi cây (cây nằm trên đèn và biển)
 function drawTop(g,W,H,c,mat){g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));drawSignals(g,T);for(const o of S.objs)if(o.k=='tree')drawObj(g,o);g.setTransform(1,0,0,1,0,0)}
-// gương hai bên xe (trái, phải), như gương hông thật: nhìn về phía sau và lệch sang bên của gương.
-// Mặt đất được nén theo chiều dọc (KY) để có cảm giác nhìn chếch từ phía sau, không từ trên cao.
-// Cỡ và vị trí tính theo phần trăm khung hình (VIEW().mirrorSize, mirrorLX, mirrorRX, mirrorY).
-const pctView=(k,d)=>VIEW()[k]==null||VIEW()[k]===''?d:+VIEW()[k];
-function drawMirror(g,W,H){const m=mainSim();if(!m||!m.visible)return;
- const sz=clamp(pctView('mirrorSize',22),8,40),mw=W*sz/100,mh=mw*.5,r=mh*.2,my=H*pctView('mirrorY',3)/100;
- if(VIEW().mirrorL=='on')drawSideMirror(g,W,H,m,-1,W*pctView('mirrorLX',22)/100-mw/2,my,mw,mh,r);
- if(VIEW().mirrorR=='on')drawSideMirror(g,W,H,m,1,W*pctView('mirrorRX',78)/100-mw/2,my,mw,mh,r)}
-function drawSideMirror(g,W,H,m,side,mx,my,mw,mh,r){
- const KY=.6,LAT=2*side,D=6,fx=Math.cos(m.h),fy=Math.sin(m.h),rx=-fy,ry=fx,
-  Px=m.x-fx*D+rx*LAT,Py=m.y-fy*D+ry*LAT,z=mw/16,cx=mx+mw/2,cy=my+mh/2;
- // ma trận: trục phải màn hình là phải xe; trục xuống là hướng tiến (phía sau ở trên), nén theo KY
- const mat=[z*rx,z*KY*fx,z*ry,z*KY*fy,cx-z*(Px*rx+Py*ry),cy-z*KY*(Px*fx+Py*fy)];
- g.save();g.beginPath();rrPath(g,mx,my,mw,mh,r);g.clip();
- drawScene(g,W,H,null,false,mat);drawTop(g,W,H,null,mat);
- // ánh kính nhẹ ở nửa trên
- g.setTransform(1,0,0,1,0,0);const gr=g.createLinearGradient(0,my,0,my+mh*.5);gr.addColorStop(0,'#ffffff24');gr.addColorStop(1,'#ffffff00');g.fillStyle=gr;g.fillRect(mx,my,mw,mh*.5);
- g.restore();
- // viền khung gương
- g.save();g.beginPath();rrPath(g,mx,my,mw,mh,r);g.lineWidth=Math.max(2,mw*.02);g.strokeStyle='#1b1f27';g.stroke();g.restore()}
 function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
  const ring=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
  if(tab=='car'){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&!v.rec)v.pts.forEach((p,i)=>{g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,9/c.z,0,7);g.fill();g.fillStyle='#000';g.font=`bold ${12/c.z}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,p.x,p.y)})}
@@ -76,7 +56,7 @@ function switchFrame(from,to){if(from==to)return;for(const p of S.popups||[])swa
 // xem trước đúng khung video
 const framed=()=>!frameViewOn()&&!recording&&!!VIEW().frame916&&mode!='drive'&&(playing||T>0);
 let popView=null;
-function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMirror(og,W,H);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawHud(og,W,H);drawPopups(og,W,H,1,preview);
+function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawHud(og,W,H);drawPopups(og,W,H,1,preview);
  ghostShown=false;
  if(o&&o.edit&&!playing&&tab=='popup'&&!(S.zooms||[]).some(z=>z.on&&T>=z.t&&T<=z.t+(+z.dur||3))){const p=(S.popups||[]).find(p=>p.id==sel.pop);if(p&&!popActive().some(a=>a.p===p)){popCard(og,p,W,H,1,9,99,false);ghostShown=true}}}
 // đổi vùng bấm từ toạ độ khung video sang toạ độ canvas xem trước
@@ -106,7 +86,7 @@ function render(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRat
   popRects=mapRects(ox,oy,s,d)}
  else{followCam(r);const sk0=crashShake(),c={x:cam.x+sk0[0],y:cam.y+sk0[1],z:cam.z*d},editing=mode=='edit'&&!playing,running=playing||T>0||mode=='drive';popView={c,W,H};drawScene(ctx,W,H,c,editing);drawEnv(ctx,W,H,c,.5*d);
   if(running){drawFx(ctx,W,H,c,.5*d);drawCrash(ctx,W,H,c,.5*d);speedTags(ctx,W,H,c,.45*d)}
-  drawTop(ctx,W,H,c);drawMirror(ctx,W,H);if(running){drawMarks(ctx,W,H,c,.5*d);drawBubbles(ctx,W,H,c,.5*d)}if(running)drawCamFx(ctx,W,H,c,Math.min(W/1080,.5*d));if(editing)drawEdit(ctx,W,H,c);
+  drawTop(ctx,W,H,c);if(running){drawMarks(ctx,W,H,c,.5*d);drawBubbles(ctx,W,H,c,.5*d)}if(running)drawCamFx(ctx,W,H,c,Math.min(W/1080,.5*d));if(editing)drawEdit(ctx,W,H,c);
   if(flash&&T-flash.t<2.5){ctx.fillStyle='#c62832ee';rr(ctx,10,10,W-20,40*d,10*d);ctx.fillStyle='#fff';ctx.font=`bold ${16*d}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✗ '+flash.msg,W/2,10+20*d,W-40)}
   if(m&&mode=='drive'){const parts=[VIEW().speed=='off'?'':Math.round(m.sp*3.6)+' km/h',userSig=='L'?'⇦ xi nhan':userSig=='R'?'xi nhan ⇨':userSig=='H'?'⚠ khẩn cấp':''].filter(Boolean).join('  ');if(parts){ctx.fillStyle='#000a';rr(ctx,10,60*d,220*d,32*d,8*d);ctx.fillStyle='#fff';ctx.font=`bold ${15*d}px system-ui`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(parts,20,76*d)}}
   const k=Math.min(W/1080,H/1350,.62*d);

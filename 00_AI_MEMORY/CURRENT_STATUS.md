@@ -1,6 +1,19 @@
 # CURRENT STATUS (01/12/2026)
 
-## Mới nhất (02/12/2026, lần 26): sửa bóng chói ở đầu thẻ mẹo
+## Mới nhất (02/12/2026, lần 28): thao tác chuột — trái chọn/dời vật, giữa dời vùng nhìn
+- `events.js` (`pointerdown`/`pointermove`): chuột giữa kéo = dời map (`drag.kind='pan'`, `moved:true`, chặn cuộn tự động bằng `mousedown`/`auxclick`). Chuột trái kéo nền không còn dời map (`drag.nopan` khi `pointerType=='mouse'`); vẫn chọn, dời vật, đặt công cụ như cũ. Cảm ứng vẫn kéo nền để dời. Lăn chuột phóng to giữ nguyên.
+- Cập nhật chữ hướng dẫn ở `events.js` (khung xuất) và `ui.js` (trợ giúp map, mục Camera).
+- Đã thử bằng Playwright với chuột giả lập: kéo trái, camera đứng yên; kéo giữa, camera dời; 0 lỗi JS; `node --check` đạt. Đã cài Node và Playwright trên máy; `quick_check.js` chạy đạt ở bản trước (0 lỗi, 4 map 0 va chạm).
+- **Chưa thử**: chuột thật; bấm giữa khi đang kéo vật; xuất MP4. Chuột phải chưa đổi (vẫn như cũ).
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v42.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 27): bỏ gương chiếu hậu
+- Người dùng yêu cầu bỏ vì gương "không đúng". Đã xoá `drawMirror`, `drawSideMirror`, `pctView` (`render.js`), các lời gọi ở `render` và `renderVideo`, và 6 trường `mirror*` cùng 5 ô trong tab Xe (`ui.js`). Cảnh cũ có trường `mirror*` trong `S.view` vẫn mở được (trường thừa bị bỏ qua).
+- Giữ lại tham số `mat` của `drawScene`/`drawTop` (mặc định không đổi).
+- Đã thử: tải bản mới trong trình duyệt tích hợp, không lỗi console, `drawMirror` không còn, tab Xe không còn mục gương. Chưa chạy `node --check`/`quick_check.js` (máy chưa có Node), chưa xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v41.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 26): sửa bóng chói ở đầu thẻ mẹo
 - Nguyên nhân: đầu thẻ mẹo (`popups.js`, `popCard`) tô gradient nhưng không cắt theo hình đầu thẻ, nên hai vòng trang trí `#ffffff12` (bán kính 190 và 120) tràn ra ngoài thẻ, vào vùng cảnh phía sau.
 - Sửa: thêm `g.clip()` ngay sau khi tô gradient, để vòng trang trí chỉ nằm trong đầu thẻ.
 - Đã thử: vẽ thẻ ở độ phóng lớn cho thấy vòng nằm gọn trong đầu thẻ; không lỗi console.

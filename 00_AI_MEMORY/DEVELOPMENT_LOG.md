@@ -15,10 +15,17 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 02/12/2026: thao tác chuột, giữa dời map (bản trước lưu `history/app_v42.html`)
+- `events.js`: chuột giữa kéo = dời vùng nhìn; chuột trái chỉ chọn/dời vật, không dời map; cảm ứng giữ nguyên. Cập nhật chữ hướng dẫn.
+
+## 02/12/2026: bỏ gương chiếu hậu (bản trước lưu `history/app_v41.html`)
+- Người dùng yêu cầu bỏ vì gương không đúng. Xoá `drawMirror`, `drawSideMirror`, `pctView`, lời gọi ở `render`/`renderVideo`, trường `mirror*` và 5 ô ở tab Xe. Giữ tham số `mat` của `drawScene`/`drawTop`.
+
 ## 01/12/2026: khung hình đăng dọc/ngang (bản trước lưu `history/app_v9.html`)
 - `render.js`: `FRAMES`, `frameDim()`, `frameLock`, `syncOut()`. Xuất và quay khoá cỡ khung bằng `frameLock`.
 - Cỡ chữ, mưa, khung phóng to tính theo **cạnh ngắn** (`Math.min(W,H)`), nên khung dọc không đổi. Popup đặt "trên" ở khung ngang hạ xuống dưới tiêu đề.
-- Máy Windows: `patch.py` ghi ra CRLF, phải `tr -d ''` trước khi so sánh hoặc giao. Cần `PYTHONUTF8=1`.
+- Máy Windows: `patch.py` ghi ra CRLF, phải `tr -d '
+'` trước khi so sánh hoặc giao. Cần `PYTHONUTF8=1`.
 
 ## 01/12/2026: chế độ Khung xuất, vị trí riêng từng khung (bản trước lưu `history/app_v10.html`)
 - `render.js`: `renderFrameView`, `frameViewOn`, `frameFree`, `frameCam`, `switchFrame`/`swapLayout`, `drawPathLine`, `mapRects`; `renderVideo(preview,{cam,edit})`. `events.js`: `saveFrameCue`, thanh `#frameBar`, kéo tiêu đề. `patch.py`: nút `#bFrame`.
