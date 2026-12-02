@@ -1,6 +1,14 @@
 # CURRENT STATUS (01/12/2026)
 
-## Mới nhất (02/12/2026, lần 32): sửa nhường đường (xe đứng chắn), vạch dừng nối liền, vệt bánh khi phanh gấp
+## Mới nhất (03/12/2026, lần 33): bấm chọn xe trên map khi đang chạy hoặc dừng giữa chừng
+- `events.js`: `pickVeh(p)` chọn xe/người theo thân (hình chữ nhật theo hướng xe, lề ≥ 0,4 m), lấy cái gần tâm nhất; thay phép thử cũ (chỉ gần tâm, hụt khi bấm đầu/đuôi xe dài). `worldAt()` đổi toạ độ chuột ra map, kể cả ở chế độ khung 9:16 (`framed()`: cảnh bật `frame916` và đang chạy hoặc T > 0) nhờ `framedMap` (render.js lưu vị trí khung video trên canvas).
+- Đang chạy, hoặc dừng giữa chừng ở khung 9:16: bấm vào xe/người là chọn, mở tab Xe, cảnh vẫn chạy. Đã dừng ở tab Xe (map thường): như cũ nhưng bấm được cả thân xe. Rê chuột lên xe: hiện tên ("· bấm để chọn"), con trỏ bàn tay.
+- `render.js`: `drawSelRing` vẽ khung viền xanh nét đứt quanh xe đang chọn (tab Xe) ở màn hình xem thường, khung xuất và khung 9:16; không vào video xuất (`renderVideo` không gọi).
+- Đã thử (Playwright, chuột giả lập, cảnh xe cứu thương ở khung 9:16): đang chạy ở tab Map bấm "Xe máy 5" → chọn, chuyển tab Xe, vẫn chạy; dừng, bấm đuôi ô tô đỏ → chọn; rê chuột hiện tên; ảnh có khung viền. `quick_check.js` 0 lỗi.
+- **Chưa làm**: chọn vật trên map (biển, cây...) khi đang chạy; chọn xe ở chế độ "Khung xuất" khi đang chạy chưa thử. Chuột thật chưa thử.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v47.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 32): sửa nhường đường (xe đứng chắn), vạch dừng nối liền, vệt bánh khi phanh gấp
 - Nhường đường (`yield.js`), lỗi người dùng gặp: xe máy đi đèn xanh vẫn đâm ô tô đỏ đang đứng chếch trên vạch đi bộ. Nguyên nhân: (1) giao lộ có đèn thì luật chỉ theo đèn, bỏ qua vật đang chắn; (2) xét xe kia như hình tròn quanh tâm, xe dài đứng chếch lọt ra ngoài. Sửa: vật đang nằm sẵn trên đường đi (dự đoán tau ≤ 0,5 s) thì luôn dừng, không giới hạn 6 s; khoảng cách tính tới hình chữ nhật thân xe kia; xe kia đang chờ nhường mình (`o.yBy`) thì chỉ tránh khi thân chạm thật (tránh hai xe chờ nhau); khoảng dừng 1,3 m. Luật "không dừng kịp thì đi tiếp" giờ chỉ cho giao lộ; gặp người đi bộ, xe ưu tiên, vật chắn thì phanh hết sức.
 - Vạch dừng (`roads.js`): bắt đầu đúng mép ngoài vạch tim (vàng cạnh dải phân cách `m+.235`; vạch đôi `.25`; vạch đơn `.08`), kết thúc phủ hết vạch mép trắng (`hw-.285`): nối liền, vuông góc (người dùng khoanh chỗ hở ở bản lần 29).
 - Vệt bánh (`skid.js` mới; tab Xe > Hiển thị > "Vệt bánh xe khi phanh gấp", `VIEW().skid`, mặc định Tắt): mức giảm tốc trung bình trượt > 5 m/s² thì bắt đầu để vệt từng bánh (mô tô một vệt), để tiếp tới khi xe gần dừng hoặc tăng tốc lại. Bỏ các bước xe < 7 km/h (app gán tốc độ 0 tức thì khi tới điểm chờ). Vệt lưu trong `o.skid` (tua/về đầu đúng), vẽ sau vạch sơn, dưới xe. `skidStep()` gọi trong `step()` trước `scrubRec`.

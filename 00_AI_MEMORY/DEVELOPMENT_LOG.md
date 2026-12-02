@@ -15,6 +15,9 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 03/12/2026: bấm chọn xe khi đang chạy (bản trước lưu `history/app_v47.html`)
+- `pickVeh`, `worldAt`, `framedMap`, `drawSelRing`. Bài học: cảnh có `frame916` thì khi chạy/dừng giữa chừng màn hình là khung video (`framed()`), toạ độ chuột phải đổi qua khung đó; trước đây mọi thao tác bấm map bị bỏ qua ở chế độ này.
+
 ## 02/12/2026: nhường đường xét vật chắn, vạch dừng nối liền, vệt bánh phanh gấp (bản trước lưu `history/app_v46.html`)
 - Bài học: xét va chạm bằng hình tròn quanh tâm bỏ sót xe dài đứng chếch; phải dùng hình chữ nhật thân xe. Bộ điều khiển tốc độ phanh kiểu răng cưa nên đo phanh gấp phải dùng trung bình trượt. Chèn chú thích `//` giữa dòng JS một dòng làm mất phần sau (đã gặp, đã sửa).
 
