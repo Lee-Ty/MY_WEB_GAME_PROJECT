@@ -94,14 +94,17 @@ function drawRoads(g){
      const mid=side*(bb.u0+bb.u1)/2,sg=r.dir=='v'?-side:side,ang=r.dir=='v'?(sg<0?0:Math.PI):(sg>0?Math.PI/2:-Math.PI/2);
      for(let s=a+9;s<b-5;s+=26)roadText(g,r.dir=='v'?r.c+mid:s,r.dir=='v'?s:r.c+mid,ang,'XE\nBUÝT',1.25,YELLOW,1.7)}}}
   if(m)for(const [a,b] of medSegs(r,cuts))drawMedian(g,r,a,b)}
- for(const a of APS){const r=a.road,st=r.stopStyle||'single',len=+r.boxLen||4,m=medH(r),u0=Math.max(.3,m),u1=a.w-.35,ang=Math.atan2(a.dy,a.dx)+Math.PI/2;
+ for(const a of APS){const r=a.road,st=r.stopStyle||'single',len=+r.boxLen||4,m=medH(r),
+  // vạch dừng nối liền: bắt đầu đúng mép ngoài vạch tim (vạch vàng cạnh dải phân cách ở m+.17 dày .13; vạch đôi ở .18 dày .14; vạch đơn ở 0 dày .16),
+  // kết thúc phủ hết vạch mép trắng (ở hw-.35 dày .13), vuông góc với đường
+  u0=m?m+.235:(r.center||'double')=='solid'||r.center=='dash'?.08:.25,u1=a.w-.285,ang=Math.atan2(a.dy,a.dx)+Math.PI/2;
   const bar=(from,to,back,w=.45)=>line(g,a.x+a.rx*from-a.dx*back,a.y+a.ry*from-a.dy*back,a.x+a.rx*to-a.dx*back,a.y+a.ry*to-a.dy*back,w,'#f2f2f2');
   const P_=(u,back)=>[a.x+a.rx*u-a.dx*back,a.y+a.ry*u-a.dy*back];
   if(st=='motoBox'){bar(u0,u1,0);bar(u0,u1,len);
    if(r.boxText){const mid=(u0+u1)/2,wid=u1-u0;if(wid>5){roadText(g,...P_(mid,len*.28),ang,'LÀN CHỜ',Math.min(1.05,wid/6),'#e8e8e8');roadText(g,...P_(mid,len*.68),ang,'XE 02 BÁNH',Math.min(1.05,wid/6.6),'#e8e8e8')}else roadMoto(g,...P_(mid,len/2),ang,2.4,'#e8e8e8')}}
   else if(st=='stagger'){const split=Math.max(u0,a.w-.4-LW);bar(split,u1,0);if(split>u0+.3){bar(u0,split,len);bar(split,split+.001,0)}line(g,...P_(split,0),...P_(split,len),.16,'#f2f2f2');
    if(r.boxText){roadMoto(g,...P_((split+u1)/2,len*.5),ang,2.2,'#e8e8e8');if(split>u0+2)roadText(g,...P_((u0+split)/2,len+2),ang,'Ô TÔ',1,'#e8e8e8')}}
-  else bar(.3,u1,0);
+  else bar(u0,u1,0);
   for(let u=-a.w+.8;u<a.w-.5;u+=1.3){const bx=a.I.x+a.rx*u,by=a.I.y+a.ry*u,off=(a.x-a.I.x)*a.dx+(a.y-a.I.y)*a.dy;
    line(g,bx+a.dx*(off+.7),by+a.dy*(off+.7),bx+a.dx*(off+3.5),by+a.dy*(off+3.5),.62,'#f2f2f2')}}
  // vạch dừng của đèn đặt riêng

@@ -37,7 +37,7 @@ const TALK_QUICK=['💢 #@!','???','!!!','Zzz'];
 const talkDef=f=>{const d={text:'💢 #@!',style:'angry',side:'auto',size:1,dx:0,dy:0};for(const k in d)if(f[k]===undefined)f[k]=d[k];return f};
 const pathDef=f=>{const d={color:'#37d67a',len:16,area:true,wheels:true,arrows:true,tag:true,tagText:'ĐẦU XE'};for(const k in d)if(f[k]===undefined)f[k]=d[k];return f};
 // khung của các cụm đèn trên màn hình, để bong bóng né
-function lampRects(W,H,c){const ls=+VIEW().lightScale||1,ns=+VIEW().numScale||1,out=[];for(const C of CTRL){if(C.head.hide)continue;const q=C.gantry?gantryLamp(C.gantry,C.panel):{x:C.lx,y:C.ly},k=C.gantry?.75:ls,x=W/2+(q.x-c.x)*c.z,y=H/2+(q.y-c.y)*c.z;
+function lampRects(W,H,c){const ls=+VIEW().lightScale||LIGHT_DEF,ns=+VIEW().numScale||NUM_DEF,out=[];for(const C of CTRL){if(C.head.hide)continue;const q=C.gantry?gantryLamp(C.gantry,C.panel):{x:C.lx,y:C.ly},k=C.gantry?.75:ls,x=W/2+(q.x-c.x)*c.z,y=H/2+(q.y-c.y)*c.z;
  out.push([x-1.5*k*c.z,y-(2.4*k+2.6*ns)*c.z,x+1.5*k*c.z,y+2.4*k*c.z])}return out}
 const overArea=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
 // đường bao bong bóng: thân và đuôi được tô trắng, viền vẽ trước bằng nét đậm rồi tô đè nên không có vệt nối

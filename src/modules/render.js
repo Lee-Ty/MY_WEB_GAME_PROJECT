@@ -6,6 +6,7 @@ function drawScene(g,W,H,c,editing,mat){
  const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp')||['S','L','R','SL','SR'].includes(o.k);
  const order={parking:0,driveway:1};
  for(const o of S.objs.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))AREA[o.k]?drawArea(g,o):drawObj(g,o);
+ drawSkids(g); // vệt bánh phanh gấp: trên mặt đường và vạch sơn, dưới xe
  if(editing&&tab=='car')drawPathLine(g);
  for(const o of S.objs)if(o.k=='lamp')drawLampPost(g,o);
  drawPathGuides(g);

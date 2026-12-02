@@ -15,6 +15,19 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 02/12/2026: nhường đường xét vật chắn, vạch dừng nối liền, vệt bánh phanh gấp (bản trước lưu `history/app_v46.html`)
+- Bài học: xét va chạm bằng hình tròn quanh tâm bỏ sót xe dài đứng chếch; phải dùng hình chữ nhật thân xe. Bộ điều khiển tốc độ phanh kiểu răng cưa nên đo phanh gấp phải dùng trung bình trượt. Chèn chú thích `//` giữa dòng JS một dòng làm mất phần sau (đã gặp, đã sửa).
+
+## 02/12/2026: xe tự nhường đường (bản trước lưu `history/app_v45.html`)
+- `yield.js`: v.yPrio / v.yJunc / v.yPed, mặc định tắt. Dự đoán 4 s có tăng tốc, so với mũi xe; luật đèn vàng (không dừng kịp thì đi). Lỗi gặp khi làm: dự đoán theo tốc độ hiện tại làm xe rẽ trái phát hiện muộn và dừng lấn làn; xét tâm xe thay vì mũi xe khi quẹo.
+
+## 02/12/2026: bỏ xe xuất phát thẳng (bản trước lưu `history/app_v44.html`)
+- Gây giật khi xe bắt đầu đi theo lịch trình; người dùng tự chỉnh điểm. Xoá `sub()` của `placeOnStart`.
+
+## 02/12/2026: kéo thanh thời gian mượt, cỡ đèn 0,7, vạch dừng, xe xuất phát thẳng (bản trước lưu `history/app_v43.html`)
+- Thanh thời gian: ghi khung mỗi 0,1 s mô phỏng, kéo tiến chạy tiếp, lùi khôi phục khung, thả chuột khôi phục + step (giống hệt seek, đã kiểm 8 cảnh). Làm bởi 2 agent song song + điều phối.
+- Mặc định `lightScale`/`numScale` = 0,7. Vạch dừng không đè dải phân cách/mép đường. `placeOnStart` đặt xe thẳng theo đoạn đầu.
+
 ## 02/12/2026: thao tác chuột, giữa dời map (bản trước lưu `history/app_v42.html`)
 - `events.js`: chuột giữa kéo = dời vùng nhìn; chuột trái chỉ chọn/dời vật, không dời map; cảm ứng giữ nguyên. Cập nhật chữ hướng dẫn.
 
