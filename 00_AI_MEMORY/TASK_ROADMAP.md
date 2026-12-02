@@ -3,6 +3,8 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- (02/12/2026) Thử bằng mắt tính năng nhường đường (tab Xe > Nhường đường) trong cảnh thật; xác nhận luật giao lộ. Chưa làm: xe tránh sang bên khi xe ưu tiên đi cùng chiều phía sau.
+- (02/12/2026) Dựng lại tình huống từ video `Den-do-ben-trai-la-dai-phan-cach` (đã có `deliverables/den_do_nhuong_xe_cuu_thuong.json` khá sát): chờ người dùng chọn hướng.
 - [ ] Xác nhận giao diện mới (02/12/2026): thanh công cụ nhóm, tab có biểu tượng, chế độ Đơn giản/Nâng cao, bảng phím tắt.
 - [ ] Xác nhận lần 7 (02/12/2026): góc vỉa hè ngã tư, bóng râm cây, cây và nhà nằm trên xe, ẩn tên toà nhà, bỏ viền đen đèn. Mái che đen của bóng đèn đã bỏ ở lần 8 (02/12/2026).
 - [ ] Xác nhận màu vỉa hè (tab Map) và đèn tín hiệu vẽ lại (01/12/2026).

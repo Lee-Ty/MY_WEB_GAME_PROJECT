@@ -1,6 +1,39 @@
 # CURRENT STATUS (01/12/2026)
 
-## Mới nhất (02/12/2026, lần 28): thao tác chuột — trái chọn/dời vật, giữa dời vùng nhìn
+## Mới nhất (02/12/2026, lần 32): sửa nhường đường (xe đứng chắn), vạch dừng nối liền, vệt bánh khi phanh gấp
+- Nhường đường (`yield.js`), lỗi người dùng gặp: xe máy đi đèn xanh vẫn đâm ô tô đỏ đang đứng chếch trên vạch đi bộ. Nguyên nhân: (1) giao lộ có đèn thì luật chỉ theo đèn, bỏ qua vật đang chắn; (2) xét xe kia như hình tròn quanh tâm, xe dài đứng chếch lọt ra ngoài. Sửa: vật đang nằm sẵn trên đường đi (dự đoán tau ≤ 0,5 s) thì luôn dừng, không giới hạn 6 s; khoảng cách tính tới hình chữ nhật thân xe kia; xe kia đang chờ nhường mình (`o.yBy`) thì chỉ tránh khi thân chạm thật (tránh hai xe chờ nhau); khoảng dừng 1,3 m. Luật "không dừng kịp thì đi tiếp" giờ chỉ cho giao lộ; gặp người đi bộ, xe ưu tiên, vật chắn thì phanh hết sức.
+- Vạch dừng (`roads.js`): bắt đầu đúng mép ngoài vạch tim (vàng cạnh dải phân cách `m+.235`; vạch đôi `.25`; vạch đơn `.08`), kết thúc phủ hết vạch mép trắng (`hw-.285`): nối liền, vuông góc (người dùng khoanh chỗ hở ở bản lần 29).
+- Vệt bánh (`skid.js` mới; tab Xe > Hiển thị > "Vệt bánh xe khi phanh gấp", `VIEW().skid`, mặc định Tắt): mức giảm tốc trung bình trượt > 5 m/s² thì bắt đầu để vệt từng bánh (mô tô một vệt), để tiếp tới khi xe gần dừng hoặc tăng tốc lại. Bỏ các bước xe < 7 km/h (app gán tốc độ 0 tức thì khi tới điểm chờ). Vệt lưu trong `o.skid` (tua/về đầu đúng), vẽ sau vạch sơn, dưới xe. `skidStep()` gọi trong `step()` trước `scrubRec`.
+- Đo mức giảm tốc: phanh thường trong 8 cảnh mẫu tối đa ~4,7 m/s² (bộ điều khiển tốc độ phanh kiểu răng cưa); chỉ xe giảm tốc đột ngột (đổi tốc độ điểm kế tiếp, va chạm, nhường người đi bộ sát) mới vượt 5.
+- Đã thử: các ca nhường (người đi bộ, đường phụ, xe ưu tiên 9 mốc, rẽ trái 9 mốc, xe máy gặp ô tô đứng chắn 2 làn): bật nhường 0 va chạm. Ảnh vạch dừng 2 nhánh, ảnh vệt bánh. 8 cảnh: trạng thái mô phỏng giống hệt bản trước (hình khác vì vạch dừng). `quick_check.js` 0 lỗi.
+- **Chưa thử**: cảnh của người dùng (xe máy ngang 5) vì cảnh nằm trong trình duyệt của họ; xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v46.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 31): xe tự nhường đường (3 tuỳ chọn, mặc định tắt)
+- Module mới `src/modules/yield.js` (ghép sau `prio.js`); `patch.py` gọi `yieldCap(o,target,BR)` trong `stepAuto` sau "giữ khoảng cách", chỉ khi xe bật `v.yPrio`, `v.yJunc` hoặc `v.yPed` (không áp dụng cho người đi bộ).
+- Cách làm: dự đoán vị trí xe/người khác 4 s tới (theo lịch trình, có tính tăng tốc 3 m/s² lên tốc độ đặt), so với vị trí MŨI xe dọc 35 m đường phía trước. Hai bên tới cùng chỗ chênh ≤ 2 s và xe này phải nhường thì giảm tốc để dừng trước chỗ đó. Không dừng kịp (như đèn vàng) hoặc đã vào chỗ xung đột thì đi tiếp.
+- Luật: `yPrio` nhường xe ưu tiên đang hú còi; `yPed` nhường người đi bộ; `yJunc` ở giao lộ: cắt ngang khi đèn tắt thì đường chính (nhiều làn, có dải phân cách) đi trước, cùng hạng thì nhường xe bên phải; đèn bật thì theo đèn; rẽ trái nhường xe đi thẳng ngược chiều (cả khi có đèn). Chờ quá 6 s ở giao lộ thì bỏ luật giao lộ để không kẹt.
+- Tab Xe: mục "Nhường đường" 3 ô + nút "Bật cả 3 cho mọi xe" / "Tắt cho mọi xe".
+- Đã thử (cảnh tự tạo trên map cảnh xe cứu thương): người đi bộ (tắt: va chạm; bật: dừng, không va chạm); đường phụ nhường đường chính (tắt: va chạm; bật: không); xe cứu thương cắt ngang 9 mốc thời gian (tắt: 5 lần va chạm; bật: 0); rẽ trái vs đi thẳng 9 mốc (tắt: 4 va chạm; bật: 0). 8 cảnh cũ khung xuất giống hệt bản trước. Bật cho 50 xe: ~0,4 ms/bước. `quick_check.js` 0 lỗi.
+- **Chưa làm/giới hạn**: xe ưu tiên đi cùng chiều phía sau thì xe không tránh sang bên (lịch trình cố định); dự đoán theo lịch trình nên xe tự lái (phím) chỉ đoán thẳng; chưa thử bằng mắt trong cảnh thật, chưa xuất MP4.
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v45.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 30): bỏ "xe xuất phát thẳng"
+- Người dùng yêu cầu bỏ vì xe bị giật khi bắt đầu chạy theo lịch trình; họ sẽ tự chỉnh điểm. Đã xoá `sub()` của `placeOnStart` trong `patch.py`; hướng xe lúc đặt lại theo tiếp tuyến đường đã làm mượt như trước (đo lại: 18,6°, giống bản cũ).
+- Các thay đổi khác của lần 29 (thanh thời gian, cỡ đèn 0,7, vạch dừng) giữ nguyên.
+- Đã thử: `node --check`, `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v44.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 29): kéo thanh thời gian mượt, cỡ đèn mặc định 0,7, vạch dừng không đè dải phân cách, xe xuất phát thẳng
+- Thanh thời gian (`timeline.js`, khối `scrub*`; `patch.py` thêm `scrubRec(t0)` cuối `step()`, `scrubOnReset()` trong `reset()`, `scrubInval()` trong `save()`, `scrubFinish()` ở nút Play): kéo tiến thì chạy tiếp từ T hiện tại; mỗi 0,1 s mô phỏng lưu một khung (tối đa 1800 khung); kéo lùi/nhảy thì khôi phục khung; thả chuột thì khôi phục khung gần nhất trước t rồi `step` tới t (`scrubSettle`). Khoá bộ nhớ khung theo `JSON.stringify(S)`; lái tay, đang quay/xuất, `camLive`, `popClosed` thì dùng `seek` cũ. `ahead` (patch.py) nhấc cos/sin ra khỏi vòng lặp, kết quả giống từng bit.
+- Đo (cảnh xe cứu thương 50 xe): trước, mỗi khung lúc kéo tới 2,2–2,9 s; nay p95 67 ms, kéo tiến ~10 ms, lùi ~20 ms, thả chuột ≤ 6 ms. 8 cảnh (3 deliverables + 5 mẫu): trạng thái và khung xuất sau kéo/thả giống hệt `seek(t)` tại 3,37; 12,5; 27,03; 37,9 s.
+- Cỡ cụm đèn và số đếm mặc định 0,7 (người dùng chọn): hằng `LIGHT_DEF`, `NUM_DEF` trong `signals.js`, dùng ở `signals.js`, `scenefx.js`, `ui.js`, `patch.py`. Cảnh chưa có trường này (kể cả cảnh mẫu, deliverables) giờ hiện đèn nhỏ hơn.
+- Vạch dừng (`roads.js`): bắt đầu ở mép dải phân cách (`m+.15`), dừng trước vạch mép đường (`a.w-.45`); trước đây bắt đầu ở 0,3 m nên đè lên dải phân cách và nhô ra mép.
+- (Đã bỏ ở lần 30) Xe xuất phát thẳng (`patch.py`, `placeOnStart`): tâm xe đặt đúng điểm 1, hướng theo đoạn tới điểm kế tiếp cách ≥ 0,5 m (nếu lệch ≤ 60° so với tiếp tuyến cũ). Trước đây hướng lấy theo đường đã làm mượt nên xe lệch ~19° ngay lúc chờ. Dừng chờ ở điểm giữa khúc quẹo vẫn hơi chéo (chưa đổi).
+- Đã thử: `node --check`; `quick_check.js` 0 lỗi JS, 4 map 0 va chạm; ảnh cận vạch dừng; đo hướng xe thử.
+- **Chưa thử**: kéo bằng chuột thật; xuất MP4. Video xuất lại từ cảnh cũ có thể khác (đèn nhỏ hơn, vạch dừng ngắn hơn, xe có đường đầu cong đứng thẳng hơn).
+- Người dùng **chưa xác nhận**. Chưa commit. Bản trước: `history/app_v43.html`.
+
+## Mới nhất trước đó (02/12/2026, lần 28): thao tác chuột — trái chọn/dời vật, giữa dời vùng nhìn
 - `events.js` (`pointerdown`/`pointermove`): chuột giữa kéo = dời map (`drag.kind='pan'`, `moved:true`, chặn cuộn tự động bằng `mousedown`/`auxclick`). Chuột trái kéo nền không còn dời map (`drag.nopan` khi `pointerType=='mouse'`); vẫn chọn, dời vật, đặt công cụ như cũ. Cảm ứng vẫn kéo nền để dời. Lăn chuột phóng to giữ nguyên.
 - Cập nhật chữ hướng dẫn ở `events.js` (khung xuất) và `ui.js` (trợ giúp map, mục Camera).
 - Đã thử bằng Playwright với chuột giả lập: kéo trái, camera đứng yên; kéo giữa, camera dời; 0 lỗi JS; `node --check` đạt. Đã cài Node và Playwright trên máy; `quick_check.js` chạy đạt ở bản trước (0 lỗi, 4 map 0 va chạm).

@@ -1,4 +1,6 @@
 /* ---------- đèn tín hiệu ---------- */
+// cỡ mặc định của cụm đèn và số đếm giây (người dùng chọn 0,7 ngày 02/12/2026); 1 = cỡ chuẩn cũ
+const LIGHT_DEF=.7,NUM_DEF=.7;
 const DIRN={up:'Xe đi lên',down:'Xe đi xuống',right:'Xe đi sang phải',left:'Xe đi sang trái'};
 const DIRV={up:[0,-1],down:[0,1],right:[1,0],left:[-1,0]};
 const dirKey=(dx,dy)=>dy<0?'up':dy>0?'down':dx>0?'right':'left';
@@ -94,14 +96,14 @@ function drawHead(g,C,t,x,y,scale,numScale){const h=C.head,st=headStates(C,t),ma
   arrowIcon(g,ax,ay,m,ang,c?LC[c]:'#3b3f46');
   if(showNum(h[m],s)&&c)countBox(g,ax,ay-.95,s,ns*.78)});
  g.restore()}
-function drawSignals(g,t){const V_=VIEW(),ls=+V_.lightScale||1,ns=+V_.numScale||1;
+function drawSignals(g,t){const V_=VIEW(),ls=+V_.lightScale||LIGHT_DEF,ns=+V_.numScale||NUM_DEF;
  for(const C of CTRL){if(C.head.hide||C.gantry)continue;drawHead(g,C,t,C.lx,C.ly,ls,ns)}
  for(const C of CTRL)if(C.gantry&&!C.head.hide){const q=gantryLamp(C.gantry,C.panel);drawHead(g,C,t,q.x,q.y,Math.min(ls,1.6)*.72,ns*.74)}
  // đèn trên giá long môn mượn tín hiệu của bộ đèn khác
  for(const o of S.objs)if(o.k=='gantry')for(const p of o.panels||[]){if(!p.light||p.light=='none'||p.light=='own')continue;const src=CTRL.find(c=>c.key==p.light);if(!src)continue;
   const q=gantryLamp(o,p),head=Object.assign({},src.head,{orient:'h'});drawHead(g,Object.assign({},src,{head}),t,q.x,q.y,Math.min(ls,1.6)*.72,ns*.8)}}
 // bấm vào đèn thủ công khi đang chạy để đổi màu, ghi thành mốc
-function tapSignal(p){let best=null,bd=3.5*Math.max(1,+VIEW().lightScale||1);for(const C of CTRL){const d=Math.hypot(C.lx-p.x,C.ly-p.y);if(d<bd){bd=d;best=C}}
+function tapSignal(p){let best=null,bd=3.5*Math.max(1,+VIEW().lightScale||LIGHT_DEF);for(const C of CTRL){const d=Math.hypot(C.lx-p.x,C.ly-p.y);if(d<bd){bd=d;best=C}}
  if(!best)return false;const keys=['main','L','S','R'].filter(k=>best.head[k]&&best.head[k].mode=='manual');if(!keys.length)return false;
  const k=keys[0],cur=lampState(best.head[k],T).c,next={R:'G',G:'Y',Y:'R'}[cur]||'G';
  storeHead(best);const l=best.head[k];l.plan=(l.plan||[]).filter(q=>q.t<T-.05);l.plan.push({t:+T.toFixed(1),c:next});save();say('Đã ghi mốc '+T.toFixed(1)+'s: '+({G:'xanh',Y:'vàng',R:'đỏ'})[next]);return true}

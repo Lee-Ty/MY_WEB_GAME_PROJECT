@@ -48,8 +48,8 @@ sub("if(mode=='drive'){const m=mainSim();if(m){m.manual=true;m.visible=true;m.si
 cut("function ahead(o){","function stepAuto(o){", r"""function ahead(o){ // khoảng trống tới vật cản phía trước: xe cùng chiều, và người đi bộ đang hoặc sắp bước vào làn
  let best=1e9;const avoidOn=!!(S.crash&&S.crash.avoid),c=Math.cos(o.h),s=Math.sin(o.h),A=TYPES[o.v.type],walker=o.v.type=='ped';
  for(const q of sim){if(q===o||!q.visible)continue;const ped=q.v.type=='ped';if(walker&&!ped)continue;const cut=!walker&&!ped&&avoidOn&&Math.cos(q.h-o.h)<.5,crossing=(ped&&!walker)||cut;if(!crossing&&Math.cos(q.h-o.h)<.5)continue;
-  const B=TYPES[q.v.type],lim=cut?(A.w+B.w)/2+.4:crossing?A.w/2+.9:(A.w+B.w)/2+(walker?0:.15);
-  for(const ahead_ of crossing?[0,.7,1.4]:[0]){const dx=q.x+Math.cos(q.h)*q.sp*ahead_-o.x,dy=q.y+Math.sin(q.h)*q.sp*ahead_-o.y,f=dx*c+dy*s,l=Math.abs(-dx*s+dy*c);
+  const B=TYPES[q.v.type],lim=cut?(A.w+B.w)/2+.4:crossing?A.w/2+.9:(A.w+B.w)/2+(walker?0:.15),cq=Math.cos(q.h),sq=Math.sin(q.h);
+  for(const ahead_ of crossing?[0,.7,1.4]:[0]){const dx=q.x+cq*q.sp*ahead_-o.x,dy=q.y+sq*q.sp*ahead_-o.y,f=dx*c+dy*s,l=Math.abs(-dx*s+dy*c);
    if(f>0&&l<lim)best=Math.min(best,f-(A.l+B.l)/2-(crossing?.5:0))}}return best}
 """)
 old_light=src[src.index(" if(v.obey)for(const a of APS){"):src.index(" if(v.keep){const g=ahead(o);")]
@@ -104,7 +104,7 @@ sub("-(TYPES[o.v.type].l/2+1.6+lift)*c.z-12*k;","-(TYPES[o.v.type].l/2+1.6+lift)
 sub("if(x<-100||x>W+100||y<-50||y>H+50)continue;","if(x<-100||x>W+100||y<-50||y>H+50)continue;x=dodgeLamps(x,y,98*k,31*k,W,H,c);")
 sub("const x=W/2+(o.x-c.x)*c.z,hn=","let x=W/2+(o.x-c.x)*c.z;const hn=")
 sub("function wantsSpeed(o){","""// nếu bảng tốc độ chạm cụm đèn thì dịch sang ngang
-function dodgeLamps(x,y,hwid,hh,W,H,c){const ls=+VIEW().lightScale||1,ns=+VIEW().numScale||1;
+function dodgeLamps(x,y,hwid,hh,W,H,c){const ls=+VIEW().lightScale||LIGHT_DEF,ns=+VIEW().numScale||NUM_DEF;
  for(let pass=0;pass<2;pass++)for(const C of CTRL){if(C.head.hide)continue;const q=C.gantry?gantryLamp(C.gantry,C.panel):{x:C.lx,y:C.ly},k=C.gantry?.75:ls,
    lx=W/2+(q.x-c.x)*c.z,l=lx-1.5*k*c.z,r=lx+(['L','S','R'].some(m=>C.head[m]&&C.head[m].mode!='none')?3.4:1.5)*k*c.z,t=H/2+(q.y-c.y-2.4*k-2.6*ns)*c.z,b=H/2+(q.y-c.y+2.4*k)*c.z;
    if(x+hwid>l&&x-hwid<r&&y+hh>t&&y-hh<b)x=x<(l+r)/2?l-hwid-4:r+hwid+4}
@@ -216,10 +216,17 @@ sub("if(o.v.type=='container')trailStep(o)}boardCheck();","if(o.v.type=='contain
 sub(r"""function lamps(g,w,l){g.fillStyle='#fff3c4';for(const s of [-1,1])rr(g,s*w*.29-w*.11,-l/2+.07,w*.22,.15,.07);g.fillStyle='#b91c26';for(const s of [-1,1])rr(g,s*w*.3-w*.11,l/2-.18,w*.22,.12,.05)}""",
  r"""let lampBrake=false; // đang phanh: đèn đuôi sáng đỏ (drawVehicle đặt trước khi vẽ mẫu xe)
 function lamps(g,w,l){g.fillStyle='#fff3c4';for(const s of [-1,1])rr(g,s*w*.29-w*.11,-l/2+.07,w*.22,.15,.07);g.fillStyle=lampBrake?'#ff3434':'#b91c26';for(const s of [-1,1])rr(g,s*w*.3-w*.11,l/2-.18,w*.22,.12,.05);if(lampBrake){g.fillStyle='#ffe0e0';for(const s of [-1,1])rr(g,s*w*.3-w*.07,l/2-.155,w*.14,.04,.02)}}""")
+# ---- kéo thanh thời gian mượt (xem timeline.js: scrubRec/scrubOnReset/scrubInval/scrubFinish) ----
+sub("cueEnv(t0);trackTrails(t0)}","cueEnv(t0);trackTrails(t0);skidStep();scrubRec(t0)}") # skidStep: vệt bánh phanh gấp (skid.js), trước scrubRec để khung ghi có vệt
+sub("crashes=[];pairHit={};","crashes=[];pairHit={};scrubOnReset();")
+sub("let saveT;function save(){clearTimeout(saveT);","let saveT;function save(){scrubInval();clearTimeout(saveT);")
+# ---- nhường đường (yield.js): chỉ chạy khi xe bật v.yPrio / v.yJunc / v.yPed ----
+sub("envGap())))}\n o.sp+=clamp(target-o.sp,","envGap())))}\n if(yieldOn(v))target=yieldCap(o,target,BR);\n o.sp+=clamp(target-o.sp,")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
+sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
 open('app.html','w',encoding='utf-8').write(src)
 js=src[src.index('<script>')+8:src.index('</script>')]
 open('combined.js','w',encoding='utf-8').write(js)
