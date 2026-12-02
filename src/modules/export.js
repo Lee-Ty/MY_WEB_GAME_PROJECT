@@ -64,7 +64,7 @@ async function exportVideo(){if(exportBusy())return;
   while(true){renderVideo(false);const fr=new VideoFrame(out,{timestamp:Math.round(n*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(fr,{keyFrame:n%(fps*2)==0});fr.close();n++;
    if(err)throw err;
    while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,1));
-   if(n%12==0){const el=T-startT;say(`Đang xuất ${el.toFixed(1)}s${endT?' / '+(endT-startT).toFixed(1)+'s':''} · bấm "Hủy xuất" để dừng`);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const s=Math.min(cv.width/W_,cv.height/H_);ctx.drawImage(out,(cv.width-W_*s)/2,(cv.height-H_*s)/2,W_*s,H_*s);$('#clock').textContent=T.toFixed(1)+'s';await new Promise(r=>setTimeout(r,0))}
+   if(n%12==0){const el=T-startT;say(`Đang xuất ${el.toFixed(1)}s${endT?' / '+(endT-startT).toFixed(1)+'s':''} · bấm "Hủy xuất" để dừng`);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const s=Math.min(cv.width/W_,cv.height/H_);ctx.drawImage(out,(cv.width-W_*s)/2,(cv.height-H_*s)/2,W_*s,H_*s);$('#clock').textContent=T.toFixed(1)+' giây';await new Promise(r=>setTimeout(r,0))}
    if(job.cancel)throw'cancel';
    for(let s=0;s<per;s++)step();
    if(endT!=null){if(T>=endT-1e-6)break}else{if(sceneQuiet()){if(quiet==null)quiet=T;if(T-quiet>=1.2)break}else quiet=null;if(T>=maxT){say('Cảnh chưa tự kết thúc, đã dừng ở 150 giây. Có thể đặt giây kết thúc.');break}}}

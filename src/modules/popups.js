@@ -17,6 +17,8 @@ function popLayout(g,p,s,draw){const th=PTHEME[p.theme]||PTHEME.tip,PAD=44,W=100
  F(g,46*s,'bold');const tl=wrapLines(g,p.title||'',W-TX-120),hh=Math.max(136*s,top+kick+12*s+tl.length*LH+28*s);
  if(draw){g.save();g.beginPath();g.moveTo(0,34);g.arcTo(0,0,34,0,34);g.arcTo(W,0,W,34,34);g.lineTo(W,hh);g.lineTo(0,hh);g.closePath();
   const gr=g.createLinearGradient(0,0,W*.6,hh*1.6);gr.addColorStop(0,th.c);gr.addColorStop(1,th.d);g.fillStyle=gr;g.fill();
+  // cắt theo đầu thẻ để vòng trang trí không tràn ra ngoài thẻ (lỗi bóng chói)
+  g.clip();
   // vòng trang trí mờ ở góc phải đầu
   g.fillStyle='#ffffff12';g.beginPath();g.arc(W-40,-30,190*s,0,7);g.fill();g.beginPath();g.arc(W-40,-30,120*s,0,7);g.fill();g.restore();
   // huy hiệu biểu tượng

@@ -64,8 +64,7 @@ function countBox(g,x,y,st,k){if(st.left==null||!LC[st.c])return;const n=Math.ma
  g.shadowColor='transparent';g.beginPath();rrPath(g,x-w/2,y-h,w,h,.45*k);g.lineWidth=.08*k;g.strokeStyle=LC[st.c]+'99';g.stroke();
  g.shadowColor=LC[st.c];g.shadowBlur=.7*k;g.fillStyle=LC[st.c];g.font=`bold ${1.8*k}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y-h/2+.06*k,w);g.restore()}
 // vỏ đèn: kim loại tối, sáng dần theo chiều của vỏ
-function housing(g,x,y,w,h,r,vertical){const gr=vertical?g.createLinearGradient(x,0,x+w,0):g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#252930');gr.addColorStop(.45,'#3e444e');gr.addColorStop(1,'#111317');g.fillStyle=gr;rr(g,x,y,w,h,r);
- g.beginPath();rrPath(g,x,y,w,h,r);g.lineWidth=.1;g.strokeStyle='#050608';g.stroke()}
+function housing(g,x,y,w,h,r,vertical){const gr=vertical?g.createLinearGradient(x,0,x+w,0):g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#252930');gr.addColorStop(.45,'#3e444e');gr.addColorStop(1,'#111317');g.fillStyle=gr;rr(g,x,y,w,h,r)}
 // bóng đèn: sáng thì có quầng màu và tâm trắng, tắt thì là kính tối; trên mỗi bóng có mái che
 function bulb(g,x,y,on,r=.55){
  if(on){const c=LC[on],gl=g.createRadialGradient(x,y,r*.4,x,y,r*2.4);gl.addColorStop(0,c+'b0');gl.addColorStop(1,c+'00');g.fillStyle=gl;g.beginPath();g.arc(x,y,r*2.4,0,7);g.fill();
@@ -73,7 +72,7 @@ function bulb(g,x,y,on,r=.55){
  else{const gr=g.createRadialGradient(x-r*.3,y-r*.35,r*.05,x,y,r);gr.addColorStop(0,'#50565f');gr.addColorStop(.55,'#2b2f36');gr.addColorStop(1,'#15171b');g.fillStyle=gr}
  g.beginPath();g.arc(x,y,r,0,7);g.fill();
  g.fillStyle=on?'#ffffff8c':'#ffffff26';g.beginPath();g.ellipse(x-r*.32,y-r*.4,r*.34,r*.2,-.5,0,7);g.fill();
- g.strokeStyle='#06070a';g.lineWidth=r*.34;g.lineCap='round';g.beginPath();g.arc(x,y+r*.04,r*1.12,Math.PI*1.12,Math.PI*1.88);g.stroke();g.lineCap='butt'}
+}
 function arrowIcon(g,x,y,move,ang,col){g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle=g.fillStyle=col;g.lineWidth=.24;g.lineJoin='round';g.lineCap='butt';
  const head=(hx,hy,a)=>{g.save();g.translate(hx,hy);g.rotate(a);g.beginPath();g.moveTo(0,-.38);g.lineTo(.36,.1);g.lineTo(-.36,.1);g.fill();g.restore()};
  g.beginPath();if(move=='S'){g.moveTo(0,.52);g.lineTo(0,-.2);g.stroke();head(0,-.2,0)}else{const s=move=='L'?-1:1;g.moveTo(-s*.28,.52);g.lineTo(-s*.28,-.08);g.lineTo(s*.2,-.08);g.stroke();head(s*.2,-.08,s*Math.PI/2)}g.restore()}

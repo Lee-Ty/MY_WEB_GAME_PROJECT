@@ -1,22 +1,25 @@
-function drawScene(g,W,H,c,editing){
- g.setTransform(1,0,0,1,0,0);g.fillStyle='#8dbb7f';g.fillRect(0,0,W,H);g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
+function drawScene(g,W,H,c,editing,mat){
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#8dbb7f';g.fillRect(0,0,W,H);g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));
  drawRoads(g);
+ for(const o of S.objs)if(o.k=='tree')drawTreeShade(g,o);
  // lớp mặt đất: vạch vùng, bãi xe, lối rẽ, trạm, mũi tên
  const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp')||['S','L','R','SL','SR'].includes(o.k);
  const order={parking:0,driveway:1};
  for(const o of S.objs.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))AREA[o.k]?drawArea(g,o):drawObj(g,o);
- for(const o of S.objs){if(o.k=='building')drawArea(g,o);else if(o.k=='house'||o.k=='tree')drawObj(g,o)}
  if(editing&&tab=='car')drawPathLine(g);
  for(const o of S.objs)if(o.k=='lamp')drawLampPost(g,o);
  drawPathGuides(g);
  drawMotionArrows(g);
  for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))drawVehicle(g,o,T);
+ // cây, nhà và tòa nhà nằm trên xe và người đi bộ
+ for(const o of S.objs){if(o.k=='building')drawArea(g,o);else if(o.k=='house')drawObj(g,o)}
  for(const o of S.objs)if(o.k=='sign')drawSign(g,o);
  for(const o of S.objs)if(o.k=='gantry')drawGantry(g,o);
  g.setTransform(1,0,0,1,0,0)}
 function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
 // đèn tín hiệu là lớp trên cùng của cảnh: không bị xe, biển hay hiệu ứng che
-function drawTop(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);drawSignals(g,T);g.setTransform(1,0,0,1,0,0)}
+// lớp trên cùng của cảnh: đèn tín hiệu, rồi cây (cây nằm trên đèn và biển)
+function drawTop(g,W,H,c,mat){g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));drawSignals(g,T);for(const o of S.objs)if(o.k=='tree')drawObj(g,o);g.setTransform(1,0,0,1,0,0)}
 function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
  const ring=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
  if(tab=='car'){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&!v.rec)v.pts.forEach((p,i)=>{g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,9/c.z,0,7);g.fill();g.fillStyle='#000';g.font=`bold ${12/c.z}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,p.x,p.y)})}
@@ -90,4 +93,4 @@ function render(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRat
   popRects=[];drawZooms(ctx,W,H,c,k,!playing&&tab=='popup');
   if(tab=='popup'&&!playing){const p=(S.popups||[]).find(p=>p.id==sel.pop);if(p)popCard(ctx,p,W,H,k,9,99,false)}
   else if(running)drawPopups(ctx,W,H,k,true)}
- $('#clock').textContent=T.toFixed(1)+'s';tlDraw()}
+ $('#clock').textContent=(playing?'● ':'')+T.toFixed(1)+' giây';tlDraw()}

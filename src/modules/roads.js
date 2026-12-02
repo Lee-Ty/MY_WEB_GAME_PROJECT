@@ -27,23 +27,52 @@ function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();
  g.restore()}
 function hatchRect(g,x,y,w,h,col,gap=1.5){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let d=-h;d<w+h;d+=gap){line(g,x+d,y,x+d+h,y+h,.13,col);line(g,x+d,y+h,x+d+h,y,.13,col)}g.restore();g.strokeStyle=col;g.lineWidth=.28;g.strokeRect(x,y,w,h)}
 // bo tròn góc vỉa hè: góc ngoài của khối vỉa hè và góc mép đường đều là cung tròn, giống vỉa hè thật
-const GROUND_COL='#8dbb7f',SIDE_W=2.2,CORNER_OUT=5,CORNER_CURB=4.5;
-// viền vỉa đá trắng ở cung góc, theo chiều cung ngắn đi qua phía góc
-function curbArc(g,cx,cy,sx,sy,R){const Cx=cx+sx*R,Cy=cy+sy*R,a1=Math.atan2(-sy,0),a2=Math.atan2(0,-sx),ac=Math.atan2(-sy,-sx),norm=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
- const inc=norm(a2-a1),dc=norm(ac-a1);g.save();g.strokeStyle=WH;g.lineWidth=.32;g.beginPath();g.arc(Cx,Cy,R,a1,a2,!(dc<inc));g.stroke();g.restore()}
-function cornerFillet(g,cx,cy,sx,sy,R,col){g.save();g.beginPath();g.rect(Math.min(cx,cx+sx*R),Math.min(cy,cy+sy*R),R,R);g.clip();
- g.beginPath();g.rect(cx,cy,sx*R,sy*R);g.moveTo(cx+sx*R+R,cy+sy*R);g.arc(cx+sx*R,cy+sy*R,R,0,Math.PI*2);g.fillStyle=col;g.fill('evenodd');g.restore()}
-function roundCorners(g,I){for(const i of I){const v=i.v,h=i.h,hv=hw(v),hh=hw(h),X=v.c,Y=h.c;
- for(const sx of [-1,1])for(const sy of [-1,1]){cornerFillet(g,X+sx*(hv+SIDE_W),Y+sy*(hh+SIDE_W),-sx,-sy,CORNER_OUT,GROUND_COL);cornerFillet(g,X+sx*hv,Y+sy*hh,sx,sy,CORNER_CURB,ASPHALT);curbArc(g,X+sx*hv,Y+sy*hh,sx,sy,CORNER_CURB)}}}
+const GROUND_COL='#8dbb7f',SIDE_W=2.2;
+// Bo góc: tô phần ô vuông nằm giữa góc đích (tx,ty) và góc đối diện (ox,oy), trừ hình tròn bán kính SIDE_W có tâm ở góc đối diện.
+// Cung tròn tiếp tuyến với hai mép nên nối liền với vỉa hè và mép đường; ô vuông không bao giờ tràn vào lòng đường.
+function cornerPatch(g,tx,ty,ox,oy,col){const x0=Math.min(tx,ox),y0=Math.min(ty,oy),w=Math.abs(ox-tx),h=Math.abs(oy-ty);
+ g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();
+ g.beginPath();g.rect(x0,y0,w,h);g.moveTo(ox+SIDE_W,oy);g.arc(ox,oy,SIDE_W,0,Math.PI*2);g.fillStyle=col;g.fill('evenodd');g.restore()}
+// tại mỗi góc giao: mép đường (góc lồi của vỉa hè) bo bằng nhựa, góc ngoài của khối vỉa hè bo bằng màu vỉa hè
+// lưới gạch vỉa hè: ô vuông cạnh SIDE_W/3; lưới của hai dải đường nối đúng nhau ở góc
+const TILE_N=3,TILE_A=SIDE_W/TILE_N;
+// các đoạn đường nằm ngoài ngã tư; e là phần thêm vào nửa bề rộng đường cắt ngang
+function crossCuts(r,I,e){return I.filter(i=>i.v==r||i.h==r).map(i=>({c:r.dir=='v'?i.y:i.x,d:hw(r.dir=='v'?i.h:i.v)+e})).sort((a,b)=>a.c-b.c)}
+// lưới của một đường: đường kẻ dọc đường, và đường kẻ ngang lấy từ hai đầu đoạn (gặp nhau ở giữa đoạn)
+function tileGrid(g,r,I,TILE){const w=hw(r),A=TILE_A,dv=r.dir=='v';
+ const L=(u,s0,s1)=>dv?line(g,r.c+u,s0,r.c+u,s1,.06,TILE):line(g,s0,r.c+u,s1,r.c+u,.06,TILE);
+ const X=(t,u0,u1)=>dv?line(g,r.c+u0,t,r.c+u1,t,.06,TILE):line(g,t,r.c+u0,t,r.c+u1,.06,TILE);
+ for(const [a,b] of roadSegs(r,crossCuts(r,I,0))){
+  for(const s of [-1,1])for(let m=1;m<TILE_N;m++)L(s*(w+m*A),a,b);
+  const mid=(a+b)/2;
+  // bỏ đường kẻ ngang ở m = TILE_N (cách ngã tư đúng SIDE_W): hai đường này tạo thành hình vuông ở góc
+  for(let m=1;a+m*A<mid;m++)if(m!==TILE_N)for(const s of [-1,1])X(a+m*A,s*w,s*(w+SIDE_W));
+  for(let m=1;b-m*A>mid;m++)if(m!==TILE_N)for(const s of [-1,1])X(b-m*A,s*w,s*(w+SIDE_W));
+ }
+ // mép ngoài của vỉa hè (m = TILE_N): dừng cách ngã tư 2×SIDE_W, đúng điểm tiếp tuyến của cung bo góc, không chạy vào cung
+ for(const [a,b] of roadSegs(r,crossCuts(r,I,2*SIDE_W)))for(const s of [-1,1])L(s*(w+SIDE_W),a,b);
+}
+// góc ngoài khối vỉa hè: tô màu vỉa hè vào phần cung (vẽ trước lưới gạch)
+function cornerOuter(g,I,SIDE){for(const i of I){const v=i.v,h=i.h,hv=hw(v),hh=hw(h),X=v.c,Y=h.c;
+ for(const sx of [-1,1])for(const sy of [-1,1]){const qx=X+sx*(hv+SIDE_W),qy=Y+sy*(hh+SIDE_W);cornerPatch(g,qx,qy,qx+sx*SIDE_W,qy+sy*SIDE_W,SIDE)}}}
+// góc mép đường: tô nhựa vào phần cung ở góc vỉa hè (vẽ sau lòng đường)
+function cornerRoad(g,I){for(const i of I){const v=i.v,h=i.h,hv=hw(v),hh=hw(h),X=v.c,Y=h.c;
+ for(const sx of [-1,1])for(const sy of [-1,1]){const rx=X+sx*hv,ry=Y+sy*hh;cornerPatch(g,rx,ry,rx+sx*SIDE_W,ry+sy*SIDE_W,ASPHALT)}}}
+// bờ trắng ở góc: cung nối hai mép đường trắng, tâm ở góc vỉa hè, bán kính SIDE_W
+function cornerCurbs(g,I){for(const i of I){const v=i.v,h=i.h,hv=hw(v),hh=hw(h),X=v.c,Y=h.c;
+ for(const sx of [-1,1])for(const sy of [-1,1]){const rx=X+sx*hv,ry=Y+sy*hh,qx=rx+sx*SIDE_W,qy=ry+sy*SIDE_W;
+  const a1=Math.atan2(ry-qy,0),a2=Math.atan2(0,rx-qx);let d=a2-a1;d=Math.atan2(Math.sin(d),Math.cos(d));
+  g.save();g.strokeStyle=WH;g.lineWidth=.32;g.beginPath();g.arc(qx,qy,SIDE_W,a1,a1+d,d<0);g.stroke();g.restore()}}}
 function drawRoads(g){
- const SIDE=(S.map&&S.map.sideColor)||'#c4b296',TILE=shade(SIDE,-.25);
+ const SIDE=(S.map&&S.map.sideColor)||'#c4b296',TILE=shade(SIDE,-.25),I=inters();
  for(const r of S.roads){roadDef(r);const w=hw(r)+2.2;g.fillStyle=SIDE;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
- if(S.map&&S.map.tiles)for(const r of S.roads){const w=hw(r),L=r.b-r.a;for(const s of [-1,1]){for(let k=0;k<=2.2;k+=.73){const u=s*(w+k);r.dir=='v'?line(g,r.c+u,r.a,r.c+u,r.b,.04,TILE):line(g,r.a,r.c+u,r.b,r.c+u,.04,TILE)}for(let t=r.a;t<=r.a+L;t+=1.1)r.dir=='v'?line(g,r.c+s*w,t,r.c+s*(w+2.2),t,.04,TILE):line(g,t,r.c+s*w,t,r.c+s*(w+2.2),.04,TILE)}}
+ cornerOuter(g,I,SIDE);
+ if(S.map&&S.map.tiles)for(const r of S.roads)tileGrid(g,r,I,TILE); // lưới chỉ nằm trong vỉa hè, không kẻ ra phần cung ngoài
  for(const r of S.roads){const w=hw(r);g.fillStyle=ASPHALT;r.dir=='v'?g.fillRect(r.c-w,r.a,2*w,r.b-r.a):g.fillRect(r.a,r.c-w,r.b-r.a,2*w)}
- const I=inters();
- roundCorners(g,I);
- // viền trắng dọc mép đường (mép vỉa hè), đoạn ngoài ngã tư
- for(const r of S.roads){const segs=roadSegs(r,roadCuts(r,I));for(const [a,b] of segs)for(const s of [-1,1]){const u=s*hw(r);r.dir=='v'?line(g,r.c+u,a,r.c+u,b,.32,WH):line(g,a,r.c+u,b,r.c+u,.32,WH)}}
+ cornerRoad(g,I);
+ // viền trắng dọc mép đường (mép vỉa hè), dừng ở đầu cung bờ góc
+ for(const r of S.roads){const segs=roadSegs(r,crossCuts(r,I,SIDE_W));for(const [a,b] of segs)for(const s of [-1,1]){const u=s*hw(r);r.dir=='v'?line(g,r.c+u,a,r.c+u,b,.32,WH):line(g,a,r.c+u,b,r.c+u,.32,WH)}}
+ cornerCurbs(g,I);
  for(const i of I)if(i.L.box){const w=hw(i.v),h=hw(i.h);hatchRect(g,i.x-w+.25,i.y-h+.25,2*w-.5,2*h-.5,YELLOW,2.1)}
  for(const r of S.roads){
   const L=(u,s0,s1,w,c,d)=>{if(s1-s0<.05)return;r.dir=='v'?line(g,r.c+u,s0,r.c+u,s1,w,c,d):line(g,s0,r.c+u,s1,r.c+u,w,c,d)};
