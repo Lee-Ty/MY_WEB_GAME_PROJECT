@@ -33,9 +33,9 @@ let CTRL=[];
 function buildCtrls(){const out=[];
  for(const a of APS){const L=a.I.L,dk=dirKey(a.dx,a.dy),key=a.I.k+':'+dk,head=(L.heads&&L.heads[dk])||newHead('auto');
   if(!L.on)continue;
-  out.push({key,ap:a,head,x:a.x,y:a.y,dx:a.dx,dy:a.dy,rx:a.rx,ry:a.ry,lo:0,hi:a.w,road:a.road,ped:head.style=='ped',
+  out.push({key,ap:a,head,x:a.x,y:a.y,dx:a.dx,dy:a.dy,rx:a.rx,ry:a.ry,lo:0,hi:a.wR??a.w,road:a.road,ped:head.style=='ped',
    auto:t=>lightState(L,a.axis,t),cross:t=>lightState(L,a.axis=='v'?'h':'v',t),
-   lx:a.x+a.rx*(a.w+1.4)+ +head.ox,ly:a.y+a.ry*(a.w+1.4)+ +head.oy,num:L.num})}
+   lx:a.x+a.rx*((a.wR??a.w)+1.4)+ +head.ox,ly:a.y+a.ry*((a.wR??a.w)+1.4)+ +head.oy,num:L.num})}
  const side=(o,head,ax,ay,dir,width,key,extra)=>{const [dx,dy]=DIRV[dir],rx=-dy,ry=dx;
   out.push(Object.assign({key,head,x:ax,y:ay,dx,dy,rx,ry,lo:-width/2,hi:width/2,ped:head.style=='ped',auto:null,cross:null,lx:ax+rx*(width/2+1.4)+ +head.ox,ly:ay+ry*(width/2+1.4)+ +head.oy,num:true},extra))};
  for(const o of S.objs)if(o.k=='signal')side(o,o.head,o.x,o.y,o.dir,+o.width,'s:'+o.id,{obj:o,ctrl:o.ctrl!==false});
@@ -91,7 +91,8 @@ function drawHead(g,C,t,x,y,scale,numScale){const h=C.head,st=headStates(C,t),ma
    else{housing(g,-.8,-len/2,1.6,len,.4,true);cols.forEach((c,i)=>bulb(g,0,-(n-1)*.725+i*1.45,mainOn==c?c:null));top=-len/2;bottom=len/2;if(showNum(h.main,st.main))countBox(g,0,top-.25,st.main,ns)}}}
  else{right=-.8;top=-.8;bottom=.8}
  const arrows=['L','S','R'].filter(m=>st[m]),ang=Math.atan2(C.dy,C.dx)+Math.PI/2;
- arrows.forEach((m,i)=>{const s=st[m],ax=right+.95+i*1.7,ay=h.orient=='h'||h.main.mode=='none'?0:bottom-.8;
+ const lft=h.arrSide=='left',na=arrows.length; // mũi tên đặt bên trái hay bên phải đèn tròn (mặc định bên phải)
+ arrows.forEach((m,i)=>{const s=st[m],ax=lft?-(right+.95+(na-1-i)*1.7):right+.95+i*1.7,ay=h.orient=='h'||h.main.mode=='none'?0:bottom-.8;
   housing(g,ax-.8,ay-.8,1.6,1.6,.35,true);let c=lampColor(s.c,t);if(c&&c!='G'&&h.dark!='red'&&h.main.mode!='none')c=null;
   arrowIcon(g,ax,ay,m,ang,c?LC[c]:'#3b3f46');
   if(showNum(h[m],s)&&c)countBox(g,ax,ay-.95,s,ns*.78)});

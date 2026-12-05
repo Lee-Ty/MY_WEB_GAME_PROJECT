@@ -9,7 +9,8 @@ const AREA={
  busstop:{n:'Trạm xe buýt',g:'build',d:{w:3,len:16,shelter:true,name:'TRẠM XE BUÝT'},f:[['Rộng vạch đỗ (m)','w'],['Dài (m)','len'],['Có nhà chờ','shelter','check'],['Tên trạm','name','text']]},
  parking:{n:'Bãi giữ xe',g:'build',d:{w:20,len:24,slot:'car',fill:55,gate:'left',gatePos:0,barrier:'auto',name:'BÃI GIỮ XE'},f:[['Rộng (m)','w'],['Dài (m)','len'],['Loại ô đỗ','slot',{car:'Ô tô',moto:'Xe máy'}],['Tỉ lệ đã đỗ (%)','fill'],['Cổng nằm ở cạnh','gate',{left:'Trái',right:'Phải',top:'Trên',bottom:'Dưới'}],['Dịch cổng dọc cạnh (m)','gatePos'],['Thanh chắn','barrier',{auto:'Tự nâng khi xe tới',open:'Luôn mở',closed:'Luôn đóng',none:'Không lắp'}],['Tên bãi','name','text']]},
  driveway:{n:'Lối rẽ vào bãi',g:'build',d:{w:6,len:6,label:'LỐI VÀO',arrow:'in'},f:[['Rộng (m)','w'],['Dài (m)','len'],['Chữ','label','text'],['Mũi tên','arrow',{in:'Hướng vào (sang phải)',out:'Hướng ra (sang trái)',none:'Không'}]]},
- building:{n:'Tòa nhà',g:'build',d:{w:8,len:9,color:'',sign:''},f:[['Rộng (m)','w'],['Dài (m)','len'],['Màu mái (để trống: ngẫu nhiên)','color','text'],['Bảng hiệu','sign','text']]},
+ building:{n:'Tòa nhà',g:'build',d:{w:8,len:9,color:'',sign:'',style:''},f:[['Rộng (m)','w'],['Dài (m)','len'],['Màu mái (để trống: ngẫu nhiên)','color','text'],['Bảng hiệu','sign','text'],['Kiểu mái','style',{'':'Có máy lạnh, bồn nước, pin mặt trời',plain:'Khối trơn'}]]},
+ island:{n:'Tiểu đảo tam giác',g:'build',d:{w:3,len:5,corner:'tl',curve:.3,grass:true,curbR:9},f:[['Rộng (m)','w'],['Dài (m)','len'],['Góc vuông ở','corner',{tl:'Trên trái',tr:'Trên phải',bl:'Dưới trái',br:'Dưới phải'}],['Độ cong cạnh huyền (0–0,8)','curve'],['Có cỏ ở giữa','grass','check'],['Bo cong mép vỉa hè góc ngoài nhánh rẽ (bán kính m, 0 = góc thường)','curbR']]},
  lamp:{n:'Cột đèn đường',g:'build',d:{w:3,len:1},f:[]}};
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const rng=seed=>{let a=hash(seed)||1;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
@@ -44,7 +45,8 @@ function drawBuilding(g,o){const R=rng(o.id),w=+o.w,len=+o.len,col=/^#[0-9a-f]{6
  g.fillStyle='#00000030';g.fillRect(-w/2+.8,-len/2+.9,w,len);g.fillStyle=shade(col,-.18);g.fillRect(-w/2,-len/2,w,len);g.fillStyle=col;g.fillRect(-w/2+.35,-len/2+.35,w-.7,len-.7);
  g.fillStyle=shade(col,.14);g.fillRect(-w/2+.35,-len/2+.35,w-.7,.35);
  const spot=()=>[(R()-.5)*Math.max(0,w-3.2),(R()-.5)*Math.max(0,len-3.2)];
- for(let i=0,n=2+(R()*3|0);i<n;i++){const [x,y]=spot(),t=R();
+ if(o.style=='plain'){line(g,-w/2+.9,-len/2+.9,w/2-.9,-len/2+.9,.08,shade(col,-.08))} // khối trơn: không có máy lạnh, bồn nước trên mái
+ else for(let i=0,n=2+(R()*3|0);i<n;i++){const [x,y]=spot(),t=R();
   if(t<.4){g.fillStyle='#d8dbdf';g.fillRect(x-.7,y-.5,1.4,1);g.fillStyle='#8d949c';g.beginPath();g.arc(x,y,.34,0,7);g.fill()}
   else if(t<.62){g.fillStyle='#0003';g.beginPath();g.arc(x+.25,y+.3,.95,0,7);g.fill();g.fillStyle='#c9d0d6';g.beginPath();g.arc(x,y,.95,0,7);g.fill();g.fillStyle='#e9eef2';g.beginPath();g.arc(x-.2,y-.2,.45,0,7);g.fill()}
   else if(t<.82){g.fillStyle='#23415f';g.fillRect(x-1.2,y-.8,2.4,1.6);for(let k=-.8;k<=.9;k+=.8)line(g,x+k,y-.8,x+k,y+.8,.06,'#7d9bbb')}
@@ -71,7 +73,14 @@ function drawArea(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/1
   if(o.arrow!='none'){const s=o.arrow=='out'?-1:1;line(g,-1.3*s,len*.18,.7*s,len*.18,.3,'#eee');poly(g,[[1.7*s,len*.18],[.6*s,len*.18-.6],[.6*s,len*.18+.6]],'#eee')}
   if(o.label){g.save();g.translate(0,-len*.2);g.rotate(-(o.r||0)*Math.PI/180);txt(g,o.label,0,0,.9,'#ffe27a',w-.4);g.restore()}}
  else if(o.k=='building')drawBuilding(g,o);
+ else if(o.k=='island')drawIsland(g,o);
  g.restore()}
+// tiểu đảo tam giác (vỉa hè nổi giữa nhánh rẽ phải và giao lộ); cạnh huyền có thể cong lõm về phía góc vuông
+function islandPts(o){const w=+o.w/2,l=+o.len/2,c=o.corner||'tl',sx=c[1]=='l'?-1:1,sy=c[0]=='t'?-1:1,P0=[sx*w,sy*l],P1=[-sx*w,sy*l],P2=[sx*w,-sy*l],k=clamp(+o.curve||0,0,.8),M=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];return{P0,P1,P2,Q:[M[0]+(P0[0]-M[0])*k,M[1]+(P0[1]-M[1])*k]}}
+function drawIsland(g,o){const {P0,P1,P2,Q}=islandPts(o),SIDE=(S.map&&S.map.sideColor)||'#c4b296';
+ const path=(s=1,cx=0,cy=0)=>{const T_=p=>[cx+(p[0]-cx)*s,cy+(p[1]-cy)*s];g.beginPath();g.moveTo(...T_(P0));g.lineTo(...T_(P1));g.quadraticCurveTo(...T_(Q),...T_(P2));g.closePath()};
+ g.lineJoin='round';path();g.fillStyle='#0003';g.save();g.translate(.15,.2);g.fill();g.restore();path();g.fillStyle=SIDE;g.fill();g.strokeStyle=WH;g.lineWidth=.3;g.stroke();
+ if(o.grass){const cx=(P0[0]+P1[0]+P2[0])/3,cy=(P0[1]+P1[1]+P2[1])/3;path(.62,cx,cy);g.fillStyle='#7aa866';g.fill()}}
 function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.25,.35,2.7,.35,.16,'#0003');line(g,0,0,2.4,0,.18,'#8b929b');g.fillStyle='#5c636c';g.beginPath();g.arc(0,0,.34,0,7);g.fill();g.fillStyle='#d9dee4';rr(g,2.1,-.28,.85,.56,.25);g.restore()}
 
 /* --- giá long môn --- */

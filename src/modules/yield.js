@@ -24,9 +24,11 @@ function yieldJunc(o,q,p){const I=yieldInter(p);if(!I)return false;
  if(c<-.5){ // ngược chiều: xe rẽ trái nhường xe đi thẳng
   const hEnd=at(o.path,Math.min(o.s+20,o.path.full)).h;return wrapA(hEnd-o.h)<-.5}
  // cắt ngang: đèn đang bật thì theo đèn; không đèn thì đường chính đi trước, cùng hạng thì nhường xe bên phải
- if(I.L&&I.L.on)return false;
+ if(I.L&&I.L.on)return arrowYield(o,I);
  const ro=yieldRank({x:o.x,y:o.y}),rq=yieldRank({x:q.x,y:q.y});if(ro!=rq)return ro<rq;
  return (q.x-o.x)*-Math.sin(o.h)+(q.y-o.y)*Math.cos(o.h)>0}
+// đèn đang bật: xe rẽ phải theo mũi tên phải xanh trong lúc đèn tròn chưa xanh thì nhường xe đi trên đường cắt ngang (đang có đèn xanh)
+function arrowYield(o,I){for(const C of CTRL){if(!C.ap||C.ap.I.k!==I.k||Math.cos(o.h)*C.dx+Math.sin(o.h)*C.dy<.7)continue;if(turnOf(o,C,0)!='R')continue;const st=headStates(C,T);return!!(st.R&&st.R.c=='G'&&st.main.c!='G')}return false}
 // trả về tốc độ tối đa (m/s) sau khi xét nhường đường
 function yieldCap(o,target,BR){const v=o.v;if(!o.path)return target;
  const A=TYPES[v.type],cand=[];

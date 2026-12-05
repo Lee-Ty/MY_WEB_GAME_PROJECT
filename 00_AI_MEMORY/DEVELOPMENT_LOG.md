@@ -15,6 +15,31 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 05/12/2026 (lần 39): 2 kiểu mũi tên (vuông góc / xéo 45°) (bản trước lưu `history/app_v53.html`)
+- `S.map.arrowStyle`, `o.as`, `ARROWSTY`. Bài học: thân và nhánh rẽ vuông góc phải vẽ một nét liền, nếu không nắp `square` của thân lồi lên ở góc gấp.
+
+## 05/12/2026 (lần 38): mũi tên mặt đường nhỏ lại, rẽ xéo 45° (bản trước lưu `history/app_v52.html`)
+- patch.py: 2 `sub()` vào `drawObj` (đầu mũi tên, thân và nhánh rẽ). Bài học: nối hai nét thẳng hàng bằng nắp `butt` để lộ đường nối mờ; dùng một nét liền hoặc `lineCap='square'` cho thân.
+
+## 05/12/2026 (lần 37): biển phụ S.RP2 "Xe 02 bánh được phép rẽ phải khi đèn đỏ" (bản trước lưu `history/app_v51.html`)
+- extra3.js: `SIGNS`, `DRAW`, `LAW` cho `S.RP2`.
+
+## 05/12/2026 (lần 36): 4 kiểu popup Kênh mới (bản trước lưu `history/app_v50.html`)
+- popups.js: `CHPAL`, `chPal`; `PTHEME` thêm `chSai`, `chDung`, `chHoi`, `chSang`. ui.js dùng `chPal(p)` thay `p.theme=='dark'`. Quyết định: dùng chung `popLayoutDark` với bảng màu, không viết layout riêng, để mọi kiểu Kênh có cùng trường (kicker, footer, dòng luật).
+
+## 05/12/2026 (lần 35): số làn lệch hẹp thật, góc bo rộng nhánh rẽ, sửa video 3, xuất 4 MP4 (bản trước lưu `history/app_v49.html`)
+- roads.js: `hwS`, `roadCuts`/`crossCuts` thêm `d0`/`d1`, `slipCorners`, `slipSide`, `slipRoad`; bỏ `drawNarrow`. patch.py: `approaches()` dùng `hwS` cho khoảng lùi vạch dừng, thêm `wR`/`wL`. signals.js: `hi`, `lx`/`ly` theo `wR`. areas.js: `AREA.island` thêm `curbR`. extra3.js: `migrate3` gán `curbR=9`. ui.js: chữ tuỳ chọn số làn.
+- Quyết định: giữ `hw()` đối xứng cho các chỗ ít ảnh hưởng (chấm lỗi, chọn đường, dời vật) để không đổi kết quả cảnh cũ; mọi phép tính mới quy về `hw()` khi hai chiều bằng nhau (đã so 11 cảnh giống hệt).
+- Bài học: kiểm xe lấn vỉa hè bằng cách vẽ riêng mặt đường ra canvas rồi lấy mẫu màu ở 8 điểm thân xe (`offroad.js` trong thư mục nháp); chỉ coi là lỗi khi trúng màu vỉa hè/nền/cỏ, vì vạch sơn bị khử răng cưa. Đường đi đã làm mượt nên điểm rẽ phải đặt xa góc đảo hơn tưởng. Test Python `uit.py` hỏng cả với v47 → test cũ.
+
+## 05/12/2026: chuyển cảnh Lần 1/2/3, popup kiểu Kênh, 6 đề xuất cho video mẫu (bản trước lưu `history/app_v48.html`)
+- Module mới `extra3.js`: `S.cuts`, `v.hideAt`, `o.gone` (sub trong `step()`), `drawCut` (trên cảnh và tiêu đề, dưới popup mẹo), `objOn` (`o.tOn`/`o.tOff`), `groundCol`, `migrate3`, biển phụ `S.RP`. Sửa thêm: popups.js (`PTHEME.dark`, `popLayoutDark`, `kicker`, `footer`), roads.js (`laneN`, `drawNarrow`), areas.js (`island`, nhà `plain`), signals.js (`arrSide`), yield.js (`arrowYield`), extra2.js (`noTag`, `noLamps`), patch.py (`v0`, mũi tên U/SU/LU, `noFrame`, ô chỉnh `noFrame`).
+- Quyết định: số làn lệch làm bằng cách phủ vỉa hè lên phần dư (không đổi `hw()`), vì `hw()` đối xứng được dùng ở rất nhiều chỗ (giao lộ, vạch dừng, đèn, chấm lỗi). Chữ "LẦN N" chỉ hiện lúc khung tối để không che xe của lần sau.
+- Bài học: mốc chuyển cảnh phải đặt theo giờ xe thật (xe lần sau có thể xuất phát trước mốc gợi ý, ví dụ video2 r3 lúc 17 s, video4 r3 lúc 17,7 s); cảnh có xe nền chạy suốt các lần thì dùng `clear` tắt + `hideAt` từng xe. `v0` làm xe tới sớm hơn: bù thời gian chờ để giữ giờ xuất phát. Thư mục `src/` dùng CRLF; dựng xong phải bỏ CR trước khi so.
+
+## 03/12/2026: bấm chọn xe khi đang chạy (bản trước lưu `history/app_v47.html`)
+- `pickVeh`, `worldAt`, `framedMap`, `drawSelRing`. Bài học: cảnh có `frame916` thì khi chạy/dừng giữa chừng màn hình là khung video (`framed()`), toạ độ chuột phải đổi qua khung đó; trước đây mọi thao tác bấm map bị bỏ qua ở chế độ này.
+
 ## 02/12/2026: nhường đường xét vật chắn, vạch dừng nối liền, vệt bánh phanh gấp (bản trước lưu `history/app_v46.html`)
 - Bài học: xét va chạm bằng hình tròn quanh tâm bỏ sót xe dài đứng chếch; phải dùng hình chữ nhật thân xe. Bộ điều khiển tốc độ phanh kiểu răng cưa nên đo phanh gấp phải dùng trung bình trượt. Chèn chú thích `//` giữa dòng JS một dòng làm mất phần sau (đã gặp, đã sửa).
 

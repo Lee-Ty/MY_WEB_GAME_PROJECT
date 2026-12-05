@@ -43,6 +43,9 @@ sub("function startAudio(){audioOn=true;","function startAudio(){audioOn=true;re
 sub("function loop(now){acc+=","function loop(now){if(exporting){last=now;requestAnimationFrame(loop);return}acc+=")
 sub("while(acc>=DT){step();acc-=DT}}","while(acc>=DT){step();acc-=DT}if(recording&&recStop>0&&T>=recStop-1e-6){endRec();playing=false;say('Đã quay xong đoạn đã chọn');ui()}}")
 # ---- mô phỏng ----
+# số làn lệch (lanesA/lanesB): vạch dừng lùi theo bề rộng thật của chiều đường cắt ngang ở phía xe tới; wR/wL là nửa bề rộng bên phải/trái của xe
+sub("dist=hw(other)+CW,","dist=hwS(other,axis=='v'?-dy:-dx)+CW,")
+sub("w:hw(road)})}return out}","w:hw(road),wR:hwS(road,axis=='v'?-dy:dx),wL:hwS(road,axis=='v'?dy:-dx)})}return out}")
 sub("runFx=[];stopAudio();APS=approaches();","runFx=[];stopAudio();APS=approaches();CTRL=buildCtrls();popClosed=new Set();popEnd=null;")
 sub("if(mode=='drive'){const m=mainSim();if(m){m.manual=true;m.visible=true;m.sig=''}}}","if(mode=='drive'){const m=mainSim();if(m){m.manual=true;m.visible=true;m.sig=''}}\n camReset()}")
 cut("function ahead(o){","function stepAuto(o){", r"""function ahead(o){ // khoảng trống tới vật cản phía trước: xe cùng chiều, và người đi bộ đang hoặc sắp bước vào làn
@@ -222,10 +225,23 @@ sub("crashes=[];pairHit={};","crashes=[];pairHit={};scrubOnReset();")
 sub("let saveT;function save(){clearTimeout(saveT);","let saveT;function save(){scrubInval();clearTimeout(saveT);")
 # ---- nhường đường (yield.js): chỉ chạy khi xe bật v.yPrio / v.yJunc / v.yPed ----
 sub("envGap())))}\n o.sp+=clamp(target-o.sp,","envGap())))}\n if(yieldOn(v))target=yieldCap(o,target,BR);\n o.sp+=clamp(target-o.sp,")
+# ---- chuyển cảnh (extra3.js): xe bị ẩn bởi mốc chuyển cảnh hoặc v.hideAt không chạy, không vẽ, không va chạm ----
+sub("T+=DT;cueAudio(t0);for(const o of sim){if(o.boardT!=null){boardStep(o);continue}","T+=DT;cutStep(t0);cueAudio(t0);for(const o of sim){if(o.gone)continue;if(o.boardT!=null){boardStep(o);continue}")
+# ---- tốc độ ban đầu v.v0 (m/s) ----
+sub("h:-Math.PI/2,sp:0,s:0,","h:-Math.PI/2,sp:v.rec&&v.rec.length?0:Math.max(0,+v.v0||0),s:0,")
+# ---- mũi tên quay đầu trên mặt đường: U, SU (thẳng + quay đầu), LU (trái + quay đầu) ----
+sub("  if(o.k.includes('R')){path([[-.1,.5],[.6,.5]]);head(.6,.5,Math.PI/2)}}","  if(o.k.includes('R')){path([[-.1,.5],[.6,.5]]);head(.6,.5,Math.PI/2)}\n  if(o.k.includes('U')){const uy=o.k.includes('L')?-2:o.k.includes('S')?.2:-.35;g.beginPath();g.moveTo(0,.45);g.lineTo(0,uy);g.arc(-.55,uy,.55,0,Math.PI,true);g.lineTo(-1.1,uy+.4);g.stroke();head(-1.1,uy+.4,Math.PI)}}")
+# ---- mũi tên mặt đường (05/12/2026, lần 38): nhỏ lại, nét mảnh hơn, nhánh rẽ xéo 45° thay vì vuông góc ----
+sub("g.strokeStyle=g.fillStyle='#eee';g.lineWidth=.35;\n  const head=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-1.1);g.lineTo(.65,.1);g.lineTo(-.65,.1);g.fill();g.restore()};","g.strokeStyle=g.fillStyle='#eee';g.lineWidth=.3;g.scale(.75,.75);\n  const head=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-.95);g.lineTo(.5,.1);g.lineTo(-.5,.1);g.fill();g.restore()};")
+sub("  path([[0,2.4],[0,.4]]);if(o.k.includes('S')){path([[0,.5],[0,-1.2]]);head(0,-1.2,0)}\n  if(o.k.includes('L')){path([[.1,.5],[-.6,.5]]);head(-.6,.5,-Math.PI/2)}\n  if(o.k.includes('R')){path([[-.1,.5],[.6,.5]]);head(.6,.5,Math.PI/2)}\n","  const sq=(o.as||(S.map&&S.map.arrowStyle))=='square';\n  const turn=d=>{if(sq){path([[-.1*d,.5],[.6*d,.5]]);head(.6*d,.5,d*Math.PI/2);return}const y0=o.k.includes('U')?1.3:o.k.includes('S')?.1:.5;path([[0,y0+.12],[d,y0-1]]);head(d,y0-1,d*Math.PI/4)};\n  if(o.k=='L'||o.k=='R'){const d=o.k=='L'?-1:1;if(sq){path([[0,2.4],[0,.5],[.6*d,.5]]);head(.6*d,.5,d*Math.PI/2)}else{path([[0,2.4],[0,.5],[d,-.5]]);head(d,-.5,d*Math.PI/4)}}\n  else{g.lineCap='square';path([[0,2.4],[0,.4]]);g.lineCap='butt';if(o.k.includes('S')){path([[0,.5],[0,-1.2]]);head(0,-1.2,0)}\n  if(o.k.includes('L'))turn(-1);\n  if(o.k.includes('R'))turn(1)}\n")
+# ---- dấu ✓/✗: tùy chọn bỏ khung ngắm (khung ngoặc và khung đỏ nhấp nháy quanh xe), f.noFrame ----
+sub("  if(age<1.5){const u=clamp(age/.45,0,1)","  if(age<1.5&&!f.noFrame){const u=clamp(age/.45,0,1)")
+sub("  if(ty=='x'){const p=.5+.5*Math.sin(age*9);","  if(ty=='x'&&!f.noFrame){const p=.5+.5*Math.sin(age*9);")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
+sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+","field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='x'||f.type=='v'?field('Ẩn khung ngắm quanh xe',f,'noFrame','check','',q):'')+")
 sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
 open('app.html','w',encoding='utf-8').write(src)
 js=src[src.index('<script>')+8:src.index('</script>')]

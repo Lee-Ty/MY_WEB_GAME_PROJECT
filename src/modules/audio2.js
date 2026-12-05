@@ -35,5 +35,5 @@ function previewSound(kind,id){if(!audioInit()){say('Trình duyệt không phát
  if(kind=='horn'){const H=HORNDEF[id];playBuf(synth(id),H&&H.loop?{loop:true,dur:.9}:{})}
  else for(let i=0;i<4;i++)setTimeout(()=>{const was=S.blink.sound;S.blink.sound=id;playBlink(i%2==0);S.blink.sound=was},i*333)}
 // gọi sau mỗi bước mô phỏng: phát những gì bắt đầu trong bước vừa qua
-function cueAudio(t0){if(seeking)return;const hit=t=>+t>=t0-1e-9&&+t<T-1e-9;for(const v of S.vehicles)for(const f of v.fx||[]){if(hit(f.t))playFx(f,v);if(f.type=='cam'&&hit(+f.t+(f.snap===undefined?1.2:+f.snap))&&sim.some(o=>o.v===v&&o.visible))playCamSound(f,'snap')}for(const tr of S.tracks||[])if(hit(tr.t))playTrack(tr,0)}
+function cueAudio(t0){if(seeking)return;const hit=t=>+t>=t0-1e-9&&+t<T-1e-9;for(const v of S.vehicles)for(const f of v.fx||[]){if(hit(f.t)&&!vGone(v))playFx(f,v);if(f.type=='cam'&&hit(+f.t+(f.snap===undefined?1.2:+f.snap))&&sim.some(o=>o.v===v&&o.visible))playCamSound(f,'snap')}for(const tr of S.tracks||[])if(hit(tr.t))playTrack(tr,0)}
 function cueBlink(t0){if(seeking||!AC)return;let up=false,down=false;for(const o of sim){if(!blinkWanted(o))continue;const a=blinkLit(o.v,t0),b=blinkLit(o.v,T);if(a!=b)b?up=true:down=true}if(up)playBlink(true);else if(down)playBlink(false)}
