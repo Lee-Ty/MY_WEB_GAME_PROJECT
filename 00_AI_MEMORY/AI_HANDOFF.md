@@ -20,13 +20,14 @@
    - Module mới → thêm tên vào danh sách ghép trong `patch.py` (dòng `mods=...`), đúng thứ tự phụ thuộc.
 3. Dựng lại → `node --check combined.js` → chạy `node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (0 lỗi JS) → chạy test liên quan (mục 7).
 4. Giao bản mới:
-   - Lưu bản cũ thành `history/app_vN.html` (bản kế tiếp là **v21**).
+   - Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; 05/12/2026 là **v54**).
    - Copy `app.html` vào `app/sa-ban-giao-thong.html` và `deliverables/sa-ban-giao-thong.html`.
    - Cập nhật `00_AI_MEMORY/` (STATUS, LOG, ROADMAP), và `CODE_INDEX.md`/`MANIFEST.md` nếu có thể.
 
 > Sửa thẳng `app/sa-ban-giao-thong.html` thì `src/` không còn khớp. **Không làm vậy.** Nếu người dùng gửi lại file HTML đã tự sửa, đối chiếu với `app/` trước: khác nhau thì hỏi người dùng.
 
-> **Máy Windows của người dùng** (01/12/2026): Python 3.12 ở `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`, chưa có Node. Dùng `PYTHONUTF8=1`; bỏ CR khỏi `app.html` (`tr -d ''`) trước khi `cmp` hoặc giao. Kiểm tra JS bằng Edge headless thay cho `node --check`.
+> **Máy Windows của người dùng** (01/12/2026): Python 3.12 ở `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`, chưa có Node. Dùng `PYTHONUTF8=1`; bỏ CR khỏi `app.html` (`tr -d '
+'`) trước khi `cmp` hoặc giao. Kiểm tra JS bằng Edge headless thay cho `node --check`.
 
 ## 3. Bản đồ mã nguồn
 ### Bản nền `src/base/app_v5.html`, các khối theo thứ tự
@@ -57,6 +58,7 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 16 | timeline.js | Thanh thời gian `tlDraw`, kéo thả |
 | 17 | ui.js | Toàn bộ bảng điều khiển: `TABS`, `field`, `select`, `sec`, `xxxPanel`, `PANELS`, `ui()` |
 | 18 | templates.js | Map mẫu `TEMPLATES`, `buildTemplate`, `loadTemplate` (có `confirm()`) |
+| 18b | extra3.js | Chuyển cảnh `S.cuts`/`v.hideAt` (`cutStep`, `drawCut`, `cutPanel`), vật hiện theo giờ `objOn`, màu nền `groundCol`, `ARROWK`, `migrate3`, biển phụ `S.RP` (ghép sau scenefx.js) |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |
 
@@ -102,8 +104,9 @@ Tra tên hàm theo file: `CODE_INDEX.md` ở thư mục gốc.
   - Chính: `smoke.py`, `uit.py` (bấm thật mọi mục), `beh.py` (tình huống luật), `t7.py` (cần `helpers/beep.wav`), `t11.py`, `t12.py`.
   - Có đụng tới video: `exp.py priority 0 6 60 out.mp4`.
   - Bài cũ `test.py`, `t2`–`t6.py`: cần đổi `openSec` thành `['road','objsel','add','sigsel','signs','phase']` trước khi chạy.
-  - Ở cloud chưa có gói Python `playwright`. Chromium có sẵn ở `/opt/pw-browsers/chromium`. Chưa thử chạy.
-- Dùng `ffprobe` (có sẵn) để kiểm tra MP4 xuất ra.
+  - Ở cloud chưa có gói Python `playwright`. Chromium có sẵn ở `/opt/pw-browsers/chromium`.
+  - Máy Windows (05/12/2026): đã cài `playwright==1.65.2` cho Python (cùng bản với Playwright Node, dùng chung Chromium 1255). Đạt: smoke, beh, t7, t11, t12. `uit.py` hỏng ngay đầu (bấm mục "Vạch vàng" nằm trong mục "Đường đang chọn" đang đóng) — hỏng cả với `history/app_v47.html`, tức test cũ chưa theo giao diện mới, không phải lỗi app.
+- Dùng `ffprobe` (có sẵn ở cloud) để kiểm tra MP4 xuất ra. Máy Windows không có ffmpeg/ffprobe: đọc box mp4 bằng script và giải mã lại trong Chromium (`<video>` + canvas, `decodeAudioData`).
 
 ## 8. Phong cách làm việc với người dùng
 - Trả lời ngắn, rõ, bằng tiếng Việt. Khi giao: bảng "đã thêm / chỗ chỉnh" và giới hạn thật.

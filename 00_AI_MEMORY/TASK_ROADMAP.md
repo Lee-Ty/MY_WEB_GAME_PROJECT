@@ -3,6 +3,13 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (05/12/2026) Xác nhận lần 39: 2 kiểu mũi tên (tab Map > Kiểu mũi tên trên mặt đường; chỉnh riêng ở Vật đang chọn).
+- [ ] (05/12/2026) Xác nhận lần 38: mũi tên mặt đường nhỏ lại, nhánh rẽ xéo 45°.
+- [ ] (05/12/2026) Xác nhận lần 37: biển phụ dựng sẵn S.RP2 "XE 02 BÁNH được phép rẽ phải khi đèn đỏ".
+- [ ] (05/12/2026) Xác nhận lần 36: 4 kiểu popup Kênh mới (Sai ở đâu / Làm đúng / Câu hỏi / Nền sáng).
+- [ ] (05/12/2026) Xác nhận lần 35: số làn từng chiều làm đường hẹp thật cả trong giao lộ; góc bo rộng cho nhánh rẽ có tiểu đảo (`curbR`); video 3 sửa đường đi nhánh rẽ; xem 4 MP4 xuất thử (thư mục nháp của phiên). Còn theo `hw()` đối xứng: chấm lỗi làn, chọn đường, dời vật tự động, đặt đèn bằng công cụ.
+- [ ] Cập nhật `tests/uit.py` theo giao diện mới (mục đường đang chọn đóng sẵn) — cần người dùng đồng ý.
+- [ ] (05/12/2026) Xác nhận lần 34: chuyển cảnh Lần 1/2/3 (tab Camera), popup kiểu Kênh, ✓/✗ không khung ngắm, khung phóng to ẩn nhãn/đèn, vật hiện theo giờ, `v0`, mũi tên U/SU/LU, mũi tên đèn bên trái, tiểu đảo, số làn lệch, tự nhường khi rẽ phải theo mũi tên, màu nền, nhà khối trơn, biển phụ dựng sẵn; và 4 cảnh `data/video_mau/` đã cập nhật. Chưa làm: mép vỉa hè cong cho góc nhánh rẽ; số làn lệch chưa làm đường hẹp thật (chỉ phủ vỉa hè).
 - (02/12/2026) Thử bằng mắt tính năng nhường đường (tab Xe > Nhường đường) trong cảnh thật; xác nhận luật giao lộ. Chưa làm: xe tránh sang bên khi xe ưu tiên đi cùng chiều phía sau.
 - (02/12/2026) Dựng lại tình huống từ video `Den-do-ben-trai-la-dai-phan-cach` (đã có `deliverables/den_do_nhuong_xe_cuu_thuong.json` khá sát): chờ người dùng chọn hướng.
 - [ ] Xác nhận giao diện mới (02/12/2026): thanh công cụ nhóm, tab có biểu tượng, chế độ Đơn giản/Nâng cao, bảng phím tắt.
@@ -32,7 +39,7 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 - [ ] Thử trên Safari và Firefox.
 
 ## D. Việc kỹ thuật nội bộ (đề xuất, không ảnh hưởng game)
-- [ ] Lần giao tiếp theo: lưu bản hiện tại thành `history/app_v21.html`.
+- [ ] Lần giao tiếp theo: lưu bản hiện tại thành `history/app_v49.html` (số trống kế tiếp trong `history/`; v48 là bản trước lần 34).
 - [ ] Cập nhật `MANIFEST.md`: `00_START_HERE.md` đã thay đổi; chưa có `00_AI_MEMORY/`, `CLAUDE.md`.
 - [ ] Cân nhắc Git LFS cho video lớn (> 40 MB), hoặc đưa video ra ngoài repo.
 - [ ] Môi trường cloud: cài `pip install playwright` để chạy được `tests/*.py`. Các script này gọi `chromium.launch()` không có đường dẫn, nên có thể cần chỉnh `executablePath='/opt/pw-browsers/chromium'`. Chưa thử.
