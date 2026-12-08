@@ -49,11 +49,34 @@ function cutPanel(){S.cuts=S.cuts||[];const L=S.cuts,re=()=>{L.sort((a,b)=>a.t-b
   +row(pvBtn('cut'+c.id,()=>{seek(Math.max(0,+c.t-1.5));follow=true;playing=true;ui()}),btn('Xóa',()=>{S.cuts=L.filter(q=>q!==c);re()},'red'))+'</div>'});
  return sec('cuts',`⬛ Chuyển cảnh Lần 1, 2, 3 (${L.length})`,h)}
 
+/* --- làm sáng nhấp nháy một vật hoặc một xe: .hl, .hlFrom, .hlTo (giây, 0 = không giới hạn), .hlColor, .hlRate, .hlW (độ dày viền, m), .hlGlow (cỡ quầng sáng, m, 0 = tắt), .hlGlowA (độ đậm quầng 1–4) --- */
+function hlDef(o){if(o.hl===undefined)o.hl=false;if(o.hlFrom===undefined)o.hlFrom=0;if(o.hlTo===undefined)o.hlTo=0;if(!o.hlColor)o.hlColor='#ffe100';if(!o.hlRate)o.hlRate=2;if(!o.hlW)o.hlW=.3;if(o.hlGlow===undefined)o.hlGlow=.8;if(!o.hlGlowA)o.hlGlowA=2;return o}
+const hlLit=o=>!!o.hl&&!(+o.hlFrom>0&&T<+o.hlFrom-1e-9)&&!(+o.hlTo>0&&T>=+o.hlTo-1e-9)&&(T*clamp(+o.hlRate||2,.5,6))%1<.6;
+// vẽ vật bằng draw(ctx). Khi đang sáng: viền màu ôm đúng hình vật và vật sáng lên, vẫn ở lớp của nó nên vật nằm trên không bị đè
+const hlBuf=[];
+function hlDraw(g,q,draw){if(!hlLit(q))return draw(g);
+ const W=g.canvas.width,H=g.canvas.height,m=g.getTransform();
+ const [A,B,C]=[0,1,2].map(i=>{const c=hlBuf[i]||(hlBuf[i]=document.createElement('canvas'));if(c.width!=W||c.height!=H){c.width=W;c.height=H}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);return x});
+ A.setTransform(m);draw(A);
+ // bóng của viền: nhân độ đậm nhiều lần để bóng đổ, quầng sáng mờ không bị viền theo
+ B.drawImage(A.canvas,0,0);B.globalCompositeOperation='destination-in';for(let i=0;i<3;i++)B.drawImage(A.canvas,0,0);
+ B.globalCompositeOperation='source-in';B.fillStyle=/^#[0-9a-f]{6}$/i.test(q.hlColor||'')?q.hlColor:'#ffe100';B.fillRect(0,0,W,H);
+ const r=clamp(+q.hlW||.3,.05,1.5)*Math.hypot(m.a,m.b);
+ for(const k of [1,.5])for(let i=0;i<24;i++){const a=i*Math.PI/12;C.drawImage(B.canvas,Math.cos(a)*r*k,Math.sin(a)*r*k)}
+ g.save();g.setTransform(1,0,0,1,0,0);
+ const glow=clamp(+q.hlGlow||0,0,4)*Math.hypot(m.a,m.b);
+ if(glow>0){g.shadowColor=B.fillStyle;g.shadowBlur=glow;for(let i=Math.round(clamp(+q.hlGlowA||2,1,4));i>0;i--)g.drawImage(C.canvas,0,0);g.shadowBlur=0;g.shadowColor='transparent'}
+ g.drawImage(C.canvas,0,0);
+ g.filter='brightness(1.35)';g.drawImage(A.canvas,0,0);g.restore()}
+function hlFields(o){hlDef(o);let h='<h4>Nhấp nháy làm nổi bật</h4>'+field('Bật sáng nhấp nháy (có trong video)',o,'hl','check','',soft);
+ if(!o.hl)return h;
+ return h+field('Màu viền',o,'hlColor','color','',soft)+field('Độ dày viền (m)',o,'hlW','number','min="0.05" max="1.5" step="0.05"',soft)+field('Cỡ quầng sáng (m, 0 = tắt)',o,'hlGlow','number','min="0" max="4" step="0.1"',soft)+field('Độ đậm quầng sáng (1–4)',o,'hlGlowA','number','min="1" max="4" step="1"',soft)+field('Số lần nháy mỗi giây',o,'hlRate','number','min="0.5" max="6" step="0.5"',soft)+field('Nháy từ giây (0 = ngay từ đầu)',o,'hlFrom','number','min="0" step="0.1"',soft)+field('Thôi nháy từ giây (0 = đến hết)',o,'hlTo','number','min="0" step="0.1"',soft)+row(pvBtn('hl'+o.id,()=>{audioInit();seek(Math.max(0,(+o.hlFrom||0)-.5));follow=true;playing=true;ui()}))}
+
 /* --- mặc định cho trường mới: file cũ mở được, hiển thị như trước --- */
-function migrate3(){if(!Array.isArray(S.cuts))S.cuts=[];
+function migrate3(){if(!Array.isArray(S.cuts))S.cuts=[];scoreCfg();for(const o of [...(S.objs||[]),...S.vehicles])hlDef(o);
  for(const c of S.cuts){if(c.id==null)c.id=uid();if(c.fade===undefined)c.fade=.6;if(c.clear===undefined)c.clear=true;if(c.label===undefined)c.label=''}
  S.map=S.map||{};if(!S.map.groundColor)S.map.groundColor=GROUND_DEF;if(!S.map.arrowStyle)S.map.arrowStyle='diag';
- for(const v of S.vehicles){if(v.hideAt===undefined)v.hideAt=0;if(v.v0===undefined)v.v0=0}
+ for(const v of S.vehicles){if(v.hideAt===undefined)v.hideAt=0;if(v.v0===undefined)v.v0=0;if(v.react===undefined)v.react=0;if(v.stopLamp===undefined)v.stopLamp=true;if(v.v0kmh===undefined)v.v0kmh=+((+v.v0||0)*3.6).toFixed(1)}
  for(const p of S.popups||[]){if(p.kicker===undefined)p.kicker='';if(p.footer===undefined)p.footer=''}
  for(const o of S.objs||[])if(o.k!='signal'&&o.k!='gantry'){if(o.tOn===undefined)o.tOn=0;if(o.tOff===undefined)o.tOff=0;if(o.k=='island'&&o.curbR===undefined)o.curbR=9}
  for(const r of S.roads){if(r.lanesA===undefined)r.lanesA=0;if(r.lanesB===undefined)r.lanesB=0}}

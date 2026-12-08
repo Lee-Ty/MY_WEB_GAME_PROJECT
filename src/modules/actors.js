@@ -24,8 +24,14 @@ const hazardOn=o=>!!(o.v.hazAlways||(o.v.fx||[]).some(f=>f.type=='hazard'&&T>=f.
 const sigOf=o=>o.v.type=='ped'?'':hazardOn(o)?'H':o.sig;
 const blinkRate=v=>clamp(+v.blinkRate||1.5,.5,4);
 const blinkLit=(v,t)=>(t*blinkRate(v))%1<.5;
-// đang phanh: giảm tốc hơn 1,2 m/s² so với bước trước (ga nhả hoặc giảm chậm thì không tính)
-const brakingOf=o=>o.psp!=null&&(o.psp-o.sp)/DT>1.2;
+// đang phanh: giảm tốc hơn 1,2 m/s² so với bước trước (ga nhả hoặc giảm chậm thì không tính).
+// Bộ điều khiển tốc độ phanh kiểu răng cưa (phanh rồi nhả từng bước), nên giữ đèn sáng thêm BRAKE_HOLD giây
+// sau lần phanh cuối: đèn sáng liền suốt lúc giảm tốc, không nhấp nháy. brakeStep chạy mỗi bước trong step().
+const BRAKE_HOLD=.6;
+// v.stopLamp (mặc định bật): xe đứng yên thì đèn phanh sáng liên tục (trừ xe tự lái đang ở số P)
+const stopLampOn=o=>o.v.stopLamp!==false&&o.v.type!='ped'&&o.sp<.05&&!(o.manual&&o.gear=='P');
+function brakeStep(){for(const o of sim){if(o.psp!=null&&(o.psp-o.sp)/DT>1.2)o.brkT=T;o.brkLit=(o.brkT!=null&&T-o.brkT<BRAKE_HOLD)||stopLampOn(o)}}
+const brakingOf=o=>!!o.brkLit;
 function drawVehicle(g,o,t){const A=TYPES[o.v.type],l=A.l,w=A.w,col=o.v.color,a=clamp(o.wheel||0,-.75,.75),ty=o.v.type;
  g.save();if(o.fade!=null)g.globalAlpha*=o.fade;drawShadow(g,o);g.translate(o.x,o.y);g.rotate(o.h+Math.PI/2);
   // người đi bộ và xe đạp được vẽ to hơn kích thước thật một chút cho dễ nhìn (chỉ ảnh hưởng hình vẽ)

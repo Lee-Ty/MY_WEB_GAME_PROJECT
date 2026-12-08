@@ -15,6 +15,27 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 05/12/2026 (lần 46): đèn phanh sáng khi xe đứng yên `v.stopLamp` (bản trước lưu `history/app_v60.html`)
+- Theo từng xe, tích sẵn. Quyết định: cả xe chưa xuất phát và xe đã tới điểm cuối cũng sáng (đang đứng yên); xe tự lái ở số P thì không.
+
+## 05/12/2026 (lần 45): đèn phanh giữ sáng liền (bản trước lưu `history/app_v59.html`)
+- `brakeStep()`/`BRAKE_HOLD` (actors.js) + sub `step()` trong patch.py. Quyết định: giữ đèn 0,6 s sau lần giảm tốc cuối thay vì làm mượt tốc độ, để không đổi quỹ đạo xe. Xe đứng yên lâu thì đèn tắt (như cũ).
+
+## 05/12/2026 (lần 44): thời gian phản ứng khi đèn xanh `v.react` (bản trước lưu `history/app_v58.html`)
+- Sub vào nhánh đèn của `stepAuto` (`o.redT`, `o.redC`). Quyết định: chỉ giữ xe đang gần đứng yên (`sp<1`) để xe đang chạy không phanh gấp khi đèn vừa xanh.
+
+## 05/12/2026 (lần 43): trả lại cột Chờ, cột "Đi lúc" đổi tên "Chờ đến" (bản trước lưu `history/app_v57.html`)
+- Bài học: "đổi thay chờ đến" nghĩa là đổi tên cột mới, không phải thay nghĩa cột Chờ. Câu ngắn có thể hiểu hai cách thì hỏi lại trước khi làm.
+
+## 05/12/2026 (lần 42): "Chờ đến" thay "Chờ" (bản trước lưu `history/app_v56.html`)
+- Bỏ cột "Đi lúc"; cột Chờ bind `p.go`. `waitToGo()`. Bài học: đổi `wait` sang giờ tuyệt đối bằng phép cộng giờ tới + wait lệch 1 khung do làm tròn số thực; phải ghi đúng bước `waitLeft` về 0 trong lúc chạy thử. Điểm có Chờ còn làm xe phanh dần trước điểm, nên `go` cũng phải được xét ở vòng nhìn trước.
+
+## 05/12/2026 (lần 41): cột "Đi lúc" (giờ xuất phát tuyệt đối) cho từng điểm (bản trước lưu `history/app_v55.html`)
+- `p.go`. Bài học: `o.i` là chỉ số điểm vừa tới, giữ nguyên trong lúc xe chạy tới điểm kế, nên điều kiện `go>T` chỉ giữ xe đứng ở điểm cho tới giờ đó.
+
+## 05/12/2026 (lần 40): tốc độ lúc xuất phát đổi sang km/h (bản trước lưu `history/app_v54.html`)
+- `v.v0kmh` thay `v.v0`; quyết định: thêm trường mới thay vì đổi nghĩa `v0`, để file cũ tự quy đổi một lần trong `migrate3` mà không nhân 3,6 hai lần.
+
 ## 05/12/2026 (lần 39): 2 kiểu mũi tên (vuông góc / xéo 45°) (bản trước lưu `history/app_v53.html`)
 - `S.map.arrowStyle`, `o.as`, `ARROWSTY`. Bài học: thân và nhánh rẽ vuông góc phải vẽ một nét liền, nếu không nắp `square` của thân lồi lên ở góc gấp.
 
@@ -240,3 +261,27 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 - `popups.js` (`popCard`): thêm `g.clip()` sau khi tô gradient đầu thẻ, để vòng trang trí không tràn ra ngoài thẻ.
 - Đã kiểm tra: vẽ thẻ ở độ phóng lớn, vòng nằm trong đầu thẻ. Không lỗi console.
 - Chưa commit. Người dùng chưa xác nhận.
+
+## 06/12/2026 (lần 47): vùng phanh đèn vàng, bong bóng bị chặn, bảng kết quả (bản trước lưu `history/app_v61.html`)
+- Thêm `lawfx.js`; sửa `render.js` (gọi `drawYellowZones`, `drawScore`), `scenefx.js` (`drawBubbles` nối `blockedTalks()`), `patch.py` (`lawStep()` sau `skidStep()`, thêm module), `ui.js` (2 ô chọn trong Hiển thị, `scorePanel` ở tab Mẹo), `extra3.js` (`scoreCfg()` trong `migrate3`).
+- Bài học: xe ngang `obey` không tự nhường xe đứng giữa ngã tư; phải bật `yJunc`, nếu không sẽ va chạm. Xe `obey:true` đi làn rẽ phải (x=5,25) không có mũi tên thì đứng yên; dùng điểm dừng có `wait`.
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 07/12/2026 (lần 48): vạch mắt võng dạng cung (bản trước lưu `history/app_v62.html`)
+- Thêm `yellowarc` (areas.js), khung chọn ở render.js, `inBox` ở patch.py. Cảnh `video2_mat_vong_re_phai_3.json`. Chưa commit. Người dùng chưa xác nhận.
+
+## 07/12/2026 (lần 49): khung nhấp nháy làm nổi bật (bản trước lưu `history/app_v63.html`)
+- extra3.js (`drawHighlights`, `hlFields`), render.js (`drawTop`), ui.js (2 chỗ gọi `hlFields`). Nháy theo `T` nên đứng yên khi cảnh dừng. Chưa commit. Người dùng chưa xác nhận.
+
+## 07/12/2026 (lần 50): viền sáng theo hình vật `hlDraw`, độ dày `hlW` (bản trước lưu `history/app_v64.html`)
+- Khung chữ nhật phủ ở lớp trên cùng che vật khác nên bỏ. Chưa commit. Người dùng chưa xác nhận.
+
+## 07/12/2026 (lần 51): quầng sáng `hlGlow`, `hlGlowA` (bản trước lưu `history/app_v65.html`)
+- Chưa commit. Người dùng chưa xác nhận.
+
+## 08/12/2026 (lần 52): mở cửa ô tô, ngã xe máy, hiệu ứng `look`, chuyển cảnh `redflash`/`brake` (bản trước lưu `history/app_v66.html`)
+- Thêm `doorfall.js` (sau lawfx.js, trước ui.js trong `patch.py`). Bọc `boxesOf` (thêm hộp cánh cửa), `drawVehicle` (vẽ cửa; xe đã ngã thì vẽ `drawFallen`), `step` (`fallStep`, `riderCrash`, `cutSounds`), `drawFx` (`drawLook`), `drawCut` (`drawRedFlash` vẽ trước), `playFx` (`look` im lặng nếu không có `snd`).
+- `ui.js`: gọi `doorFallUI(v)` sau ô "Ẩn lúc" trong bảng xe (ô tô: "Mở cửa xe"; xe máy/xe đạp: "Ngã xe").
+- Trường mới vắng mặt = tắt, nên không sửa `migrate()`. Cảnh mẫu `data/video_mau/video6_mo_cua_xe_mat_an_toan.json`.
+- Người lái văng ra có hộp va chạm riêng, khoá `pairHit` dạng `'nga:'+id xe ngã+'|'+id xe kia` để không trùng va chạm xe–xe.
+- Chưa xuất MP4 thử. Chưa commit. Người dùng chưa xác nhận.

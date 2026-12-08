@@ -3,6 +3,7 @@ const ROT={0:'0°',45:'45°',90:'90°',135:'135°',180:'180°',225:'225°',270:'
 // d: thông số mặc định; f: các ô chỉnh [nhãn, khóa, kiểu hoặc danh sách chọn]
 const AREA={
  yellowbox:{n:'Vạch mắt võng',g:'mark',d:{w:7,len:10},f:[['Rộng (m)','w'],['Dài (m)','len']]},
+ yellowarc:{n:'Vạch mắt võng rẽ (cung)',g:'mark',d:{w:4.9,len:4.9,R:3.25,bw:3.3,flip:false},f:[['Bán kính tim dải (m)','R'],['Rộng dải (m)','bw'],['Rẽ trái (lật ngang)','flip','check']]},
  chevron:{n:'Vạch xương cá',g:'mark',d:{w:3.2,w2:.3,len:18,style:'v',color:'white'},f:[['Rộng đầu lớn (m)','w'],['Rộng đầu nhọn (m)','w2'],['Dài (m)','len'],['Kiểu','style',{v:'Chữ V (xương cá)',slash:'Gạch chéo'}],['Màu','color',{white:'Trắng',yellow:'Vàng'}]]},
  crosswalk:{n:'Vạch đi bộ',g:'mark',d:{w:3.5,len:14},f:[['Bề rộng lối đi (m)','w'],['Chiều dài (m)','len']]},
  roadtext:{n:'Chữ trên đường',g:'mark',d:{w:6,len:3,text:'LÀN CHỜ XE 02 BÁNH',size:1,color:'white'},f:[['Nội dung','text','text'],['Cỡ chữ (m)','size'],['Màu','color',{white:'Trắng',yellow:'Vàng'}]]},
@@ -16,7 +17,7 @@ const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCod
 const rng=seed=>{let a=hash(seed)||1;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const newArea=(k,x,y)=>Object.assign({id:uid(),k,x,y,r:0},AREA[k].d);
 const toLocal=(o,p)=>{const a=-(o.r||0)*Math.PI/180,dx=p.x-o.x,dy=p.y-o.y;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}};
-function hitArea(o,p,pad=0){const q=toLocal(o,p),w=o.k=='chevron'?Math.max(+o.w,+o.w2,1.5):+o.w,len=+o.len;return Math.abs(q.x)<=w/2+pad&&Math.abs(q.y)<=len/2+pad}
+function hitArea(o,p,pad=0){if(o.k=='yellowarc')return hitArc(o,p,pad);const q=toLocal(o,p),w=o.k=='chevron'?Math.max(+o.w,+o.w2,1.5):+o.w,len=+o.len;return Math.abs(q.x)<=w/2+pad&&Math.abs(q.y)<=len/2+pad}
 function footprint(o){const w=+o.w||4,len=+o.len||4,a=(o.r||0)*Math.PI/180,ex=Math.abs(Math.cos(a))*w/2+Math.abs(Math.sin(a))*len/2,ey=Math.abs(Math.sin(a))*w/2+Math.abs(Math.cos(a))*len/2;
  let x0=o.x-ex,x1=o.x+ex,y0=o.y-ey,y1=o.y+ey;if(o.k=='busstop'&&o.shelter){const sx=Math.cos(a)*2.4,sy=Math.sin(a)*2.4;x0=Math.min(x0,x0+sx);x1=Math.max(x1,x1+sx);y0=Math.min(y0,y0+sy);y1=Math.max(y1,y1+sy)}return[x0,y0,x1,y1]}
 const gateLocal=o=>{const w=+o.w/2,l=+o.len/2,p=+o.gatePos||0;return{left:[-w,p],right:[w,p],top:[p,-l],bottom:[p,l]}[o.gate||'left']};
@@ -55,6 +56,7 @@ function drawBuilding(g,o){const R=rng(o.id),w=+o.w,len=+o.len,col=/^#[0-9a-f]{6
  if(o.sign&&!(S.map||{}).hideNames){g.save();g.rotate(-(o.r||0)*Math.PI/180);g.font='bold 1.1px Arial';const tw=Math.min(w-.6,g.measureText(o.sign).width+.8);g.fillStyle='#fff';rr(g,-tw/2,-.8,tw,1.6,.3);txt(g,o.sign,0,.05,1.1,'#223',tw-.4);g.restore()}}
 function drawArea(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);const w=+o.w,len=+o.len;
  if(o.k=='yellowbox')hatchRect(g,-w/2,-len/2,w,len,YELLOW,1.7);
+ else if(o.k=='yellowarc')drawArc(g,o);
  else if(o.k=='chevron'){const col=o.color=='yellow'?YELLOW:WH,w2=+o.w2,half=y=>(w2+(w-w2)*(y+len/2)/len)/2;
   g.save();g.beginPath();g.moveTo(-w2/2,-len/2);g.lineTo(w2/2,-len/2);g.lineTo(w/2,len/2);g.lineTo(-w/2,len/2);g.closePath();g.fillStyle=ASPHALT;g.fill();g.clip();
   for(let y=-len/2-w;y<len/2+w;y+=1.9)if(o.style=='slash')line(g,-w,y+w,w,y-w,.34,col);else{line(g,0,y,w,y+w,.34,col);line(g,0,y,-w,y+w,.34,col)}g.restore();
@@ -131,3 +133,13 @@ function cityFill(seed='pho'){const R=rng(seed+S.roads.length);S.objs=S.objs.fil
   for(let s=r.a+4,i=0;s<r.b-2;s+=8.5,i++){const kind=i%3==2?'lamp':'tree',u=side*(hw(r)+(kind=='lamp'?.55:1.35)),x=r.dir=='v'?r.c+u:s,y=r.dir=='v'?s:r.c+u;
    if(!clear(s)||keep.some(q=>boxHit([x-1,y-1,x+1,y+1],q))||S.roads.some(q=>q!==r&&boxHit([x-.5,y-.5,x+.5,y+.5],roadBox(q,0))))continue;
    S.objs.push({id:uid(),k:kind,gen:true,x,y,r:kind=='lamp'?(r.dir=='v'?(side>0?180:0):(side>0?270:90)):0,w:3,len:1,small:true})}}}
+
+/* Vạch mắt võng dạng cung (một phần tư vành khuyên) cho dải rẽ trong giao lộ. Gốc toạ độ = tâm cung; mặc định cung đi từ hướng tây
+   lên hướng bắc (xe từ phía nam rẽ phải sang phía đông), xoay bằng r (độ), 'flip' lật ngang thành rẽ trái. Xe đứng trong dải
+   được coi như đứng trong vạch mắt võng (giống yellowbox). */
+function arcDims(o){const R=Math.max(.5,+o.R||3.25),bw=Math.max(.5,+o.bw||3.3);return{Ri:Math.max(0,R-bw/2),Ro:R+bw/2}}
+function hitArc(o,p,pad=0){const q=toLocal(o,p),x=o.flip?-q.x:q.x,y=q.y,{Ri,Ro}=arcDims(o),r=Math.hypot(x,y);return x<=pad&&y<=pad&&r>=Ri-pad&&r<=Ro+pad}
+function drawArc(g,o){const {Ri,Ro}=arcDims(o);g.save();if(o.flip)g.scale(-1,1);
+ const path=()=>{g.beginPath();g.arc(0,0,Ro,Math.PI,1.5*Math.PI,false);g.lineTo(0,-Ri);g.arc(0,0,Ri,1.5*Math.PI,Math.PI,true);g.closePath()};
+ g.save();path();g.clip();for(let d=-Ro*2;d<Ro*2;d+=1.7){line(g,-Ro+d,-Ro,-Ro+d+Ro,0,.13,YELLOW);line(g,-Ro+d,0,-Ro+d+Ro,-Ro,.13,YELLOW)}g.restore();
+ path();g.strokeStyle=YELLOW;g.lineWidth=.28;g.stroke();g.restore()}

@@ -6,28 +6,29 @@ function drawScene(g,W,H,c,editing,mat){
  // lớp mặt đất: vạch vùng, bãi xe, lối rẽ, trạm, mũi tên
  const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp')||ARROWK.includes(o.k);
  const order={parking:0,driveway:1};
- for(const o of OB.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))AREA[o.k]?drawArea(g,o):drawObj(g,o);
+ for(const o of OB.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))hlDraw(g,o,g=>AREA[o.k]?drawArea(g,o):drawObj(g,o));
+ drawYellowZones(g); // vùng phanh khi đèn vàng (lawfx.js), dưới xe
  drawSkids(g); // vệt bánh phanh gấp: trên mặt đường và vạch sơn, dưới xe
  if(editing&&tab=='car')drawPathLine(g);
- for(const o of OB)if(o.k=='lamp')drawLampPost(g,o);
+ for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));
  drawPathGuides(g);
  drawMotionArrows(g);
- for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))drawVehicle(g,o,T);
+ for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))hlDraw(g,o.v,g=>drawVehicle(g,o,T));
  // cây, nhà và tòa nhà nằm trên xe và người đi bộ
- for(const o of OB){if(o.k=='building')drawArea(g,o);else if(o.k=='house')drawObj(g,o)}
- for(const o of OB)if(o.k=='sign')drawSign(g,o);
- for(const o of OB)if(o.k=='gantry')drawGantry(g,o);
+ for(const o of OB){if(o.k=='building')hlDraw(g,o,g=>drawArea(g,o));else if(o.k=='house')hlDraw(g,o,g=>drawObj(g,o))}
+ for(const o of OB)if(o.k=='sign')hlDraw(g,o,g=>drawSign(g,o));
+ for(const o of OB)if(o.k=='gantry')hlDraw(g,o,g=>drawGantry(g,o));
  g.setTransform(1,0,0,1,0,0)}
 function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
 // đèn tín hiệu là lớp trên cùng của cảnh: không bị xe, biển hay hiệu ứng che
 // lớp trên cùng của cảnh: đèn tín hiệu, rồi cây (cây nằm trên đèn và biển)
-function drawTop(g,W,H,c,mat){g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));drawSignals(g,T);for(const o of S.objs)if(o.k=='tree'&&objOn(o))drawObj(g,o);g.setTransform(1,0,0,1,0,0)}
+function drawTop(g,W,H,c,mat){g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));drawSignals(g,T);for(const o of S.objs)if(o.k=='tree'&&objOn(o))hlDraw(g,o,g=>drawObj(g,o));g.setTransform(1,0,0,1,0,0)}
 function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
  const ring=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
  if(tab=='car'){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&!v.rec)v.pts.forEach((p,i)=>{g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,9/c.z,0,7);g.fill();g.fillStyle='#000';g.font=`bold ${12/c.z}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,p.x,p.y)})}
  g.strokeStyle='#00e5ff';g.lineWidth=2/c.z;
  if(tab=='map'){const r=S.roads.find(r=>r.id==sel.road);if(r){const w=hw(r);r.dir=='v'?g.strokeRect(r.c-w,r.a,2*w,r.b-r.a):g.strokeRect(r.a,r.c-w,r.b-r.a,2*w)}
-  const o=S.objs.find(o=>o.id==sel.obj);if(o){if(o.k=='gantry'){const s=+o.span/2+1;gantryAlongX(o)?g.strokeRect(o.x-s,o.y-1.3,2*s,2.6):g.strokeRect(o.x-1.3,o.y-s,2.6,2*s)}
+  const o=S.objs.find(o=>o.id==sel.obj);if(o){if(o.k=='yellowarc'){const {Ro}=arcDims(o);g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);if(o.flip)g.scale(-1,1);g.strokeRect(-Ro-.2,-Ro-.2,Ro+.4,Ro+.4);g.restore()}else if(o.k=='gantry'){const s=+o.span/2+1;gantryAlongX(o)?g.strokeRect(o.x-s,o.y-1.3,2*s,2.6):g.strokeRect(o.x-1.3,o.y-s,2.6,2*s)}
    else if(AREA[o.k]&&o.k!='lamp'){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);const w=o.k=='chevron'?Math.max(+o.w,+o.w2):+o.w;g.strokeRect(-w/2-.2,-o.len/2-.2,w+.4,+o.len+.4);g.restore()}
    else ring(o.x,o.y,o.k=='sign'?(+o.size||3.2)*.65:2.4)}}
  if(tab=='light'){const i=inters().find(i=>i.k==sel.light);if(i)ring(i.x,i.y,9);const q=CTRL.find(c=>c.obj&&c.obj.id==sel.sig);if(q){ring(q.obj.x,q.obj.y,1.6);g.setLineDash([.6,.5]);g.beginPath();g.moveTo(q.x+q.rx*q.lo,q.y+q.ry*q.lo);g.lineTo(q.x+q.rx*q.hi,q.y+q.ry*q.hi);g.stroke();g.setLineDash([]);
@@ -58,7 +59,7 @@ function switchFrame(from,to){if(from==to)return;for(const p of S.popups||[])swa
 // xem trước đúng khung video
 const framed=()=>!frameViewOn()&&!recording&&!!VIEW().frame916&&mode!='drive'&&(playing||T>0);
 let popView=null;
-function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawHud(og,W,H);drawCut(og,W,H);drawPopups(og,W,H,1,preview);
+function renderVideo(preview,o){const {w:W,h:H}=syncOut(),c=o&&o.cam?{...o.cam}:camPose(),sk=crashShake();c.x+=sk[0];c.y+=sk[1];popView={c,W,H};popRects=[];drawScene(og,W,H,c,false);drawEnv(og,W,H,c,1);drawFx(og,W,H,c,1);drawCrash(og,W,H,c,1);speedTags(og,W,H,c,1);drawTop(og,W,H,c);drawMarks(og,W,H,c,1);drawBubbles(og,W,H,c,1);drawFlash(og,W,H);drawCamFx(og,W,H,c,1);drawZooms(og,W,H,c,1,(preview||(o&&o.edit))&&!playing&&tab=='popup');drawTitle(og,W,H);drawScore(og,W,H);drawHud(og,W,H);drawCut(og,W,H);drawPopups(og,W,H,1,preview);
  ghostShown=false;
  if(o&&o.edit&&!playing&&tab=='popup'&&!(S.zooms||[]).some(z=>z.on&&T>=z.t&&T<=z.t+(+z.dur||3))){const p=(S.popups||[]).find(p=>p.id==sel.pop);if(p&&!popActive().some(a=>a.p===p)){popCard(og,p,W,H,1,9,99,false);ghostShown=true}}}
 // đổi vùng bấm từ toạ độ khung video sang toạ độ canvas xem trước
