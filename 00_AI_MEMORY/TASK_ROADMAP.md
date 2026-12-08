@@ -3,6 +3,16 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (08/12/2026) Xác nhận lần 56: cây tối theo hiệu ứng highlight xe. Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 55: phanh gấp theo giờ (`v.brakeAt/brakeTo`), vệt bánh chỉ theo từng xe (bỏ cài đặt chung, tự chuyển file cũ). Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 54 (đã thay bằng lần 55: bỏ chế độ "theo cài đặt chung"): vệt bánh bật/tắt riêng từng xe (`v.skid` auto|on|off, `v.skidFrom/skidTo`). Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 53: công tắc banner lỗi xe chính (`view.flash`), vệt bánh xe theo giờ (`view.skidFrom/skidTo`). Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 52: mở cửa ô tô (`v.door`), ngã xe máy và người văng ra (`v.fall`), hiệu ứng quan sát `look`, chuyển cảnh chớp đỏ + phanh rít; cảnh `video6_mo_cua_xe_mat_an_toan.json`. Chưa xuất MP4 thử.
+- [ ] (07/12/2026) Xác nhận lần 49–51: sáng nhấp nháy đúng hình vật hoặc xe, chỉnh được độ dày viền và quầng sáng.
+- [ ] (05/12/2026) Xác nhận lần 46: ô "Xe dừng thì đèn phanh sáng liên tục" (tích sẵn).
+- [ ] (05/12/2026) Xác nhận lần 45: đèn phanh sáng liền khi xe giảm tốc, không nhấp nháy.
+- [ ] (05/12/2026) Xác nhận lần 44: ô "Đèn xanh rồi, đứng thêm (giây) mới đi" ở tab Xe.
+- [ ] (05/12/2026) Xác nhận lần 43: bảng lịch trình có cả "Chờ" (giây đứng tại điểm) và "Chờ đến" (giây trên thanh thời gian).
 - [ ] (05/12/2026) Xác nhận lần 39: 2 kiểu mũi tên (tab Map > Kiểu mũi tên trên mặt đường; chỉnh riêng ở Vật đang chọn).
 - [ ] (05/12/2026) Xác nhận lần 38: mũi tên mặt đường nhỏ lại, nhánh rẽ xéo 45°.
 - [ ] (05/12/2026) Xác nhận lần 37: biển phụ dựng sẵn S.RP2 "XE 02 BÁNH được phép rẽ phải khi đèn đỏ".
@@ -49,3 +59,5 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 2. Có khi nhờ "viết thành prompt hoàn chỉnh để bạn dễ hiểu và đỡ tốn chi phí nhất". Khi đó viết prompt gọn trong khối code, nêu chỗ phải tự hiểu, rồi chờ xác nhận.
 3. Người dùng trả lời "đúng" hoặc "làm đi" thì mới làm.
 4. Chỗ nào mơ hồ: nêu cách hiểu ngắn gọn và hỏi.
+- [x] (06/12/2026) Vùng phanh đèn vàng, bong bóng xe bị chặn, bảng kết quả cuối video (lawfx.js). Chưa xuất MP4 thử.
+- [x] (08/12/2026) Mở cửa ô tô, ngã xe máy, hiệu ứng `look`, chuyển cảnh `redflash`/`brake` (doorfall.js). Chưa xuất MP4 thử.

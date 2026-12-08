@@ -101,3 +101,7 @@ Hàm/biến cấp cao nhất trong bản nền: `LW`, `$`, `uid`, `clamp`, `esc`
 ## Bổ sung 05/12/2026 (lần 34, viết tay)
 - `src/modules/extra3.js`: `GROUND_DEF`, `groundCol`, `ARROWK`, `objOn`, `objTimeFields`, `newCut`, `cutGone`, `vGone`, `cutStep`, `cutFade`, `drawCut`, `cutPanel`, `migrate3`; thêm `SIGNS` `S.RP`, `DRAW.srp`, `ARROWSTY` (lần 39), `LAW.srp`; `S.RP2` (lần 37: xe 02 bánh rẽ phải khi đèn đỏ).
 - `popups.js`: `popLayoutDark`, `PTHEME.dark`, `CHPAL`, `chPal` (lần 36: kiểu `chSai`, `chDung`, `chHoi`, `chSang`). `roads.js`: `laneN`, `hwS`, `slipCorners`, `slipSide`, `slipRoad` (lần 35; `drawNarrow` đã bỏ). `areas.js`: `AREA.island`, `islandPts`, `drawIsland`. `yield.js`: `arrowYield`.
+
+## Bổ sung 08/12/2026 (lần 52, viết tay)
+- `src/modules/doorfall.js` (ghép sau lawfx.js, trước ui.js): `DOORDEF`, `FALLDEF`, `twoWheel`, `fourWheel`, `doorList`, `doorU`, `doorGeo`, `doorDir`, `localToWorld`, `doorBoxes`, `drawDoors`, `fallCfg`, `fallStep`, `riderBox`, `riderCrash`, `drawFallen`, `drawLook`, `brakeBuf`, `brakeSound`, `cutSounds`, `drawRedFlash`, `doorFallUI`; thêm `FXT.look`.
+- Hàm bị bọc (gán lại) trong doorfall.js: `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`. `ui.js` gọi `doorFallUI(v)` trong bảng xe, sau ô "Ẩn lúc".

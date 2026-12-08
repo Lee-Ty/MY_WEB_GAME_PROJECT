@@ -20,7 +20,7 @@
    - Module mới → thêm tên vào danh sách ghép trong `patch.py` (dòng `mods=...`), đúng thứ tự phụ thuộc.
 3. Dựng lại → `node --check combined.js` → chạy `node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (0 lỗi JS) → chạy test liên quan (mục 7).
 4. Giao bản mới:
-   - Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; 05/12/2026 là **v54**).
+   - Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; 05/12/2026 là **v61**).
    - Copy `app.html` vào `app/sa-ban-giao-thong.html` và `deliverables/sa-ban-giao-thong.html`.
    - Cập nhật `00_AI_MEMORY/` (STATUS, LOG, ROADMAP), và `CODE_INDEX.md`/`MANIFEST.md` nếu có thể.
 
@@ -59,6 +59,8 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 17 | ui.js | Toàn bộ bảng điều khiển: `TABS`, `field`, `select`, `sec`, `xxxPanel`, `PANELS`, `ui()` |
 | 18 | templates.js | Map mẫu `TEMPLATES`, `buildTemplate`, `loadTemplate` (có `confirm()`) |
 | 18b | extra3.js | Chuyển cảnh `S.cuts`/`v.hideAt` (`cutStep`, `drawCut`, `cutPanel`), vật hiện theo giờ `objOn`, màu nền `groundCol`, `ARROWK`, `migrate3`, biển phụ `S.RP` (ghép sau scenefx.js) |
+| 18c | lawfx.js | Dạy luật đèn vàng: `drawYellowZones` (vùng phanh), `lawStep`/`blockedTalks` (bong bóng xe bị chặn), `drawScore` (bảng kết quả `S.score`) |
+| 18d | doorfall.js | Mở cửa ô tô `v.door` (`doorBoxes`, `drawDoors`), ngã xe máy `v.fall` (`fallStep`, `riderCrash`, `drawFallen`), hiệu ứng `look` (`drawLook`), chuyển cảnh `redflash`/`brake` (`drawRedFlash`, `cutSounds`), ô chỉnh `doorFallUI` (ui.js gọi). **Bọc (gán lại)** `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`: phải ghép sau các module định nghĩa chúng, trước ui.js |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |
 

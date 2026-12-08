@@ -10,7 +10,7 @@ const yieldRank=p=>{const r=roadAt(p);return r?(+r.lanes||1)*2+(r.median&&r.medi
 // vị trí dự đoán của q sau tau giây
 function yieldPred(q,tau){
  if(q.path&&!q.manual&&!(q.v.rec&&q.v.rec.length)&&!q.done&&!q.crashed){
-  const wait=Math.max(0,q.waitLeft||0),run=Math.max(0,tau-wait),sp=Math.max(q.sp,q.v.type=='ped'?.9:0);
+  const wait=Math.max(0,q.waitLeft||0,(+((q.v.pts||[])[q.i]||{}).go||0)-T),run=Math.max(0,tau-wait),sp=Math.max(q.sp,q.v.type=='ped'?.9:0);
   // xe đang tăng tốc (3 m/s²) lên tốc độ đặt ở điểm kế tiếp: tính cả phần tăng tốc, nếu không sẽ đoán xe tới muộn
   const vmax=Math.max(sp,(+q.v.pts[Math.min(q.i+1,q.v.pts.length-1)].v||0)/3.6),t1=(vmax-sp)/3;
   const dist=run<t1?sp*run+1.5*run*run:sp*t1+1.5*t1*t1+vmax*(run-t1);

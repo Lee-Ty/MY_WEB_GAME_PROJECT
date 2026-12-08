@@ -26,6 +26,6 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v54).
+1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v71).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

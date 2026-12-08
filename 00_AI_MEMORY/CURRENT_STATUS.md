@@ -1,7 +1,82 @@
 # CURRENT STATUS (05/12/2026)
 
+## Mới nhất (08/12/2026, lần 56): cây tối theo hiệu ứng "Highlight xe cần chú ý"
+- Lỗi: cây vẽ trong `drawTop` (sau `drawFx`) nên không bị lớp tối của fx `focus` phủ, cây vẫn sáng. Sửa render.js: `focusDim()` (độ tối như drawFx), `drawTop` khi dim>0 vẽ cây lên canvas phụ `treeCv`, phủ `rgba(6,8,14,.55*dim)` kiểu `source-atop` (chỉ chỗ có cây) rồi ghép vào khung. Đèn tín hiệu giữ sáng như cũ. Không đổi thứ tự lớp.
+- Kiểm tra: ảnh video 6 lúc 9,2 s trước/sau; `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v70.html`. **Bản kế tiếp lưu thành `history/app_v71.html`.**
+- Cảnh `data/video_mau/video6_mo_cua_xe_mat_an_toan_2.json` (bản người dùng chỉnh): đã thêm 30 xe phụ, tắt banner lỗi.
+
+## Mới nhất (08/12/2026, lần 55): phanh gấp theo giờ từng xe; vệt bánh chỉ theo từng xe (bỏ cài đặt chung)
+- `v.brakeAt` (giây, 0 = không), `v.brakeTo` (giây thả phanh, 0 = đứng yên tới hết): `brakeHold(v)` (skid.js) làm `envSpeed(v)` (env.js) trả 0 nên xe phanh mức tối đa của engine (9 m/s²), đèn phanh sáng; thả phanh thì tăng tốc lại theo điểm đường đi. Không áp cho xe chạy theo bản ghi (`v.rec`).
+- Vệt bánh: chỉ còn `v.skid` 'on'|'off' (mặc định 'off'), giờ `v.skidFrom/skidTo`. Bỏ ô chung ở Hiển thị. `skidMigrate()` (bọc `migrate`): file cũ có `view.skid='on'` → mọi xe chưa đặt thành 'on' (chép `view.skidFrom/skidTo`), rồi xoá `view.skid*`; 'auto' của lần 54 coi như chưa đặt.
+- Bảng xe: "Phanh gấp và vệt bánh" (`skidUI`; xe đạp chỉ có phanh, người đi bộ không có).
+- Kiểm tra: xe 36 km/h phanh lúc 1 s → đứng lúc 2,1 s, thả 2,5 s → 15 km/h lúc 3,9 s; brakeTo=0 → đứng tới hết; video 5 (view.skid on) chuyển xong vẫn 288 đoạn vệt ở 20 s như trước. `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v69.html`. **Bản kế tiếp lưu thành `history/app_v70.html`.**
+
+## Mới nhất (08/12/2026, lần 54): vệt bánh xe bật/tắt riêng từng xe
+- `v.skid` ('auto' mặc định = theo cài đặt chung `VIEW().skid/skidFrom/skidTo` | 'on' = bật riêng với giờ `v.skidFrom`/`v.skidTo` | 'off'). skid.js: `skidWin(a,b)` (đổi thành nhận tham số), `skidVis(v)`, `skidUI(v)`; `skidStep`/`drawSkids` xét từng xe. Bảng xe > "Vệt bánh xe" (không có cho người đi bộ, xe đạp).
+- Kiểm tra trên video 5: chung tắt + a2 bật riêng → chỉ a2 có vệt; chung bật + d2 tắt → d2 không có vệt; a2 bật từ 17 s → không vệt. `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v68.html`. **Bản kế tiếp lưu thành `history/app_v69.html`.**
+
+## Mới nhất (08/12/2026, lần 53): công tắc banner lỗi xe chính, vệt bánh xe theo giờ
+- `VIEW().flash` ('on' mặc định | 'off'): tắt banner đỏ "✗ ..." của xe chính (va chạm, phạm luật) trong `drawFlash` (render.js). Lỗi vẫn được ghi vào `events`. Tab Xe > Hiển thị > "Banner đỏ khi xe chính va chạm, phạm luật". Video 6 đặt `view.flash='off'`.
+- `VIEW().skidFrom`, `VIEW().skidTo` (giây, 0 = không giới hạn; skid.js `skidWin`): chỉ tạo vệt bánh trong khoảng, ngoài khoảng ẩn vệt đã có. Hiện dưới ô "Vệt bánh xe khi phanh gấp" khi bật.
+- Kiểm tra: `quick_check.js` 0 lỗi JS; thử video 5 với các khoảng 17–hết (không vệt), 0–15,5 (dừng tạo, ẩn sau 15,5), 15,5–17 (chỉ tạo trong khoảng); video 6 không vẽ banner khi tắt. Chưa xuất MP4. Bản trước: `history/app_v67.html`. **Bản kế tiếp lưu thành `history/app_v68.html`.**
+
+## Mới nhất (08/12/2026, lần 52): mở cửa ô tô, ngã xe máy, hiệu ứng quan sát, chuyển cảnh chớp đỏ
+- Module mới `src/modules/doorfall.js` (ghép sau lawfx.js, trước ui.js trong patch.py). Bọc (gán lại) các hàm sẵn có `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`; không sửa module khác ngoài một chỗ gọi `doorFallUI(v)` trong ui.js (tab Xe, ngay sau ô "Ẩn lúc").
+- (1) `v.door=[{t,side,pos,open,hold,angle,hit,warn}]` (xe 4 bánh): cánh cửa mở dần vẽ trên xe, là vật va chạm (nối vào `boxesOf`), viền đỏ nhấp nháy khi vừa mở. Tab Xe > "Mở cửa xe".
+- (2) `v.fall={mode:'off'|'crash'|'time',t,dx,dy,slide,spin,rider}` (xe máy, xe đạp): xe ngã trượt 30% quãng (dx,dy); người lái văng (dx,dy) mét (toạ độ bản đồ), nằm trên đường và vẫn là vật va chạm (`riderCrash`, khoá `pairHit` riêng `'nga:'`). Tab Xe > "Ngã xe".
+- (3) Hiệu ứng `look` (`FXT.look`, "👀 Quan sát gương, điểm mù"): hình nón vàng quét từ ghế lái ra phía sau + con mắt; không có tiếng trừ khi đặt `snd`.
+- (4) `cuts[].style='redflash'` (viền đỏ chớp trước khi tối) và `cuts[].snd='brake'` (tiếng phanh rít tự tạo qua `playBuf`, phát 0,5 s trước lúc bắt đầu tối).
+- Không có trường nào thì như cũ nên file JSON cũ mở bình thường (không sửa `migrate()`; `doorFallUI` chỉ tạo mặc định khi mở bảng xe). Cảnh mẫu mới: `data/video_mau/video6_mo_cua_xe_mat_an_toan.json` (31,2 s: mở cửa không nhìn → xe máy đâm cửa → người văng ra đường → xe tải lao tới, cắt cảnh tối có chớp đỏ + phanh rít trước lúc chạm; rồi cách làm đúng có `look`; thẻ ghi nhớ).
+- Chưa kiểm chứng: chưa xuất MP4 thử (tiếng phanh rít và chớp đỏ trong video xuất), chưa so quỹ đạo các cảnh cũ. Chưa commit. Bản trước: `history/app_v66.html`. **Bản kế tiếp lưu thành `history/app_v67.html`.**
+
+## Mới nhất (07/12/2026, lần 51): chỉnh quầng sáng của highlight
+- Thêm `hlGlow` (cỡ quầng, m, mặc định 0,8; 0 = tắt) và `hlGlowA` (độ đậm 1–4, mặc định 2) trong `hlDraw`/`hlFields` (extra3.js). `quick_check.js` 0 lỗi JS; kiểm bằng ảnh chụp. Chưa xuất MP4. Chưa commit. Bản trước: `history/app_v65.html`. **Bản kế tiếp lưu thành `history/app_v66.html`.**
+
+## Mới nhất (07/12/2026, lần 50): làm sáng đúng hình vật, thêm độ dày viền (thay cách vẽ khung của lần 49)
+- Người dùng muốn chỉ vật được chọn sáng lên, không đè vật khác. `hlDraw(g,q,draw)` (extra3.js) bọc lệnh vẽ của từng vật/xe ngay tại lớp của nó (render.js, signals.js): viền màu ôm theo hình vật (vẽ dưới vật), vật sáng thêm 35%. Bỏ `drawHighlights`, `hlShapes`, `hlCarShapes`. Trường mới `hlW` (m, mặc định 0,3).
+- `quick_check.js` 0 lỗi JS; kiểm bằng ảnh chụp. Chưa xuất MP4, chưa đo tốc độ khi bật nhiều vật cùng lúc. Chưa commit. Bản trước: `history/app_v64.html`. **Bản kế tiếp lưu thành `history/app_v65.html`.**
+
+## Mới nhất (07/12/2026, lần 49): khung nhấp nháy làm nổi bật vật hoặc xe
+- Tab Map > "Vật đang chọn" và tab Xe: "Nhấp nháy làm nổi bật" (`o.hl`, `hlColor`, `hlRate`, `hlFrom`, `hlTo`; mặc định tắt, đặt trong `migrate3`). Mã ở extra3.js (`hlDef`, `hlLit`, `hlShapes`, `hlCarShapes`, `drawHighlights`, `hlFields`), vẽ ở cuối `drawTop` (trên đèn và cây, dưới dấu ✓/✗, bong bóng, popup), có trong video. Chưa áp dụng cho đường và đèn ngã tư (không phải vật đặt riêng).
+- Kiểm tra: `quick_check.js` 0 lỗi JS; ảnh chụp biển, cây, đèn đặt riêng, giá long môn, container, ô tô. Chưa xuất MP4 thử. Chưa commit. Bản trước: `history/app_v63.html`. **Bản kế tiếp lưu thành `history/app_v64.html`.**
+
+## Mới nhất (07/12/2026, lần 48): vạch mắt võng dạng cung cho dải rẽ phải trong giao lộ
+- Loại vật mới `yellowarc` (areas.js: `AREA.yellowarc`, `arcDims`, `hitArc`, `drawArc`): một phần tư vành khuyên vàng kẻ chéo. Gốc = tâm cung, mặc định đi từ hướng tây lên bắc (xe từ phía nam rẽ phải sang đông); `r` xoay, `flip` thành rẽ trái; `R` bán kính tim, `bw` rộng dải. Xe đứng trong dải được tính như đứng trong vạch mắt võng (patch.py, chỗ `inBox`). `drawEdit` (render.js) vẽ khung chọn riêng.
+- Cảnh mới `data/video_mau/video2_mat_vong_re_phai_3.json`: thêm một cung ở (8,5; 5), R 3,25, rộng 3,3 nối ô mắt võng cũ qua giao lộ tới lề vạch đi bộ phía đông, không vẽ đè vạch đi bộ. `quick_check.js` 0 lỗi JS; kiểm bằng ảnh chụp. Chưa so quỹ đạo các cảnh cũ. Chưa commit. Bản trước: `history/app_v62.html`. **Bản kế tiếp lưu thành `history/app_v63.html`.**
+
+## Mới nhất (06/12/2026, lần 47): dạy luật đèn vàng: vùng phanh, bong bóng bị chặn, bảng kết quả
+- Module mới `src/modules/lawfx.js` (ghép sau extra3.js trong patch.py). (1) `VIEW().yzone='on'` (tab Xe > Hiển thị): xe đang chạy tới vạch mà đèn vàng thì tô dải dài bằng quãng dừng (phản xạ 0,7 s + phanh 5 m/s²): xanh = kịp dừng, đỏ = không kịp (`drawYellowZones`, gọi trong `drawScene` sau `drawSkids`). (2) `VIEW().blockTalk='on'`: xe chờ nhường (`o.yBy`) một xe đứng yên lúc đèn xanh/vàng quá 1 s thì tự hiện bong bóng giận dữ (`lawStep` trong `step()`, `blockedTalks` nối vào `drawBubbles`); xe cần bật `yJunc`. (3) `S.score` (tab Mẹo > "Bảng kết quả cuối video"): các ô SAI đỏ/ĐÚNG xanh hiện lần lượt từ giây `t` (`drawScore` trong `renderVideo`, sau tiêu đề; `scoreCfg` mặc định trong `migrate3`).
+- Mặc định cả ba đều tắt nên các cảnh cũ không đổi. Cảnh mẫu mới: `data/video_mau/video5_den_vang_vuot_hay_dung.json` (35,2 s, 3 tình huống, bật cả ba). Kiểm tra: dựng giống hệt trước khi sửa; `quick_check.js` 0 lỗi JS; ảnh chụp đủ 3 hiệu ứng. Chưa xuất MP4 thử, chưa so quỹ đạo 13 cảnh cũ. Chưa commit. Bản trước: `history/app_v61.html`. **Bản kế tiếp lưu thành `history/app_v62.html`.**
+
+## Mới nhất (05/12/2026, lần 46): ô "Xe dừng thì đèn phanh sáng liên tục" (tích sẵn)
+- Tab Xe, mục "Đèn xi nhan, đèn khẩn cấp, đèn phanh": `v.stopLamp` (mặc định `true` trong `migrate3` và khi mở bảng). `stopLampOn(o)` (actors.js): xe đứng yên (`sp<0,05`), không phải người đi bộ, không phải xe tự lái ở số P → `brakeStep` giữ `o.brkLit` bật. Bỏ tích thì như lần 45 (tắt sau 0,6 s).
+- Kiểm tra city.json: bật → 3853/3853 khung xe đứng yên có đèn phanh; tắt → 293/3853. 13 cảnh quỹ đạo giống hệt bản v59; `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v60.html`. **Bản kế tiếp lưu thành `history/app_v61.html`.**
+
+## Mới nhất (05/12/2026, lần 45): đèn phanh sáng liền, không nhấp nháy
+- Bộ điều khiển tốc độ phanh kiểu răng cưa (phanh rồi nhả từng bước), nên đèn phanh cũ bật/tắt liên tục. Nay `brakeStep()` (actors.js, gọi mỗi bước trong `step()` qua sub patch.py sau `skidStep()`) ghi `o.brkT` lúc giảm tốc >1,2 m/s² và giữ `o.brkLit` thêm `BRAKE_HOLD`=0,6 s; `brakingOf(o)` đọc `o.brkLit` (dùng cho đèn đuôi và quầng đèn ở env.js).
+- Kiểm tra: video1 số lần đèn đổi trạng thái 982 → 83 (mỗi lần phanh là một đoạn sáng liền); 12 cảnh quỹ đạo giống hệt bản v58; `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v59.html`. (lần 46 đã lưu v60)
+
+## Mới nhất (05/12/2026, lần 44): đèn xanh rồi đứng thêm bao lâu mới đi
+- Tab Xe, ngay dưới "Tự dừng đèn đỏ/vàng" (chỉ hiện khi ô đó bật, không có cho người đi bộ): "Đèn xanh rồi, đứng thêm (giây) mới đi" = `v.react` (mặc định 0 trong `migrate3`). Sub patch.py trong vòng đèn của `stepAuto`: khi thấy đèn đỏ/vàng phải dừng thì ghi `o.redT`, `o.redC`; khi đèn hết đỏ, xe còn đứng (`o.sp<1`) ở cùng cụm đèn đó và `T-o.redT<react` thì vẫn giữ dừng ở vạch. Xe đang chạy qua lúc đèn vừa xanh không bị giữ.
+- Kiểm tra: city.json, đặt 2 s cho mọi xe → 2 xe đứng chờ đỏ đi lúc 21,1 s thay vì 19,1 s, 0 va chạm. 12 cảnh cũ giống hệt bản v57. `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v58.html`. (lần 45 đã lưu v59)
+
+## Mới nhất (05/12/2026, lần 43): giữ "Chờ" như cũ, cột thứ hai tên "Chờ đến" (thay lần 42)
+- Người dùng muốn **giữ "Chờ" (số giây đứng tại điểm, `p.wait`) như cũ** và chỉ đổi tên cột "Đi lúc" thành **"Chờ đến"** (`p.go`, giây trên thanh thời gian). Bảng: km/h, Chờ, Chờ đến, Xi nhan. Bỏ `waitToGo()`, viền vàng và nút đổi của lần 42. Giữ phần phanh dần trước điểm có `go>T`.
+- 3 cảnh video_mau trả về Chờ cũ (video4 giữ `v0kmh`). 12 cảnh (4 video_mau, 5 samples, 3 deliverables) giống hệt bản v55; city: điểm 2 `go=12` → xe đứng tới 12 s. `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v57.html`. (lần 44 đã lưu v58)
+
+## Mới nhất (05/12/2026, lần 42): "Chờ" thành "Chờ đến", bỏ cột "Đi lúc"
+- Bảng lịch trình xe còn các cột km/h, **Chờ đến (giây)**, Xi nhan. "Chờ đến" = `p.go`: xe đứng tại điểm tới đúng giây đó trên thanh thời gian rồi xuất phát; xe phanh dần trước điểm như Chờ cũ (sub patch.py: vòng nhìn trước và lúc tới điểm xét `+p.go>T`).
+- `p.wait` (Chờ kiểu cũ, giây tương đối) **vẫn chạy** để file cũ không đổi; ô của điểm còn Chờ cũ có viền vàng, kèm nút "Đổi Chờ cũ sang Chờ đến (mọi xe)" gọi `waitToGo()` (extra3.js): chạy thử cảnh, ghi bước xe hết chờ, đặt `go = T + DT/2`. Đã kiểm 8 cảnh (3 video_mau, boulevard, parking, priority, 2 deliverables): quỹ đạo sau khi đổi giống hệt từng khung. Điểm của xe bị mốc chuyển cảnh ẩn trước khi hết chờ thì giữ Chờ cũ (video2 còn 2 điểm).
+- video2, video3, video4 đã đổi sang Chờ đến; chạy giống hệt bản v55. `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v56.html`. (lần 43 đã lưu v57)
+
+## Mới nhất (05/12/2026, lần 41): cột "Đi lúc" trong lịch trình xe
+- Mỗi điểm có trường `p.go` (giây trên thanh thời gian, 0/trống = không dùng): xe đứng tại điểm đã tới cho tới giây đó mới đi tiếp. Kết hợp với Chờ: xe đi lúc muộn hơn trong hai mốc. Sub trong `stepAuto` (patch.py, sau dòng `waitLeft`); `yield.js` tính cả `go` khi đoán giờ xe tới; ui.js thêm cột, CSS `.pt` thêm một cột (sub patch.py). Không đặt mặc định trong migrate vì trống = 0. Kiểm tra: city.json điểm 2 `go=12` → xe đứng ở điểm 2 lúc 8 và 11,9 s, chạy lúc 12,5 s; 4 cảnh video_mau, city và 3 deliverables cho kết quả giống hệt bản trước; `quick_check.js` 0 lỗi JS. Chưa commit. Bản trước: `history/app_v55.html`. (lần 42 đã lưu v56)
+
+## Mới nhất (05/12/2026, lần 40): tốc độ lúc xuất phát tính bằng km/h
+- Trường mới `v.v0kmh` (km/h) thay cho `v.v0` (m/s) trong ô "Tốc độ lúc xuất phát (km/h, 0 = đứng yên)" ở tab Xe. `migrate3` đổi file cũ: `v0kmh = v0 × 3,6` (làm tròn 0,1) khi chưa có `v0kmh`; `v.v0` giữ lại nhưng không còn dùng. Sub `reset()` trong patch.py dùng `v0kmh/3,6`. Video 4 đã đổi sang `v0kmh` (22, 32, 12, 12 km/h); vị trí và tốc độ xe ở 0, 10, 18,5, 30 s giống hệt bản trước. Chưa commit. Bản trước: `history/app_v54.html`. (lần 41 đã lưu v55)
+
 ## Mới nhất (05/12/2026, lần 39): 2 kiểu mũi tên mặt đường
-- Kiểu 1 "Rẽ vuông góc" (hình cũ, cỡ nhỏ mới) và kiểu 2 "Rẽ xéo 45°". Chọn chung ở tab Map > "Kiểu mũi tên trên mặt đường" (`S.map.arrowStyle`: `diag` mặc định / `square`; mặc định đặt trong `migrate3`). Từng mũi tên có rẽ (L, R, SL, SR, LU) chỉnh riêng ở Vật đang chọn > "Kiểu mũi tên này" (`o.as`, trống = theo cài đặt chung). `ARROWSTY` trong extra3.js; vẽ trong sub `drawObj` (patch.py). `quick_check.js` 0 lỗi JS; 4 cảnh video_mau 0 va chạm. Người dùng **chưa xem**. Chưa commit. Bản trước: `history/app_v53.html`. **Bản kế tiếp lưu thành `history/app_v54.html`.**
+- Kiểu 1 "Rẽ vuông góc" (hình cũ, cỡ nhỏ mới) và kiểu 2 "Rẽ xéo 45°". Chọn chung ở tab Map > "Kiểu mũi tên trên mặt đường" (`S.map.arrowStyle`: `diag` mặc định / `square`; mặc định đặt trong `migrate3`). Từng mũi tên có rẽ (L, R, SL, SR, LU) chỉnh riêng ở Vật đang chọn > "Kiểu mũi tên này" (`o.as`, trống = theo cài đặt chung). `ARROWSTY` trong extra3.js; vẽ trong sub `drawObj` (patch.py). `quick_check.js` 0 lỗi JS; 4 cảnh video_mau 0 va chạm. Người dùng **chưa xem**. Chưa commit. Bản trước: `history/app_v53.html`. (lần 40 đã lưu v54)
 
 ## Mới nhất (05/12/2026, lần 38): mũi tên mặt đường nhỏ lại, nhánh rẽ xéo 45°
 - patch.py (sub trong `drawObj` của bản nền): mũi tên thu nhỏ 75%, nét 0,3, đầu mũi tên hẹp hơn; nhánh rẽ trái/phải đi xéo 45° (L, R, SL, SR, LU) thay vì vuông góc; L/R vẽ một nét liền. Áp dụng cho mọi cảnh (kể cả file cũ) vì là hình vẽ chung. `quick_check.js` 0 lỗi JS; 4 cảnh video_mau 0 va chạm. Người dùng **chưa xem**. Chưa commit. Bản trước: `history/app_v52.html`. (lần 39 đã lưu v53)

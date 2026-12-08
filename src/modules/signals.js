@@ -98,7 +98,7 @@ function drawHead(g,C,t,x,y,scale,numScale){const h=C.head,st=headStates(C,t),ma
   if(showNum(h[m],s)&&c)countBox(g,ax,ay-.95,s,ns*.78)});
  g.restore()}
 function drawSignals(g,t){const V_=VIEW(),ls=+V_.lightScale||LIGHT_DEF,ns=+V_.numScale||NUM_DEF;
- for(const C of CTRL){if(C.head.hide||C.gantry)continue;drawHead(g,C,t,C.lx,C.ly,ls,ns)}
+ for(const C of CTRL){if(C.head.hide||C.gantry)continue;hlDraw(g,C.obj||{},g=>drawHead(g,C,t,C.lx,C.ly,ls,ns))}
  for(const C of CTRL)if(C.gantry&&!C.head.hide){const q=gantryLamp(C.gantry,C.panel);drawHead(g,C,t,q.x,q.y,Math.min(ls,1.6)*.72,ns*.74)}
  // đèn trên giá long môn mượn tín hiệu của bộ đèn khác
  for(const o of S.objs)if(o.k=='gantry')for(const p of o.panels||[]){if(!p.light||p.light=='none'||p.light=='own')continue;const src=CTRL.find(c=>c.key==p.light);if(!src)continue;

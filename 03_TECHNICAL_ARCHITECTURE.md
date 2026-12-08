@@ -77,19 +77,24 @@ objs[]: {id,k,x,y,r,...}  k = tree|house|S|L|R|SL|SR|sign|signal|gantry|yellowbo
    sign: {sid,variant,value,plate,size}; signal: {dir,width,head,line,ctrl}
    gantry: {dir,span,alpha,arch,stopBack,ctrl,panels:[{u,kind:'lane'|'sign'|'text',icons,arrow,sid,variant,value,text,bg,w,h,light:'none'|'own'|<khoá CTRL>,head}]}
 vehicles[]: {id,name,type,color,start,pts:[{x,y,v,wait,sig}],obey,keep,end:'stop'|'hide',rec,recHz,fx[],style,showSpeed,
-             blinkRate,blinkGlow,blinkSound,hazAlways,hzIcon,lights:''|'on'|'off',beacon:'on'|'auto'|'off',prio}
+             blinkRate,blinkGlow,blinkSound,hazAlways,hzIcon,lights:''|'on'|'off',beacon:'on'|'auto'|'off',prio,skid:'on'|'off',skidFrom,skidTo,brakeAt,brakeTo}
    rec: mỗi dòng [x,y,h,tốc độ m/s,sig,góc lái,còi]; recHz=60 (bản ghi cũ không có recHz thì là 20 Hz)
    fx: {type:focus|x|v|horn|hazard|cam|siren,t,dur,snd, (cam: loc,when,snap,label,verdict,dots)}
+   fx type look (08/12/2026): {type:'look',t,dur,side:'left'|'right',snd?}: hình nón tầm nhìn quét từ ghế lái ra phía sau + con mắt; không có snd thì im lặng
+   door (08/12/2026, xe 4 bánh): [{t,side:'left'|'right',pos:'front'|'rear',open,hold,angle,hit,warn}]  t=0 là không mở; open = giây mở hết (cũng là giây đóng); hold = giây giữ mở; angle = độ mở; hit = cánh cửa là vật va chạm; warn = viền đỏ nhấp nháy khi vừa mở
+   fall (08/12/2026, moto/bike): {mode:'off'|'crash'|'time',t,dx,dy,slide,spin,rider}  crash = ngã ngay khi va chạm, time = ngã lúc t; người văng (dx,dy) m theo toạ độ bản đồ trong slide giây, xoay spin nửa vòng, xe trượt 30% quãng đó; rider = màu áo; người nằm trên đường vẫn là vật va chạm
+   (không có door/fall = tắt, file cũ mở như cũ; mã ở doorfall.js)
 popups[]: {id,on,t,dur,atEnd,pos:'auto'|'bottom'|'middle'|'top',dx,dy,wpct,theme,title,signs:[{sid,variant,value}],law,autoLaw,body,size,bar}
 popupsOn, popPresets[]: {name,pos,dx,dy,wpct,size}
 zooms[]: {id,on,t,dur,target:'point'|<vehicle id>,x,y,mag,shape:'circle'|'rect',size,px,py,color,line,caption}
 camera: {zoom,offY,vid,cues:[{t,mode,vid,zoom,x,y,trans}]}
-view: {speed,speedOn,speedScale,actorScale,hornAlpha,lightScale,numScale,frame916,followId,autoX}
+view: {speed,speedOn,speedScale,actorScale,hornAlpha,lightScale,numScale,frame916,followId,autoX,flash:'on'|'off'}
 map: {tiles,autoScene}
 env: {time:'day'|'dusk'|'night',rain:'none'|'light'|'heavy',lights,lamps,windows,signGlow,slow,rainSound,rainVol,thunder}
 rec: {from,to,restart,fps,rate}
 crash: {on,strength,shake,stop,avoid,sound,vol}
 horns{type:id}, siren{police,ambulance,fire,army,vol}, blink{sound,who,vol}, sfx{focus,x,v,cam}, tracks[]: {a,t,vol,loop}
+cuts[]: {id,t,fade,clear,label, style?:'redflash' (chớp đỏ trước khi tối), snd?:'brake' (phanh rít, phát 0,5 s trước lúc bắt đầu tối)}  (style/snd thêm 08/12/2026)
 audio{id:{name,data:dataURL base64}}, signImg{signKey:dataURL}, custom[] (biển tự tạo, nhóm X), review{signKey:{s:'ok'|'bad',note}}, lawEdit{signKey:text}
 ```
 Giá trị mặc định thật (lấy từ app) nằm trong `data/constants_snapshot.json`. Lưu ý: phần `env` trong file đó được chụp khi đang mở map mẫu ban đêm. Mặc định thật trong mã là `time:'day', rain:'none'`.

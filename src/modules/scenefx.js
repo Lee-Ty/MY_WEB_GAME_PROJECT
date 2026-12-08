@@ -53,7 +53,7 @@ function inkFill(g,u,parts){g.save();g.strokeStyle='#15181f';g.lineWidth=9*u;g.l
  g.shadowColor='transparent';g.fillStyle='#ffffff';
  for(const f of parts){g.beginPath();f();g.fill()}
  g.restore()}
-function drawBubbles(g,W,H,c,k){const A=activeFx().filter(e=>e.f.type=='talk');if(!A.length)return;const busy=lampRects(W,H,c);g.save();g.setTransform(1,0,0,1,0,0);
+function drawBubbles(g,W,H,c,k){const A=activeFx().filter(e=>e.f.type=='talk').concat(blockedTalks());if(!A.length)return;const busy=lampRects(W,H,c);g.save();g.setTransform(1,0,0,1,0,0);
  for(const {o,f,age,left} of A){talkDef(f);const style=f.style,say_=style=='say',s=clamp(+f.size||1,.5,2),u=k*s,x=W/2+(o.x-c.x)*c.z,y=H/2+(o.y-c.y)*c.z;
   g.font=`bold ${40*u}px system-ui,"Segoe UI Emoji",sans-serif`;const lines=wrapLines(g,String(f.text||''),380*u),tw=Math.max(40*u,...lines.map(t=>g.measureText(t).width)),lh=50*u;
   // kích thước chữ bên trong; bong bóng gai và mây cần rộng hơn một chút để chữ không chạm đường viền
