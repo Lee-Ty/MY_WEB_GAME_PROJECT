@@ -1,5 +1,25 @@
 # CURRENT STATUS (05/12/2026)
 
+## Mới nhất (08/12/2026, lần 56): cây tối theo hiệu ứng "Highlight xe cần chú ý"
+- Lỗi: cây vẽ trong `drawTop` (sau `drawFx`) nên không bị lớp tối của fx `focus` phủ, cây vẫn sáng. Sửa render.js: `focusDim()` (độ tối như drawFx), `drawTop` khi dim>0 vẽ cây lên canvas phụ `treeCv`, phủ `rgba(6,8,14,.55*dim)` kiểu `source-atop` (chỉ chỗ có cây) rồi ghép vào khung. Đèn tín hiệu giữ sáng như cũ. Không đổi thứ tự lớp.
+- Kiểm tra: ảnh video 6 lúc 9,2 s trước/sau; `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v70.html`. **Bản kế tiếp lưu thành `history/app_v71.html`.**
+- Cảnh `data/video_mau/video6_mo_cua_xe_mat_an_toan_2.json` (bản người dùng chỉnh): đã thêm 30 xe phụ, tắt banner lỗi.
+
+## Mới nhất (08/12/2026, lần 55): phanh gấp theo giờ từng xe; vệt bánh chỉ theo từng xe (bỏ cài đặt chung)
+- `v.brakeAt` (giây, 0 = không), `v.brakeTo` (giây thả phanh, 0 = đứng yên tới hết): `brakeHold(v)` (skid.js) làm `envSpeed(v)` (env.js) trả 0 nên xe phanh mức tối đa của engine (9 m/s²), đèn phanh sáng; thả phanh thì tăng tốc lại theo điểm đường đi. Không áp cho xe chạy theo bản ghi (`v.rec`).
+- Vệt bánh: chỉ còn `v.skid` 'on'|'off' (mặc định 'off'), giờ `v.skidFrom/skidTo`. Bỏ ô chung ở Hiển thị. `skidMigrate()` (bọc `migrate`): file cũ có `view.skid='on'` → mọi xe chưa đặt thành 'on' (chép `view.skidFrom/skidTo`), rồi xoá `view.skid*`; 'auto' của lần 54 coi như chưa đặt.
+- Bảng xe: "Phanh gấp và vệt bánh" (`skidUI`; xe đạp chỉ có phanh, người đi bộ không có).
+- Kiểm tra: xe 36 km/h phanh lúc 1 s → đứng lúc 2,1 s, thả 2,5 s → 15 km/h lúc 3,9 s; brakeTo=0 → đứng tới hết; video 5 (view.skid on) chuyển xong vẫn 288 đoạn vệt ở 20 s như trước. `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v69.html`. **Bản kế tiếp lưu thành `history/app_v70.html`.**
+
+## Mới nhất (08/12/2026, lần 54): vệt bánh xe bật/tắt riêng từng xe
+- `v.skid` ('auto' mặc định = theo cài đặt chung `VIEW().skid/skidFrom/skidTo` | 'on' = bật riêng với giờ `v.skidFrom`/`v.skidTo` | 'off'). skid.js: `skidWin(a,b)` (đổi thành nhận tham số), `skidVis(v)`, `skidUI(v)`; `skidStep`/`drawSkids` xét từng xe. Bảng xe > "Vệt bánh xe" (không có cho người đi bộ, xe đạp).
+- Kiểm tra trên video 5: chung tắt + a2 bật riêng → chỉ a2 có vệt; chung bật + d2 tắt → d2 không có vệt; a2 bật từ 17 s → không vệt. `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v68.html`. **Bản kế tiếp lưu thành `history/app_v69.html`.**
+
+## Mới nhất (08/12/2026, lần 53): công tắc banner lỗi xe chính, vệt bánh xe theo giờ
+- `VIEW().flash` ('on' mặc định | 'off'): tắt banner đỏ "✗ ..." của xe chính (va chạm, phạm luật) trong `drawFlash` (render.js). Lỗi vẫn được ghi vào `events`. Tab Xe > Hiển thị > "Banner đỏ khi xe chính va chạm, phạm luật". Video 6 đặt `view.flash='off'`.
+- `VIEW().skidFrom`, `VIEW().skidTo` (giây, 0 = không giới hạn; skid.js `skidWin`): chỉ tạo vệt bánh trong khoảng, ngoài khoảng ẩn vệt đã có. Hiện dưới ô "Vệt bánh xe khi phanh gấp" khi bật.
+- Kiểm tra: `quick_check.js` 0 lỗi JS; thử video 5 với các khoảng 17–hết (không vệt), 0–15,5 (dừng tạo, ẩn sau 15,5), 15,5–17 (chỉ tạo trong khoảng); video 6 không vẽ banner khi tắt. Chưa xuất MP4. Bản trước: `history/app_v67.html`. **Bản kế tiếp lưu thành `history/app_v68.html`.**
+
 ## Mới nhất (08/12/2026, lần 52): mở cửa ô tô, ngã xe máy, hiệu ứng quan sát, chuyển cảnh chớp đỏ
 - Module mới `src/modules/doorfall.js` (ghép sau lawfx.js, trước ui.js trong patch.py). Bọc (gán lại) các hàm sẵn có `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`; không sửa module khác ngoài một chỗ gọi `doorFallUI(v)` trong ui.js (tab Xe, ngay sau ô "Ẩn lúc").
 - (1) `v.door=[{t,side,pos,open,hold,angle,hit,warn}]` (xe 4 bánh): cánh cửa mở dần vẽ trên xe, là vật va chạm (nối vào `boxesOf`), viền đỏ nhấp nháy khi vừa mở. Tab Xe > "Mở cửa xe".

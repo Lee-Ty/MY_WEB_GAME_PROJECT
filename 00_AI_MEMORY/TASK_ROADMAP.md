@@ -3,6 +3,10 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (08/12/2026) Xác nhận lần 56: cây tối theo hiệu ứng highlight xe. Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 55: phanh gấp theo giờ (`v.brakeAt/brakeTo`), vệt bánh chỉ theo từng xe (bỏ cài đặt chung, tự chuyển file cũ). Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 54 (đã thay bằng lần 55: bỏ chế độ "theo cài đặt chung"): vệt bánh bật/tắt riêng từng xe (`v.skid` auto|on|off, `v.skidFrom/skidTo`). Chưa xuất MP4 thử.
+- [ ] (08/12/2026) Xác nhận lần 53: công tắc banner lỗi xe chính (`view.flash`), vệt bánh xe theo giờ (`view.skidFrom/skidTo`). Chưa xuất MP4 thử.
 - [ ] (08/12/2026) Xác nhận lần 52: mở cửa ô tô (`v.door`), ngã xe máy và người văng ra (`v.fall`), hiệu ứng quan sát `look`, chuyển cảnh chớp đỏ + phanh rít; cảnh `video6_mo_cua_xe_mat_an_toan.json`. Chưa xuất MP4 thử.
 - [ ] (07/12/2026) Xác nhận lần 49–51: sáng nhấp nháy đúng hình vật hoặc xe, chỉnh được độ dày viền và quầng sáng.
 - [ ] (05/12/2026) Xác nhận lần 46: ô "Xe dừng thì đèn phanh sáng liên tục" (tích sẵn).

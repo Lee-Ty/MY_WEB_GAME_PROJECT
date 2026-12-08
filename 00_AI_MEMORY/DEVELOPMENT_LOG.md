@@ -285,3 +285,19 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 - Trường mới vắng mặt = tắt, nên không sửa `migrate()`. Cảnh mẫu `data/video_mau/video6_mo_cua_xe_mat_an_toan.json`.
 - Người lái văng ra có hộp va chạm riêng, khoá `pairHit` dạng `'nga:'+id xe ngã+'|'+id xe kia` để không trùng va chạm xe–xe.
 - Chưa xuất MP4 thử. Chưa commit. Người dùng chưa xác nhận.
+
+## 08/12/2026 (lần 53): công tắc banner lỗi `view.flash`, khoảng thời gian vệt bánh `view.skidFrom/skidTo` (bản trước lưu `history/app_v67.html`)
+- Người dùng muốn bỏ banner "✗ Va chạm với ..." trong video 6: banner là `flash` do `violate()` của `judge()` xe chính; thêm điều kiện `VIEW().flash!='off'` trong `drawFlash` (render.js), ô chọn trong `carPanel` (ui.js).
+- Người dùng muốn vệt bánh bật theo giờ bắt đầu/kết thúc: `skidWin()` trong skid.js, dùng ở `skidStep` và `drawSkids`; hai ô số trong `carPanel` khi `skid=='on'`.
+- Trường vắng mặt = như cũ (banner bật, vệt không giới hạn giờ); `carPanel` điền mặc định khi mở bảng. Chưa xuất MP4.
+
+## 08/12/2026 (lần 54): vệt bánh riêng từng xe `v.skid`, `v.skidFrom`, `v.skidTo` (bản trước lưu `history/app_v68.html`)
+- Người dùng muốn bật/tắt vệt bánh cho từng xe. Xe 'auto' theo cài đặt chung (lần 53), 'on' dùng giờ riêng (bật được cả khi cài đặt chung tắt), 'off' không vệt. `skidStep`/`drawSkids` bỏ kiểm tra chung ở đầu hàm, xét `skidVis(o.v)` cho từng xe. Ô chỉnh `skidUI(v)` gọi sau `doorFallUI(v)` trong ui.js.
+- Trường vắng mặt = 'auto' nên file cũ chạy như trước. Chưa xuất MP4.
+
+## 08/12/2026 (lần 55): phanh gấp `v.brakeAt/brakeTo`; vệt bánh chỉ theo từng xe (bản trước lưu `history/app_v69.html`)
+- Người dùng muốn công tắc phanh gấp theo thời gian, và vệt bánh bật/tắt theo từng xe, không dùng chung. `envSpeed` là `const` nên sửa thẳng env.js: `if(brakeHold(v))return 0` (brakeHold ở skid.js, gọi lúc chạy nên thứ tự ghép không ảnh hưởng).
+- Bỏ `VIEW().skid/skidFrom/skidTo` khỏi giao diện và khỏi `skidVis`; `skidMigrate` chuyển file cũ. Video 6 đã chuyển: xe đã đặt 'off' giữ nguyên, còn lại 'on'.
+
+## 08/12/2026 (lần 56): cây tối theo highlight xe (bản trước lưu `history/app_v70.html`)
+- Người dùng báo: khi highlight xe, cây vẫn sáng, phủ lên. Do cây nằm ở `drawTop` trên lớp tối của `drawFx`. Sửa trong `drawTop` (render.js) bằng canvas phụ `treeCv` + `source-atop`, độ tối lấy từ `focusDim()`.

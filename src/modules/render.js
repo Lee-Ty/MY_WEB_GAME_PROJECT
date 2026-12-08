@@ -22,7 +22,17 @@ function drawScene(g,W,H,c,editing,mat){
 function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
 // đèn tín hiệu là lớp trên cùng của cảnh: không bị xe, biển hay hiệu ứng che
 // lớp trên cùng của cảnh: đèn tín hiệu, rồi cây (cây nằm trên đèn và biển)
-function drawTop(g,W,H,c,mat){g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));drawSignals(g,T);for(const o of S.objs)if(o.k=='tree'&&objOn(o))hlDraw(g,o,g=>drawObj(g,o));g.setTransform(1,0,0,1,0,0)}
+// độ tối của hiệu ứng "Highlight xe cần chú ý" (giống drawFx): 0 = không có
+function focusDim(){let d=0;for(const e of activeFx())if(e.f.type=='focus')d=Math.max(d,clamp(Math.min(e.age/.25,e.left/.25),0,1));return d}
+let treeCv=null;
+// cây vẽ sau lớp tối của highlight nên phải tự tối theo: vẽ cây lên lớp riêng, phủ tối đúng chỗ có cây, rồi ghép vào khung
+function drawTop(g,W,H,c,mat){const M=mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z];g.setTransform(...M);drawSignals(g,T);
+ const trees=S.objs.filter(o=>o.k=='tree'&&objOn(o)),dim=trees.length?focusDim():0;
+ if(dim>0){const cw=g.canvas.width,ch=g.canvas.height;if(!treeCv)treeCv=document.createElement('canvas');if(treeCv.width!=cw||treeCv.height!=ch){treeCv.width=cw;treeCv.height=ch}
+  const t=treeCv.getContext('2d');t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,cw,ch);t.globalCompositeOperation='source-over';t.setTransform(...M);for(const o of trees)hlDraw(t,o,t=>drawObj(t,o));
+  t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-atop';t.fillStyle=`rgba(6,8,14,${(.55*dim).toFixed(3)})`;t.fillRect(0,0,cw,ch);t.globalCompositeOperation='source-over';
+  g.setTransform(1,0,0,1,0,0);g.drawImage(treeCv,0,0)}
+ else for(const o of trees)hlDraw(g,o,g=>drawObj(g,o));g.setTransform(1,0,0,1,0,0)}
 function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
  const ring=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
  if(tab=='car'){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&!v.rec)v.pts.forEach((p,i)=>{g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,9/c.z,0,7);g.fill();g.fillStyle='#000';g.font=`bold ${12/c.z}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,p.x,p.y)})}
@@ -45,7 +55,7 @@ function drawTitle(g,W,H){const k=Math.min(W,H)/1080;if(!S.title||(+S.titleDur>0
  const lines=wrapLines(g,S.title,900*k),lh=58*k*sz,bh=Math.max(150*k*sz,lines.length*lh+60*k*sz),bw=960*k;let y=st.pos=='middle'?(H-bh)/2:st.pos=='bottom'?H-bh-120*k:90*k;y=clamp(y+(+st.dy||0)*H/100,4,Math.max(4,H-bh-4));const cx=W/2+(+st.dx||0)*W/100;
  g.fillStyle='#0f1116dd';rr(g,cx-bw/2,y,bw,bh,34*k);g.fillStyle='#fff';lines.forEach((t,i)=>g.fillText(t,cx,y+bh/2+(i-(lines.length-1)/2)*lh));popRects.push({title:true,box:[cx-bw/2,y,bw,bh],fw:W,fh:H})}
 function drawFlash(g,W,H){const k=Math.min(W,H)/1080;g.textAlign='center';g.textBaseline='middle';
- if(flash&&T-flash.t<2.5){g.fillStyle='#c62832ee';rr(g,W/2-470*k,H*.72,940*k,130*k,30*k);g.fillStyle='#fff';g.font=`bold ${44*k}px system-ui,sans-serif`;g.fillText('✗  '+flash.msg,W/2,H*.72+65*k,900*k)}}
+ if(flash&&VIEW().flash!='off'&&T-flash.t<2.5){g.fillStyle='#c62832ee';rr(g,W/2-470*k,H*.72,940*k,130*k,30*k);g.fillStyle='#fff';g.font=`bold ${44*k}px system-ui,sans-serif`;g.fillText('✗  '+flash.msg,W/2,H*.72+65*k,900*k)}}
 const overlay=(g,W,H)=>{drawTitle(g,W,H);drawFlash(g,W,H)};
 const out=document.createElement('canvas');out.width=1080;out.height=1920;const og=out.getContext('2d');
 // chế độ "Khung xuất": sửa cảnh ngay trên khung sẽ xuất. frameFree = đang chỉnh góc nhìn, chưa theo camera của video

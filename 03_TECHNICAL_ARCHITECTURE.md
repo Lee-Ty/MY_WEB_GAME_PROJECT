@@ -77,7 +77,7 @@ objs[]: {id,k,x,y,r,...}  k = tree|house|S|L|R|SL|SR|sign|signal|gantry|yellowbo
    sign: {sid,variant,value,plate,size}; signal: {dir,width,head,line,ctrl}
    gantry: {dir,span,alpha,arch,stopBack,ctrl,panels:[{u,kind:'lane'|'sign'|'text',icons,arrow,sid,variant,value,text,bg,w,h,light:'none'|'own'|<khoá CTRL>,head}]}
 vehicles[]: {id,name,type,color,start,pts:[{x,y,v,wait,sig}],obey,keep,end:'stop'|'hide',rec,recHz,fx[],style,showSpeed,
-             blinkRate,blinkGlow,blinkSound,hazAlways,hzIcon,lights:''|'on'|'off',beacon:'on'|'auto'|'off',prio}
+             blinkRate,blinkGlow,blinkSound,hazAlways,hzIcon,lights:''|'on'|'off',beacon:'on'|'auto'|'off',prio,skid:'on'|'off',skidFrom,skidTo,brakeAt,brakeTo}
    rec: mỗi dòng [x,y,h,tốc độ m/s,sig,góc lái,còi]; recHz=60 (bản ghi cũ không có recHz thì là 20 Hz)
    fx: {type:focus|x|v|horn|hazard|cam|siren,t,dur,snd, (cam: loc,when,snap,label,verdict,dots)}
    fx type look (08/12/2026): {type:'look',t,dur,side:'left'|'right',snd?}: hình nón tầm nhìn quét từ ghế lái ra phía sau + con mắt; không có snd thì im lặng
@@ -88,7 +88,7 @@ popups[]: {id,on,t,dur,atEnd,pos:'auto'|'bottom'|'middle'|'top',dx,dy,wpct,theme
 popupsOn, popPresets[]: {name,pos,dx,dy,wpct,size}
 zooms[]: {id,on,t,dur,target:'point'|<vehicle id>,x,y,mag,shape:'circle'|'rect',size,px,py,color,line,caption}
 camera: {zoom,offY,vid,cues:[{t,mode,vid,zoom,x,y,trans}]}
-view: {speed,speedOn,speedScale,actorScale,hornAlpha,lightScale,numScale,frame916,followId,autoX}
+view: {speed,speedOn,speedScale,actorScale,hornAlpha,lightScale,numScale,frame916,followId,autoX,flash:'on'|'off'}
 map: {tiles,autoScene}
 env: {time:'day'|'dusk'|'night',rain:'none'|'light'|'heavy',lights,lamps,windows,signGlow,slow,rainSound,rainVol,thunder}
 rec: {from,to,restart,fps,rate}

@@ -2,7 +2,7 @@
 const envCfg=()=>{S.env=S.env||{};const e=S.env,d={signGlow:true,time:'day',rain:'none',lights:true,lamps:true,slow:true,rainSound:true,thunder:true,windows:true,rainVol:.6};for(const k in d)if(e[k]===undefined)e[k]=d[k];return e};
 const DARK={day:0,dusk:.42,night:.72};
 const envDark=()=>DARK[envCfg().time]||0;
-const envSpeed=v=>{const e=envCfg();if(!e.slow||v.type=='ped')return 1;return(e.rain=='heavy'?.78:e.rain=='light'?.9:1)*(e.time=='night'?.9:e.time=='dusk'?.96:1)};
+const envSpeed=v=>{if(brakeHold(v))return 0;const e=envCfg();if(!e.slow||v.type=='ped')return 1;return(e.rain=='heavy'?.78:e.rain=='light'?.9:1)*(e.time=='night'?.9:e.time=='dusk'?.96:1)};
 const envBR=()=>{const e=envCfg();return!e.slow?4:e.rain=='heavy'?3:e.rain=='light'?3.5:4};
 const envGap=()=>{const e=envCfg();return!e.slow?0:e.rain=='heavy'?2:e.rain=='light'?1:0};
 const lightsOn=o=>{if(!o.v||o.v.type=='ped')return false;if(o.v.lights=='on')return true;if(o.v.lights=='off')return false;const e=envCfg();return e.lights&&(envDark()>0||e.rain!='none')};
