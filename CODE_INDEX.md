@@ -105,3 +105,5 @@ Hàm/biến cấp cao nhất trong bản nền: `LW`, `$`, `uid`, `clamp`, `esc`
 ## Bổ sung 08/12/2026 (lần 52, viết tay)
 - `src/modules/doorfall.js` (ghép sau lawfx.js, trước ui.js): `DOORDEF`, `FALLDEF`, `twoWheel`, `fourWheel`, `doorList`, `doorU`, `doorGeo`, `doorDir`, `localToWorld`, `doorBoxes`, `drawDoors`, `fallCfg`, `fallStep`, `riderBox`, `riderCrash`, `drawFallen`, `drawLook`, `brakeBuf`, `brakeSound`, `cutSounds`, `drawRedFlash`, `doorFallUI`; thêm `FXT.look`.
 - Hàm bị bọc (gán lại) trong doorfall.js: `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`. `ui.js` gọi `doorFallUI(v)` trong bảng xe, sau ô "Ẩn lúc".
+- `src/modules/reverse.js` (ghép sau doorfall.js, trước ui.js): `REVDEF`, `revCfg`, `revOn`, `revStep`, `revBeepBuf`, `revSound`, `drawRevLamps`, `drawRevTags`, `revUI`. Bọc `step`, `drawVehicle`, `drawFx`, `doorFallUI`.
+- `src/modules/rotate.js` (ghép sau reverse.js, trước ui.js): `ROTSTEP`, `rotOk`, `rotNorm`, `rotBy`, `rotUI`, `rotHandle`, `rotActive`, `rotSel`, `drawRotHandle`, `rotDrag`. Bọc `drawSign`, `drawEdit`; bộ nghe pointerdown/move/up trên `cv`. `objPanel` (ui.js) gọi `rotUI(o)`.

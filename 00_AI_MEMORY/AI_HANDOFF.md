@@ -61,6 +61,8 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 18b | extra3.js | Chuyển cảnh `S.cuts`/`v.hideAt` (`cutStep`, `drawCut`, `cutPanel`), vật hiện theo giờ `objOn`, màu nền `groundCol`, `ARROWK`, `migrate3`, biển phụ `S.RP` (ghép sau scenefx.js) |
 | 18c | lawfx.js | Dạy luật đèn vàng: `drawYellowZones` (vùng phanh), `lawStep`/`blockedTalks` (bong bóng xe bị chặn), `drawScore` (bảng kết quả `S.score`) |
 | 18d | doorfall.js | Mở cửa ô tô `v.door` (`doorBoxes`, `drawDoors`), ngã xe máy `v.fall` (`fallStep`, `riderCrash`, `drawFallen`), hiệu ứng `look` (`drawLook`), chuyển cảnh `redflash`/`brake` (`drawRedFlash`, `cutSounds`), ô chỉnh `doorFallUI` (ui.js gọi). **Bọc (gán lại)** `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`: phải ghép sau các module định nghĩa chúng, trước ui.js |
+| 18e | reverse.js | Đèn lùi: `REVDEF`, `revCfg`, `revOn`, `revStep`, `revSound`, `drawRevLamps`, `drawRevTags`, `revUI`. **Bọc** `step`, `drawVehicle`, `drawFx`, `doorFallUI`: ghép sau doorfall.js, trước ui.js |
+| 18f | rotate.js | Xoay vật: `ROTSTEP`, `rotOk`, `rotNorm`, `rotBy`, `rotUI` (objPanel gọi), `rotHandle`, `rotActive`, `rotSel`, `drawRotHandle`, `rotDrag`. **Bọc** `drawSign`, `drawEdit`; thêm bộ nghe chuột trên `cv` (phải đăng ký trước events.js) |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |
 

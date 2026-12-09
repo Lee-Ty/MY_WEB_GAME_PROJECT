@@ -301,3 +301,18 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 
 ## 08/12/2026 (lần 56): cây tối theo highlight xe (bản trước lưu `history/app_v70.html`)
 - Người dùng báo: khi highlight xe, cây vẫn sáng, phủ lên. Do cây nằm ở `drawTop` trên lớp tối của `drawFx`. Sửa trong `drawTop` (render.js) bằng canvas phụ `treeCv` + `source-atop`, độ tối lấy từ `focusDim()`.
+
+## 10/12/2026 — 5 cảnh JSON từ top 5 reels trang mẫu "Lái Xe Dễ Hiểu"
+- Quét 40 reel (lượt xem + cảm xúc từ thẻ meta, chưa đăng nhập). Chọn 5: làn phải muốn đi thẳng (597K), xe cấp cứu đèn đỏ (489K), phố một chiều lỡ ngõ (134K), rẽ trái đèn xanh tròn (89K), ra khỏi chỗ đỗ (83K).
+- Thêm `data/video_mau/video7_…` tới `video11_…json`, tài liệu `data/video_mau/TOP5_REELS_LAIXEDEHIEU.md`, bộ sinh + công cụ dò/chụp `data/video_mau/cong_cu_top5/`. Không sửa mã app.
+- Mẹo engine rút ra: điểm cuối `pts` không được `v:0` (xe phanh từ đầu); `keep:true` coi xe làn bên sát cạnh là xe phía trước; cảnh lùi xe dựng bằng `rec` + `recHz:60`; `cuts[].clear` mặc định xoá xe bắt đầu trước mốc.
+- Kiểm chứng: 0 lỗi JS, va chạm đúng kịch bản. Chưa xuất MP4.
+
+## 10/12/2026 (lần 57): đèn lùi (bản trước lưu `history/app_v71.html`)
+- Người dùng chọn làm "đèn lùi" trong 5 đề xuất. Module riêng `reverse.js` bọc `step`/`drawVehicle`/`drawFx`/`doorFallUI`, không sửa module khác ngoài danh sách ghép trong patch.py.
+- Phát hiện lùi bằng độ dịch vị trí so với hướng đầu xe nên chạy cho cả `rec` (không có tốc độ âm). Giữ sáng 0,3 s sau lần lùi cuối để không chớp tắt.
+- Lỗi suýt gặp: `revSound()` dùng `AC.sampleRate`; khi chưa bấm gì `AC` là null → chỉ phát khi `AC` có.
+
+## 10/12/2026 (lần 58): xoay vật theo độ (bản trước lưu `history/app_v72.html`)
+- Người dùng muốn ô xoay theo độ và nút xoay mỗi 15° khi chọn vật trên map, như biển báo. Trước đó biển báo không xoay (`drawSign` bỏ qua `o.r`), vật khác chỉ có ô chọn 45°.
+- Tay nắm dùng toạ độ map (bán kính 64 px / cam.z) để khớp với `world()` của events.js, tránh lệch giữa điểm ảnh CSS và điểm ảnh canvas.
