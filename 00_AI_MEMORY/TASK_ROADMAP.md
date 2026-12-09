@@ -3,6 +3,9 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (10/12/2026) Xác nhận lần 58: xoay vật theo độ (ô nhập + nút ±15°), tay nắm xoay trên map mỗi 15° (Shift = 1°), biển báo xoay được.
+- [ ] (10/12/2026) Xác nhận lần 57: đèn lùi (`v.revLamp/revTag/revBeep`). Chưa xuất MP4, chưa nghe tiếng bíp.
+- [ ] (10/12/2026) Xem 5 cảnh video7–video11 (top 5 reels). Các đề xuất còn chờ: đường một chiều `road.oneway`, người đi bộ phản ứng, mốc theo va chạm, vùng điểm mù.
 - [ ] (08/12/2026) Xác nhận lần 56: cây tối theo hiệu ứng highlight xe. Chưa xuất MP4 thử.
 - [ ] (08/12/2026) Xác nhận lần 55: phanh gấp theo giờ (`v.brakeAt/brakeTo`), vệt bánh chỉ theo từng xe (bỏ cài đặt chung, tự chuyển file cũ). Chưa xuất MP4 thử.
 - [ ] (08/12/2026) Xác nhận lần 54 (đã thay bằng lần 55: bỏ chế độ "theo cài đặt chung"): vệt bánh bật/tắt riêng từng xe (`v.skid` auto|on|off, `v.skidFrom/skidTo`). Chưa xuất MP4 thử.

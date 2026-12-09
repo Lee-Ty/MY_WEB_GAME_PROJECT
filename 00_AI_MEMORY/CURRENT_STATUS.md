@@ -1,5 +1,18 @@
 # CURRENT STATUS (05/12/2026)
 
+## Mới nhất (10/12/2026, lần 58): xoay vật theo độ, tay nắm xoay mỗi 15°
+- Module mới `src/modules/rotate.js` (ghép sau reverse.js, trước ui.js). `rotUI(o)`: ô "Góc xoay (độ, 0–359)" + nút −15° / +15° / 0° cho mọi vật trừ đèn đặt riêng và giá long môn (thay ô chọn 45° và nút "Xoay 45°" cũ trong `objPanel`). Biển báo nay cũng xoay được: bọc `drawSign` (xoay quanh chân cột theo `o.r`; r=0 như cũ).
+- Trên map (tab Map, chế độ sửa, vật đang chọn): `drawRotHandle` vẽ tay nắm ↻ + nhãn góc (bọc `drawEdit`). Kéo tay nắm thì góc nhảy mỗi 15°, giữ Shift thì 1°. Bộ nghe `pointerdown/move/up` của rotate.js đăng ký trước events.js và `stopImmediatePropagation` khi trúng tay nắm, nên không kéo dời vật.
+- Không thêm trường mới trong `S` (dùng `o.r` có sẵn). `ROT` (areas.js) không còn dùng trong bảng.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; test smoke, beh, t11, t12 đạt; thao tác chuột thật trên biển I.407a: +15 → 15, −15 hai lần → 345, kéo ~52° → 45, Shift kéo ~−33° → 327, biển không bị dời. Chưa xuất MP4. Bản trước: `history/app_v72.html`. **Bản kế tiếp lưu thành `history/app_v73.html`.**
+
+## Mới nhất (10/12/2026, lần 57): đèn lùi
+- Module mới `src/modules/reverse.js` (ghép sau doorfall.js, trước ui.js). Bọc `step` (ghi vị trí trước/sau mỗi bước: xe dịch ngược hướng đầu xe > 0,08 m/s thì `o.revT=T`), `drawVehicle` (`drawRevLamps`: 2 đèn trắng ở đuôi + quầng sáng mặt đường), `drawFx` (`drawRevTags`: nhãn "R LÙI" sau đuôi xe), `doorFallUI` (thêm `revUI`).
+- Trường mới của xe 4 bánh (không có thì dùng mặc định, file cũ mở bình thường): `v.revLamp` 'auto' (mặc định) | 'on' | 'off'; `v.revTag` 'on' (mặc định) | 'off'; `v.revBeep` 'off' (mặc định) | 'on' (bíp mỗi 0,75 s qua `playBuf`, cần `AC`). Tab Xe > "Đèn lùi".
+- Dùng cho cảnh lùi dựng bằng `rec` (video 9 phố một chiều) lẫn xe theo lịch trình.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; test smoke, beh, t11, t12 đạt; video 9 lúc 10,2 s và 25,2 s có đèn và nhãn LÙI, lúc 5 s (chạy tới) không có; ô chỉnh hiện và đổi được giá trị. Chưa xuất MP4, chưa nghe tiếng bíp. Bản trước: `history/app_v71.html`. **Bản kế tiếp lưu thành `history/app_v72.html`.**
+- Cùng ngày: thêm 5 cảnh `data/video_mau/video7…video11` từ top 5 reels trang "Lái Xe Dễ Hiểu" (xem `data/video_mau/TOP5_REELS_LAIXEDEHIEU.md`).
+
 ## Mới nhất (08/12/2026, lần 56): cây tối theo hiệu ứng "Highlight xe cần chú ý"
 - Lỗi: cây vẽ trong `drawTop` (sau `drawFx`) nên không bị lớp tối của fx `focus` phủ, cây vẫn sáng. Sửa render.js: `focusDim()` (độ tối như drawFx), `drawTop` khi dim>0 vẽ cây lên canvas phụ `treeCv`, phủ `rgba(6,8,14,.55*dim)` kiểu `source-atop` (chỉ chỗ có cây) rồi ghép vào khung. Đèn tín hiệu giữ sáng như cũ. Không đổi thứ tự lớp.
 - Kiểm tra: ảnh video 6 lúc 9,2 s trước/sau; `quick_check.js` 0 lỗi JS. Chưa xuất MP4. Bản trước: `history/app_v70.html`. **Bản kế tiếp lưu thành `history/app_v71.html`.**
