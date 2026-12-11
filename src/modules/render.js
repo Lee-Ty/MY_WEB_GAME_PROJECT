@@ -5,15 +5,17 @@ function drawScene(g,W,H,c,editing,mat){
  for(const o of OB)if(o.k=='tree')drawTreeShade(g,o);
  // lớp mặt đất: vạch vùng, bãi xe, lối rẽ, trạm, mũi tên
  const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp')||ARROWK.includes(o.k);
- const order={parking:0,driveway:1};
+ const order={field:-3,ramp:-2,merge:-2,roundabout:-1,parking:0,driveway:1}; // mặt đường nhánh, vòng xuyến vẽ trước để vạch sơn nằm trên
  for(const o of OB.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))hlDraw(g,o,g=>AREA[o.k]?drawArea(g,o):drawObj(g,o));
  drawYellowZones(g); // vùng phanh khi đèn vàng (lawfx.js), dưới xe
  drawSkids(g); // vệt bánh phanh gấp: trên mặt đường và vạch sơn, dưới xe
  if(editing&&tab=='car')drawPathLine(g);
- for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));
+ for(const o of OB)if(o.k=='lamp')drawLampShadow(g,o);
  drawPathGuides(g);
  drawMotionArrows(g);
  for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))hlDraw(g,o.v,g=>drawVehicle(g,o,T));
+ // đèn đường ở trên cao: nằm trên xe và người đi bộ, dưới nhà
+ for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));
  // cây, nhà và tòa nhà nằm trên xe và người đi bộ
  for(const o of OB){if(o.k=='building')hlDraw(g,o,g=>drawArea(g,o));else if(o.k=='house')hlDraw(g,o,g=>drawObj(g,o))}
  for(const o of OB)if(o.k=='sign')hlDraw(g,o,g=>drawSign(g,o));

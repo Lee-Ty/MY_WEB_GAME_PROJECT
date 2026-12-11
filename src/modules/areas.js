@@ -83,7 +83,9 @@ function drawIsland(g,o){const {P0,P1,P2,Q}=islandPts(o),SIDE=(S.map&&S.map.side
  const path=(s=1,cx=0,cy=0)=>{const T_=p=>[cx+(p[0]-cx)*s,cy+(p[1]-cy)*s];g.beginPath();g.moveTo(...T_(P0));g.lineTo(...T_(P1));g.quadraticCurveTo(...T_(Q),...T_(P2));g.closePath()};
  g.lineJoin='round';path();g.fillStyle='#0003';g.save();g.translate(.15,.2);g.fill();g.restore();path();g.fillStyle=SIDE;g.fill();g.strokeStyle=WH;g.lineWidth=.3;g.stroke();
  if(o.grass){const cx=(P0[0]+P1[0]+P2[0])/3,cy=(P0[1]+P1[1]+P2[1])/3;path(.62,cx,cy);g.fillStyle='#7aa866';g.fill()}}
-function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.25,.35,2.7,.35,.16,'#0003');line(g,0,0,2.4,0,.18,'#8b929b');g.fillStyle='#5c636c';g.beginPath();g.arc(0,0,.34,0,7);g.fill();g.fillStyle='#d9dee4';rr(g,2.1,-.28,.85,.56,.25);g.restore()}
+// bóng cột đèn: lớp mặt đất (dưới xe). Cột, cần và bóng đèn: vẽ sau xe vì đèn ở trên cao (10/12/2026)
+function drawLampShadow(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.25,.35,2.7,.35,.16,'#0003');g.restore()}
+function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,0,0,2.4,0,.18,'#8b929b');g.fillStyle='#5c636c';g.beginPath();g.arc(0,0,.34,0,7);g.fill();g.fillStyle='#d9dee4';rr(g,2.1,-.28,.85,.56,.25);g.restore()}
 
 /* --- giá long môn --- */
 const gantryAlongX=o=>o.dir=='up'||o.dir=='down';

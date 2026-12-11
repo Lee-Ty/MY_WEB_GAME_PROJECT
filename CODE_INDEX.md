@@ -107,3 +107,8 @@ Hàm/biến cấp cao nhất trong bản nền: `LW`, `$`, `uid`, `clamp`, `esc`
 - Hàm bị bọc (gán lại) trong doorfall.js: `boxesOf`, `drawVehicle`, `step`, `drawFx`, `drawCut`, `playFx`. `ui.js` gọi `doorFallUI(v)` trong bảng xe, sau ô "Ẩn lúc".
 - `src/modules/reverse.js` (ghép sau doorfall.js, trước ui.js): `REVDEF`, `revCfg`, `revOn`, `revStep`, `revBeepBuf`, `revSound`, `drawRevLamps`, `drawRevTags`, `revUI`. Bọc `step`, `drawVehicle`, `drawFx`, `doorFallUI`.
 - `src/modules/rotate.js` (ghép sau reverse.js, trước ui.js): `ROTSTEP`, `rotOk`, `rotNorm`, `rotBy`, `rotUI`, `rotHandle`, `rotActive`, `rotSel`, `drawRotHandle`, `rotDrag`. Bọc `drawSign`, `drawEdit`; bộ nghe pointerdown/move/up trên `cv`. `objPanel` (ui.js) gọi `rotUI(o)`.
+- `src/modules/casebar.js` (sau rotate.js): `CASEDEF`, `caseCfg`, `caseSegs`, `drawCaseBar`, `caseBarUI`. Bọc `drawCut`, `migrate`, `cutPanel`.
+- `src/modules/ramp.js` (sau roundabout.js): `AREA.ramp`, `rampDeg`, `rampPts`, `rampOff`, `rampLine`, `drawRamp`, `drawRampGore` (kèm đảo cỏ), `rampWorld`. Bọc `drawArea`, `hitArea`, `footprint`.
+- `src/modules/decor.js` (sau ramp.js): `AREA.rail`, `AREA.field`, `drawRail`, `drawField`, `treeK`; `AREA.lamp.d.arms`. Bọc `drawArea`, `hitArea`, `footprint`, `drawLampPost`, `drawLampShadow`, `drawObj`, `drawTreeShade`, `objPanel`.
+- `src/modules/merge.js` (sau decor.js): `AREA.merge`, `mNum`, `mergeGeo`, `mergeOff`, `mLine`, `mRail`, `drawMerge`, `mergeBox`. Bọc `drawArea`, `hitArea`, `footprint`.
+- `src/modules/roundabout.js` (sau casebar.js): `AREA.roundabout`, `rbR`, `drawRoundabout`. Bọc `drawArea`, `hitArea`, `footprint`.
