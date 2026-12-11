@@ -3,6 +3,13 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (11/12/2026) Xác nhận lần 65: "Nút nhập cao tốc" (`AREA.merge`), video 13 vạch liền mạch.
+- [ ] (11/12/2026) Xác nhận lần 64: video 13 hoàn chỉnh theo mẫu (hộ lan, ruộng, đèn hai cần, dải phân cách cây bụi, vạch dày). Chưa làm (chờ người dùng): đảo dẫn hướng + tam giác nhường đường cho video 16; so khớp video 12, 14, 15, 16, 17 với mẫu.
+- [ ] (10/12/2026) Xác nhận lần 63: video 13 vẽ lại theo reel mẫu (nhánh xiên, xương cá tam giác, đảo cỏ, vạch dày, giá long môn).
+- [ ] (10/12/2026) Xác nhận lần 62: xương cá ở khe nêm (`ramp.gore`), chỗ nhập cao tốc video 13 theo ảnh mẫu.
+- [ ] (10/12/2026) Xác nhận lần 61: vật "Đoạn đường nhánh (cong được)" và nhánh nhập mới của video 13.
+- [ ] (10/12/2026) Xác nhận lần 60: đèn đường vẽ trên xe (bóng cột vẫn dưới xe).
+- [ ] (10/12/2026) Xác nhận lần 59: thanh tiến độ trường hợp (`S.caseBar`), vòng xuyến (`AREA.roundabout`), 6 cảnh video 12–17. Chưa xuất MP4.
 - [ ] (10/12/2026) Xác nhận lần 58: xoay vật theo độ (ô nhập + nút ±15°), tay nắm xoay trên map mỗi 15° (Shift = 1°), biển báo xoay được.
 - [ ] (10/12/2026) Xác nhận lần 57: đèn lùi (`v.revLamp/revTag/revBeep`). Chưa xuất MP4, chưa nghe tiếng bíp.
 - [ ] (10/12/2026) Xem 5 cảnh video7–video11 (top 5 reels). Các đề xuất còn chờ: đường một chiều `road.oneway`, người đi bộ phản ứng, mốc theo va chạm, vùng điểm mù.

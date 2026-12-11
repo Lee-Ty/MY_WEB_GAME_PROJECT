@@ -353,15 +353,17 @@ function drawScene(g,W,H,c,editing,mat){
  for(const o of OB)if(o.k=='tree')drawTreeShade(g,o);
  // lớp mặt đất: vạch vùng, bãi xe, lối rẽ, trạm, mũi tên
  const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp')||ARROWK.includes(o.k);
- const order={parking:0,driveway:1};
+ const order={field:-3,ramp:-2,merge:-2,roundabout:-1,parking:0,driveway:1}; // mặt đường nhánh, vòng xuyến vẽ trước để vạch sơn nằm trên
  for(const o of OB.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))hlDraw(g,o,g=>AREA[o.k]?drawArea(g,o):drawObj(g,o));
  drawYellowZones(g); // vùng phanh khi đèn vàng (lawfx.js), dưới xe
  drawSkids(g); // vệt bánh phanh gấp: trên mặt đường và vạch sơn, dưới xe
  if(editing&&tab=='car')drawPathLine(g);
- for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));
+ for(const o of OB)if(o.k=='lamp')drawLampShadow(g,o);
  drawPathGuides(g);
  drawMotionArrows(g);
  for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))hlDraw(g,o.v,g=>drawVehicle(g,o,T));
+ // đèn đường ở trên cao: nằm trên xe và người đi bộ, dưới nhà
+ for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));
  // cây, nhà và tòa nhà nằm trên xe và người đi bộ
  for(const o of OB){if(o.k=='building')hlDraw(g,o,g=>drawArea(g,o));else if(o.k=='house')hlDraw(g,o,g=>drawObj(g,o))}
  for(const o of OB)if(o.k=='sign')hlDraw(g,o,g=>drawSign(g,o));
@@ -1455,7 +1457,8 @@ function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();
  g.fillStyle='#00000033';rr(g,-h+.18,a+.2,2*h,b-a,Math.min(h,.8));
  if(st=='fence'){g.fillStyle='#8f959e';rr(g,-h,a,2*h,b-a,Math.min(h,.4));line(g,0,a+.4,0,b-.4,.16,'#e9edf2');for(let y=a+.5;y<b-.3;y+=1.6){g.fillStyle='#f4f6f8';g.beginPath();g.arc(0,y,.17,0,7);g.fill()}}
  else{g.fillStyle='#d8d9d4';rr(g,-h,a,2*h,b-a,Math.min(h,.8));
-  if(st!='concrete'&&h>.45){g.fillStyle='#6fa65a';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
+  if(st!='concrete'&&h>.45){g.fillStyle='#6fa65a';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='hedge')for(let y=a+1.2,i=0;y<b-1;y+=2.4,i++){const R=Math.min(.62,h*.5),x=(i%2?.22:-.22)*Math.min(1,h);g.fillStyle=i%3?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(x-R*.25,y-R*.25,R*.5,0,7);g.fill()}
+  if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
   else line(g,0,a+.4,0,b-.4,Math.min(.2,h*.5),'#b9bbb4')}
  for(const y of [a+.35,b-.35]){g.fillStyle=YELLOW;g.beginPath();g.arc(0,y,Math.min(.28,h*.7),0,7);g.fill()}
  g.restore()}
@@ -1649,7 +1652,9 @@ function drawIsland(g,o){const {P0,P1,P2,Q}=islandPts(o),SIDE=(S.map&&S.map.side
  const path=(s=1,cx=0,cy=0)=>{const T_=p=>[cx+(p[0]-cx)*s,cy+(p[1]-cy)*s];g.beginPath();g.moveTo(...T_(P0));g.lineTo(...T_(P1));g.quadraticCurveTo(...T_(Q),...T_(P2));g.closePath()};
  g.lineJoin='round';path();g.fillStyle='#0003';g.save();g.translate(.15,.2);g.fill();g.restore();path();g.fillStyle=SIDE;g.fill();g.strokeStyle=WH;g.lineWidth=.3;g.stroke();
  if(o.grass){const cx=(P0[0]+P1[0]+P2[0])/3,cy=(P0[1]+P1[1]+P2[1])/3;path(.62,cx,cy);g.fillStyle='#7aa866';g.fill()}}
-function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.25,.35,2.7,.35,.16,'#0003');line(g,0,0,2.4,0,.18,'#8b929b');g.fillStyle='#5c636c';g.beginPath();g.arc(0,0,.34,0,7);g.fill();g.fillStyle='#d9dee4';rr(g,2.1,-.28,.85,.56,.25);g.restore()}
+// bóng cột đèn: lớp mặt đất (dưới xe). Cột, cần và bóng đèn: vẽ sau xe vì đèn ở trên cao (10/12/2026)
+function drawLampShadow(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.25,.35,2.7,.35,.16,'#0003');g.restore()}
+function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,0,0,2.4,0,.18,'#8b929b');g.fillStyle='#5c636c';g.beginPath();g.arc(0,0,.34,0,7);g.fill();g.fillStyle='#d9dee4';rr(g,2.1,-.28,.85,.56,.25);g.restore()}
 
 /* --- giá long môn --- */
 const gantryAlongX=o=>o.dir=='up'||o.dir=='down';
@@ -2994,6 +2999,243 @@ cv.addEventListener('pointerdown',e=>{const o=rotSel();if(!o||(e.pointerType=='m
 cv.addEventListener('pointermove',e=>{if(!rotDrag||e.pointerId!==rotDrag.id)return;e.stopImmediatePropagation();const o=rotDrag.o,p=world(e.clientX,e.clientY);
  let a=Math.atan2(p.x-o.x,-(p.y-o.y))*180/Math.PI;const st=e.shiftKey?1:ROTSTEP;a=Math.round(a/st)*st;o.r=rotNorm(a);say(`Góc xoay: ${o.r}°`)});
 for(const ev of ['pointerup','pointercancel'])cv.addEventListener(ev,e=>{if(!rotDrag||e.pointerId!==rotDrag.id)return;e.stopImmediatePropagation();rotDrag=null;changed()});
+/* ---------- thanh tiến độ "TRƯỜNG HỢP 1/2/3" (10/12/2026) ----------
+ S.caseBar = {on, chip, size, dy}
+  on: vẽ thanh chia đoạn kiểu "story" sát mép trên khung, mỗi đoạn là một trường hợp; đoạn đang chạy đầy dần,
+      đoạn đã xong tô xanh (đúng) hoặc đỏ (sai) theo bảng KẾT QUẢ (S.score.items cùng thứ tự).
+  chip: nhãn "TRƯỜNG HỢP 2/3" góc trên phải (ẩn khi tiêu đề đang hiện).
+  size: cỡ (1 = chuẩn); dy: dịch dọc (% khung).
+ Các đoạn lấy từ mốc chuyển cảnh S.cuts có nhãn "TRƯỜNG HỢP n", "TH n" hoặc "LẦN n". Không có mốc nào thì không vẽ.
+ File cũ: mặc định tắt (on:false) nên video không đổi. */
+const CASEDEF={on:false,chip:true,size:1,dy:0};
+function caseCfg(){S.caseBar=S.caseBar||{};for(const k in CASEDEF)if(S.caseBar[k]===undefined)S.caseBar[k]=CASEDEF[k];return S.caseBar}
+// các đoạn: [{t0,t1,n}] theo thời gian
+function caseSegs(){const cs=(S.cuts||[]).slice().sort((a,b)=>+a.t-+b.t),out=[];
+ cs.forEach((c,i)=>{const m=String(c.label||'').match(/(TRƯỜNG HỢP|TH|LẦN)\s*(\d+)/i);if(!m)return;
+  const nx=cs.slice(i+1).find(q=>+q.t>+c.t+.05),end=nx?+nx.t:(+((S.rec||{}).to)||+c.t+10);out.push({t0:+c.t,t1:end,n:+m[2]})});
+ return out}
+function drawCaseBar(g,W,H){const C=caseCfg();if(!C.on)return;const sg=caseSegs();if(!sg.length)return;
+ const k=Math.min(W,H)/1080*clamp(+C.size||1,.5,2),y=24*k+(+C.dy||0)*H/100,pad=40*k,gap=14*k,bh=12*k,n=sg.length,sw=(W-2*pad-gap*(n-1))/n,items=((S.score||{}).items)||[];
+ g.save();g.setTransform(1,0,0,1,0,0);
+ sg.forEach((s,i)=>{const x=pad+i*(sw+gap),u=clamp((T-s.t0)/Math.max(.1,s.t1-s.t0),0,1),done=T>=s.t1,it=items[i];
+  g.fillStyle='#00000059';rr(g,x-2*k,y-2*k,sw+4*k,bh+4*k,(bh+4*k)/2);g.fillStyle='#ffffff4d';rr(g,x,y,sw,bh,bh/2);
+  if(u>0){g.fillStyle=done&&it?(it.ok?'#2fd17a':'#ff4d4f'):'#ffffff';rr(g,x,y,Math.max(bh,sw*u),bh,bh/2)}});
+ // nhãn trường hợp đang chạy
+ const cur=sg.findIndex(s=>T>=s.t0&&T<s.t1),titleOn=!!S.title&&!(+S.titleDur>0&&T>=+S.titleDur);
+ if(C.chip&&cur>=0&&!titleOn){const t=`TRƯỜNG HỢP ${sg[cur].n}/${n}`;g.font=`900 ${30*k}px system-ui,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';
+  const tw=g.measureText(t).width+44*k,th=50*k,cx=W-pad-tw/2,cy=y+bh+18*k+th/2;
+  g.fillStyle='#0f1116e0';rr(g,cx-tw/2,cy-th/2,tw,th,th/2);g.strokeStyle='#f5c518';g.lineWidth=3*k;g.beginPath();rrPath(g,cx-tw/2,cy-th/2,tw,th,th/2);g.stroke();
+  g.fillStyle='#f5c518';g.fillText(t,cx,cy+2*k)}
+ g.restore()}
+{const dc0=drawCut;drawCut=function(g,W,H){const r=dc0(g,W,H);drawCaseBar(g,W,H);return r}}
+{const mg0=migrate;migrate=function(){const r=mg0.apply(this,arguments);caseCfg();return r}}
+{const cp0=cutPanel;cutPanel=function(){return cp0()+caseBarUI()}}
+function caseBarUI(){const C=caseCfg();
+ return sec('casebar','📊 Thanh tiến độ trường hợp',field('Hiện thanh chia đoạn trên đầu video',C,'on','check','',soft)
+  +(C.on?field('Hiện nhãn "TRƯỜNG HỢP 2/3"',C,'chip','check','',soft)+field('Cỡ (1 = chuẩn)',C,'size','number','min="0.5" max="2" step="0.1"',soft)+field('Dịch dọc (% khung)',C,'dy','number','min="0" max="60" step="0.5"',soft):'')
+  +'<small>Mỗi đoạn là một mốc chuyển cảnh có nhãn "TRƯỜNG HỢP 1", "TRƯỜNG HỢP 2"… Đoạn xong được tô xanh/đỏ theo bảng KẾT QUẢ.</small>')}
+/* ---------- vòng xuyến (10/12/2026) ----------
+ Vật vùng k='roundabout' (tab Map > Công trình > "Vòng xuyến"). Đặt tâm vào chỗ hai đường giao nhau.
+ w: đường kính ngoài mặt đường vòng (m); isl: bán kính đảo giữa (m); arm: nửa bề rộng các nhánh đường (m);
+ lanes2: kẻ vạch đứt chia 2 làn trên vòng; yield: vạch nhường đường ở 4 lối vào; arrows: mũi tên chiều chạy (ngược chiều kim đồng hồ);
+ grass: đảo giữa trồng cỏ, cây. Vẽ ở lớp mặt đất (dưới xe), che vạch dừng, vạch đi bộ cũ nằm trong vòng.
+ Xe chạy vòng: đặt các điểm lịch trình quanh vòng (ngược chiều kim đồng hồ khi nhìn từ trên). */
+AREA.roundabout={n:'Vòng xuyến',g:'build',d:{w:34,len:34,isl:7,arm:7.4,lanes2:true,yield:true,arrows:true,grass:true},
+ f:[['Đường kính ngoài (m)','w'],['Bán kính đảo giữa (m)','isl'],['Nửa bề rộng nhánh đường (m)','arm'],['Vạch chia 2 làn trên vòng','lanes2','check'],['Vạch nhường đường ở lối vào','yield','check'],['Mũi tên chiều chạy','arrows','check'],['Đảo giữa có cỏ, cây','grass','check']]};
+const rbR=o=>Math.max(6,+o.w/2||17);
+function drawRoundabout(g,o){const R=rbR(o),ri=clamp(+o.isl||7,1,R-3),arm=clamp(+o.arm||7.4,1,R*.9),side=(S.map&&S.map.sideColor)||'#c4b296';
+ // vỉa hè bo theo vòng giữa các nhánh, rồi mặt đường
+ const da=Math.asin(clamp(arm/R,0,.99));
+ for(let q=0;q<4;q++){const a0=q*Math.PI/2+da,a1=(q+1)*Math.PI/2-da;if(a1<=a0)continue;
+  g.strokeStyle=side;g.lineWidth=2.4;g.beginPath();g.arc(0,0,R+1.2,a0,a1);g.stroke();
+  g.strokeStyle='#d9dbd6';g.lineWidth=.3;g.beginPath();g.arc(0,0,R+.15,a0,a1);g.stroke()}
+ g.fillStyle=ASPHALT;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+ // mép đường trắng giữa các nhánh
+ for(let q=0;q<4;q++){const a0=q*Math.PI/2+da,a1=(q+1)*Math.PI/2-da;g.strokeStyle=WH;g.lineWidth=.15;g.beginPath();g.arc(0,0,R-.35,a0,a1);g.stroke()}
+ // vạch chia làn trên vòng
+ if(o.lanes2!==false&&R-ri>=6.5){g.strokeStyle=WH;g.lineWidth=.15;g.setLineDash([1.5,1.5]);g.beginPath();g.arc(0,0,(R+ri)/2,0,7);g.stroke();g.setLineDash([])}
+ // vạch nhường đường (răng cá) ở phần đường đi vào của từng nhánh, mũi răng chĩa về phía xe đang tới
+ if(o.yield!==false){g.fillStyle=WH;
+  for(const [ux,uy] of [[0,-1],[1,0],[0,1],[-1,0]]){const tx=uy,ty=-ux; // tx,ty: vuông góc, phía làn đi vào
+   for(let s=.5;s<arm-.3;s+=1.1){const cx=ux*(R+.6)+tx*s,cy=uy*(R+.6)+ty*s;
+    g.beginPath();g.moveTo(cx-tx*.4,cy-ty*.4);g.lineTo(cx+tx*.4,cy+ty*.4);g.lineTo(cx+ux*.9,cy+uy*.9);g.closePath();g.fill()}}}
+ // đảo giữa
+ g.fillStyle='#d8d9d4';g.beginPath();g.arc(0,0,ri,0,7);g.fill();
+ g.fillStyle=o.grass===false?'#bfc3c7':'#6fa65a';g.beginPath();g.arc(0,0,ri-.4,0,7);g.fill();
+ if(o.grass!==false){g.fillStyle='#7fb868';g.beginPath();g.arc(0,0,(ri-.4)*.72,0,7);g.fill();
+  const Rn=rng('rb'+o.id);for(let i=0;i<Math.min(9,Math.round(ri*1.1));i++){const a=Rn()*7,d=Rn()*(ri-1.6),r=.9+Rn()*.8;
+   g.fillStyle='#4f9144';g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,r,0,7);g.fill();g.fillStyle='#68aa56';g.beginPath();g.arc(Math.cos(a)*d-.3*r,Math.sin(a)*d-.3*r,r*.55,0,7);g.fill()}}
+ // mũi tên chiều chạy: ngược chiều kim đồng hồ khi nhìn từ trên (góc giảm dần trên màn hình y hướng xuống)
+ if(o.arrows!==false){const rm=(R+ri)/2+(o.lanes2!==false&&R-ri>=6.5?(R-ri)/4:0);g.strokeStyle=WH;g.fillStyle=WH;g.lineWidth=.35;
+  for(const c of [Math.PI/4,3*Math.PI/4,5*Math.PI/4,7*Math.PI/4]){const a0=c+.22,a1=c-.22;g.beginPath();g.arc(0,0,rm,a0,a1,true);g.stroke();
+   const hx=Math.cos(a1)*rm,hy=Math.sin(a1)*rm,tx=Math.sin(a1),ty=-Math.cos(a1); // hướng tiếp tuyến khi góc giảm
+   g.beginPath();g.moveTo(hx+tx*1.1,hy+ty*1.1);g.lineTo(hx-ty*.6,hy+tx*.6);g.lineTo(hx+ty*.6,hy-tx*.6);g.closePath();g.fill()}}}
+{const da0=drawArea;drawArea=function(g,o){if(o.k!='roundabout')return da0(g,o);g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);drawRoundabout(g,o);g.restore()}}
+{const ha0=hitArea;hitArea=function(o,p,pad=0){if(o.k!='roundabout')return ha0(o,p,pad);return Math.hypot(p.x-o.x,p.y-o.y)<=rbR(o)+pad}}
+{const fp0=footprint;footprint=function(o){if(o.k!='roundabout')return fp0(o);const R=rbR(o)+2.6;return[o.x-R,o.y-R,o.x+R,o.y+R]}}
+/* ---------- đoạn đường nhánh, cong được (10/12/2026) ----------
+ Vật vùng k='ramp' (tab Map > Công trình > "Đoạn đường nhánh"). Dải mặt đường rộng w, dài len, bắt đầu ở đầu trên
+ (toạ độ vật trước khi xoay). Hướng tim dải đổi đều từ ang0 (ở đầu trên) tới ang (ở đầu dưới), tính bằng độ so với
+ phương thẳng đứng, dương = lệch sang phải khi đi xuống. ang0 = ang = 0 là dải thẳng. Xoay cả dải bằng o.r.
+ edgeL/edgeR: vạch mép 'none' | 'solid' | 'dash'; edgeW: độ dày vạch mép (m); edgeWL: độ dày riêng vạch trái (0 = như edgeW).
+  Vạch dày (≥ 0,3 m) kiểu đứt: nét 2,6 m, chu kỳ 5,5 m (vạch chia làn tăng tốc).
+ shoulder (m): lề nhựa bên phải ngoài vạch mép, có vạch ngoài mảnh.
+ verge: lề ngoài cùng 'none' | 'side' (màu vỉa hè) | 'grass'; vergeW: bề rộng; vergeSide: 'both' | 'left' | 'right'.
+ gore (m): vùng xương cá trong khe nêm giữa mép dải (phía goreSide) và đường thẳng đứng đi qua mép ở đầu trên
+  (= mép đường chính khi nhánh chập vào đường dọc). Mũi nhọn ở đầu trên, đáy kẻ vạch ngang. Xe chạy trên dải không đè lên.
+ island: dưới đáy vùng xương cá là đảo cỏ có bó vỉa, mũi bo tròn; islandIn: khoảng cách từ mép đường chính tới bó vỉa (m).
+ Vẽ ở lớp mặt đất, trước các vạch sơn khác (mũi tên, chữ, xương cá rời vẽ đè lên được). */
+AREA.ramp={n:'Đoạn đường nhánh (cong được)',g:'build',d:{w:3.5,len:40,ang0:0,ang:0,edgeL:'solid',edgeR:'solid',edgeW:.15,edgeWL:0,shoulder:0,
+  verge:'side',vergeW:1.8,vergeSide:'both',gore:0,goreSide:'left',island:false,islandIn:1},
+ f:[['Rộng mặt đường (m)','w'],['Dài (m)','len'],['Góc ở đầu trên (độ, dương = lệch phải)','ang0'],['Góc ở đầu dưới (độ)','ang'],
+  ['Vạch mép trái','edgeL',{solid:'Liền',dash:'Đứt',none:'Không kẻ'}],['Vạch mép phải','edgeR',{solid:'Liền',dash:'Đứt',none:'Không kẻ'}],
+  ['Độ dày vạch mép (m)','edgeW'],['Độ dày riêng vạch mép trái (m, 0 = như trên)','edgeWL'],['Lề nhựa bên phải (m, 0 = không)','shoulder'],
+  ['Lề ngoài','verge',{side:'Màu vỉa hè',grass:'Cỏ',none:'Không có'}],['Rộng lề ngoài (m)','vergeW'],['Lề ngoài ở','vergeSide',{both:'Hai bên',left:'Bên trái',right:'Bên phải'}],
+  ['Vùng xương cá ở khe nêm, dài (m, 0 = không)','gore'],['Khe nêm ở mép','goreSide',{left:'Trái',right:'Phải'}],
+  ['Đảo cỏ mũi tròn dưới vùng xương cá','island','check'],['Bó vỉa đảo cách mép đường chính (m)','islandIn']]};
+const rampDeg=v=>clamp(+v||0,-170,170)*Math.PI/180;
+// các điểm trên tim dải (toạ độ của vật, chưa xoay): {x,y,nx,ny}; (nx,ny) là pháp tuyến chỉ sang mép phải
+function rampPts(o){const L=Math.max(1,+o.len||40),a0=rampDeg(o.ang0),a1=rampDeg(o.ang),n=Math.max(2,Math.ceil(L/1.5)),out=[],ds=L/n;
+ let x=0,y=-L/2;const ph=i=>a0+(a1-a0)*i/n;
+ // hướng tim dải (sinφ, cosφ) đi xuống; pháp tuyến (cosφ, −sinφ): khi φ=0 chỉ sang phải màn hình (+x)
+ for(let i=0;i<=n;i++){out.push({x,y,nx:Math.cos(ph(i)),ny:-Math.sin(ph(i))});x+=Math.sin(ph(i+.5))*ds;y+=Math.cos(ph(i+.5))*ds}
+ return out}
+const rampOff=(P,d)=>P.map(p=>[p.x+p.nx*d,p.y+p.ny*d]);
+const rampLine=(g,Q,wid,dash)=>{g.strokeStyle=WH;g.lineWidth=wid;g.setLineDash(dash||[]);g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])};
+function drawRamp(g,o){const P=rampPts(o),w=Math.max(1,+o.w||3.5)/2,sh=Math.max(0,+o.shoulder||0),vw=Math.max(0,+o.vergeW||0),ew=clamp(+o.edgeW||.15,.05,1),
+  poly=(A,B,col)=>{g.fillStyle=col;g.beginPath();A.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));for(let i=B.length-1;i>=0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath();g.fill()};
+ if(o.verge&&o.verge!='none'&&vw>0){const col=o.verge=='grass'?groundCol():((S.map&&S.map.sideColor)||'#c4b296'),sd=o.vergeSide||'both';
+  poly(rampOff(P,sd=='right'?-w:-w-vw),rampOff(P,sd=='left'?w+sh:w+sh+vw),col)}
+ poly(rampOff(P,-w),rampOff(P,w+sh),ASPHALT);
+ if(sh>0)rampLine(g,rampOff(P,w+sh-.12),.12);
+ drawRampGore(g,o,P,w);
+ for(const [k,s] of [['edgeL',-1],['edgeR',1]]){const m=o[k]||'solid';if(m=='none')continue;const wd=s<0&&+o.edgeWL>0?clamp(+o.edgeWL,.05,1):ew;
+  rampLine(g,rampOff(P,s*(w-.18)),wd,m=='dash'?(wd>=.3?[2.6,2.9]:[3,3]):[])}}
+// vùng xương cá trong khe nêm + đảo cỏ mũi tròn (đầu nhọn ở đầu trên dải)
+function drawRampGore(g,o,P,w){const G=Math.max(0,+o.gore||0);if(!G)return;const sd=o.goreSide=='right'?1:-1,Q=rampOff(P,sd*(w-.18)),L=Math.max(1,+o.len||40),ds=L/(P.length-1);
+ const n=Math.min(P.length-1,Math.max(1,Math.round(G/ds))),x0=Q[0][0],T=i=>[x0,Q[i][1]]; // T: đường thẳng đứng qua mép ở đầu trên (mép đường chính)
+ const dir=Math.sign(Q[n][0]-x0)||1;
+ g.save();g.beginPath();for(let i=0;i<=n;i++)i?g.lineTo(Q[i][0],Q[i][1]):g.moveTo(Q[i][0],Q[i][1]);for(let i=n;i>=0;i--)g.lineTo(...T(i));g.closePath();
+ g.fillStyle=ASPHALT;g.fill();g.clip();
+ // vạch chéo xương cá: từ mép đường chính chéo lên về phía mũi nhọn
+ g.strokeStyle=WH;g.lineWidth=.36;const span=Math.abs(Q[n][0]-x0)+2,y0=Q[0][1],y1=Q[n][1];
+ for(let y=y0+1.2;y<=y1+span;y+=1.6){g.beginPath();g.moveTo(x0,y);g.lineTo(x0+dir*span,y-span*1.15);g.stroke()}
+ g.restore();
+ // viền: mép đường chính và đáy khe
+ g.strokeStyle=WH;g.lineWidth=.18;g.beginPath();g.moveTo(...T(0));g.lineTo(...T(n));g.lineTo(Q[n][0],Q[n][1]);g.stroke();
+ // đảo cỏ dưới đáy: giữa (mép đường chính + islandIn) và (mép dải − 0,4), mũi bo tròn
+ if(o.island){const inL=Math.max(.2,+o.islandIn||1),k0=Math.min(P.length-1,n+Math.max(1,Math.round(.5/ds)));
+  const Lp=[],Rp=[];for(let i=k0;i<P.length;i++){const lx=x0+dir*inL,rx=Q[i][0]-dir*.4;if((rx-lx)*dir<.3)continue;Lp.push([lx,Q[i][1]]);Rp.push([rx,Q[i][1]])}
+  if(Lp.length>1){const r0=Math.abs(Rp[0][0]-Lp[0][0])/2,top=[(Lp[0][0]+Rp[0][0])/2,Lp[0][1]-r0];
+   const path=()=>{g.beginPath();g.moveTo(...Lp[Lp.length-1]);for(let i=Lp.length-1;i>=0;i--)g.lineTo(...Lp[i]);g.quadraticCurveTo(Lp[0][0],top[1],top[0],top[1]);g.quadraticCurveTo(Rp[0][0],top[1],...Rp[0]);for(const q of Rp)g.lineTo(...q)};
+   path();g.closePath();g.fillStyle=groundCol();g.fill();path();g.strokeStyle='#e4e6e3';g.lineWidth=.3;g.stroke()}}}
+// đổi điểm của dải sang toạ độ map
+function rampWorld(o){const a=(o.r||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return rampPts(o).map(p=>({x:o.x+p.x*c-p.y*s,y:o.y+p.x*s+p.y*c}))}
+{const da0=drawArea;drawArea=function(g,o){if(o.k!='ramp')return da0(g,o);g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);drawRamp(g,o);g.restore()}}
+{const ha0=hitArea;hitArea=function(o,p,pad=0){if(o.k!='ramp')return ha0(o,p,pad);const w=(+o.w||3.5)/2+pad;return rampWorld(o).some(q=>Math.hypot(q.x-p.x,q.y-p.y)<=w+.8)}}
+{const fp0=footprint;footprint=function(o){if(o.k!='ramp')return fp0(o);const e=(+o.w||3.5)/2+(+o.shoulder||0)+(o.verge&&o.verge!='none'?+o.vergeW||0:0)+(+o.gore>0?4:0);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const q of rampWorld(o)){x0=Math.min(x0,q.x-e);x1=Math.max(x1,q.x+e);y0=Math.min(y0,q.y-e);y1=Math.max(y1,q.y+e)}return[x0,y0,x1,y1]}}
+/* ---------- cảnh vật đường cao tốc: hộ lan, ruộng lúa, đèn hai cần (11/12/2026) ----------
+ AREA.rail  (tab Map > Công trình > "Hộ lan tôn sóng"): dải tôn chạy dọc theo trục dài len (m), cột cách đều 2 m. Xoay bằng o.r.
+ AREA.field (tab Map > Công trình > "Ruộng lúa"): ô ruộng w × len có bờ đất xung quanh; luống lúa kẻ theo hướng rows;
+   shade 0/1 đổi sắc xanh để các ô cạnh nhau phân biệt được.
+ Cột đèn đường (k='lamp') thêm o.arms: 'one' (mặc định, như cũ) | 'two' (hai cần đối xứng, đặt giữa dải phân cách).
+ Cây (k='tree') thêm o.size: hệ số cỡ tán và bóng râm (1 = như cũ, bán kính 2 m).
+ Không có trường nào thì như cũ, nên file JSON cũ mở bình thường. */
+AREA.rail={n:'Hộ lan tôn sóng',g:'build',d:{w:.5,len:30,post:2},f:[['Dài (m)','len'],['Khoảng cách cột (m)','post']]};
+AREA.field={n:'Ruộng lúa',g:'build',d:{w:12,len:11,rows:'h',shade:0,dike:.4},
+ f:[['Rộng (m)','w'],['Dài (m)','len'],['Hướng luống','rows',{h:'Ngang',v:'Dọc'}],['Sắc lúa','shade',{0:'Xanh đậm',1:'Xanh nhạt'}],['Bờ ruộng (m)','dike']]};
+AREA.lamp.d.arms='one';AREA.lamp.f=[['Số cần đèn','arms',{one:'Một cần',two:'Hai cần (giữa dải phân cách)'}]];
+function drawRail(g,o){const L=Math.max(1,+o.len||30),pg=Math.max(.8,+o.post||2);
+ g.fillStyle='#00000022';g.fillRect(-.12+.12,-L/2+.1,.34,L);                 // bóng
+ for(let y=-L/2+.3;y<=L/2-.2;y+=pg){g.fillStyle='#5d6269';g.fillRect(-.13,y-.09,.26,.18)}   // cột
+ g.fillStyle='#c9ced3';g.fillRect(-.09,-L/2,.18,L);g.fillStyle='#eef1f4';g.fillRect(-.09,-L/2,.06,L);  // tấm tôn
+ g.strokeStyle='#7d838a';g.lineWidth=.03;g.strokeRect(-.09,-L/2,.18,L)}
+function drawField(g,o){const w=Math.max(1,+o.w||12),L=Math.max(1,+o.len||11),dk=clamp(+o.dike||.4,0,2),sh=+o.shade==1;
+ g.fillStyle='#c2a575';g.fillRect(-w/2,-L/2,w,L);                               // bờ đất
+ g.fillStyle=sh?'#9cc277':'#86b062';g.fillRect(-w/2+dk,-L/2+dk,w-2*dk,L-2*dk);    // mặt ruộng
+ g.strokeStyle=sh?'#8ab265':'#76a053';g.lineWidth=.08;g.beginPath();              // luống lúa
+ if(o.rows=='v')for(let x=-w/2+dk+.6;x<w/2-dk;x+=1.05){g.moveTo(x,-L/2+dk);g.lineTo(x,L/2-dk)}
+ else for(let y=-L/2+dk+.6;y<L/2-dk;y+=1.05){g.moveTo(-w/2+dk,y);g.lineTo(w/2-dk,y)}
+ g.stroke()}
+{const da0=drawArea;drawArea=function(g,o){if(o.k!='rail'&&o.k!='field')return da0(g,o);g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);(o.k=='rail'?drawRail:drawField)(g,o);g.restore()}}
+{const ha0=hitArea;hitArea=function(o,p,pad=0){if(o.k!='rail')return ha0(o,p,pad);const q=toLocal(o,p);return Math.abs(q.x)<=.6+pad&&Math.abs(q.y)<=(+o.len||30)/2+pad}}
+{const fp0=footprint;footprint=function(o){if(o.k!='rail')return fp0(o);const a=(o.r||0)*Math.PI/180,L=(+o.len||30)/2,ex=Math.abs(Math.sin(a))*L+.4,ey=Math.abs(Math.cos(a))*L+.4;return[o.x-ex,o.y-ey,o.x+ex,o.y+ey]}}
+// đèn hai cần: vẽ thêm một cần đối xứng (xoay 180°)
+{const lp0=drawLampPost,ls0=drawLampShadow;
+ drawLampPost=function(g,o){lp0(g,o);if(o.arms=='two')lp0(g,Object.assign({},o,{r:(+o.r||0)+180}))};
+ drawLampShadow=function(g,o){ls0(g,o);if(o.arms=='two')ls0(g,Object.assign({},o,{r:(+o.r||0)+180}))}}
+// cỡ cây: co giãn quanh gốc cây (tán và bóng râm)
+const treeK=o=>{const k=+o.size;return k>0&&k!=1?clamp(k,.2,3):0};
+{const dob0=drawObj;drawObj=function(g,o){const k=o.k=='tree'?treeK(o):0;if(!k)return dob0(g,o);g.save();g.translate(o.x,o.y);g.scale(k,k);g.translate(-o.x,-o.y);dob0(g,o);g.restore()}}
+{const dts0=drawTreeShade;drawTreeShade=function(g,o){const k=treeK(o);if(!k)return dts0(g,o);g.save();g.translate(o.x,o.y);g.scale(k,k);g.translate(-o.x,-o.y);dts0(g,o);g.restore()}}
+{const op0=objPanel;objPanel=function(o){const h=op0(o);return o.k=='tree'?h+field('Cỡ cây (1 = chuẩn)',o,'size','number','min="0.2" max="3" step="0.05"',soft):h}}
+/* ---------- nút nhập cao tốc, vẽ liền một khối (11/12/2026) ----------
+ Vật vùng k='merge' (tab Map > Công trình > "Nút nhập cao tốc"). Gốc vật = MŨI vùng xương cá, đặt đúng trên vạch mép
+ phải của đường chính (đường dọc, xe đi lên). Toạ độ của vật: x sang phải, y xuống; phía trên mũi là y âm.
+ Toàn bộ mép phải là MỘT đường cong liền: đoạn vát (chữ S, từ mép đường chính ra tới mép làn tăng tốc) → làn tăng tốc
+ thẳng → đoạn chuyển tiếp (Bézier, tiếp tuyến liên tục) → mép phải nhánh nhập. Vạch mép, vạch lề, mép lề, hộ lan
+ đều là đường song song với đường cong này nên luôn liền mạch, không gãy ở chỗ nối.
+ Mép trái nhánh nhập đi từ mũi, góc a0 (độ so với phương đứng, dương = lệch phải khi đi xuống) đổi đều tới a1 sau rlen m.
+ Trường: W (rộng làn), sh (lề nhựa phải), solid (m vạch dày LIỀN từ mũi lên), dash (m vạch dày ĐỨT tiếp theo),
+  taper (m đoạn vát), thick (độ dày vạch chia làn tăng tốc), a0, a1, rlen, gore (m vùng xương cá), island, islandIn,
+  rail (hộ lan bên phải; ở đoạn vát nới dần ra tới railTop m tính từ mép đường chính), railIsland (hộ lan trên đảo).
+ Vạch mép nằm ĐÚNG trên đường mép (đỉnh đoạn vát trùng vạch mép đường chính).
+ Không có vật này thì app như cũ. */
+AREA.merge={n:'Nút nhập cao tốc',g:'build',d:{w:8,len:8,W:3.5,sh:1,solid:35,dash:95,taper:40,thick:.4,a0:9,a1:24,rlen:90,gore:16,island:true,islandIn:1,rail:true,railIsland:true,railTop:2.4},
+ f:[['Rộng làn (m)','W'],['Lề nhựa bên phải (m)','sh'],['Vạch dày LIỀN từ mũi lên (m)','solid'],['Vạch dày ĐỨT tiếp theo (m)','dash'],['Đoạn vát hết làn (m)','taper'],
+  ['Độ dày vạch chia làn tăng tốc (m)','thick'],['Góc nhánh ở mũi (độ)','a0'],['Góc nhánh ở đầu xa (độ)','a1'],['Dài nhánh nhập (m)','rlen'],
+  ['Vùng xương cá dài (m)','gore'],['Đảo cỏ mũi tròn','island','check'],['Bó vỉa đảo cách mép đường chính (m)','islandIn'],
+  ['Hộ lan bên phải','rail','check'],['Hộ lan sau khi hết làn cách mép đường chính (m)','railTop'],['Hộ lan dọc mép đường chính trên đảo','railIsland','check']]};
+const mNum=(o,k,a,b)=>clamp(+o[k]||AREA.merge.d[k],a,b);
+// hình học (toạ độ của vật). Trả về: L (mép trái nhánh, từ mũi đi xuống, có hướng φ), R (mép phải liền, từ đỉnh đoạn vát xuống tới cuối nhánh)
+function mergeGeo(o){const W=mNum(o,'W',2.5,6),solid=mNum(o,'solid',0,500),dash=mNum(o,'dash',0,800),taper=mNum(o,'taper',5,200),
+  a0=clamp(+o.a0||0,-60,60)*Math.PI/180,a1=clamp(+o.a1||0,-80,80)*Math.PI/180,rl=mNum(o,'rlen',10,400),yD=-(solid+dash),yT=yD-taper;
+ const L=[];{const n=Math.ceil(rl/1);let x=0,y=0;for(let i=0;i<=n;i++){const s=rl*i/n,ph=a0+(a1-a0)*s/rl;L.push({x,y,s,ph});const ph2=a0+(a1-a0)*(s+rl/n/2)/rl;x+=Math.sin(ph2)*rl/n;y+=Math.cos(ph2)*rl/n}}
+ const Lat=s=>L[Math.min(L.length-1,Math.max(0,Math.round(s/rl*(L.length-1))))];
+ const R=[];
+ for(let i=0;i<=40;i++){const u=i/40;R.push([W*u*u*(3-2*u),yT+u*taper])}                       // đoạn vát chữ S
+ const Lb=Math.min(14,solid+dash);for(let y=yD+2;y<-Lb;y+=2)R.push([W,y]);                         // làn tăng tốc thẳng
+ const s1=Math.min(10,rl*.3),q=Lat(s1),P3=[q.x+W*Math.cos(q.ph),q.y-W*Math.sin(q.ph)],P0=[W,-Lb],dd=Math.hypot(P3[0]-P0[0],P3[1]-P0[1])/3,
+  P1=[W,-Lb+dd],P2=[P3[0]-Math.sin(q.ph)*dd,P3[1]-Math.cos(q.ph)*dd];
+ for(let i=0;i<=24;i++){const t=i/24,u=1-t;R.push([u*u*u*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t*t*t*P3[0],u*u*u*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t*t*t*P3[1]])}  // chuyển tiếp
+ for(const p of L)if(p.s>s1+.5)R.push([p.x+W*Math.cos(p.ph),p.y-W*Math.sin(p.ph)]);              // mép phải nhánh
+ return{W,yD,yT,L,R,Lat,rl}}
+// đường song song: d > 0 lệch sang phải theo chiều đi xuống
+function mergeOff(P,d){return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[p[0]+dy/l*d,p[1]-dx/l*d]})}
+const mLine=(g,P,w,dash,col)=>{g.strokeStyle=col||WH;g.lineWidth=w;g.setLineDash(dash||[]);g.lineJoin='round';g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])};
+function drawMerge(g,o){const G=mergeGeo(o),{W,yD,yT,L,R}=G,sh=Math.max(0,+o.sh||0),tk=clamp(+o.thick||.4,.1,1);
+ const Lp=L.map(p=>[p.x,p.y]),Lin=Lp;
+ // mặt đường: trái = mép đường chính (lùi 0,25 m để phủ vạch mép cũ) từ đỉnh vát tới mũi, rồi mép trái nhánh; phải = mép lề
+ const outer=mergeOff(R,sh);g.fillStyle=ASPHALT;g.beginPath();g.moveTo(-.25,yT);g.lineTo(-.25,0);for(const p of Lp)g.lineTo(p[0],p[1]);
+ for(let i=outer.length-1;i>=0;i--)g.lineTo(outer[i][0],outer[i][1]);g.closePath();g.fill();
+ // vùng xương cá + đảo cỏ
+ const gl=Math.max(0,+o.gore||0);if(gl>0){const n=Math.min(L.length-1,Math.round(gl/G.rl*(L.length-1))),Q=Lin.slice(0,n+1);
+  g.save();g.beginPath();g.moveTo(0,0);for(const q of Q)g.lineTo(q[0],q[1]);g.lineTo(0,Q[n][1]);g.closePath();g.fillStyle=ASPHALT;g.fill();g.clip();
+  g.strokeStyle=WH;g.lineWidth=.36;const span=Q[n][0]+2;for(let y=1.2;y<=Q[n][1]+span;y+=1.6){g.beginPath();g.moveTo(0,y);g.lineTo(span,y-span*1.15);g.stroke()}g.restore();
+  mLine(g,[[0,0],[0,Q[n][1]],Q[n]],.18);
+  if(o.island!==false){const inL=Math.max(.2,+o.islandIn||1),A=[],B=[];for(let i=n+1;i<L.length;i++){const lx=inL,rx=Lin[i][0]-.4;if(rx-lx<.3)continue;A.push([lx,Lin[i][1]]);B.push([rx,Lin[i][1]])}
+   if(A.length>1){const r0=(B[0][0]-A[0][0])/2,top=[(A[0][0]+B[0][0])/2,A[0][1]-r0];
+    const path=()=>{g.beginPath();g.moveTo(...A[A.length-1]);for(let i=A.length-1;i>=0;i--)g.lineTo(...A[i]);g.quadraticCurveTo(A[0][0],top[1],top[0],top[1]);g.quadraticCurveTo(B[0][0],top[1],...B[0]);for(const q of B)g.lineTo(...q)};
+    path();g.closePath();g.fillStyle=groundCol();g.fill();path();g.strokeStyle='#e4e6e3';g.lineWidth=.3;g.stroke();
+    if(o.railIsland!==false){const x=inL+.55,ys=A.filter(a=>B[A.indexOf(a)][0]-x>.8).map(a=>a[1]);if(ys.length>1)mRail(g,[[x,ys[0]+1.5],[x,ys[ys.length-1]]])}}}}
+ // vạch: mép phải, mép lề, mép trái nhánh, vạch dày chia làn tăng tốc (liền rồi đứt)
+ mLine(g,R,.18);if(sh>0)mLine(g,mergeOff(R.slice(40),sh-.12),.12);mLine(g,Lin,.18);
+ mLine(g,[[0,0],[0,-Math.max(0,+o.solid||0)]],tk);if(+o.dash>0){g.save();g.lineDashOffset=0;mLine(g,[[0,-(+o.solid||0)],[0,yD]],tk,[2.6,2.9]);g.restore()}
+ if(o.rail!==false){const rt=Math.max(sh+.3,+o.railTop||2.4),RO=mergeOff(R,sh+.3);
+  // đoạn vát (41 điểm đầu): hộ lan nới dần từ sh+0,3 ra rt, theo chữ S để nối tiếp hộ lan dọc lề cứng phía trên
+  for(let i=0;i<=40;i++){const u=i/40,k=1-u*u*(3-2*u),q=mergeOff(R,sh+.3+(rt-sh-.3)*k)[i];RO[i]=q}
+  mRail(g,RO)}}
+// hộ lan dọc một đường gấp khúc (tấm tôn + cột cách 2 m)
+function mRail(g,P){mLine(g,mergeOff(P,.12),.34,null,'#00000022');let acc=0;g.fillStyle='#5d6269';
+ for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],l=Math.hypot(dx,dy);for(let t=(2-acc%2)%2;t<=l;t+=2){const x=P[i-1][0]+dx*t/l,y=P[i-1][1]+dy*t/l;g.fillRect(x-.13,y-.09,.26,.18)}acc+=l}
+ mLine(g,P,.18,null,'#c9ced3');mLine(g,mergeOff(P,-.05),.06,null,'#eef1f4')}
+{const da0=drawArea;drawArea=function(g,o){if(o.k!='merge')return da0(g,o);g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);drawMerge(g,o);g.restore()}}
+function mergeBox(o){const G=mergeGeo(o),a=(o.r||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const p of [...G.R,...G.L.map(q=>[q.x,q.y]),[0,G.yT]]){const X=o.x+p[0]*c-p[1]*s,Y=o.y+p[0]*s+p[1]*c;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+ const e=(+o.sh||0)+1;return[x0-e,y0-e,x1+e,y1+e]}
+{const ha0=hitArea;hitArea=function(o,p,pad=0){if(o.k!='merge')return ha0(o,p,pad);const b=mergeBox(o);return p.x>=b[0]-pad&&p.x<=b[2]+pad&&p.y>=b[1]-pad&&p.y<=b[3]+pad&&Math.hypot(p.x-o.x,p.y-o.y)<6+pad}}
+{const fp0=footprint;footprint=function(o){if(o.k!='merge')return fp0(o);return mergeBox(o)}}
 /* ---------- bảng điều khiển ---------- */
 const TABS={car:'🚗 Xe',map:'🗺 Map',light:'🚦 Đèn',popup:'💬 Mẹo',camera:'🎥 Camera',sound:'🔊 Âm thanh',file:'💾 Tệp & xuất'};
 // mục chỉnh nâng cao: chỉ hiện khi bật chế độ "Nâng cao" (body.adv). Thêm khoá ở đây để ẩn một ô.
@@ -3072,7 +3314,7 @@ function roadPanel(r){roadDef(r);const vert=r.dir=='v',A=vert?'bên PHẢI':'ph�
  h+=sec('rstop','Vạch dừng xe máy, ô tô',select('Kiểu vạch dừng',r,'stopStyle',{single:'Một vạch chung',motoBox:'Làn chờ xe 2 bánh phía trước ô tô',stagger:'Làn ngoài cho xe máy dừng trước'})+field('Ô tô dừng lùi lại (m)',r,'boxLen','number','min="2" max="12" step="0.5"')+field('Hiện chữ và ký hiệu trên mặt đường',r,'boxText','check'));
  const bo={none:'Không có',outer:'Làn ngoài cùng (sát lề)',inner:'Làn trong cùng (sát tim)'};
  h+=sec('rbus','Làn xe buýt',select(vert?'Chiều đi lên':'Chiều sang phải',r,'busA',bo)+select(vert?'Chiều đi xuống':'Chiều sang trái',r,'busB',bo)+select('Vạch giới hạn',r,'busLine',{solid:'Nét liền (xe khác không được vào)',dash:'Nét đứt'})+field('Tô màu nền làn',r,'busFill','check'));
- h+=sec('rmed','Dải phân cách cứng',select('Loại',r,'median',{none:'Không có',small:'Nhỏ (con lươn)',large:'Lớn'},t=>{r.medW=t=='large'?3:.6;r.medStyle=t=='large'?'tree':'concrete';med()})+(r.median!='none'?field('Bề rộng (m)',r,'medW','number','min="0.2" max="10" step="0.2"',v=>{r.medW=clamp(v,.2,10);med()})+select('Kiểu',r,'medStyle',{concrete:'Bê tông',fence:'Rào sắt',grass:'Thảm cỏ',tree:'Cỏ và cây xanh'})+field(`Chỗ mở, tọa độ ${vert?'y':'x'}, cách nhau dấu phẩy`,r,'medOpen','text','placeholder="ví dụ: 40, -35"')+field('Rộng chỗ mở (m)',r,'openW','number','min="2"')+'<small>Khi đổi bề rộng, các điểm lịch trình trên đường này được dời theo để xe vẫn đúng làn.</small>':''));
+ h+=sec('rmed','Dải phân cách cứng',select('Loại',r,'median',{none:'Không có',small:'Nhỏ (con lươn)',large:'Lớn'},t=>{r.medW=t=='large'?3:.6;r.medStyle=t=='large'?'tree':'concrete';med()})+(r.median!='none'?field('Bề rộng (m)',r,'medW','number','min="0.2" max="10" step="0.2"',v=>{r.medW=clamp(v,.2,10);med()})+select('Kiểu',r,'medStyle',{concrete:'Bê tông',fence:'Rào sắt',grass:'Thảm cỏ',tree:'Cỏ và cây xanh',hedge:'Cỏ và cây bụi dày (cao tốc)'})+field(`Chỗ mở, tọa độ ${vert?'y':'x'}, cách nhau dấu phẩy`,r,'medOpen','text','placeholder="ví dụ: 40, -35"')+field('Rộng chỗ mở (m)',r,'openW','number','min="2"')+'<small>Khi đổi bề rộng, các điểm lịch trình trên đường này được dời theo để xe vẫn đúng làn.</small>':''));
  return h+row(`<button data-act="delr" class="red">Xóa đường</button>`)}
 function findSign(code){const k=norm(code);if(!k)return null;for(const d of [...SIGNS,...(S.custom||[])])for(const v of d.vars.length?d.vars:[''])if(signKey(d,v)==k||norm(d.code+v)==k)return{sid:d.id,variant:v};for(const d of SIGNS)if(norm(d.code)==k)return{sid:d.id,variant:d.vars[0]||''};return null}
 const ctrlName=c=>c.ap?`Đèn ngã tư ${inters().findIndex(i=>i.k==c.ap.I.k)+1} (${DIRN[dirKey(c.dx,c.dy)].toLowerCase()})`:`Đèn đặt riêng ${S.objs.filter(o=>o.k=='signal').findIndex(o=>'s:'+o.id==c.key)+1}`;

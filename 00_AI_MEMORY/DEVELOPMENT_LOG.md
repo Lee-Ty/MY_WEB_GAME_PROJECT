@@ -316,3 +316,33 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 ## 10/12/2026 (lần 58): xoay vật theo độ (bản trước lưu `history/app_v72.html`)
 - Người dùng muốn ô xoay theo độ và nút xoay mỗi 15° khi chọn vật trên map, như biển báo. Trước đó biển báo không xoay (`drawSign` bỏ qua `o.r`), vật khác chỉ có ô chọn 45°.
 - Tay nắm dùng toạ độ map (bán kính 64 px / cam.z) để khớp với `world()` của events.js, tránh lệch giữa điểm ảnh CSS và điểm ảnh canvas.
+
+## 10/12/2026 (lần 59): thanh tiến độ trường hợp, vòng xuyến, video 12–17 (bản trước lưu `history/app_v73.html`)
+- Người dùng muốn 6 video tiếp theo, dùng chữ "trường hợp", cho phép thêm tính năng trực quan, đóng vai editor để giữ chân người xem, cho nhiều agent làm song song.
+- 3 agent (general-purpose) dựng video 12/17, 13/14, 15 theo `cong_cu_top6/BRIEF_TOP6.md`; mình làm tính năng + video 16 rồi duyệt cả 6 trên bản app mới.
+- Lỗi đã sửa: răng cá vòng xuyến lúc đầu vẽ ở làn đi ra (vuông góc lấy sai chiều).
+- Chỉnh kiểu editor: video 14 zoom 40→46 + ẩn tên toà nhà; video 16 hạ khung camera, cắt TH2 bớt 2 s.
+- Mẹo: sau khi commit trên Windows các file .md có thể thành CRLF, sửa bằng script phải giữ kiểu xuống dòng.
+
+## 10/12/2026 (lần 60): đèn đường nằm trên xe (bản trước lưu `history/app_v74.html`)
+- Người dùng gửi ảnh: cần đèn đường bị ô tô đỗ che. Đèn ở trên cao nên phải vẽ trên xe. Tách bóng cột (giữ dưới xe) và thân đèn (sau xe, trước nhà).
+
+## 10/12/2026 (lần 61): đoạn đường nhánh cong được (bản trước lưu `history/app_v75.html`)
+- Người dùng: chỗ nối xương cá/vạch liền lệch 0,35 m (đã sửa), chữ TĂNG TỐC đè lên xương cá (dời lên làn), rồi yêu cầu vẽ lại nhánh nhập cho rõ (nhánh xéo từ dưới phải). Engine chỉ có đường dọc/ngang nên thêm `AREA.ramp` dạng cung tròn.
+- Lần đầu cong 25°/80 m nhìn vẫn như song song và lề hai bên thành dải xám rộng → 40°/60 m, lề chỉ bên phải.
+
+## 10/12/2026 (lần 62): xương cá ở khe nêm (bản trước lưu `history/app_v76.html`)
+- Người dùng gửi ảnh thật nút nhập cao tốc: xương cá nằm ở khe giữa nhánh và đường chính, mũi ở chỗ chập; xe không được đè xương cá. Bản trước đặt xương cá trên làn tăng tốc nên xe từ nhánh chạy đè lên. Người dùng cũng có lúc thấy "không có nhánh" vì trang app trong trình duyệt chưa tải lại (bản cũ chưa có `AREA.ramp` thì bỏ qua vật lạ).
+- Kiểm tra máy: đa giác khe nêm (từ `rampPts`/`rampOff`) × 6 điểm trên thân mỗi xe, mỗi bước mô phỏng.
+
+## 10/12/2026 (lần 63): video 13 theo reel mẫu (bản trước lưu `history/app_v77.html`)
+- Người dùng: "vẽ bản đồ vẫn chưa đúng, dựa vào video mẫu". Xem khung 0,3 s cỡ lớn: nhánh nhập chập vào ở góc ~9° (không tiếp tuyến đứng), xương cá tam giác 16 m đáy ~2,7 m, đảo cỏ mũi tròn ngay dưới đáy, cao tốc chỉ 2 làn/chiều, vạch chia làn tăng tốc dày (liền rồi đứt), cuối làn vát chéo, giá long môn biển xanh. Bài học: với cảnh dựng lại, xem khung mẫu ở kích thước lớn và đo tỉ lệ (≈41 px/m) trước khi vẽ.
+- Lỗi khi làm: đoạn vát đặt x theo tâm dải nhưng `ramp` lấy gốc ở đầu trên → lệch 1,75 m; xe tải TH3 xuất phát ngang hàng nên va chạm khi nhập → cho xuất phát gần hơn để vượt trước.
+
+## 11/12/2026 (lần 64): video 13 hoàn chỉnh (bản trước lưu `history/app_v78.html`)
+- Người dùng: "lần này hoàn chỉnh, làm thật kỹ", rồi giới hạn "chỉ làm bài số 13". Tải 24 khung mẫu bằng Playwright (`grabref.py`), đo tỉ lệ, liệt kê chi tiết, thêm vật còn thiếu vào app, dựng lại, so từng khung.
+- Lỗi gặp: đoạn vát đầu dưới xiên để hở khe đất → vẽ đoạn vát trước, kéo dải vạch đứt 1,5 m đè lên; xe tải TH1 nhả phanh rồi tăng tốc tông đuôi xe đỏ (va chạm 9,2 s, máy bắt được) → `keep:true` cho xe tải.
+- Không chép khung hình video của kênh khác vào repo (repo đẩy lên GitHub).
+
+## 11/12/2026 (lần 65): nút nhập cao tốc liền một khối (bản trước lưu `history/app_v79.html`)
+- Bài học: muốn vạch kẻ liền mạch thì mọi đường phải là đường song song của MỘT đường cong (cùng pháp tuyến), không ghép nhiều mảnh tự vẽ vạch. Chỗ gặp đường chính: đặt vạch ĐÚNG trên đường mép (không lùi 0,18 m) để trùng vạch mép có sẵn; phủ nhựa cùng màu lên lề để che vạch mép vỉa hè mặc định của đường.

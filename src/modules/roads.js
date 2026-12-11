@@ -26,7 +26,8 @@ function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();
  g.fillStyle='#00000033';rr(g,-h+.18,a+.2,2*h,b-a,Math.min(h,.8));
  if(st=='fence'){g.fillStyle='#8f959e';rr(g,-h,a,2*h,b-a,Math.min(h,.4));line(g,0,a+.4,0,b-.4,.16,'#e9edf2');for(let y=a+.5;y<b-.3;y+=1.6){g.fillStyle='#f4f6f8';g.beginPath();g.arc(0,y,.17,0,7);g.fill()}}
  else{g.fillStyle='#d8d9d4';rr(g,-h,a,2*h,b-a,Math.min(h,.8));
-  if(st!='concrete'&&h>.45){g.fillStyle='#6fa65a';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
+  if(st!='concrete'&&h>.45){g.fillStyle='#6fa65a';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='hedge')for(let y=a+1.2,i=0;y<b-1;y+=2.4,i++){const R=Math.min(.62,h*.5),x=(i%2?.22:-.22)*Math.min(1,h);g.fillStyle=i%3?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(x-R*.25,y-R*.25,R*.5,0,7);g.fill()}
+  if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
   else line(g,0,a+.4,0,b-.4,Math.min(.2,h*.5),'#b9bbb4')}
  for(const y of [a+.35,b-.35]){g.fillStyle=YELLOW;g.beginPath();g.arc(0,y,Math.min(.28,h*.7),0,7);g.fill()}
  g.restore()}
