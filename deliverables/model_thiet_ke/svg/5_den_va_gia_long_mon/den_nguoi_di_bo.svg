@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 610" width="320" height="610"><title>Đèn người đi bộ</title><defs><linearGradient id="g1" x1="-0.85" y1="0" x2="0.85" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(100 0 0 100 160 430)"><stop offset="0" stop-color="#252930"/><stop offset="0.45" stop-color="#3e444e"/><stop offset="1" stop-color="#111317"/></linearGradient><linearGradient id="g2" x1="0" y1="-4.1" x2="0" y2="-1.7999999999999998" gradientUnits="userSpaceOnUse" gradientTransform="matrix(100 0 0 100 160 430)"><stop offset="0" stop-color="#1f232a"/><stop offset="1" stop-color="#050607"/></linearGradient></defs>
+<path d="M110.00 265.00L210.00 265.00C229.33 265.00 245.00 280.67 245.00 300.00L245.00 560.00C245.00 579.33 229.33 595.00 210.00 595.00L110.00 595.00C90.67 595.00 75.00 579.33 75.00 560.00L75.00 300.00C75.00 280.67 90.67 265.00 110.00 265.00Z" fill="url(#g1)"/>
+<path d="M175.00 315.00C175.00 323.28 168.28 330.00 160.00 330.00C151.72 330.00 145.00 323.28 145.00 315.00C145.00 306.72 151.72 300.00 160.00 300.00C168.28 300.00 175.00 306.72 175.00 315.00" fill="#3b3f46"/>
+<path d="M160.00 337.00L160.00 368.00" fill="none" stroke="#3b3f46" stroke-width="17" stroke-linecap="round"/>
+<path d="M160.00 368.00L146.00 410.00" fill="none" stroke="#3b3f46" stroke-width="17" stroke-linecap="round"/>
+<path d="M160.00 368.00L174.00 410.00" fill="none" stroke="#3b3f46" stroke-width="17" stroke-linecap="round"/>
+<path d="M136.00 343.00L136.00 370.00" fill="none" stroke="#3b3f46" stroke-width="17" stroke-linecap="round"/>
+<path d="M184.00 343.00L184.00 370.00" fill="none" stroke="#3b3f46" stroke-width="17" stroke-linecap="round"/>
+<path d="M175.00 465.00C175.00 473.28 168.28 480.00 160.00 480.00C151.72 480.00 145.00 473.28 145.00 465.00C145.00 456.72 151.72 450.00 160.00 450.00C168.28 450.00 175.00 456.72 175.00 465.00" fill="#2ee66b"/>
+<path d="M160.00 487.00L160.00 518.00" fill="none" stroke="#2ee66b" stroke-width="17" stroke-linecap="round"/>
+<path d="M160.00 518.00L130.00 560.00" fill="none" stroke="#2ee66b" stroke-width="17" stroke-linecap="round"/>
+<path d="M160.00 518.00L188.00 555.00" fill="none" stroke="#2ee66b" stroke-width="17" stroke-linecap="round"/>
+<path d="M160.00 495.00L130.00 515.00" fill="none" stroke="#2ee66b" stroke-width="17" stroke-linecap="round"/>
+<path d="M160.00 495.00L190.00 505.00" fill="none" stroke="#2ee66b" stroke-width="17" stroke-linecap="round"/>
+<path d="M65.00 20.00L255.00 20.00C279.85 20.00 300.00 40.15 300.00 65.00L300.00 205.00C300.00 229.85 279.85 250.00 255.00 250.00L65.00 250.00C40.15 250.00 20.00 229.85 20.00 205.00L20.00 65.00C20.00 40.15 40.15 20.00 65.00 20.00Z" fill="url(#g2)"/>
+<path d="M65.00 20.00L255.00 20.00C279.85 20.00 300.00 40.15 300.00 65.00L300.00 205.00C300.00 229.85 279.85 250.00 255.00 250.00L65.00 250.00C40.15 250.00 20.00 229.85 20.00 205.00L20.00 65.00C20.00 40.15 40.15 20.00 65.00 20.00Z" fill="none" stroke="#2ee66b" stroke-opacity="0.6" stroke-width="8"/>
+<text transform="matrix(1.8 0 0 1.8 160 141)" font-size="100" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="35" fill="#2ee66b">10</text>
+</svg>

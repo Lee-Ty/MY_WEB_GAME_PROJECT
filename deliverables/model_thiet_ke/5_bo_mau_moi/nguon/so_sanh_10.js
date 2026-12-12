@@ -1,0 +1,8 @@
+// Bảng so sánh chung 10 bộ, lấy hình cuối cùng của từng bộ
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),D=__dirname,O=path.join(D,'..');
+const N=fs.readdirSync(path.join(D,'bo')).filter(f=>f.endsWith('.js')).sort();
+(async()=>{const b=await chromium.launch(),cells=[];let e=0,q;
+ for(let i=0;i<10;i++){const p=await b.newPage();p.on('pageerror',x=>{e++;console.log('LOI',i+1,x.message)});await p.setContent('<p>');for(const f of ['bo_mau.js','trang_mau.js',...(i>4?['bo_mau_2.js']:[]),'dan_du.js'])await p.addScriptTag({path:path.join(D,f)});await p.evaluate(i=>macDinh(i),i);await p.addScriptTag({path:path.join(D,'bo',N[i])});
+  cells.push(await p.evaluate(()=>{const W=460,H=800,[c,g]=mk(W,H);tile(g,0,0,W,H,SET.road);tx(g,`${SI+1}. ${SET.n}`,W/2,46,30,SET.id=='water'?INK:'#fff',700,'center');const V=(k,x,y,s)=>at(g,x,y,s,g=>VE[k](g));V('o_to',120,262,82);V('xe_cong_an_bat_den',340,262,77);V('xe_tai',78,610,42);V('xe_buyt',190,626,34);V('xe_may',292,540,64);V('nguoi_di_bo_nguoi_lon',398,535,84);V('cay',300,700,27);V('o_to_phanh',398,700,30);return c.toDataURL()}));if(i<9)await p.close();else q=p}
+ const u=await q.evaluate(async C=>{const [c,g]=mk(2460,1830);tx(g,'10 bộ mẫu thiết kế model',48,90,56,INK,800);tx(g,'Mỗi ô: ô tô con, xe công an bật đèn, xe tải, xe buýt, xe máy, người đi bộ, cây và ô tô cỡ nhỏ như trong video.',50,136,26,'#4d5963',400);for(let i=0;i<10;i++){const m=new Image();m.src=C[i];await m.decode();g.drawImage(m,48+(i%5)*476,170+(i/5|0)*816)}return c.toDataURL()},cells);
+ fs.writeFileSync(path.join(O,'00_so_sanh_10_bo.png'),Buffer.from(u.split(',')[1],'base64'));await b.close();console.log('loi:',e)})().catch(x=>{console.log('FAIL',x.message);process.exit(1)});

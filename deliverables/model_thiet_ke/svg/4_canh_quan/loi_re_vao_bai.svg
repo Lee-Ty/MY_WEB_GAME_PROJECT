@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 523" width="384" height="523"><title>Lối rẽ vào bãi</title>
+<path d="M15.00 33.00L375.00 33.00L375.00 489.00L15.00 489.00Z" fill="#c4b296"/>
+<path d="M15.00 9.00Q99.00 81.00 135.00 93.00L375.00 93.00L375.00 429.00L135.00 429.00Q99.00 441.00 15.00 513.00Z" fill="#62656c"/>
+<path d="M15.00 81.00L15.00 441.00" fill="none" stroke="#eef0f0" stroke-width="9.6" stroke-dasharray="60 48"/>
+<path d="M117.00 325.80L237.00 325.80" fill="none" stroke="#eeeeee" stroke-width="18"/>
+<path d="M297.00 325.80L231.00 289.80L231.00 361.80Z" fill="#eeeeee"/>
+<text transform="matrix(0.54 0 0 0.54 195 189)" font-size="100" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="35" fill="#ffe27a">LỐI VÀO</text>
+</svg>
