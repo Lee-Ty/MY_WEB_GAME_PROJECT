@@ -3,6 +3,14 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (12/12/2026) Xác nhận lần 73: đầu kéo Mỹ theo ảnh mẫu đầu đỏ (capô rộng, cabin hẹp, bình dầu crôm, giường ngủ loe).
+- [ ] (12/12/2026) Xác nhận lần 72: đầu kéo Mỹ theo ảnh mẫu, bánh trước chỉ lộ khi đánh lái.
+- [ ] (12/12/2026) Xác nhận lần 71: đầu kéo Mỹ: mũi capô hẹp, bánh trước lộ hai bên, cabin rộng phía sau.
+- [ ] (12/12/2026) Xác nhận lần 70: đầu kéo Mỹ vẽ lại theo ảnh mẫu (capô rộng, kính cong, cabin thắt rồi phình ở giường ngủ).
+- [ ] (12/12/2026) Xác nhận lần 69: ô "Kiểu đầu kéo" (Đầu bằng / Đầu Mỹ mũi dài) của xe container. Chưa có đầu kéo chạy không rơ-moóc.
+- [ ] (11/12/2026) Xác nhận lần 68: ô "Độ sáng" (Dịu / Vừa / Rất sáng) của đá đèn far.
+- [ ] (11/12/2026) Xác nhận lần 67: hiệu ứng "💡 Đá đèn far" (nháy 1 cái / 2 cái / bật pha liên tục). Chưa xuất MP4.
+- [ ] (11/12/2026) Xác nhận lần 66: nền "Vàng (chữ đen)" cho bảng giá long môn; 2 bảng NHẬP LÀN và LỐI VÀO ở video 13.
 - [ ] (11/12/2026) Xác nhận lần 65: "Nút nhập cao tốc" (`AREA.merge`), video 13 vạch liền mạch.
 - [ ] (11/12/2026) Xác nhận lần 64: video 13 hoàn chỉnh theo mẫu (hộ lan, ruộng, đèn hai cần, dải phân cách cây bụi, vạch dày). Chưa làm (chờ người dùng): đảo dẫn hướng + tam giác nhường đường cho video 16; so khớp video 12, 14, 15, 16, 17 với mẫu.
 - [ ] (10/12/2026) Xác nhận lần 63: video 13 vẽ lại theo reel mẫu (nhánh xiên, xương cá tam giác, đảo cỏ, vạch dày, giá long môn).

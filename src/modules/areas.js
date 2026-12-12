@@ -103,13 +103,13 @@ function gantryAuto(o){const vert=gantryAlongX(o),r=S.roads.find(r=>r.dir==(vert
 function drawPanelBoard(g,o,p,x,y){const w=+p.w,h=+p.h;g.save();g.translate(x,y);g.globalAlpha=clamp(+o.alpha,.2,1);
  g.fillStyle='#0003';rr(g,-w/2+.3,-h/2+.35,w,h,.25);
  if(p.kind=='sign'){const d=signDef(p);if(d){const s=Math.min(w,h)+.2;g.scale(s/100,s/100);paintSign(g,d,p.variant,p.value)}else{g.fillStyle='#ddd';rr(g,-w/2,-h/2,w,h,.25);txt(g,'Chọn biển',0,0,.5,'#333',w-.3)}}
- else{g.fillStyle=p.bg=='green'?GREEN:'#3f6fd1';rr(g,-w/2,-h/2,w,h,.25);g.strokeStyle='#fff';g.lineWidth=.1;g.strokeRect(-w/2+.13,-h/2+.13,w-.26,h-.26);
-  if(p.kind=='text'){const lines=String(p.text).split('\n'),fs=Math.min(.7,(h-.5)/lines.length*.7);lines.forEach((t,i)=>txt(g,t,0,(i-(lines.length-1)/2)*fs*1.35,fs,'#fff',w-.45))}
-  else{const icons=(p.icons||[]).slice(0,3),aw=.5;g.save();g.translate(0,-h/2+.85);const ar=String(p.arrow||'S');g.strokeStyle=g.fillStyle='#fff';g.lineWidth=.2;
-    const tip=(hx,hy,a)=>{g.save();g.translate(hx,hy);g.rotate(a);poly(g,[[0,-.36],[.3,.08],[-.3,.08]],'#fff');g.restore()};
-    if(ar.includes('S')){line(g,0,.55,0,-.2,.2,'#fff');tip(0,-.2,0)}for(const [k,s] of [['L',-1],['R',1]])if(ar.includes(k)){stroke(g,[[0,.55],[0,.12],[s*.5,.12]],.2,'#fff');tip(s*.5,.12,s*Math.PI/2)}g.restore();
+ else{const yel=p.bg=='yellow',ink=yel?'#15171a':'#fff';g.fillStyle=yel?'#f5a623':p.bg=='green'?GREEN:'#3f6fd1';rr(g,-w/2,-h/2,w,h,.25);g.strokeStyle=ink;g.lineWidth=yel?.07:.1;g.strokeRect(-w/2+.13,-h/2+.13,w-.26,h-.26);
+  if(p.kind=='text'){const lines=String(p.text).split('\n'),fs=Math.min(.7,(h-.5)/lines.length*.7);lines.forEach((t,i)=>txt(g,t,0,(i-(lines.length-1)/2)*fs*1.35,fs,ink,w-.45))}
+  else{const icons=(p.icons||[]).slice(0,3),aw=.5;g.save();g.translate(0,-h/2+.85);const ar=String(p.arrow||'S');g.strokeStyle=g.fillStyle=ink;g.lineWidth=.2;
+    const tip=(hx,hy,a)=>{g.save();g.translate(hx,hy);g.rotate(a);poly(g,[[0,-.36],[.3,.08],[-.3,.08]],ink);g.restore()};
+    if(ar.includes('S')){line(g,0,.55,0,-.2,.2,ink);tip(0,-.2,0)}for(const [k,s] of [['L',-1],['R',1]])if(ar.includes(k)){stroke(g,[[0,.55],[0,.12],[s*.5,.12]],.2,ink);tip(s*.5,.12,s*Math.PI/2)}g.restore();
    const top=-h/2+1.75,space=(h-2)/Math.max(1,icons.length),s=Math.min(.026,space/47,(w-.5)/64);
-   icons.forEach((k,i)=>{g.save();g.translate(0,top+space*i+space/2-.12);g.scale(s,s);if(k=='car')car(g,0,0,1,'#ffffff');else if(k=='bus')bus(g,'#ffffff');else if(k=='truck')truck(g,'#ffffff');else{g.translate(0,-4);bike(g,'#fff',k=='moto')}g.restore()})}}
+   icons.forEach((k,i)=>{g.save();g.translate(0,top+space*i+space/2-.12);g.scale(s,s);if(k=='car')car(g,0,0,1,ink);else if(k=='bus')bus(g,ink);else if(k=='truck')truck(g,ink);else{g.translate(0,-4);bike(g,ink,k=='moto')}g.restore()})}}
  g.restore()}
 function drawGantry(g,o){const vert=!gantryAlongX(o),S2=+o.span/2;g.save();g.translate(o.x,o.y);if(vert)g.transform(0,1,1,0,0,0);
  line(g,-S2+.7,.9,S2+.7,.9,.42,'#00000026');

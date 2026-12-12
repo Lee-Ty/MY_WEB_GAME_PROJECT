@@ -1,5 +1,41 @@
 # CURRENT STATUS (05/12/2026)
 
+## Mới nhất (12/12/2026, lần 73): đầu kéo Mỹ vẽ lại theo ảnh mẫu đầu kéo đỏ (hình nhìn từ trên)
+- trailer.js `usCab` viết lại theo ảnh mẫu thứ 2 người dùng gửi (đầu đỏ, có hình nhìn từ trên): capô rộng hết bề ngang (y −3,06 tới −1,86), mũi bo tròn có cản crôm, chắn bùn hai bên tối hơn tách bằng gân chéo, 2 bầu lọc gió tròn ở góc sau capô; cabin hẹp hơn (0,74 bề ngang) có kính lái cong, 5 đèn nóc, gương dựng đứng; 2 bình dầu crôm hai bên cabin (chấm đen ở đầu sau); giường ngủ loe ra 0,88 bề ngang tới y 0,36. Bánh trước dưới capô tại y −2,42, mép ngoài trùng mép capô: chỉ lộ khi đánh lái.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Chưa xuất MP4. Bản trước: `history/app_v87.html`. **Bản kế tiếp lưu thành `history/app_v88.html`.**
+
+## Mới nhất (12/12/2026, lần 72): đầu kéo Mỹ theo ảnh mẫu; bánh trước chỉ lộ khi đánh lái
+- Người dùng: lần 71 chưa đúng ý, vẽ theo mẫu; bánh chỉ lộ ra khi chuyển hướng. trailer.js `usCab` trở lại hình của lần 70 (capô gần rộng bằng xe, kính cong, cabin thắt rồi phình ở giường ngủ, gương ở hai đầu kính). Bánh trước vẽ TRƯỚC capô tại y −2,35, mép ngoài trùng mép capô (`wx=hw-.225`), lốp dài 1,06 m có gai: chạy thẳng bị capô che kín, đánh lái (`o.wheel`, tối đa 0,75) thì góc lốp lộ ra hai bên capô. `MODEL.container` với đầu Mỹ chỉ vẽ bánh sau.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử góc lái 0 / 0,3 / −0,5. Chưa xuất MP4. Bản trước: `history/app_v86.html`. **Bản kế tiếp lưu thành `history/app_v87.html`.**
+
+## Mới nhất (12/12/2026, lần 71): đầu kéo Mỹ lộ rõ bánh trước; tách rõ khoang máy → bánh → cabin
+- Người dùng khoanh hình: nhìn từ trên phải thấy mũi capô hẹp, bánh trước lộ hai bên, rồi cabin. trailer.js `usCab(g,bw,l,col,a)`: capô hẹp (nửa rộng 0,6 ở mũi → 0,78), dài tới y −1,48; bánh trước vẽ trong usCab tại y −2,12 (giữa capô, xoay theo góc lái `a`), có gai lốp và mép mâm; cabin + giường ngủ rộng hơn bắt đầu ngay sau capô; gương dời ra sau bánh; bậc lên xuống bắt đầu sau bánh. `MODEL.container` với đầu Mỹ chỉ vẽ bánh sau (không gọi `wheels`). Trục trước vẽ lệch 0,14 m so với `AXLE.container` (chỉ là hình vẽ; va chạm, đường đi không đổi).
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử thẳng, đánh lái, cỡ nhỏ như trên map. Chưa xuất MP4. Bản trước: `history/app_v85.html`. **Bản kế tiếp lưu thành `history/app_v86.html`.**
+
+## Mới nhất (12/12/2026, lần 70): đầu kéo Mỹ vẽ lại theo hình nhìn từ trên của ảnh mẫu
+- trailer.js `usCab` viết lại: capô gần rộng bằng xe (mũi y −3,06 tới −1,78), mũi bo tròn, cụm đèn crôm ở hai góc, 2 gân dọc + vệt bóng; kính lái là dải tối cong (phồng về trước ở giữa); cabin thắt hẹp sau kính (0,72 bề ngang, lộ bậc lên xuống/bình dầu crôm hai bên) rồi phình ra hết bề ngang ở giường ngủ (y −0,42 tới 0,36); gương nhỏ ở hai đầu kính. Bỏ đèn cam trên nóc, ống xả, gương trên chắn bùn (mẫu không có).
+- `MODEL.container`: đầu Mỹ vẽ bánh với bề rộng 0,8·bw để bánh trước nằm dưới capô (chỉ là hình vẽ; va chạm, khớp nối không đổi).
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử màu vàng và trắng, quay ngang để so với ảnh mẫu. Chưa xuất MP4. Bản trước: `history/app_v84.html`. **Bản kế tiếp lưu thành `history/app_v85.html`.**
+
+## Mới nhất (12/12/2026, lần 69): đầu kéo container kiểu Mỹ (mũi dài)
+- trailer.js: `v.cab` 'eu' (đầu bằng, mặc định, như cũ) | 'us' (đầu Mỹ). `CABSTYLE`, `usCab(g,bw,l,col)`: chắn bùn trước ôm bánh, cản và ca-lăng crôm, capô dài (mũi tới y −1,5 m), gương trên chắn bùn, cabin + giường ngủ mui cao kết thúc ở y 0,36 (trước đầu rơ-moóc 0,42), kính chia đôi, 5 đèn cam trên nóc, gương cửa, 2 ống xả crôm. `MODEL.container` gọi `usCab` sau khi vẽ rơ-moóc. Kích thước, khớp nối, va chạm không đổi.
+- ui.js: ô "Kiểu đầu kéo" trong tab Xe khi loại là Xe container.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử 2 kiểu, màu trắng và xanh, rơ-moóc thẳng và gập. Chưa xuất MP4. Bản trước: `history/app_v83.html`. **Bản kế tiếp lưu thành `history/app_v84.html`.**
+
+## Mới nhất (11/12/2026, lần 68): đá đèn far có 3 mức độ sáng
+- flash.js: `f.bright` 'low' | 'mid' | 'high' (Dịu / Vừa / Rất sáng; thiếu hoặc lạ = Vừa). `FLASHBRIGHT`, `flashGain(f)` → hệ số độ đậm (0,5 / 1 / 1,6) và độ dài luồng (0,8 / 1 / 1,2); quầng đèn to theo căn bậc hai hệ số; alpha giới hạn ≤ 1. patch.py: ô "Độ sáng" dưới "Kiểu đá đèn".
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; xem thử 3 mức trên video 13. Chưa xuất MP4. Bản trước: `history/app_v82.html`. **Bản kế tiếp lưu thành `history/app_v83.html`.**
+
+## Mới nhất (11/12/2026, lần 67): hiệu ứng "💡 Đá đèn far" (nháy 1 cái, nháy 2 cái, bật pha liên tục)
+- Module mới `src/modules/flash.js` (sau doorfall.js): `FXT.flash` (dur 1), `TLCOL.flash`, `FLASHMODE` {one, two, on}, `flashLevel(f,age,left)` (one: sáng 0–0,4 s; two: 0–0,28 s và 0,5–0,78 s; on: suốt thời gian Kéo dài), `flashHeads`, `drawFlashBeams` (luồng pha dài 34 m ô tô / 22 m xe máy, hẹp, vẽ cộng sáng + quầng trắng ở cụm đèn). Bọc `drawFx` (vẽ sau, để lớp làm tối của Highlight không che), `playFx` (không tiếng).
+- patch.py: fxPanel thêm ô "Kiểu đá đèn" (mặc định Nháy 2 cái), bỏ ô Âm thanh cho flash, ẩn nút với người đi bộ.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; xem thử trên video 13 (luồng pha sáng rõ ban ngày); đo nhịp sáng/tắt của 3 kiểu. Chưa xuất MP4. Bản trước: `history/app_v81.html`. **Bản kế tiếp lưu thành `history/app_v82.html`.**
+
+## Mới nhất (11/12/2026, lần 66): bảng trên giá long môn thêm nền vàng chữ đen; 2 bảng chỉ dẫn ở video 13
+- areas.js `drawPanelBoard`: `p.bg='yellow'` → nền #f5a623, viền và chữ đen (#15171a). Bảng làn (mũi tên + hình xe) cũng đổi mũi tên, hình xe sang đen khi nền vàng. ui.js: lựa chọn "Vàng (chữ đen)" ở ô Nền của cả bảng chữ và bảng làn. File cũ không đổi (mặc định vẫn xanh dương).
+- Video 13 (chỉ sửa JSON): thêm 2 biển tự tạo (`S.custom` + `S.signImg`): `xnhaplan` "NHẬP LÀN / MERGE LANE" trên đảo cỏ dưới mũi xương cá (x 10,1, y 55, cỡ 3,4) và `xloivao` "LỐI VÀO / ENTRANCE" bên phải nhánh nhập (x 18,6, y 56, cỡ 4,6). Ảnh vẽ bằng PIL theo ảnh mẫu người dùng gửi.
+- Kiểm tra: dựng lại từ src khớp bản trước khi sửa; `node --check` và `quick_check.js` 0 lỗi JS; xem thử bảng vàng trên giá long môn video 13. Chưa xuất MP4. Bản trước: `history/app_v80.html`. **Bản kế tiếp lưu thành `history/app_v81.html`.**
+
 ## Mới nhất (11/12/2026, lần 65): "Nút nhập cao tốc" vẽ liền một khối; video 13 hết gãy vạch
 - Người dùng báo vạch không liền mạch ở đỉnh đoạn vát và ở chỗ nhánh chập vào làn tăng tốc. Nguyên nhân: ghép nhiều mảnh `ramp`, mỗi mảnh tự vẽ vạch, chỗ giáp lệch hướng (9°) hoặc lệch 0,18–0,37 m. Không cần thư viện ngoài.
 - Module mới `src/modules/merge.js` (sau decor.js): `AREA.merge` (gốc = mũi xương cá trên vạch mép đường chính). `mergeGeo` dựng MỘT đường mép phải liền: đoạn vát smoothstep → làn thẳng → Bézier chuyển tiếp (tiếp tuyến liên tục) → mép phải nhánh (= mép trái nhánh + W theo pháp tuyến). `mergeOff` (đường song song), `mLine`, `mRail` (hộ lan theo đường gấp khúc, ở đoạn vát nới dần ra `railTop`), `drawMerge` (mặt đường, xương cá, đảo cỏ + hộ lan trên đảo, vạch mép đúng trên đường mép, vạch dày liền/đứt), `mergeBox`. Bọc `drawArea`, `hitArea`, `footprint`. render.js: `merge:-2` trong thứ tự lớp mặt đất.
