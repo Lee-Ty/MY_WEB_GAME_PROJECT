@@ -15,6 +15,31 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 12/12/2026 (lần 73): đầu kéo Mỹ theo ảnh mẫu đầu đỏ (bản trước lưu `history/app_v87.html`)
+- Người dùng gửi 3 ảnh mẫu mới (trắng kiểu khí động, đỏ có hình nhìn từ trên, ảnh thật đỏ). Chọn ảnh đầu đỏ vì có hình nhìn từ trên rõ nhất và cùng kiểu với ảnh thật; giữ quy tắc bánh trước chỉ lộ khi đánh lái.
+
+## 12/12/2026 (lần 72): đầu kéo Mỹ, bánh lộ khi đánh lái (bản trước lưu `history/app_v86.html`)
+- Bài học: hình khoanh đỏ của người dùng là vị trí bánh lộ ra khi xe rẽ, không phải yêu cầu đổi dáng xe. Giữ đúng dáng ảnh mẫu; bánh nằm dưới capô, sát mép, chỉ lộ khi xoay.
+
+## 12/12/2026 (lần 71): đầu kéo Mỹ lộ bánh trước (bản trước lưu `history/app_v85.html`)
+- Bài học: lần 70 giấu bánh dưới capô cho giống hình vẽ trên ảnh mẫu, nhưng người dùng cần nhìn ra ngay hình dạng đầu Mỹ khi xe nhỏ trên map: khoang máy, bánh trước, cabin phải tách rõ.
+
+## 12/12/2026 (lần 70): đầu kéo Mỹ theo ảnh mẫu (bản trước lưu `history/app_v84.html`)
+- Người dùng gửi 2 ảnh mẫu đầu kéo Mỹ (trắng, vàng), có hình nhìn từ trên. Vẽ lại phần đầu theo đúng hình đó; giữ chiều dài 6,2 m nên capô và giường ngủ hơi ngắn hơn tỉ lệ thật.
+
+## 12/12/2026 (lần 69): đầu kéo kiểu Mỹ (bản trước lưu `history/app_v83.html`)
+- Theo ảnh mẫu người dùng gửi (đầu kéo Mỹ mũi dài, cabin ngủ mui cao). Quyết định: là tuỳ chọn của xe container, giữ nguyên chiều dài đầu kéo 6,2 m và khớp nối để không đổi mô phỏng; capô chiếm phần trước, cabin + giường ngủ dồn tới sát mâm kéo.
+
+## 11/12/2026 (lần 68): 3 mức độ sáng cho đá đèn far (bản trước lưu `history/app_v82.html`)
+- Quyết định: một ô chọn Dịu / Vừa / Rất sáng, đổi cả độ đậm lẫn độ dài luồng sáng; file đã có hiệu ứng flash giữ mức Vừa như trước.
+
+## 11/12/2026 (lần 67): đá đèn far (bản trước lưu `history/app_v81.html`)
+- Người dùng yêu cầu tuỳ chọn đá 1 cái, 2 cái hoặc bật đèn pha. Quyết định: làm thành hiệu ứng đi theo xe (giống Bóp còi), chọn kiểu trong ô "Kiểu đá đèn"; vẽ ở lớp hiệu ứng nên thấy rõ cả ban ngày.
+
+## 11/12/2026 (lần 66): nền vàng cho bảng giá long môn (bản trước lưu `history/app_v80.html`)
+- Theo ảnh mẫu "GIỮ KHOẢNG CÁCH AN TOÀN / SAFE STOPPING DISTANCE": nền vàng cam, chữ đen đậm, viền đen mảnh. Quyết định: thêm cho cả bảng làn, đổi mọi nét trắng (mũi tên, hình xe) sang đen để đọc được trên nền vàng.
+- Video 13: 2 biển tự tạo dạng ảnh nhúng trong JSON (không sửa code).
+
 ## 05/12/2026 (lần 46): đèn phanh sáng khi xe đứng yên `v.stopLamp` (bản trước lưu `history/app_v60.html`)
 - Theo từng xe, tích sẵn. Quyết định: cả xe chưa xuất phát và xe đã tới điểm cuối cũng sáng (đang đứng yên); xe tự lái ở số P thì không.
 
