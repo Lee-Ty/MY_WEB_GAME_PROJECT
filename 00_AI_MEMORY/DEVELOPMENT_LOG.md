@@ -371,3 +371,48 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 
 ## 11/12/2026 (lần 65): nút nhập cao tốc liền một khối (bản trước lưu `history/app_v79.html`)
 - Bài học: muốn vạch kẻ liền mạch thì mọi đường phải là đường song song của MỘT đường cong (cùng pháp tuyến), không ghép nhiều mảnh tự vẽ vạch. Chỗ gặp đường chính: đặt vạch ĐÚNG trên đường mép (không lùi 0,18 m) để trùng vạch mép có sẵn; phủ nhựa cùng màu lên lề để che vạch mép vỉa hè mặc định của đường.
+# 12/12/2026 — Thử nhận diện “Đô thị Việt Nam đương đại”
+- Theo yêu cầu người dùng, áp dụng bộ màu kem–xám ấm–xanh rêu cho UI, nền bản đồ, đường/vỉa hè, cây, công trình, ruộng, người đi bộ và thẻ mẹo/luật/cảnh báo. Màu tín hiệu và màu xe tùy chỉnh được giữ để dễ đọc tình huống.
+- `migrate3()` chuyển màu nền mặc định cũ `#8dbb7f` và vỉa hè mặc định cũ sang bảng màu mới; nền tùy chỉnh khác không đổi. Hình cây, nhà, ruộng, dải phân cách và popup được làm dịu màu.
+- Kiểm tra: dựng lại thành công (433.223 ký tự), `node --check combined.js` đạt. `quick_check.js` không chạy được do Node không tìm thấy gói Playwright trong máy hiện tại.
+- Giao bản thử; đang chờ người dùng duyệt phong cách. Bản trước: `history/app_v88.html`.
+
+# 12/12/2026 — Vẽ lại model hướng “Đô thị Việt Nam đương đại”
+- Người dùng làm rõ yêu cầu: cần thiết kế lại hình dáng model, không chỉ đổi màu. Dùng gói tổng hợp `deliverables/model_thiet_ke/` để đối chiếu nhóm xe, người, cảnh quan, đèn và popup.
+- `patch.py`: làm mới nét nhận dạng sedan, scooter và các chi tiết thùng xe/buýt; xe ưu tiên/container tiếp tục dùng cấu trúc riêng để giữ cơ chế đèn nháy, bánh lái và khớp rơ-moóc. `actors.js`: dáng người đi bộ và người lái rõ các phần thân, đầu, tay/chân. `areas.js`: mái nhà phố, mái tòa nhà và cột đèn có lớp viền/chi tiết; `patch.py`: tán cây nhiều lớp. `signals.js`: vỏ đèn có gờ, ốc và viền quang học. `popups.js`: hoạ tiết đường cong đứt và thanh nhận diện bên thẻ.
+- Giữ màu đèn, biển báo, vạch chuẩn và màu xe tùy chỉnh. Các phần hình học va chạm không đổi.
+- Kiểm tra: dựng thành công (437.477 ký tự), `node --check combined.js` đạt. Chưa chạy được `quick_check.js` do thiếu Playwright; ảnh trình duyệt chưa xác minh được vì điều hướng file cục bộ bị chặn.
+- Bản trước: `history/app_v89.html`; bản thử đang chờ người dùng duyệt.
+
+# 13/12/2026 — Tái thiết kế hình khối nhận diện đô thị
+- Người dùng phản hồi lượt trước chưa khác biệt rõ. Thêm `identity.js` để dựng lại silhouette và chi tiết sedan, pickup, xe tải, buýt, scooter/người lái, xe đạp, người đi bộ, xe ưu tiên, container; bổ sung bộ hình khối riêng cho nhà/cây, đèn đường, vỉa hè và mép đường.
+- Ngôn ngữ tạo hình: khối bo góc, viền mực đậm, kính phân mảng và dấu nóc/đường gân lặp làm nhận diện; giữ màu xe tùy chỉnh, tín hiệu, biển báo, cấu trúc vật lý và hành vi chuyển động.
+- Kiểm tra: dựng lại thành công, `node --check combined.js` đạt, `git diff --check` đạt. `quick_check.js` chưa xác minh được do thiếu Playwright; xem trước trên trình duyệt file cục bộ bị chính sách chặn.
+- Lưu bản trước tại `history/app_v90.html`; giao bản thử mới trong `app/` và `deliverables/`, đang chờ người dùng đánh giá.
+
+# 13/12/2026 — Áp dụng thử phong cách hoạt hình trung tính sáng cho toàn bộ model
+- Theo mẫu người dùng chọn, áp dụng xử lý hình khối nhận diện cho xe con/bán tải/tải/buýt/container, xe ưu tiên, xe máy và người đi cùng; đồng bộ tiếp nhà/cây, vỏ đèn, cột đèn, vỉa hè/mép đường và các popup mẹo qua các module nhận diện.
+- `identity.js`: tinh chỉnh bảng viền/kính/cảnh quan sáng và trung tính; giữ thao tác lái, hành vi đèn nháy, va chạm, khớp container và dữ liệu chuyển động.
+- Lưu bản trước (`app` đã được khôi phục về v88) tại `history/app_v91.html`; giao bản dựng mới trong `app/` và `deliverables/`.
+- Kiểm tra: dựng thành công; `node --check combined.js` đạt; `git diff --check` đạt. `quick_check.js` không chạy được do thiếu gói Node Playwright; chưa kiểm chứng render tương tác trong trình duyệt.
+
+# 13/12/2026 — Lần 74: 15 bộ mẫu thiết kế và bản thử Tranh Đông Hồ
+- Vẽ 15 bộ phong cách, mỗi bộ 60 model, chỉ ra ảnh: `deliverables/model_thiet_ke/5_bo_mau_moi/` (mã ở `nguon/`). Người dùng thích bộ 11 (Đông Hồ) và 15 (vải nỉ); bộ 11 phải bỏ hoa trên xe. Chọn bộ 11 với mặt đường xám `#716d67` vì đường màu giấy trông như đường đất.
+- Thêm `src/modules/dongho.js`, `src/build/ban_thu_dong_ho.py`; giao file thử riêng, không đụng app chính.
+- Phát hiện app đang chạy là v88, không khớp `src/` đang sửa dở, nên dựng bản thử từ file app thay vì từ `src/`.
+- Bản thử tự lưu vào khoá `saban1_dongho` (lần đầu đọc từ `saban1`) để không ghi đè cảnh của app chính.
+- Bài học: vẽ nhiều nét mỗi khung thì lưu sẵn thành ảnh theo nấc phóng và bỏ qua vật ngoài màn hình; bánh xe và thanh đèn ưu tiên vẽ tách lớp để không phải lưu quá nhiều ảnh.
+
+# 13/12/2026 — Lần 75: khung nhiều kiểu hình, Đông Hồ vào app chính
+- Người dùng duyệt bản thử, yêu cầu có ô chọn kiểu để sau này thêm kiểu khác, và đồng bộ cả mẹo, popup, chữ, hiệu ứng.
+- `styles.js` bọc các hàm vẽ (`STYLE_HOOKS`) và `MODEL`: kiểu đang chọn có hàm thì dùng, không có thì gọi bản gốc. `YELLOW/WH/ASPHALT` trong roads.js đổi từ const sang let để `styleSync()` đổi theo kiểu.
+- Script `ban_thu_dong_ho.py` đã bỏ (module đổi tên thành `style_dongho.js`). File `deliverables/ban_thu_dong_ho/*.html` là bản thử cũ, không cập nhật nữa.
+- Công cụ mới: `00_AI_MEMORY/tools/chup_khung.js` (chụp khung theo kiểu; so hai app từng điểm ảnh).
+- Bài học: các hàm như `drawFx`, `drawCut`, `drawArea` được nhiều module bọc chồng; thay cả hàm phải gọi lại các lớp bọc (nhãn LÙI, con mắt quan sát, đá đèn far từng bị mất vì vậy).
+
+# 13/12/2026 — Lần 76: màu xe chọn nhanh, dải quét quan sát
+- Theo yêu cầu người dùng: bảng màu nhanh cho xe, chuyển "Xuất phát sau"/"Ẩn lúc" xuống Lịch trình, chỉnh được dải quét của hiệu ứng quan sát. Trước đây hiệu ứng này có trường `side` nhưng không có ô chọn trong app.
+
+# Lần 77: kéo chỉnh dải quét trên bản đồ
+- `lookdrag.js` bọc `drawSelRing` vì hàm này được gọi cuối cùng ở cả ba chế độ xem với đúng camera; lưu camera đó (`lookView`) để đổi toạ độ chuột.
+

@@ -20,12 +20,13 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 - Không truyền `shade()` vào `paint()`. Hàm làm lại thao tác là `redo_` (`redo` là "chạy lại cảnh").
 - Trường mới trong `S`: đặt mặc định trong `migrate()` để file cũ vẫn mở được.
 - Hình vẽ theo thời gian dùng `T` và hàm băm, không dùng `Math.random()`. Âm thanh phải đi qua `playBuf()`.
+- Kiểu hình vẽ (13/12/2026): cách thêm kiểu mới ghi ở đầu `src/modules/styles.js`. Sửa hình gốc thì kiểm tra cả kiểu `goc` và `dongho`. Kiểu Đông Hồ không vẽ hoa trên xe.
 - Giữ offline: không thêm CDN hay gọi mạng.
 - Không tự làm đề xuất khi chưa được đồng ý. Nội dung luật là tóm tắt, không có mức phạt.
 - Không xoá, đổi tên hay di chuyển file trong `history/`, `deliverables/`, `reference_from_user/`.
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v88).
+1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v95).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

@@ -1,7 +1,7 @@
 /* ---------- chuyển cảnh "Lần 1/2/3", vật hiện theo giờ, màu nền, mũi tên quay đầu, biển phụ dựng sẵn ---------- */
 // màu nền ngoài vỉa hè (S.map.groundColor), mặc định là màu cỏ cũ
 const GROUND_DEF='#8dbb7f';
-const groundCol=()=>{const c=S.map&&S.map.groundColor;return /^#[0-9a-f]{6}$/i.test(c||'')?c:GROUND_DEF};
+const groundCol=()=>{const c=S.map&&S.map.groundColor;return /^#[0-9a-f]{6}$/i.test(c||'')&&c.toLowerCase()!=GROUND_DEF?c:styleC('ground')}; // nền mặc định theo kiểu hình
 // các loại mũi tên mặt đường (U: quay đầu)
 const ARROWK=['S','L','R','SL','SR','U','SU','LU'];
 

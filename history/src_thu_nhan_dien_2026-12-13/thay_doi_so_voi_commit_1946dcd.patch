@@ -1,0 +1,262 @@
+diff --git a/src/build/patch.py b/src/build/patch.py
+index 61644da..751b9bd 100644
+--- a/src/build/patch.py
++++ b/src/build/patch.py
+@@ -28,6 +28,30 @@ sub("const s={title:'MUỐN RẼ PHẢI Ở NGÃ TƯ?',tip:'',mainId:main.id,",
+ 
+ # ---- hình học ----
+ sub("const hw=r=>r.lanes*LW+.4;\n","")
++sub("if(o.k=='tree'){g.fillStyle='#4f9144';g.beginPath();g.arc(0,0,2,0,7);g.fill();g.fillStyle='#68aa56';g.beginPath();g.arc(-.5,-.5,1.1,0,7);g.fill()}",
++    "if(o.k=='tree'){g.fillStyle='#5c6658';g.beginPath();g.arc(0,0,2,0,7);g.fill();g.strokeStyle='#414a42';g.lineWidth=.09;g.stroke();g.fillStyle='#879077';g.beginPath();g.arc(-.45,-.48,1.12,0,7);g.fill();g.strokeStyle='#d0c9b4';g.lineWidth=.045;g.stroke();for(let a=0;a<6;a++){const q=a*Math.PI/3;g.fillStyle=a%2?'#697660':'#9aa087';g.beginPath();g.arc(Math.cos(q)*1.34,Math.sin(q)*1.34,.43,0,7);g.fill()}g.fillStyle='#5d5143';g.beginPath();g.arc(.25,.3,.24,0,7);g.fill()}")
++sub("else if(o.k=='house'){g.fillStyle=['#ae5246','#80939f','#96423a','#a09a94'][o.id.charCodeAt(0)%4];g.fillRect(-2.3,-3,4.6,6);g.strokeStyle='#6b574c';g.lineWidth=.15;g.strokeRect(-2.3,-3,4.6,6)}",
++    "else if(o.k=='house'){const c=['#a87967','#879397','#936d61','#aaa79e'][o.id.charCodeAt(0)%4];g.fillStyle='#00000028';rr(g,-2.08,-2.78,4.6,6,.28);g.fillStyle='#6c6258';rr(g,-2.3,-3,4.6,6,.28);g.fillStyle=c;rr(g,-2.18,-2.88,4.36,5.76,.24);g.strokeStyle='#575e59';g.lineWidth=.09;rrPath(g,-2.18,-2.88,4.36,5.76,.24);g.stroke();g.fillStyle='#c1b69f';rr(g,-1.72,-2.42,3.44,2.8,.18);g.strokeStyle='#ece4d3';g.lineWidth=.055;g.stroke();line(g,-1.72,-2.15,1.72,-2.15,.08,'#786d61');g.fillStyle='#62736b';rr(g,-.42,.45,.84,1.35,.12);g.fillStyle='#3d514a';rr(g,-.26,.65,.52,.65,.08);g.fillStyle='#e9dfc9';rr(g,-1.7,.55,.65,.55,.1);rr(g,1.05,.55,.65,.55,.1);line(g,-1.56,.83,-1.19,.83,.04,'#65736b');line(g,1.19,.83,1.56,.83,.04,'#65736b')}")
++
++# ---- phong cách mô hình giao thông đô thị Việt Nam đương đại ----
++# Dáng sedan: tách ca-pô/khoang kính/cốp, có viền kính, tay nắm và cản theo cùng một nét.
++sub("  qp(g,[[-bw*.4,-l*.12],[-bw*.2,-l*.185],[bw*.2,-l*.185],[bw*.4,-l*.12],[bw*.36,-l*.045],[-bw*.36,-l*.045]],'#1d2838');\n  qp(g,[[-bw*.36,l*.34],[bw*.36,l*.34],[bw*.32,l*.405],[-bw*.32,l*.405]],'#1d2838');",
++"  qp(g,[[-bw*.4,-l*.12],[-bw*.2,-l*.185],[bw*.2,-l*.185],[bw*.4,-l*.12],[bw*.36,-l*.045],[-bw*.36,-l*.045]],'#263942');\n  qp(g,[[-bw*.36,l*.34],[bw*.36,l*.34],[bw*.32,l*.405],[-bw*.32,l*.405]],'#263942');")
++sub("  g.fillStyle=shade(col,.2);rr(g,-bw*.36,-l*.04,bw*.72,l*.37,.17);\n  for(const s of [-1,1])line(g,s*bw*.27,-l*.01,s*bw*.27,l*.3,.045,'#00000038');\n  lamps(g,bw,l)},",
++"  g.fillStyle=shade(col,.16);rr(g,-bw*.36,-l*.035,bw*.72,l*.34,.18);\n  // kính liền mạch bo theo mui và cột A, viền mảnh tách khỏi thân xe\n  qp(g,[[-bw*.365,-l*.115],[-bw*.23,-l*.17],[bw*.23,-l*.17],[bw*.365,-l*.115],[bw*.34,-l*.055],[-bw*.34,-l*.055]],'#263942');\n  qp(g,[[-bw*.34,l*.29],[bw*.34,l*.29],[bw*.365,l*.345],[-bw*.365,l*.345]],'#263942');\n  line(g,-bw*.34,-l*.048,bw*.34,-l*.048,.035,'#d8ded2');line(g,-bw*.34,l*.27,bw*.34,l*.27,.035,'#d8ded2');\n  for(const s of [-1,1]){line(g,s*bw*.27,-l*.01,s*bw*.27,l*.25,.04,'#d1c8b5');rr(g,s*(bw/2-.015),-l*.17,.22,.36,.08);rr(g,s*bw*.385,.02,.12,.24,.045);g.fillStyle='#eee7d7';rr(g,s*bw*.32,-l*.48,.18,.12,.045);g.fillStyle='#a95e52';rr(g,s*bw*.32,l*.46,.18,.11,.04)}\n  line(g,-bw*.31,-l*.32,bw*.31,-l*.32,.025,'#ffffff66');line(g,-bw*.3,l*.39,bw*.3,l*.39,.025,'#ffffff55');lamps(g,bw,l)},")
++# Xe máy kiểu scooter đô thị: ốp chân, yếm trước, yên, tay lái và cụm đèn thành các khối đọc được từ trên.
++sub("  g.fillStyle='#191b20';rr(g,-.13,.12,.26,.54,.12);g.fillStyle='#b91c26';rr(g,-.08,.72,.16,.09,.04);",
++"  g.fillStyle='#22272a';rr(g,-.17,.12,.34,.6,.13);g.fillStyle=shade(col,.2);rr(g,-.2,-.04,.4,.39,.15);g.strokeStyle='#313b3b';g.lineWidth=.045;g.strokeRect(-.14,.17,.28,.39);g.fillStyle='#a45f52';rr(g,-.09,.72,.18,.1,.045);g.fillStyle='#eee4ca';rr(g,-.09,-.46,.18,.13,.055);")
++sub("  body(g,g=>{g.moveTo(-.09,-.17);g.quadraticCurveTo(0,-.27,.09,-.17);g.lineTo(.1,.12);g.lineTo(-.1,.12)},paint(g,.22,col));\n  line(g,-.47,.2,.47,.2,.075,'#23262d');",
++"  body(g,g=>{g.moveTo(-.09,-.17);g.quadraticCurveTo(0,-.27,.09,-.17);g.lineTo(.1,.12);g.lineTo(-.1,.12)},paint(g,.22,col));\n  qp(g,[[-.11,-.13],[.11,-.13],[.14,.02],[-.14,.02]],'#f0e7d0');line(g,-.47,.2,.47,.2,.075,'#343d3c');")
++sub("  g.fillStyle='#48566f';g.beginPath();g.ellipse(0,.2,.35,.21,0,0,7);g.fill();\n  g.fillStyle='#f2f3f5';g.beginPath();g.arc(0,.1,.23,0,7);g.fill();g.strokeStyle='#00000055';g.lineWidth=.04;g.stroke();g.fillStyle='#1d2838';g.beginPath();g.arc(0,.08,.18,Math.PI*1.12,Math.PI*1.88);g.fill()},",
++"  g.fillStyle='#4b5651';g.beginPath();g.moveTo(-.27,.05);g.quadraticCurveTo(0,-.03,.27,.05);g.lineTo(.22,.39);g.quadraticCurveTo(0,.52,-.22,.39);g.closePath();g.fill();g.strokeStyle='#323b38';g.lineWidth=.04;g.stroke();\n  line(g,-.2,.24,.2,.24,.035,'#d9d0bb');\n  g.fillStyle='#e5dfd0';g.beginPath();g.arc(0,.02,.2,0,7);g.fill();g.strokeStyle='#424b47';g.lineWidth=.045;g.stroke();g.fillStyle='#394441';g.beginPath();g.ellipse(0,-.025,.15,.1,0,Math.PI,Math.PI*2);g.fill();\n  g.fillStyle='#353a36';rr(g,-.19,.36,.13,.15,.05);rr(g,.06,.36,.13,.15,.05)},")
++# Xe tải thùng: gân thùng có đầu bo, khoang lái riêng và các đèn góc rõ hơn.
++sub("  for(let i=1;i<6;i++)line(g,-bw*.43,-l*.21+i*l*.117,bw*.43,-l*.21+i*l*.117,.045,'#00000025');\n  lamps(g,bw,l)},",
++"  for(let i=1;i<6;i++)line(g,-bw*.43,-l*.21+i*l*.117,bw*.43,-l*.21+i*l*.117,.055,'#7d8583');\n  line(g,-bw*.43,-l*.21,bw*.43,-l*.21,.075,'#eef0e8');line(g,-bw*.43,l*.49,bw*.43,l*.49,.08,'#727b79');\n  for(const s of [-1,1]){g.fillStyle='#eee4ca';rr(g,s*bw*.39,-l*.49,.16,.13,.04);g.fillStyle='#a45f52';rr(g,s*bw*.39,l*.48,.16,.12,.04)}\n  lamps(g,bw,l)},")
++# Xe buýt thành khối transit: dải kính liên tục, cửa lên xuống, cửa sổ chia nhịp đều.
++sub("  for(const s of [-1,1])for(let i=0;i<7;i++){g.fillStyle='#1d2838';g.fillRect(s*bw*.43-.08,-l*.3+i*l*.105,.16,l*.086)}\n  g.fillStyle=shade(col,.26);rr(g,-bw*.34,-l*.31,bw*.68,l*.74,.24);\n  g.fillStyle=shade(col,-.12);for(const y of [-.2,.13])rr(g,-bw*.22,l*y,bw*.44,l*.16,.14);\n  g.fillStyle='#1d2838';g.fillRect(-bw*.36,l*.452,bw*.72,.2);",
++"  g.fillStyle=shade(col,.19);rr(g,-bw*.34,-l*.31,bw*.68,l*.74,.25);\n  g.fillStyle='#263942';rr(g,-bw*.34,-l*.37,bw*.68,l*.68,.18);\n  for(let i=0;i<6;i++){const y=-l*.31+i*l*.105;g.fillStyle='#96a6a0';rr(g,-bw*.32,y,bw*.64,.035,.015)}\n  g.fillStyle='#ddd5c2';rr(g,bw*.20,-l*.29,bw*.11,l*.52,.06);line(g,bw*.22,-l*.26,bw*.29,-l*.26,.035,'#596762');\n  g.fillStyle='#263942';rr(g,-bw*.23,-l*.485,bw*.46,l*.045,.05);rr(g,-bw*.3,l*.44,bw*.6,.04,.04);\n  for(const s of [-1,1]){g.fillStyle='#eee4ca';rr(g,s*bw*.34,-l*.48,.16,.12,.035);g.fillStyle='#a45f52';rr(g,s*bw*.34,l*.46,.16,.11,.035)}")
+ 
+ # ---- đường đi ----
+ sub("const AXLE={car:{f:.31,r:.31},","const AXLE={bike:{f:.33,r:.33},ped:{f:0,r:0},army:{f:.34,r:.27},police:{f:.31,r:.31},ambulance:{f:.32,r:.28},fire:{f:.34,r:.27},car:{f:.31,r:.31},")
+@@ -209,6 +233,30 @@ body:not(.adv) #panel:not(.full) details[data-sec^=ar],body:not(.adv) #panel:not
+ #help td:first-child{white-space:nowrap;width:44%}
+ #help kbd{background:#2a2e38;border:1px solid #555d6e;border-radius:5px;padding:1px 6px;font:12px ui-monospace,Consolas,monospace}
+ #help h4{margin-top:6px}
++/* ---- nhận diện đô thị Việt Nam đương đại: kem, đá ấm, xanh rêu ---- */
++body{background:#e8e5dc;color:#282d2d}
++#top{background:#f6f4ee;border-bottom:1px solid #d1ccc0;box-shadow:0 2px 10px #25292312}
++#top .grp{border-color:#d8d3c8}
++#main{background:#e8e5dc}
++#side{background:#f6f4ee;border-color:#d1ccc0;box-shadow:-4px 0 16px #2529230b}
++#tabs{background:#eeece5;border-bottom:1px solid #d9d5ca}
++#tabs button{background:transparent;border-color:transparent;color:#626862}
++#tabs button.on{background:#647867;color:#fff;border-color:#647867}
++#panel{color:#303531}
++button,input,select,textarea{background:#fdfcf8;color:#303531;border:1px solid #d2cdc1;border-radius:8px}
++button:hover{background:#e9e7de;border-color:#a9ae9f}
++button.on,#top button.pri{background:#647867;border-color:#526657;color:#fff}
++button.red{background:#a45f52;border-color:#8f4c41;color:#fff}
++h4,summary{color:#617765}
++small{color:#73786f}
++details{border-color:#d9d5ca;background:#fbfaf6}
++details details{background:#f1efe8}
++details details summary{color:#6e7971}
++textarea{background:#fdfcf8;color:#303531}
++.fxbox{border-color:#d6d1c6}
++#help>div{background:#f8f6f0;border-color:#d2cdc1;color:#303531}
++#help kbd{background:#eeece5;border-color:#d2cdc1}
++button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #738575}
+ </style>""")
+ # ---- biển phụ: có thể lệch ngang/dọc (plateX, plateY tính bằng mét quanh tâm biển) ----
+ sub(r""" if(o.plate){g.fillStyle=INK;rr(g,-50,76,100,30,3);g.fillStyle='#fff';rr(g,-48,78,96,26,2);txt(g,o.plate,0,92,17,INK,90)}g.restore()}""",
+@@ -247,7 +295,7 @@ sub("  if(age<1.5){const u=clamp(age/.45,0,1)","  if(age<1.5&&!f.noFrame){const
+ sub("  if(ty=='x'){const p=.5+.5*Math.sin(age*9);","  if(ty=='x'&&!f.noFrame){const p=.5+.5*Math.sin(age*9);")
+ # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
+ i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
+-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','ui.js','templates.js','events.js'])
++mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','identity.js','ui.js','templates.js','events.js'])
+ src=src[:i]+mods+src[j:]
+ sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+","field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='x'||f.type=='v'?field('Ẩn khung ngắm quanh xe',f,'noFrame','check','',q):'')+")
+ sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
+diff --git a/src/modules/actors.js b/src/modules/actors.js
+index ad6c62e..28ee269 100644
+--- a/src/modules/actors.js
++++ b/src/modules/actors.js
+@@ -3,10 +3,15 @@ const PEDSTYLE={adult:'Người lớn',nonla:'Đội nón lá',child:'Trẻ em',
+ function headTop(g,y,style,r=.17){if(style=='nonla'){g.fillStyle='#e6cf97';g.beginPath();g.arc(0,y,r*1.38,0,7);g.fill();g.strokeStyle='#a98f57';g.lineWidth=.025;g.stroke();for(let i=0;i<8;i++)line(g,0,y,Math.cos(i*.785)*r*1.33,y+Math.sin(i*.785)*r*1.33,.014,'#b59b62');g.fillStyle='#caa96a';g.beginPath();g.arc(0,y,r*.35,0,7);g.fill();return}
+  g.fillStyle='#e8b48f';g.beginPath();g.arc(0,y-r*.12,r,0,7);g.fill();g.fillStyle=style=='helmet'?'#f2f3f5':'#2a2320';g.beginPath();g.arc(0,y+r*.1,r*.96,0,7);g.fill();g.strokeStyle='#0006';g.lineWidth=.025;g.stroke();
+  if(style=='helmet'){g.fillStyle='#1d2838';g.beginPath();g.arc(0,y+r*.1,r*.75,Math.PI*1.15,Math.PI*1.85);g.fill()}}
+-MODEL.ped=(g,w,l,col,a,o)=>{const st=o&&o.v.style||'adult',k=st=='child'?.95:1.28,ph=((o&&o.s)||0)/1.3*Math.PI*2,sw=o&&o.sp>.08?Math.sin(ph):0;g.save();g.scale(k,k);
++MODEL.ped=(g,w,l,col,a,o)=>{const st=o&&o.v.style||'adult',k=st=='child'?.82:1.18,ph=((o&&o.s)||0)/1.3*Math.PI*2,sw=o&&o.sp>.08?Math.sin(ph):0;g.save();g.scale(k,k);
+  for(const s of [-1,1]){const y=-s*sw*.3;line(g,s*.11,0,s*.11,y,.13,'#2f3a52');g.fillStyle='#1b1d22';g.beginPath();g.ellipse(s*.11,y-.06,.085,.14,0,0,7);g.fill()}
+  for(const s of [-1,1]){const y=s*sw*.22+.02;line(g,s*.24,0,s*.31,y,.11,shade(col,-.2));g.fillStyle='#e8b48f';g.beginPath();g.arc(s*.31,y,.065,0,7);g.fill()}
+- g.fillStyle=col;g.beginPath();g.ellipse(0,.01,.3,.18,0,0,7);g.fill();g.strokeStyle='#0006';g.lineWidth=.035;g.stroke();headTop(g,-.02,st);g.restore()};
++ g.fillStyle=col;g.beginPath();g.ellipse(0,.12,.27,.31,0,0,7);g.fill();g.strokeStyle='#3f4843';g.lineWidth=.045;g.stroke();
++ g.fillStyle=shade(col,.2);g.beginPath();g.moveTo(-.18,-.08);g.lineTo(0,-.22);g.lineTo(.18,-.08);g.lineTo(.08,.02);g.lineTo(-.08,.02);g.closePath();g.fill();
++ line(g,-.2,.08,.2,.08,.035,'#e8e1d0');
++ for(const s of [-1,1]){g.fillStyle='#3a3831';rr(g,s*.1,.38,.14,.18,.055)}
++ if(st=='child'){g.fillStyle='#9b795f';rr(g,.2,.02,.1,.21,.045)}
++ g.strokeStyle='#3f4843';g.lineWidth=.035;g.stroke();headTop(g,-.25,st,.16);g.restore()};
+ MODEL.bike=(g,w,l,col,a,o)=>{const R=AXLE.bike.r*l,F=-AXLE.bike.f*l,st=o&&o.v.style||'helmet',ph=((o&&o.s)||0)/3.2*Math.PI*2,moving=o&&o.sp>.08;
+  const wheel=(y,ang)=>{g.save();g.translate(0,y);g.rotate(ang);tyre(g,0,0,.1,.66);line(g,0,-.28,0,.28,.02,'#8b929b');g.restore()};
+  wheel(R,0);wheel(F,a);
+@@ -14,7 +19,7 @@ MODEL.bike=(g,w,l,col,a,o)=>{const R=AXLE.bike.r*l,F=-AXLE.bike.f*l,st=o&&o.v.st
+  for(const s of [-1,1]){const y=.17+(moving?s*Math.sin(ph)*.19:s*.07);line(g,s*.09,.2,s*.19,y-.05,.12,'#33405c');g.fillStyle='#1b1d22';g.beginPath();g.ellipse(s*.17,y-.1,.07,.11,0,0,7);g.fill()}
+  g.fillStyle='#191b20';rr(g,-.08,.22,.16,.28,.07);
+  g.save();g.translate(0,F);g.rotate(a);line(g,0,0,0,.2,.06,col);line(g,-.34,.18,.34,.18,.06,'#23262d');for(const s of [-1,1])line(g,s*.24,.18,s*.35,.18,.1,'#101114');g.restore();
+- const hand=s=>{const x=s*.29,y=.18;return[x*Math.cos(a)-y*Math.sin(a),F+x*Math.sin(a)+y*Math.cos(a)]},shirt=st=='child'?'#d7574b':'#3d7e8c';
++ const hand=s=>{const x=s*.29,y=.18;return[x*Math.cos(a)-y*Math.sin(a),F+x*Math.sin(a)+y*Math.cos(a)]},shirt=st=='child'?'#a96d5b':'#65766e';
+  for(const s of [-1,1]){const h=hand(s);line(g,s*.2,.1,h[0],h[1],.09,shirt)}
+  g.fillStyle=shirt;g.beginPath();g.ellipse(0,.15,.27,.18,0,0,7);g.fill();g.strokeStyle='#0006';g.lineWidth=.03;g.stroke();headTop(g,.02,st,.16)};
+ // vị trí đèn xi nhan một bên trong toạ độ vẽ của xe
+diff --git a/src/modules/areas.js b/src/modules/areas.js
+index 10bb29a..6bcad12 100644
+--- a/src/modules/areas.js
++++ b/src/modules/areas.js
+@@ -42,9 +42,9 @@ function drawParking(g,o){const w=+o.w,len=+o.len,R=rng(o.id),x0=-w/2,y0=-len/2;
+  if(o.barrier!='none'){let open=o.barrier=='open'?1:0;if(o.barrier=='auto'){const a=(o.r||0)*Math.PI/180,wx=o.x+gp[0]*Math.cos(a)-gp[1]*Math.sin(a),wy=o.y+gp[0]*Math.sin(a)+gp[1]*Math.cos(a);for(const s of sim)if(s.visible&&s.v.type!='ped')open=Math.max(open,clamp((9-Math.hypot(s.x-wx,s.y-wy))/3,0,1))}
+   const bx=gp[0]+tx*2.7,by=gp[1]+ty*2.7,base=Math.atan2(-ty,-tx),turn=(inx*ty-iny*tx>0?-1:1)*open*1.45,L=5.4;
+   g.save();g.translate(bx,by);g.rotate(base+turn);line(g,0,0,L,0,.34,'#f4f4f4');for(let s=.5;s<L-.4;s+=1.4)line(g,s,0,s+.7,0,.34,'#d71920');g.restore();g.fillStyle='#333';g.beginPath();g.arc(bx,by,.45,0,7);g.fill()}}
+-function drawBuilding(g,o){const R=rng(o.id),w=+o.w,len=+o.len,col=/^#[0-9a-f]{6}$/i.test(o.color)?o.color:['#a9544a','#7f929e','#8f4a41','#b9b1a3','#c28b55','#6f8f83','#d5cdbd','#8d7f9a'][R()*8|0];
+- g.fillStyle='#00000030';g.fillRect(-w/2+.8,-len/2+.9,w,len);g.fillStyle=shade(col,-.18);g.fillRect(-w/2,-len/2,w,len);g.fillStyle=col;g.fillRect(-w/2+.35,-len/2+.35,w-.7,len-.7);
+- g.fillStyle=shade(col,.14);g.fillRect(-w/2+.35,-len/2+.35,w-.7,.35);
++function drawBuilding(g,o){const R=rng(o.id),w=+o.w,len=+o.len,col=/^#[0-9a-f]{6}$/i.test(o.color)?o.color:['#a87967','#899397','#9a6d61','#b9b1a3','#b49370','#77877b','#d5cdbd','#8c8179'][R()*8|0];
++ g.fillStyle='#00000030';rr(g,-w/2+.55,-len/2+.7,w,len,.42);g.fillStyle=shade(col,-.2);rr(g,-w/2,-len/2,w,len,.42);g.fillStyle=col;rr(g,-w/2+.28,-len/2+.28,w-.56,len-.56,.32);g.strokeStyle=shade(col,-.25);g.lineWidth=.09;rrPath(g,-w/2+.28,-len/2+.28,w-.56,len-.56,.32);g.stroke();
++ g.fillStyle=shade(col,.16);rr(g,-w/2+.52,-len/2+.52,w-1.04,len-1.04,.24);g.fillStyle=shade(col,-.08);rr(g,-w/2+.7,-len/2+.7,w-1.4,.14,.06);line(g,-w/2+.55,-len/2+.94,w/2-.55,-len/2+.94,.07,'#f0e9d8');
+  const spot=()=>[(R()-.5)*Math.max(0,w-3.2),(R()-.5)*Math.max(0,len-3.2)];
+  if(o.style=='plain'){line(g,-w/2+.9,-len/2+.9,w/2-.9,-len/2+.9,.08,shade(col,-.08))} // khối trơn: không có máy lạnh, bồn nước trên mái
+  else for(let i=0,n=2+(R()*3|0);i<n;i++){const [x,y]=spot(),t=R();
+@@ -85,7 +85,7 @@ function drawIsland(g,o){const {P0,P1,P2,Q}=islandPts(o),SIDE=(S.map&&S.map.side
+  if(o.grass){const cx=(P0[0]+P1[0]+P2[0])/3,cy=(P0[1]+P1[1]+P2[1])/3;path(.62,cx,cy);g.fillStyle='#7aa866';g.fill()}}
+ // bóng cột đèn: lớp mặt đất (dưới xe). Cột, cần và bóng đèn: vẽ sau xe vì đèn ở trên cao (10/12/2026)
+ function drawLampShadow(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.25,.35,2.7,.35,.16,'#0003');g.restore()}
+-function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,0,0,2.4,0,.18,'#8b929b');g.fillStyle='#5c636c';g.beginPath();g.arc(0,0,.34,0,7);g.fill();g.fillStyle='#d9dee4';rr(g,2.1,-.28,.85,.56,.25);g.restore()}
++function drawLampPost(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/180);line(g,.03,.04,2.28,.04,.34,'#59625f');line(g,.05,-.02,2.28,-.02,.12,'#d5d0c2');g.fillStyle='#4d5653';g.beginPath();g.arc(0,0,.38,0,7);g.fill();g.fillStyle='#bdb7a8';g.beginPath();g.arc(0,0,.19,0,7);g.fill();line(g,1.82,0,2.1,0,.48,'#515b57');g.fillStyle='#3e4846';rr(g,1.92,-.39,.92,.78,.28);g.fillStyle='#d9d2c0';rr(g,2.05,-.27,.72,.54,.22);g.fillStyle='#faf2dc';rr(g,2.16,-.16,.47,.32,.16);g.strokeStyle='#3f4947';g.lineWidth=.07;rrPath(g,1.92,-.39,.92,.78,.28);g.stroke();g.restore()}
+ 
+ /* --- giá long môn --- */
+ const gantryAlongX=o=>o.dir=='up'||o.dir=='down';
+diff --git a/src/modules/decor.js b/src/modules/decor.js
+index 183de32..cf6413d 100644
+--- a/src/modules/decor.js
++++ b/src/modules/decor.js
+@@ -15,9 +15,9 @@ function drawRail(g,o){const L=Math.max(1,+o.len||30),pg=Math.max(.8,+o.post||2)
+  g.fillStyle='#c9ced3';g.fillRect(-.09,-L/2,.18,L);g.fillStyle='#eef1f4';g.fillRect(-.09,-L/2,.06,L);  // tấm tôn
+  g.strokeStyle='#7d838a';g.lineWidth=.03;g.strokeRect(-.09,-L/2,.18,L)}
+ function drawField(g,o){const w=Math.max(1,+o.w||12),L=Math.max(1,+o.len||11),dk=clamp(+o.dike||.4,0,2),sh=+o.shade==1;
+- g.fillStyle='#c2a575';g.fillRect(-w/2,-L/2,w,L);                               // bờ đất
+- g.fillStyle=sh?'#9cc277':'#86b062';g.fillRect(-w/2+dk,-L/2+dk,w-2*dk,L-2*dk);    // mặt ruộng
+- g.strokeStyle=sh?'#8ab265':'#76a053';g.lineWidth=.08;g.beginPath();              // luống lúa
++ g.fillStyle='#aa9675';g.fillRect(-w/2,-L/2,w,L);                               // bờ đất
++ g.fillStyle=sh?'#9aa17d':'#818c69';g.fillRect(-w/2+dk,-L/2+dk,w-2*dk,L-2*dk);    // mặt ruộng
++ g.strokeStyle=sh?'#858e6b':'#707a5b';g.lineWidth=.08;g.beginPath();              // luống lúa
+  if(o.rows=='v')for(let x=-w/2+dk+.6;x<w/2-dk;x+=1.05){g.moveTo(x,-L/2+dk);g.lineTo(x,L/2-dk)}
+  else for(let y=-L/2+dk+.6;y<L/2-dk;y+=1.05){g.moveTo(-w/2+dk,y);g.lineTo(w/2-dk,y)}
+  g.stroke()}
+diff --git a/src/modules/extra3.js b/src/modules/extra3.js
+index 005dc7b..d501c72 100644
+--- a/src/modules/extra3.js
++++ b/src/modules/extra3.js
+@@ -1,6 +1,6 @@
+ /* ---------- chuyển cảnh "Lần 1/2/3", vật hiện theo giờ, màu nền, mũi tên quay đầu, biển phụ dựng sẵn ---------- */
+ // màu nền ngoài vỉa hè (S.map.groundColor), mặc định là màu cỏ cũ
+-const GROUND_DEF='#8dbb7f';
++const GROUND_DEF='#b5b2a5';
+ const groundCol=()=>{const c=S.map&&S.map.groundColor;return /^#[0-9a-f]{6}$/i.test(c||'')?c:GROUND_DEF};
+ // các loại mũi tên mặt đường (U: quay đầu)
+ const ARROWK=['S','L','R','SL','SR','U','SU','LU'];
+@@ -75,7 +75,7 @@ function hlFields(o){hlDef(o);let h='<h4>Nhấp nháy làm nổi bật</h4>'+fie
+ /* --- mặc định cho trường mới: file cũ mở được, hiển thị như trước --- */
+ function migrate3(){if(!Array.isArray(S.cuts))S.cuts=[];scoreCfg();for(const o of [...(S.objs||[]),...S.vehicles])hlDef(o);
+  for(const c of S.cuts){if(c.id==null)c.id=uid();if(c.fade===undefined)c.fade=.6;if(c.clear===undefined)c.clear=true;if(c.label===undefined)c.label=''}
+- S.map=S.map||{};if(!S.map.groundColor)S.map.groundColor=GROUND_DEF;if(!S.map.arrowStyle)S.map.arrowStyle='diag';
++ S.map=S.map||{};if(!S.map.groundColor||S.map.groundColor=='#8dbb7f')S.map.groundColor=GROUND_DEF;if(S.map.sideColor=='#c4b296')S.map.sideColor='#c3b9a8';if(!S.map.arrowStyle)S.map.arrowStyle='diag';
+  for(const v of S.vehicles){if(v.hideAt===undefined)v.hideAt=0;if(v.v0===undefined)v.v0=0;if(v.react===undefined)v.react=0;if(v.stopLamp===undefined)v.stopLamp=true;if(v.v0kmh===undefined)v.v0kmh=+((+v.v0||0)*3.6).toFixed(1)}
+  for(const p of S.popups||[]){if(p.kicker===undefined)p.kicker='';if(p.footer===undefined)p.footer=''}
+  for(const o of S.objs||[])if(o.k!='signal'&&o.k!='gantry'){if(o.tOn===undefined)o.tOn=0;if(o.tOff===undefined)o.tOff=0;if(o.k=='island'&&o.curbR===undefined)o.curbR=9}
+diff --git a/src/modules/popups.js b/src/modules/popups.js
+index 11b5163..d134708 100644
+--- a/src/modules/popups.js
++++ b/src/modules/popups.js
+@@ -1,5 +1,5 @@
+ /* ---------- popup mẹo / nội dung luật ---------- */
+-const PTHEME={tip:{n:'Mẹo (xanh lá)',c:'#168a52',d:'#0c6139',soft:'#eaf7f0',icon:'💡',label:'MẸO GHI NHỚ'},law:{n:'Luật (xanh dương)',c:'#1659b5',d:'#0e4189',soft:'#ebf3fd',icon:'§',label:'GIẢI THÍCH'},warn:{n:'Cảnh báo (đỏ)',c:'#c1303a',d:'#931f29',soft:'#fdefef',icon:'!',label:'LƯU Ý'},
++const PTHEME={tip:{n:'Mẹo (xanh lá)',c:'#617b68',d:'#3f5b49',soft:'#edf1e9',icon:'💡',label:'MẸO GHI NHỚ'},law:{n:'Luật (xanh dương)',c:'#586d78',d:'#3d515c',soft:'#edf0ef',icon:'§',label:'GIẢI THÍCH'},warn:{n:'Cảnh báo (đỏ)',c:'#a45f52',d:'#79453d',soft:'#f5ece7',icon:'!',label:'LƯU Ý'},
+  dark:{n:'Kênh (nền tối, viền vàng)',c:'#f5c518',d:'#c99a00',soft:'#2a2d35',icon:'',label:''},
+  chSai:{n:'Kênh: Sai ở đâu (nền tối, viền đỏ)',c:'#ff4d4f',d:'#c62828',soft:'#2a2d35',icon:'',label:''},
+  chDung:{n:'Kênh: Làm đúng (nền tối, viền xanh lá)',c:'#2fd17a',d:'#16a34a',soft:'#2a2d35',icon:'',label:''},
+@@ -31,8 +31,9 @@ function popLayout(g,p,s,draw){if(chPal(p))return popLayoutDark(g,p,s,draw);cons
+   const gr=g.createLinearGradient(0,0,W*.6,hh*1.6);gr.addColorStop(0,th.c);gr.addColorStop(1,th.d);g.fillStyle=gr;g.fill();
+   // cắt theo đầu thẻ để vòng trang trí không tràn ra ngoài thẻ (lỗi bóng chói)
+   g.clip();
+-  // vòng trang trí mờ ở góc phải đầu
+-  g.fillStyle='#ffffff12';g.beginPath();g.arc(W-40,-30,190*s,0,7);g.fill();g.beginPath();g.arc(W-40,-30,120*s,0,7);g.fill();g.restore();
++  // nét đường cong đứt đoạn làm hoạ tiết nhận diện giao thông
++  g.lineCap='round';g.lineJoin='round';g.strokeStyle='#ffffff14';g.lineWidth=36*s;g.beginPath();g.moveTo(W-92,-20);g.bezierCurveTo(W-180,52,W-8,96,W-96,hh+12*s);g.stroke();
++  g.strokeStyle='#ffffff55';g.lineWidth=2*s;g.setLineDash([12*s,14*s]);g.beginPath();g.moveTo(W-92,-20);g.bezierCurveTo(W-180,52,W-8,96,W-96,hh+12*s);g.stroke();g.setLineDash([]);g.restore();
+   // huy hiệu biểu tượng
+   g.fillStyle='#ffffff';g.beginPath();g.arc(PAD+36,hh/2,38*s,0,7);g.fill();g.fillStyle='#ffffff40';g.beginPath();g.arc(PAD+36,hh/2,46*s,0,7);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(PAD+36,hh/2,38*s,0,7);g.fill();
+   g.textAlign='center';F(g,40*s,'bold');g.fillStyle=th.c;g.fillText(th.icon,PAD+36,hh/2+2*s);g.textAlign='left'}
+@@ -74,7 +75,7 @@ function popCard(g,p,W,H,k,age,left,preview){const PAD0=44;k*=clamp((+p.wpct||10
+  let pos=p.pos;if(pos=='auto'){pos='bottom';const m=mainSim();if(m&&popView&&popView.W==W){const sy=H/2+(m.y-popView.c.y)*popView.c.z;pos=sy>H*.52?'top':'bottom'}}
+  const w=1000*k;let x=(W-w)/2+(+p.dx||0)*W/100;let y=pos=='top'?(W==FRAMES.ngang.w&&H==FRAMES.ngang.h?H*.235:Math.min(H*.14,280*W/1080)):pos=='middle'?(H-h*k)/2:H-h*k-Math.min(90*W/1080,H*.05);y+=(+p.dy||0)*H/100;y=clamp(y,6,Math.max(6,H-h*k-6));x=clamp(x,-w*.4,W-w*.6);popRects.push({id:p.id,box:[x,y,w,h*k],fw:W,fh:H});
+  const e=u=>{u=clamp(u,0,1);return 1-Math.pow(1-u,3)},inn=e(age/.35),outk=e(left/.25),al=Math.min(inn,outk);
+- g.save();g.globalAlpha=al;g.translate(x,y+(1-al)*90*k);g.scale(k,k);const dk=chPal(p);g.shadowColor='#00000038';g.shadowBlur=34*k;g.shadowOffsetY=12*k;g.fillStyle=dk?dk.bg:'#ffffff';rr(g,0,0,1000,h,34);g.shadowColor='transparent';g.beginPath();rrPath(g,0,0,1000,h,34);g.lineWidth=dk?7:2;g.strokeStyle=dk?dk.bd:'#d5dde8';g.stroke();
++ g.save();g.globalAlpha=al;g.translate(x,y+(1-al)*90*k);g.scale(k,k);const dk=chPal(p),accent=dk?dk.ac:(PTHEME[p.theme]||PTHEME.tip).c;g.shadowColor='#00000038';g.shadowBlur=34*k;g.shadowOffsetY=12*k;g.fillStyle=dk?dk.bg:'#ffffff';rr(g,0,0,1000,h,28);g.shadowColor='transparent';g.beginPath();rrPath(g,0,0,1000,h,28);g.lineWidth=dk?6:2;g.strokeStyle=dk?dk.bd:'#d5dde8';g.stroke();g.fillStyle=accent;rr(g,0,20,12,h-40,6);
+  popLayout(g,p,fit,true);
+  if(p.bar&&+p.dur>0&&left<90){const q=clamp(left/ +p.dur,0,1);g.fillStyle=dk?dk.bar:'#e6ebf2';rr(g,PAD0,h-26,1000-2*PAD0,8,4);g.fillStyle=(PTHEME[p.theme]||PTHEME.tip).c;rr(g,PAD0,h-26,Math.max(8,(1000-2*PAD0)*q),8,4)}
+  if(preview){g.fillStyle='#00000055';g.beginPath();g.arc(955,50,30,0,7);g.fill();line(g,943,38,967,62,6,'#fff');line(g,967,38,943,62,6,'#fff');popRects.push({id:p.id,x:x+955*k,y:y+50*k,r:Math.max(18,36*k)})}
+diff --git a/src/modules/roads.js b/src/modules/roads.js
+index 8b58d15..88799d5 100644
+--- a/src/modules/roads.js
++++ b/src/modules/roads.js
+@@ -6,7 +6,7 @@ const laneN=(r,side)=>{const n=+(side>0?r.lanesA:r.lanesB)||0;return n>0&&n<r.la
+ // nửa bề rộng mặt đường của một chiều: chiều ít làn hơn thì mép đường lùi vào (cả trong giao lộ). Hai chiều cùng số làn: đúng bằng hw(r)
+ const hwS=(r,side)=>hw(r)-(r.lanes-laneN(r,side))*LW;
+ const roadDef=r=>{const d={center:'double',centerNear:false,lane:'auto',median:'none',medW:.6,medStyle:'concrete',medOpen:'',openW:7,stopStyle:'single',boxLen:4,boxText:true,busA:'none',busB:'none',busLine:'solid',busFill:true};for(const k in d)if(r[k]===undefined)r[k]=d[k];return r};
+-const YELLOW='#f4c232',WH='#eef0f0',ASPHALT='#53565d';
++const YELLOW='#e6b84f',WH='#eeeae1',ASPHALT='#55585a';
+ // chỗ cắt ngang của đường khác: d0 về phía toạ độ nhỏ (chiều B của đường cắt), d1 về phía toạ độ lớn (chiều A)
+ const roadCuts=(r,I)=>I.filter(i=>i.v==r||i.h==r).map(i=>{const q=r.dir=='v'?i.h:i.v;return{c:r.dir=='v'?i.y:i.x,d:hw(q)+CW,d0:hwS(q,-1)+CW,d1:hwS(q,1)+CW,I:i}}).sort((a,b)=>a.c-b.c);
+ function roadSegs(r,cuts){let from=r.a;const segs=[];for(const k of cuts){segs.push([from,Math.max(from,k.c-(k.d0??k.d))]);from=Math.max(from,k.c+(k.d1??k.d))}segs.push([from,r.b]);return segs.filter(s=>s[1]-s[0]>.05)}
+@@ -26,14 +26,14 @@ function drawMedian(g,r,a,b){const h=medH(r),st=r.medStyle||'concrete';g.save();
+  g.fillStyle='#00000033';rr(g,-h+.18,a+.2,2*h,b-a,Math.min(h,.8));
+  if(st=='fence'){g.fillStyle='#8f959e';rr(g,-h,a,2*h,b-a,Math.min(h,.4));line(g,0,a+.4,0,b-.4,.16,'#e9edf2');for(let y=a+.5;y<b-.3;y+=1.6){g.fillStyle='#f4f6f8';g.beginPath();g.arc(0,y,.17,0,7);g.fill()}}
+  else{g.fillStyle='#d8d9d4';rr(g,-h,a,2*h,b-a,Math.min(h,.8));
+-  if(st!='concrete'&&h>.45){g.fillStyle='#6fa65a';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='hedge')for(let y=a+1.2,i=0;y<b-1;y+=2.4,i++){const R=Math.min(.62,h*.5),x=(i%2?.22:-.22)*Math.min(1,h);g.fillStyle=i%3?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(x-R*.25,y-R*.25,R*.5,0,7);g.fill()}
+-  if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#3f7f3a':'#4a8c41';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#69a857';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
++  if(st!='concrete'&&h>.45){g.fillStyle='#87917b';rr(g,-h+.25,a+.35,2*h-.5,b-a-.7,Math.min(h,.6));if(st=='hedge')for(let y=a+1.2,i=0;y<b-1;y+=2.4,i++){const R=Math.min(.62,h*.5),x=(i%2?.22:-.22)*Math.min(1,h);g.fillStyle=i%3?'#63755f':'#74836a';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.fillStyle='#9aa187';g.beginPath();g.arc(x-R*.25,y-R*.25,R*.5,0,7);g.fill()}
++  if(st=='tree')for(let y=a+2.4,i=0;y<b-1.8;y+=4.2,i++){const R=Math.min(1.5,h*.9);g.fillStyle=i%2?'#63755f':'#74836a';g.beginPath();g.arc(0,y,R,0,7);g.fill();g.fillStyle='#9aa187';g.beginPath();g.arc(-R*.25,y-R*.25,R*.55,0,7);g.fill()}}
+   else line(g,0,a+.4,0,b-.4,Math.min(.2,h*.5),'#b9bbb4')}
+  for(const y of [a+.35,b-.35]){g.fillStyle=YELLOW;g.beginPath();g.arc(0,y,Math.min(.28,h*.7),0,7);g.fill()}
+  g.restore()}
+ function hatchRect(g,x,y,w,h,col,gap=1.5){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let d=-h;d<w+h;d+=gap){line(g,x+d,y,x+d+h,y+h,.13,col);line(g,x+d,y+h,x+d+h,y,.13,col)}g.restore();g.strokeStyle=col;g.lineWidth=.28;g.strokeRect(x,y,w,h)}
+ // bo tròn góc vỉa hè: góc ngoài của khối vỉa hè và góc mép đường đều là cung tròn, giống vỉa hè thật
+-const GROUND_COL='#8dbb7f',SIDE_W=2.2;
++const GROUND_COL='#b5b2a5',SIDE_W=2.2;
+ // Bo góc: tô phần ô vuông nằm giữa góc đích (tx,ty) và góc đối diện (ox,oy), trừ hình tròn bán kính SIDE_W có tâm ở góc đối diện.
+ // Cung tròn tiếp tuyến với hai mép nên nối liền với vỉa hè và mép đường; ô vuông không bao giờ tràn vào lòng đường.
+ function cornerPatch(g,tx,ty,ox,oy,col){const x0=Math.min(tx,ox),y0=Math.min(ty,oy),w=Math.abs(ox-tx),h=Math.abs(oy-ty);
+@@ -70,7 +70,7 @@ function cornerCurbs(g,I,SC){for(const i of I){const v=i.v,h=i.h,X=v.c,Y=h.c;
+   const a1=Math.atan2(ry-qy,0),a2=Math.atan2(0,rx-qx);let d=a2-a1;d=Math.atan2(Math.sin(d),Math.cos(d));
+   g.save();g.strokeStyle=WH;g.lineWidth=.32;g.beginPath();g.arc(qx,qy,SIDE_W,a1,a1+d,d<0);g.stroke();g.restore()}}}
+ function drawRoads(g){
+- const SIDE=(S.map&&S.map.sideColor)||'#c4b296',TILE=shade(SIDE,-.25),I=inters(),SC=slipCorners(I),tiles=!!(S.map&&S.map.tiles);
++ const SIDE=(S.map&&S.map.sideColor)||'#c3b9a8',TILE=shade(SIDE,-.25),I=inters(),SC=slipCorners(I),tiles=!!(S.map&&S.map.tiles);
+  // mặt vỉa hè và mặt đường: mỗi chiều rộng theo số làn của chiều đó (hwS)
+  for(const r of S.roads){roadDef(r);const w0=hwS(r,-1)+2.2,w1=hwS(r,1)+2.2;g.fillStyle=SIDE;r.dir=='v'?g.fillRect(r.c-w0,r.a,w0+w1,r.b-r.a):g.fillRect(r.a,r.c-w0,r.b-r.a,w0+w1)}
+  cornerOuter(g,I,SIDE,SC);
+diff --git a/src/modules/signals.js b/src/modules/signals.js
+index 80d23c5..3f643b3 100644
+--- a/src/modules/signals.js
++++ b/src/modules/signals.js
+@@ -66,13 +66,13 @@ function countBox(g,x,y,st,k){if(st.left==null||!LC[st.c])return;const n=Math.ma
+  g.shadowColor='transparent';g.beginPath();rrPath(g,x-w/2,y-h,w,h,.45*k);g.lineWidth=.08*k;g.strokeStyle=LC[st.c]+'99';g.stroke();
+  g.shadowColor=LC[st.c];g.shadowBlur=.7*k;g.fillStyle=LC[st.c];g.font=`bold ${1.8*k}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y-h/2+.06*k,w);g.restore()}
+ // vỏ đèn: kim loại tối, sáng dần theo chiều của vỏ
+-function housing(g,x,y,w,h,r,vertical){const gr=vertical?g.createLinearGradient(x,0,x+w,0):g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#252930');gr.addColorStop(.45,'#3e444e');gr.addColorStop(1,'#111317');g.fillStyle=gr;rr(g,x,y,w,h,r)}
++function housing(g,x,y,w,h,r,vertical){const gr=vertical?g.createLinearGradient(x,0,x+w,0):g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#252930');gr.addColorStop(.45,'#3e444e');gr.addColorStop(1,'#111317');g.fillStyle=gr;rr(g,x,y,w,h,r);g.strokeStyle='#737b7a';g.lineWidth=.09;g.stroke();g.strokeStyle='#15191b';g.lineWidth=.055;rrPath(g,x+.13,y+.13,w-.26,h-.26,Math.max(.12,r-.08));g.stroke();g.fillStyle='#a9ad9f';for(const [dx,dy] of [[.16,.16],[w-.16,h-.16]]){g.beginPath();g.arc(x+dx,y+dy,.055,0,7);g.fill()}}
+ // bóng đèn: sáng thì có quầng màu và tâm trắng, tắt thì là kính tối; trên mỗi bóng có mái che
+ function bulb(g,x,y,on,r=.55){
+  if(on){const c=LC[on],gl=g.createRadialGradient(x,y,r*.4,x,y,r*2.4);gl.addColorStop(0,c+'b0');gl.addColorStop(1,c+'00');g.fillStyle=gl;g.beginPath();g.arc(x,y,r*2.4,0,7);g.fill();
+   const gr=g.createRadialGradient(x-r*.3,y-r*.3,r*.05,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,c);gr.addColorStop(1,c);g.fillStyle=gr}
+  else{const gr=g.createRadialGradient(x-r*.3,y-r*.35,r*.05,x,y,r);gr.addColorStop(0,'#50565f');gr.addColorStop(.55,'#2b2f36');gr.addColorStop(1,'#15171b');g.fillStyle=gr}
+- g.beginPath();g.arc(x,y,r,0,7);g.fill();
++ g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='#101416';g.lineWidth=.1;g.stroke();g.beginPath();g.arc(x,y,r*.76,0,7);g.strokeStyle=on?'#ffffffa8':'#707775';g.lineWidth=.045;g.stroke();
+  g.fillStyle=on?'#ffffff8c':'#ffffff26';g.beginPath();g.ellipse(x-r*.32,y-r*.4,r*.34,r*.2,-.5,0,7);g.fill();
+ }
+ function arrowIcon(g,x,y,move,ang,col){g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle=g.fillStyle=col;g.lineWidth=.24;g.lineJoin='round';g.lineCap='butt';

@@ -22,7 +22,7 @@ function footprint(o){const w=+o.w||4,len=+o.len||4,a=(o.r||0)*Math.PI/180,ex=Ma
  let x0=o.x-ex,x1=o.x+ex,y0=o.y-ey,y1=o.y+ey;if(o.k=='busstop'&&o.shelter){const sx=Math.cos(a)*2.4,sy=Math.sin(a)*2.4;x0=Math.min(x0,x0+sx);x1=Math.max(x1,x1+sx);y0=Math.min(y0,y0+sy);y1=Math.max(y1,y1+sy)}return[x0,y0,x1,y1]}
 const gateLocal=o=>{const w=+o.w/2,l=+o.len/2,p=+o.gatePos||0;return{left:[-w,p],right:[w,p],top:[p,-l],bottom:[p,l]}[o.gate||'left']};
 function drawParking(g,o){const w=+o.w,len=+o.len,R=rng(o.id),x0=-w/2,y0=-len/2;
- g.fillStyle='#6a6d74';g.fillRect(x0,y0,w,len);
+ g.fillStyle=styleC('lot');g.fillRect(x0,y0,w,len);
  const car_=o.slot!='moto',sw=car_?2.6:.95,sd=car_?5:2.1;
  const cols=[[x0+.5,1],[w/2-.5-sd,-1]];if(w>=2*sd+(car_?17:8))cols.push([-sd,-1],[0,1]);
  for(const [cx,face] of cols){for(let y=y0+.8;y+sw<=len/2-.6;y+=sw){const g_=gateLocal(o);if(Math.hypot(cx+sd/2-g_[0],y+sw/2-g_[1])<sd/2+2.6)continue;
@@ -70,7 +70,7 @@ function drawArea(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/1
    g.save();g.translate(x+.85,L/2+1.3);g.rotate(-(o.r||0)*Math.PI/180);const d=SIGNS.find(s=>s.code=='I.434a');if(d){g.scale(.022,.022);paintSign(g,d,'','')}g.restore();
    g.save();g.translate(x+.85,0);g.rotate(Math.PI/2);txt(g,o.name||'',0,0,.62,'#10334a',L-.3);g.restore()}}
  else if(o.k=='parking')drawParking(g,o);
- else if(o.k=='driveway'){g.fillStyle='#c4b296';g.fillRect(-w/2,-len/2-.8,w,len+1.6);g.fillStyle='#62656c';g.beginPath();g.moveTo(-w/2,-len/2-1.2);g.quadraticCurveTo(-w/2+1.4,-len/2,-w/2+2,-len/2+.2);g.lineTo(w/2,-len/2+.2);g.lineTo(w/2,len/2-.2);g.lineTo(-w/2+2,len/2-.2);g.quadraticCurveTo(-w/2+1.4,len/2,-w/2,len/2+1.2);g.closePath();g.fill();
+ else if(o.k=='driveway'){g.fillStyle=styleC('side');g.fillRect(-w/2,-len/2-.8,w,len+1.6);g.fillStyle=styleC('drive');g.beginPath();g.moveTo(-w/2,-len/2-1.2);g.quadraticCurveTo(-w/2+1.4,-len/2,-w/2+2,-len/2+.2);g.lineTo(w/2,-len/2+.2);g.lineTo(w/2,len/2-.2);g.lineTo(-w/2+2,len/2-.2);g.quadraticCurveTo(-w/2+1.4,len/2,-w/2,len/2+1.2);g.closePath();g.fill();
   line(g,-w/2,-len/2,-w/2,len/2,.16,'#eef0f0',[1,.8]);
   if(o.arrow!='none'){const s=o.arrow=='out'?-1:1;line(g,-1.3*s,len*.18,.7*s,len*.18,.3,'#eee');poly(g,[[1.7*s,len*.18],[.6*s,len*.18-.6],[.6*s,len*.18+.6]],'#eee')}
   if(o.label){g.save();g.translate(0,-len*.2);g.rotate(-(o.r||0)*Math.PI/180);txt(g,o.label,0,0,.9,'#ffe27a',w-.4);g.restore()}}
@@ -79,7 +79,7 @@ function drawArea(g,o){g.save();g.translate(o.x,o.y);g.rotate((o.r||0)*Math.PI/1
  g.restore()}
 // tiểu đảo tam giác (vỉa hè nổi giữa nhánh rẽ phải và giao lộ); cạnh huyền có thể cong lõm về phía góc vuông
 function islandPts(o){const w=+o.w/2,l=+o.len/2,c=o.corner||'tl',sx=c[1]=='l'?-1:1,sy=c[0]=='t'?-1:1,P0=[sx*w,sy*l],P1=[-sx*w,sy*l],P2=[sx*w,-sy*l],k=clamp(+o.curve||0,0,.8),M=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];return{P0,P1,P2,Q:[M[0]+(P0[0]-M[0])*k,M[1]+(P0[1]-M[1])*k]}}
-function drawIsland(g,o){const {P0,P1,P2,Q}=islandPts(o),SIDE=(S.map&&S.map.sideColor)||'#c4b296';
+function drawIsland(g,o){const {P0,P1,P2,Q}=islandPts(o),SIDE=styleSide();
  const path=(s=1,cx=0,cy=0)=>{const T_=p=>[cx+(p[0]-cx)*s,cy+(p[1]-cy)*s];g.beginPath();g.moveTo(...T_(P0));g.lineTo(...T_(P1));g.quadraticCurveTo(...T_(Q),...T_(P2));g.closePath()};
  g.lineJoin='round';path();g.fillStyle='#0003';g.save();g.translate(.15,.2);g.fill();g.restore();path();g.fillStyle=SIDE;g.fill();g.strokeStyle=WH;g.lineWidth=.3;g.stroke();
  if(o.grass){const cx=(P0[0]+P1[0]+P2[0])/3,cy=(P0[1]+P1[1]+P2[1])/3;path(.62,cx,cy);g.fillStyle='#7aa866';g.fill()}}

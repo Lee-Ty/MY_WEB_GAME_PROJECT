@@ -65,13 +65,27 @@ function drawFallen(g,o){const F=fallCfg(o.v)||FALLDEF,col=o.v.color||'#1f7a4d',
  g.fillStyle=sh;g.beginPath();g.ellipse(0,0,.24,.34,0,0,7);g.fill();g.strokeStyle='#0006';g.lineWidth=.03;g.stroke();
  headTop(g,-.47,o.v.style||'helmet',.16);g.lineCap='butt';g.restore()}
 /* ---------- hiệu ứng quan sát ---------- */
-function drawLook(g,W,H,c,k){for(const {o,f,age,left} of activeFx()){if(f.type!='look')continue;const A=TYPES[o.v.type],sd=f.side=='right'?1:-1,al=clamp(Math.min(age/.25,left/.3),0,1);
-  const sw=.5-.5*Math.cos(age*3.2),al_=.2+.75*sw,R=8,half=.3;
-  g.save();g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);g.translate(o.x,o.y);g.rotate(o.h+Math.PI/2);const ex=sd*A.w*.18,ey=-A.l*.02;
-  const base=Math.atan2(Math.cos(al_),sd*Math.sin(al_)),gr=g.createRadialGradient(ex,ey,0,ex,ey,R);gr.addColorStop(0,`rgba(255,230,90,${.6*al})`);gr.addColorStop(1,'rgba(255,230,90,0)');
-  g.fillStyle=gr;g.beginPath();g.moveTo(ex,ey);g.arc(ex,ey,R,base-half,base+half);g.closePath();g.fill();g.restore();
+/* Dải quét (13/12/2026), góc tính bằng độ: 0 = thẳng ra sau xe, 90 = ngang xe, 180 = phía trước.
+ f.side left|right|both, f.a0 → f.a1: quét từ đâu tới đâu, f.wide: độ rộng chùm nhìn, f.far: tầm nhìn (m), f.spd: tốc độ quét, f.band: tô mờ cả dải.
+ Trường trống = như trước khi có tuỳ chọn. lookArc dùng chung cho mọi kiểu hình. */
+const LOOKDEF={side:'left',a0:11,a1:54,wide:34,far:8,spd:1,band:false},lookDef=f=>{for(const k in LOOKDEF)if(f[k]===undefined)f[k]=LOOKDEF[k];return f};
+const LOOKPRE=[['Gương, điểm mù',11,54,34,8],['Ngang cửa xe',60,110,40,8],['Phía trước chéo',115,165,34,12],['Quay đầu nhìn rộng',10,130,40,10]];
+function lookArc(f,age){const D=Math.PI/180,n=(k,d,a,b)=>f[k]==null||f[k]===''||!isFinite(+f[k])?d:clamp(+f[k],a,b),a0=n('a0',.2/D,0,180)*D,a1=n('a1',.95/D,0,180)*D,half=n('wide',.6/D,4,180)*D/2,R=n('far',8,2,40);
+ return{a:a0+(a1-a0)*(.5-.5*Math.cos(age*3.2*n('spd',1,.1,4))),lo:Math.min(a0,a1)-half,hi:Math.max(a0,a1)+half,half,R,band:!!f.band,sides:f.side=='both'?[-1,1]:[f.side=='right'?1:-1]}}
+// một chùm nhìn (sd: −1 trái, 1 phải), gốc là tâm xe, đầu xe hướng lên; mau: 'r,g,b'
+function lookCone(g,A,L,sd,al,mau){const ex=sd*A.w*.18,ey=-A.l*.02,quat=(b0,b1,k)=>{const q=g.createRadialGradient(ex,ey,0,ex,ey,L.R);q.addColorStop(0,`rgba(${mau},${k*al})`);q.addColorStop(1,`rgba(${mau},0)`);g.fillStyle=q;g.beginPath();g.moveTo(ex,ey);g.arc(ex,ey,L.R,b0,b1);g.closePath();g.fill()},b=Math.PI/2-sd*L.a;
+ if(L.band)quat(...[Math.PI/2-sd*L.lo,Math.PI/2-sd*L.hi].sort((a,b)=>a-b),.26);quat(b-L.half,b+L.half,.6)}
+function lookUI(f,q){lookDef(f);
+ // đang dừng ngoài khoảng hiệu ứng thì nhảy vào giữa để thấy ngay kết quả
+ const s=()=>{if(!playing&&!(T>=+f.t&&T<+f.t+ +f.dur))seek(+f.t+ +f.dur/2);q()};
+ return select('Nhìn bên',f,'side',{left:'Trái',right:'Phải',both:'Cả hai bên'},s)+row(...LOOKPRE.map(([n,a0,a1,wide,far])=>btn(n,()=>{Object.assign(f,{a0,a1,wide,far});s()})))
+  +row(btn('✋ Kéo chỉnh trên bản đồ',()=>{if(playing)stop();s();say('Kéo các nút quanh xe: Từ, Tới, ↔ độ rộng, ⤢ tầm nhìn, ✥ xoay cả dải')}))
+  +field('Quét từ góc (độ)',f,'a0','number','min="0" max="180" step="5"',s)+field('Quét tới góc (độ)',f,'a1','number','min="0" max="180" step="5"',s)+'<small>0 = thẳng ra sau xe, 90 = ngang xe, 180 = phía trước. Hai góc bằng nhau thì chùm nhìn đứng yên.</small>'
+  +field('Độ rộng chùm nhìn (độ)',f,'wide','number','min="4" max="180" step="2"',s)+field('Tầm nhìn xa (m)',f,'far','number','min="2" max="40" step="1"',s)+field('Tốc độ quét (1 = chuẩn)',f,'spd','number','min="0.1" max="4" step="0.1"',s)+field('Tô mờ cả dải quét',f,'band','check','',s)}
+function drawLook(g,W,H,c,k){for(const {o,f,age,left} of activeFx()){if(f.type!='look')continue;const A=TYPES[o.v.type],L=lookArc(f,age),al=clamp(Math.min(age/.25,left/.3),0,1);
+  g.save();g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);g.translate(o.x,o.y);g.rotate(o.h+Math.PI/2);for(const sd of L.sides)lookCone(g,A,L,sd,al,'255,230,90');g.restore();
   // con mắt trên nóc xe (toạ độ màn hình)
-  const sx=W/2+(o.x-c.x)*c.z,sy=H/2+(o.y-c.y)*c.z,r=Math.max(34*k,.9*c.z),lx=sd*Math.sin(al_)*r*.35;
+  const sx=W/2+(o.x-c.x)*c.z,sy=H/2+(o.y-c.y)*c.z,r=Math.max(34*k,.9*c.z),lx=L.sides.length>1?0:L.sides[0]*Math.sin(L.a)*r*.35;
   g.save();g.globalAlpha=al;g.translate(sx,sy-Math.max(A.l*c.z*.55,70*k));g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=5*k;
   g.beginPath();g.moveTo(-r,0);g.quadraticCurveTo(0,-r*.95,r,0);g.quadraticCurveTo(0,r*.95,-r,0);g.closePath();g.fill();g.stroke();
   g.fillStyle='#1c6dd0';g.beginPath();g.arc(lx,0,r*.36,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(lx,0,r*.17,0,7);g.fill();g.restore()}}

@@ -1,4 +1,4 @@
-function drawScene(g,W,H,c,editing,mat){
+function drawScene(g,W,H,c,editing,mat){styleSync();
  g.setTransform(1,0,0,1,0,0);g.fillStyle=groundCol();g.fillRect(0,0,W,H);g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));
  drawRoads(g);
  const OB=S.objs.filter(objOn); // vật có giờ hiện/ẩn (tOn, tOff)

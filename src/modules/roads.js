@@ -6,7 +6,7 @@ const laneN=(r,side)=>{const n=+(side>0?r.lanesA:r.lanesB)||0;return n>0&&n<r.la
 // nửa bề rộng mặt đường của một chiều: chiều ít làn hơn thì mép đường lùi vào (cả trong giao lộ). Hai chiều cùng số làn: đúng bằng hw(r)
 const hwS=(r,side)=>hw(r)-(r.lanes-laneN(r,side))*LW;
 const roadDef=r=>{const d={center:'double',centerNear:false,lane:'auto',median:'none',medW:.6,medStyle:'concrete',medOpen:'',openW:7,stopStyle:'single',boxLen:4,boxText:true,busA:'none',busB:'none',busLine:'solid',busFill:true};for(const k in d)if(r[k]===undefined)r[k]=d[k];return r};
-const YELLOW='#f4c232',WH='#eef0f0',ASPHALT='#53565d';
+let YELLOW='#f4c232',WH='#eef0f0',ASPHALT='#53565d'; // styles.js đổi theo kiểu hình đang chọn
 // chỗ cắt ngang của đường khác: d0 về phía toạ độ nhỏ (chiều B của đường cắt), d1 về phía toạ độ lớn (chiều A)
 const roadCuts=(r,I)=>I.filter(i=>i.v==r||i.h==r).map(i=>{const q=r.dir=='v'?i.h:i.v;return{c:r.dir=='v'?i.y:i.x,d:hw(q)+CW,d0:hwS(q,-1)+CW,d1:hwS(q,1)+CW,I:i}}).sort((a,b)=>a.c-b.c);
 function roadSegs(r,cuts){let from=r.a;const segs=[];for(const k of cuts){segs.push([from,Math.max(from,k.c-(k.d0??k.d))]);from=Math.max(from,k.c+(k.d1??k.d))}segs.push([from,r.b]);return segs.filter(s=>s[1]-s[0]>.05)}
@@ -70,7 +70,7 @@ function cornerCurbs(g,I,SC){for(const i of I){const v=i.v,h=i.h,X=v.c,Y=h.c;
   const a1=Math.atan2(ry-qy,0),a2=Math.atan2(0,rx-qx);let d=a2-a1;d=Math.atan2(Math.sin(d),Math.cos(d));
   g.save();g.strokeStyle=WH;g.lineWidth=.32;g.beginPath();g.arc(qx,qy,SIDE_W,a1,a1+d,d<0);g.stroke();g.restore()}}}
 function drawRoads(g){
- const SIDE=(S.map&&S.map.sideColor)||'#c4b296',TILE=shade(SIDE,-.25),I=inters(),SC=slipCorners(I),tiles=!!(S.map&&S.map.tiles);
+ const SIDE=styleSide(),TILE=shade(SIDE,-.25),I=inters(),SC=slipCorners(I),tiles=!!(S.map&&S.map.tiles);
  // mặt vỉa hè và mặt đường: mỗi chiều rộng theo số làn của chiều đó (hwS)
  for(const r of S.roads){roadDef(r);const w0=hwS(r,-1)+2.2,w1=hwS(r,1)+2.2;g.fillStyle=SIDE;r.dir=='v'?g.fillRect(r.c-w0,r.a,w0+w1,r.b-r.a):g.fillRect(r.a,r.c-w0,r.b-r.a,w0+w1)}
  cornerOuter(g,I,SIDE,SC);

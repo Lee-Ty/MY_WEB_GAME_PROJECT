@@ -143,7 +143,7 @@ sub("popClosed=new Set();popEnd=null;","popClosed=new Set();popEnd=null;crashes=
 sub("g.globalAlpha=al;for(const [lw,col] of [[.3,'#2a2410']","g.globalAlpha=al*clamp(+VIEW().hornAlpha||.6,.1,1);for(const [lw,col] of [[.3,'#2a2410']")
 sub("let saveT;function save(){clearTimeout(saveT);","let saveT;function save(){clearTimeout(saveT);if(typeof histQueue=='function')histQueue();")
 sub('<button id="bReset">⟲ Về đầu</button>','<button id="bReset">⟲ Về đầu</button><button id="bUndo" title="Hoàn tác (Ctrl+Z)">↶</button><button id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>')
-sub('</style>','button:disabled{opacity:.4;cursor:default}\n</style>')
+sub('</style>','button:disabled{opacity:.4;cursor:default}\n.mau{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:2px 0 10px}.mau button{padding:3px;min-height:0;height:34px;border-radius:8px}.mau button.on{background:none;border-color:#fff;box-shadow:0 0 0 2px #fff}.mau i{display:block;width:100%;height:100%;border-radius:5px}.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.styles button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px;text-align:left;white-space:normal;line-height:1.25}.styles img{width:100%;border-radius:6px;display:block}.styles span{font-size:12px;opacity:.8}\n</style>')
 # ---- xe container và người đi bộ lên xe buýt ----
 sub("truck:{n:'Xe tải',l:7,w:2.4},","truck:{n:'Xe tải',l:7,w:2.4},container:{n:'Xe container',l:6.2,w:2.5},")
 sub("truck:{f:.34,r:.28},bus:{f:.34,r:.28}","truck:{f:.34,r:.28},container:{f:.32,r:.27},bus:{f:.34,r:.28}")
@@ -247,7 +247,7 @@ sub("  if(age<1.5){const u=clamp(age/.45,0,1)","  if(age<1.5&&!f.noFrame){const 
 sub("  if(ty=='x'){const p=.5+.5*Math.sin(age*9);","  if(ty=='x'&&!f.noFrame){const p=.5+.5*Math.sin(age*9);")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
 sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+","field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='x'||f.type=='v'?field('Ẩn khung ngắm quanh xe',f,'noFrame','check','',q):'')+")
 sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")

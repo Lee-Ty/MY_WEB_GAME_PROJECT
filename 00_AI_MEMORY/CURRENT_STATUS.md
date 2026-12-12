@@ -1,8 +1,28 @@
-# CURRENT STATUS (05/12/2026)
+# CURRENT STATUS (13/12/2026)
+
+## Mới nhất (lần 77): kéo chỉnh dải quét quan sát ngay trên bản đồ
+- Module mới `lookdrag.js` (sau rotate.js). Tab Xe, đang dừng ở giây có hiệu ứng `look` của xe đang chọn: 5 nút kéo quanh xe (Từ, Tới, ↔ độ rộng, ⤢ tầm nhìn, ✥ xoay cả dải), nấc 5°, giữ Shift là 1°. Chạy ở màn hình thường và "Khung xuất"; hoàn tác được; không vào video.
+- Nút "✋ Kéo chỉnh trên bản đồ" trong ô hiệu ứng: dừng cảnh và nhảy tới đoạn có hiệu ứng.
+- Kiểm tra bằng thao tác chuột thật (Playwright) ở hai chế độ, 0 lỗi JS. Bản trước: `history/app_v94.html`. **Bản kế tiếp lưu thành `history/app_v95.html`.**
+
+## Mới nhất (13/12/2026, lần 76): màu xe chọn nhanh, ô xuất phát/ẩn ở Lịch trình, dải quét quan sát
+- Tab Xe: dưới ô "Màu" (và "Màu thùng" của container) có 14 ô màu bấm nhanh (`mauNhanh` trong ui.js). Bảng màu theo kiểu hình: `mauXe`, `hienMau` trong `addStyle` (styles.js). Bấm màu không đưa cảnh về đầu.
+- "Xuất phát sau" và "Ẩn lúc" chuyển xuống đầu mục Lịch trình.
+- Hiệu ứng "Quan sát gương, điểm mù" (`look`): chọn bên trái/phải/cả hai, góc quét từ–tới, độ rộng chùm, tầm nhìn, tốc độ, tô mờ cả dải, 4 nút chọn sẵn (`lookUI`, `lookArc`, `lookCone` trong doorfall.js; mọi kiểu hình dùng chung). File cũ không có trường này thì vẽ như trước.
+- Kiểm tra: 0 lỗi JS; kiểu Gốc giống bản v92 từng điểm ảnh ở 21 cảnh. Bản trước: `history/app_v93.html`. Bản sau đó: `history/app_v94.html`.
+
+## Mới nhất (13/12/2026, lần 75): nhiều KIỂU HÌNH VẼ, kiểu mặc định "Tranh Đông Hồ"
+- App chính đã có ô chọn kiểu: tab Map > "Kiểu hình vẽ" (ảnh xem trước vẽ bằng chính kiểu đó). Hiện có `goc` (Gốc) và `dongho` (Tranh Đông Hồ). Lưu ở `S.view.style`; file cũ chưa có thì lấy kiểu dùng gần nhất trên máy (`localStorage sabanStyle`), chưa có nữa thì Đông Hồ.
+- Khung chung: `src/modules/styles.js` (`addStyle`, `STYLE_HOOKS`, `STYLE_GOC`, `STK`). CÁCH THÊM KIỂU MỚI ghi ở đầu file này.
+- Kiểu Đông Hồ: `style_dongho.js` (xe, người, cây, nhà, đèn), `style_dongho_popup.js` (thẻ mẹo, khung phóng to), `style_dongho_chu.js` (tiêu đề, bong bóng, dấu ✓ ✗, tốc độ, thanh trường hợp, chuyển cảnh, bảng điểm), `style_dongho_canh.js` (trạm buýt, bãi xe, bóng, quầng đèn, va chạm, camera phạt nguội). Người dùng yêu cầu KHÔNG vẽ hoa trên xe.
+- Kiểu chỉ đổi hình vẽ; không đổi vật lý, luật, biển báo, vạch. Bảng điều khiển của app chưa đổi màu theo kiểu.
+- Kiểm tra (Playwright): kiểu Gốc giống bản cũ TỪNG ĐIỂM ẢNH ở 21 cảnh × 3 mốc giờ; kiểu Đông Hồ vị trí xe giống hệt, 0 lỗi JS, thời gian vẽ tương đương (video 8: 16,0 → 5,8 ms; video 13: 5,5 → 8,8 ms); xuất MP4 12 giây 1080×1920 được.
+- `src/` nay KHỚP app. Phần thử "nhận diện đô thị/hoạt hình trung tính" chưa commit (chưa từng chạy trong app) đã chuyển nguyên vẹn vào `history/src_thu_nhan_dien_2026-12-13/`. Bản app trước: `history/app_v92.html`. Bản sau đó: `history/app_v93.html`.
+- Điểm yếu đã biết: viền highlight vật (`hlDraw`) vẫn là kiểu phát sáng cũ; con dấu ✓/✗ che phần giữa xe nhiều hơn bản gốc; chưa thử khung ngang 16:9 và chế độ tự lái với kiểu Đông Hồ.
 
 ## Mới nhất (12/12/2026, lần 73): đầu kéo Mỹ vẽ lại theo ảnh mẫu đầu kéo đỏ (hình nhìn từ trên)
 - trailer.js `usCab` viết lại theo ảnh mẫu thứ 2 người dùng gửi (đầu đỏ, có hình nhìn từ trên): capô rộng hết bề ngang (y −3,06 tới −1,86), mũi bo tròn có cản crôm, chắn bùn hai bên tối hơn tách bằng gân chéo, 2 bầu lọc gió tròn ở góc sau capô; cabin hẹp hơn (0,74 bề ngang) có kính lái cong, 5 đèn nóc, gương dựng đứng; 2 bình dầu crôm hai bên cabin (chấm đen ở đầu sau); giường ngủ loe ra 0,88 bề ngang tới y 0,36. Bánh trước dưới capô tại y −2,42, mép ngoài trùng mép capô: chỉ lộ khi đánh lái.
-- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Đã xuất thử MP4 cảnh `video13_nhap_cao_toc_2.json` (có đầu kéo Mỹ, đá đèn far): 1080×1920, 40,2 giây, có tiếng, giải mã lại được, 0 lỗi JS. Bản trước: `history/app_v87.html`. **Bản kế tiếp lưu thành `history/app_v88.html`.**
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Đã xuất thử MP4 cảnh `video13_nhap_cao_toc_2.json` (có đầu kéo Mỹ, đá đèn far): 1080×1920, 40,2 giây, có tiếng, giải mã lại được, 0 lỗi JS. Bản trước: `history/app_v87.html`. Bản giao sau đó: `history/app_v88.html` (thử màu) và `history/app_v89.html` (lưu trước bản vẽ lại model). Bản v91 giữ bản v88 trước khi áp dụng phong cách đã chọn; bản kế tiếp lưu thành `history/app_v92.html`.
 
 ## Mới nhất (12/12/2026, lần 72): đầu kéo Mỹ theo ảnh mẫu; bánh trước chỉ lộ khi đánh lái
 - Người dùng: lần 71 chưa đúng ý, vẽ theo mẫu; bánh chỉ lộ ra khi chuyển hướng. trailer.js `usCab` trở lại hình của lần 70 (capô gần rộng bằng xe, kính cong, cabin thắt rồi phình ở giường ngủ, gương ở hai đầu kính). Bánh trước vẽ TRƯỚC capô tại y −2,35, mép ngoài trùng mép capô (`wx=hw-.225`), lốp dài 1,06 m có gai: chạy thẳng bị capô che kín, đánh lái (`o.wheel`, tối đa 0,75) thì góc lốp lộ ra hai bên capô. `MODEL.container` với đầu Mỹ chỉ vẽ bánh sau.

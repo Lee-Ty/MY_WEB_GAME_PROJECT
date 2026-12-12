@@ -3,6 +3,11 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] Xác nhận lần 77: kéo chỉnh dải quét quan sát trên bản đồ.
+- [ ] (13/12/2026) Xác nhận lần 76: màu xe chọn nhanh, ô xuất phát/ẩn ở Lịch trình, dải quét quan sát.
+- [ ] (13/12/2026) Xác nhận lần 75: kiểu Tranh Đông Hồ và ô chọn kiểu hình trong app chính.
+- [ ] (13/12/2026) Đề xuất, chờ người dùng chọn: thêm kiểu khác từ 15 bộ mẫu (`deliverables/model_thiet_ke/5_bo_mau_moi/`); người dùng cũng thích bộ 15 Vải nỉ khâu.
+- [x] (13/12/2026) Phong cách hoạt hình trung tính sáng: không dùng, thay bằng Tranh Đông Hồ; mã lưu ở `history/src_thu_nhan_dien_2026-12-13/`.
 - [ ] (12/12/2026) Xác nhận lần 73: đầu kéo Mỹ theo ảnh mẫu đầu đỏ (capô rộng, cabin hẹp, bình dầu crôm, giường ngủ loe).
 - [ ] (12/12/2026) Xác nhận lần 72: đầu kéo Mỹ theo ảnh mẫu, bánh trước chỉ lộ khi đánh lái.
 - [ ] (12/12/2026) Xác nhận lần 71: đầu kéo Mỹ: mũi capô hẹp, bánh trước lộ hai bên, cabin rộng phía sau.
