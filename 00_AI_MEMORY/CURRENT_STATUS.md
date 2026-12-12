@@ -2,7 +2,7 @@
 
 ## Mới nhất (12/12/2026, lần 73): đầu kéo Mỹ vẽ lại theo ảnh mẫu đầu kéo đỏ (hình nhìn từ trên)
 - trailer.js `usCab` viết lại theo ảnh mẫu thứ 2 người dùng gửi (đầu đỏ, có hình nhìn từ trên): capô rộng hết bề ngang (y −3,06 tới −1,86), mũi bo tròn có cản crôm, chắn bùn hai bên tối hơn tách bằng gân chéo, 2 bầu lọc gió tròn ở góc sau capô; cabin hẹp hơn (0,74 bề ngang) có kính lái cong, 5 đèn nóc, gương dựng đứng; 2 bình dầu crôm hai bên cabin (chấm đen ở đầu sau); giường ngủ loe ra 0,88 bề ngang tới y 0,36. Bánh trước dưới capô tại y −2,42, mép ngoài trùng mép capô: chỉ lộ khi đánh lái.
-- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Chưa xuất MP4. Bản trước: `history/app_v87.html`. **Bản kế tiếp lưu thành `history/app_v88.html`.**
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Đã xuất thử MP4 cảnh `video13_nhap_cao_toc_2.json` (có đầu kéo Mỹ, đá đèn far): 1080×1920, 40,2 giây, có tiếng, giải mã lại được, 0 lỗi JS. Bản trước: `history/app_v87.html`. **Bản kế tiếp lưu thành `history/app_v88.html`.**
 
 ## Mới nhất (12/12/2026, lần 72): đầu kéo Mỹ theo ảnh mẫu; bánh trước chỉ lộ khi đánh lái
 - Người dùng: lần 71 chưa đúng ý, vẽ theo mẫu; bánh chỉ lộ ra khi chuyển hướng. trailer.js `usCab` trở lại hình của lần 70 (capô gần rộng bằng xe, kính cong, cabin thắt rồi phình ở giường ngủ, gương ở hai đầu kính). Bánh trước vẽ TRƯỚC capô tại y −2,35, mép ngoài trùng mép capô (`wx=hw-.225`), lốp dài 1,06 m có gai: chạy thẳng bị capô che kín, đánh lái (`o.wheel`, tối đa 0,75) thì góc lốp lộ ra hai bên capô. `MODEL.container` với đầu Mỹ chỉ vẽ bánh sau.
