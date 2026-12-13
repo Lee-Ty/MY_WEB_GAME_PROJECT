@@ -5,7 +5,7 @@ const putArrow=(s,k,x,y,r)=>s.objs.push({id:uid(),k,x,y,r});
 const own=(g,y,r,off=0,num=true)=>lamp('own',{g,y,r,off,num});
 function baseScene(title,main,roads,vehicles){return{title,tip:'',mainId:main.id,roads,lights:{},objs:[],vehicles:[main,...vehicles],popups:[],map:{tiles:true}}}
 function tplCity(){
- const main=V('Xe chính','car','#de3730',0,[P(5.25,72),P(5.25,-85,30)]);
+ const main=xeChinh(0,[P(5.25,72),P(5.25,-85,30)]);
  const road=(id,dir,a,b)=>({id,dir,c:0,a,b,lanes:2,solid:20,stopStyle:'motoBox',boxLen:4.5,boxText:true});
  const s=baseScene('ĐÈN ĐỎ, Ô TÔ DỪNG Ở ĐÂU?',main,[road('v1','v',-110,110),road('h1','h',-90,90)],[
   V('Xe máy 1','moto','#f2a21c',0,[P(4.4,50),P(4.4,-85,26)]),
@@ -24,7 +24,7 @@ function tplCity(){
  s.popups=[newPopup({atEnd:true,dur:0,theme:'law',title:'LÀN CHỜ DÀNH CHO XE HAI BÁNH',body:'Mô hình này: ô tô dừng ở vạch phía sau, xe hai bánh dừng ở vạch phía trước. Ngoài thực tế hãy làm theo vạch và biển tại nơi đó.',law:'Khi đèn đỏ, phương tiện phải dừng trước vạch dừng xe. Không dừng đè lên vạch hoặc vượt quá vạch.',autoLaw:false})];
  return s}
 function tplBoulevard(){
- const main=V('Xe chính','car','#de3730',0,[P(6.75,82),P(6.75,-108,36)]);
+ const main=xeChinh(0,[P(6.75,82),P(6.75,-108,36)]);
  const v={id:'v1',dir:'v',c:0,a:-120,b:120,lanes:3,solid:25,median:'large',medW:3,medStyle:'tree',busA:'outer',busB:'outer',busLine:'solid',busFill:true};
  const s=baseScene('ĐƯỜNG CÓ LÀN XE BUÝT, ĐI SAO CHO ĐÚNG?',main,[v,{id:'h1',dir:'h',c:-62,a:-70,b:70,lanes:1,solid:15}],[
   V('Xe buýt','bus','#1e9a6a',0,[P(10.25,74),P(10.25,3,26,5),P(10.25,-110,30)]),
@@ -43,7 +43,7 @@ function tplBoulevard(){
  s.popups=[newPopup({t:3,dur:7,theme:'law',title:'ĐÈN TRÊN GIÁ LONG MÔN',body:'Nhìn đèn đúng làn mình đang đi.',law:'Đèn đặt phía trên làn nào thì điều khiển xe đi trong làn đó. Đèn đỏ: dừng trước vạch dừng.',autoLaw:false,pos:'bottom'})];
  return s}
 function tplParking(){
- const main=V('Xe chính','car','#de3730',0,[P(5.25,72),P(5.25,55,20,0,'R'),P(5.25,22,20,0,'R'),P(5.25,6,16,0,'R'),P(5.3,-2,10,0,'R'),P(8.6,-10,8,0,'R'),P(15,-10,8,0,'R'),P(20.4,-12,7),P(20.6,-20,7)]);
+ const main=xeChinh(0,[P(5.25,72),P(5.25,55,20,0,'R'),P(5.25,22,20,0,'R'),P(5.25,6,16,0,'R'),P(5.3,-2,10,0,'R'),P(8.6,-10,8,0,'R'),P(15,-10,8,0,'R'),P(20.4,-12,7),P(20.6,-20,7)]);
  const s=baseScene('RẼ VÀO BÃI GIỮ XE CHO ĐÚNG',main,[{id:'v1',dir:'v',c:0,a:-110,b:110,lanes:2,solid:12,center:'mixR',centerNear:false}],[
   V('Xe máy 1','moto','#f2a21c',2,[P(6.4,95),P(6.4,-100,24)]),
   V('Xe buýt','bus','#1e9a6a',0,[P(-5.25,-80),P(-5.25,17,24,5),P(-5.25,105,28)]),
@@ -62,7 +62,7 @@ function tplParking(){
  s.popups=[newPopup({t:7,dur:6,theme:'tip',title:'RẼ VÀO BÃI XE',body:'1. Bật xi nhan phải sớm.\n2. Quan sát gương, nhường người đi bộ và xe hai bánh bên phải.\n3. Giảm tốc rồi mới đánh lái.'})];
  return s}
 function tplPriority(){
- const main=V('Xe chính','car','#de3730',0,[P(5.25,46),P(5.25,17,25,4.5),P(5.25,-48,30)]);
+ const main=xeChinh(0,[P(5.25,46),P(5.25,17,25,4.5),P(5.25,-48,30)]);
  const s=baseScene('XE CỨU THƯƠNG HÚ CÒI, BẠN LÀM GÌ?',main,[{id:'v1',dir:'v',c:0,a:-110,b:110,lanes:2,solid:20},{id:'h1',dir:'h',c:0,a:-95,b:95,lanes:2,solid:20}],[
   Object.assign(V('Xe cứu thương','ambulance',PRIOCOL.ambulance,0,[P(-58,5.25),P(90,5.25,50)],{obey:false}),{beacon:'on',fx:[{type:'siren',t:0,dur:14,snd:''}]}),
   Object.assign(V('Xe máy vượt đèn','moto','#f2a21c',1.5,[P(62,-1.9),P(-90,-1.9,42)],{obey:false,keep:false}),{fx:[{type:'cam',t:7.6,dur:3.8,snd:'',loc:'NGÃ TƯ CAMERA SỐ 01',when:'29/11/2026 21:15:08',snap:1.4,label:'',verdict:'ĐÃ GHI HÌNH: VƯỢT ĐÈN ĐỎ',dots:true}]}),

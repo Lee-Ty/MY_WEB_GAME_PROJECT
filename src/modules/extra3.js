@@ -76,7 +76,7 @@ function hlFields(o){hlDef(o);let h='<h4>Nhấp nháy làm nổi bật</h4>'+fie
 function migrate3(){if(!Array.isArray(S.cuts))S.cuts=[];scoreCfg();for(const o of [...(S.objs||[]),...S.vehicles])hlDef(o);
  for(const c of S.cuts){if(c.id==null)c.id=uid();if(c.fade===undefined)c.fade=.6;if(c.clear===undefined)c.clear=true;if(c.label===undefined)c.label=''}
  S.map=S.map||{};if(!S.map.groundColor)S.map.groundColor=GROUND_DEF;if(!S.map.arrowStyle)S.map.arrowStyle='diag';
- for(const v of S.vehicles){if(v.hideAt===undefined)v.hideAt=0;if(v.v0===undefined)v.v0=0;if(v.react===undefined)v.react=0;if(v.stopLamp===undefined)v.stopLamp=true;if(v.v0kmh===undefined)v.v0kmh=+((+v.v0||0)*3.6).toFixed(1)}
+ for(const v of S.vehicles){if(v.hideAt===undefined)v.hideAt=0;if(v.skin===undefined)v.skin='';if(v.v0===undefined)v.v0=0;if(v.react===undefined)v.react=0;if(v.stopLamp===undefined)v.stopLamp=true;if(v.v0kmh===undefined)v.v0kmh=+((+v.v0||0)*3.6).toFixed(1)}
  for(const p of S.popups||[]){if(p.kicker===undefined)p.kicker='';if(p.footer===undefined)p.footer=''}
  for(const o of S.objs||[])if(o.k!='signal'&&o.k!='gantry'){if(o.tOn===undefined)o.tOn=0;if(o.tOff===undefined)o.tOff=0;if(o.k=='island'&&o.curbR===undefined)o.curbR=9}
  for(const r of S.roads){if(r.lanesA===undefined)r.lanesA=0;if(r.lanesB===undefined)r.lanesB=0}}

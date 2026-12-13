@@ -416,3 +416,19 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 # Lần 77: kéo chỉnh dải quét trên bản đồ
 - `lookdrag.js` bọc `drawSelRing` vì hàm này được gọi cuối cùng ở cả ba chế độ xem với đúng camera; lưu camera đó (`lookView`) để đổi toạ độ chuột.
 
+# Lần 78: đèn xe kiểu Đông Hồ
+- Người dùng: đèn chưa đúng góc nhìn. Cách làm: cắt dải theo chính đường viền thân xe (clip thân, tô nét dày theo viền) nên đèn luôn ôm đúng góc của mọi loại xe.
+
+# Lần 79: mẫu xe chính "Mũi tên + LC"
+- Xe chính hay được nhân bản cho từng "Trường hợp" trong video, nên có nút đổi hàng loạt theo màu. `xeChinh` là hàm khai báo vì `demo()` gọi ngay lúc nạp trang.
+- Không dùng hoạ tiết tia đỏ toả từ mặt trời: giống cờ "mặt trời mọc".
+
+# Lần 80: mẫu xe chính thành mặc định
+- Đã rà 21 file cảnh: mọi ô tô trùng màu xe chính đều là bản của xe chính cho trường hợp khác; không thẻ mẹo nào nhắc màu xe. Nếu sau này viết lời mẹo, đừng gọi "xe đỏ", gọi "xe chính" hoặc "xe LC".
+
+# Lần 81: cây và cột đèn trong cảnh đêm
+- Trước đây cây vẽ sau `drawEnv` nên sáng như ban ngày giữa đêm. `envLast` nhớ camera của lần phủ tối gần nhất; camera khác (vùng ngoài khung xuất) thì không phủ.
+
+# Lần 82: mẫu chính Sóng chàm
+- Nhiều video cũ có xe trắng khác đi cùng; mẫu 6 chỉ khác ở đuôi và gương nên ở cỡ nhỏ kém nổi hơn mẫu 11. Đã báo người dùng.
+

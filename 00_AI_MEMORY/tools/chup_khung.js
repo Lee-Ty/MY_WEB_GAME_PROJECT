@@ -1,13 +1,15 @@
 // Chụp khung video của app theo kiểu hình, để soi bằng mắt hoặc so từng điểm ảnh.
 //   NODE_PATH=$(npm root -g) node 00_AI_MEMORY/tools/chup_khung.js <app.html> <kiểu> <ảnh_ra.png> <file.json:giây> [file.json:giây ...]
 //   file.json tìm trong data/video_mau, data/samples hoặc đường dẫn thật. Nhiều khung thì xếp cạnh nhau (540 px mỗi khung, 1 khung thì 1080 px).
+//   (so hai app thì tự tắt việc mặc mẫu xe chính, xem skin.js)
 //   So hai app:  ... chup_khung.js <app_mới.html> goc so:<app_cũ.html>   (21 cảnh mẫu, 3 mốc giờ, in số điểm ảnh lệch)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const root = path.join(__dirname, '..', '..'), [, , html, kieu, ra, ...L] = process.argv;
 const tim = f => [f, path.join(root, 'data/video_mau', f), path.join(root, 'data/samples', f)].find(p => fs.existsSync(p));
 async function mo(b, h, f) {
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); p.er = []; p.on('dialog', d => d.accept()); p.on('pageerror', e => p.er.push(e.message)); p.on('console', m => { if (m.type() == 'error') p.er.push(m.text()); });
-  await p.goto('file:///' + path.resolve(h).replace(/\\/g, '/')); await p.waitForTimeout(250);
+  if (ra.startsWith('so:')) await p.addInitScript(() => localStorage.setItem('sabanXeChinh', '{"on":false}')); // so hình: tắt mẫu xe chính
+   await p.goto('file:///' + path.resolve(h).replace(/\\/g, '/')); await p.waitForTimeout(250);
   for (let i = 0; i < 7 && !(await p.$('#fin')); i++) { await p.locator('#tabs button').nth(i).click(); await p.waitForTimeout(40); }
   await p.setInputFiles('#fin', f); await p.waitForTimeout(400); return p;
 }

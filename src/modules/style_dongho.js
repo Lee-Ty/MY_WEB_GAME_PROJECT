@@ -27,18 +27,38 @@ const banh4=(g,t,w,l,a,tw,th,sau)=>{for(const k of [-1,1]){const x=k*(w/2-tw*.42
 const guong=(g,w,y,c,d=.17)=>{for(const k of [-1,1])put(g,k*(w/2+d*.35),y,0,g=>{g.scale(k,1);K(g,box(-.1,-.09,.29,.19,.09),c,.8)})};
 const kinh=(g,p)=>{const [x0,y0]=p.b;K(g,p,KINH,.8);g.save();g.clip(p);for(let i=0;i<4;i++)ln(g,x0+.15+i*.13,y0+.62,x0+.4+i*.13,y0+.14,.03,'#c9d4c8');g.restore()};
 const kinhLai=(g,w,y)=>kinh(g,shape([[-w*.43,y+.18],[-w*.28,y+.04],[0,y],[w*.28,y+.04],[w*.43,y+.18],[w*.38,y+.56],[0,y+.5],[-w*.38,y+.56]],.07));
-const quangPhanh=(g,r)=>{for(const [q,a] of [[.5,.14],[.32,.2],[.17,.3]]){g.globalAlpha=a;edge(g,r,'#ff2a1f',q)}g.globalAlpha=1};
-function denTron(g,w,l,br){const X=w/2,Y=l/2;for(const k of [-1,1]){const n=ell(k*X*.66,Y*.87,.2,.14),r=ell(k*X*.66,Y*.87,.16,.1),f=ell(k*X*.62,-Y*.83,.17);fill(g,ell(k*X*.66,Y*.87,.225,.165),I);fill(g,n,KEM);if(br)quangPhanh(g,r);fill(g,r,br?'#ff4034':'#c5341f');if(br){edge(g,n,'#fff3d6',.04);ln(g,k*X*.66-.07,Y*.87,k*X*.66+.07,Y*.87,.05,'#ffe9e2')}fill(g,f,'#f7d977');edge(g,f,'#ffffff',.045)}}
-function denHop(g,w,l,br){for(const k of [-1,1]){const p=box(k*w*.35-.24,l/2-.22,.48,.18,.06);if(br)quangPhanh(g,p);fill(g,p,br?'#ff4034':DO);edge(g,p,KEM,.07);edge(g,p,I,.022);if(br)ln(g,k*w*.35-.13,l/2-.13,k*w*.35+.13,l/2-.13,.05,'#ffe9e2')}}
-const denPha=(g,w,y0)=>{for(const k of [-1,1]){const f=box(k*w*.32-.18,y0+.04,.36,.12,.06);fill(g,f,'#f7d977');edge(g,f,I,.025)}};
+/* ---- đèn xe nhìn từ trên xuống: dải kính ôm theo góc thân xe ----
+ P: đường viền thân; X: nửa bề ngang; yE: mép đầu hoặc đuôi; h: −1 đầu xe, 1 đuôi xe.
+ q.xi: đầu trong của đèn; q.d1: đèn chính vòng vào hông bao sâu (m); q.d2: hết phần xi nhan; q.t: bề dày dải kính. */
+const XE={f:{xi:.42,d1:.42,d2:.72,t:.17},r:{xi:.36,d1:.36,d2:.62,t:.14}},HOP={f:{xi:.5,d1:.3,d2:.5,t:.13},r:{xi:.52,d1:.13,d2:.34,t:.11},rb:{xi:.5,d1:.26,d2:.46,t:.12}};
+const VANG={tat:'#cf8a2c',sang:'#ffc02e'};
+const vungDen=(X,yE,h,q,k,vang,n=0)=>{const xi=X*q.xi,y=d=>yE-h*d,P=vang?[[X-.5,y(q.d1-n)],[X+.4,y(q.d1-n)],[X+.4,y(q.d2+n)],[X-.5,y(q.d2+n)]]:[[xi-n,y(-.3)],[X+.4,y(-.3)],[X+.4,y(q.d1+n)],[X-.3-n,y(q.d1+n)],[xi-.06-n,y(q.t+.2)]],p=new Path2D();P.forEach((a,i)=>i?p.lineTo(k*a[0],a[1]):p.moveTo(k*a[0],a[1]));p.closePath();return p};
+const daiKinh=(g,P,V,t,c)=>{g.save();g.clip(P);g.clip(V);edge(g,P,c,t*2);g.restore()};
+const vienThan=(g,P,ink=1)=>{const k=ink*MUC;edge(g,P,I,.06*k);dash(g,moved(P,.012,.014),I,.085*k,[.9,.5,.4,.7],P.b[1])};
+// ánh sáng hắt ra ngoài thân xe (trên thân chỉ còn rất nhẹ)
+function hatSang(g,P,x,y,r,mau,al){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${mau},${al})`);q.addColorStop(.45,`rgba(${mau},${al*.42})`);q.addColorStop(1,`rgba(${mau},0)`);const n=new Path2D();n.rect(x-r,y-r,2*r,2*r);g.fillStyle=q;if(!P){g.fill(n);return}
+ n.addPath(P);g.save();g.clip(n,'evenodd');g.fillRect(x-r,y-r,2*r,2*r);g.restore();g.save();g.clip(P);g.globalAlpha*=.22;g.fillRect(x-r,y-r,2*r,2*r);g.restore()}
+function den(g,P,X,yE,h,q,br){const truoc=h<0;for(const k of [-1,1]){if(br&&!truoc)hatSang(g,P,k*X*.62,yE+.06,.85,'255,52,36',.85);
+  daiKinh(g,P,vungDen(X,yE,h,q,k,0,.05),q.t+.05,I);daiKinh(g,P,vungDen(X,yE,h,q,k,1,.05),q.t*.85+.05,I);
+  daiKinh(g,P,vungDen(X,yE,h,q,k,0),q.t,truoc?'#ffeeb4':br?'#ff3a2a':'#c92f20');daiKinh(g,P,vungDen(X,yE,h,q,k,1,-.02),q.t*.85,VANG.tat);
+  if(truoc)daiKinh(g,P,vungDen(X,yE,h,q,k,0,-.06),q.t*.5,'#ffffff');else if(br)daiKinh(g,P,vungDen(X,yE,h,q,k,0,-.07),q.t*.52,'#ffe6dd');else daiKinh(g,P,vungDen(X,yE,h,q,k,0,-.06),q.t*.42,'#e8604c')}
+ vienThan(g,P)}
+const denOto=(g,P,w,l,br)=>{den(g,P,w/2,-l/2,-1,XE.f);den(g,P,w/2,l/2,1,XE.r,br)};
 const THAN=[[0,-1],[.45,-.99],[.8,-.93],[.96,-.76],[.95,-.4],[.9,0],[.95,.4],[.98,.7],[.84,.92],[.5,.99],[0,1]],KCAR=[[0,-.42],[.46,-.4],[.74,-.31],[.8,-.1],[.8,.38],[.7,.6],[.4,.68],[0,.69]],NOC=[[0,-.13],[.36,-.125],[.56,-.07],[.61,.06],[.6,.3],[.52,.42],[.34,.46],[0,.465]];
-function oto(g,w,l,c,br,tron){const bw=w*.98,L2=(a,b,W)=>{for(const k of [-1,1])ln(g,k*a[0]*bw/2,a[1]*l/2,k*b[0]*bw/2,b[1]*l/2,W,c)};guong(g,bw,-l*.15,c);K(g,sym(THAN,bw,l),c);denTron(g,bw,l,br);kinh(g,sym(KCAR,bw,l));
- L2([.74,-.28],[.54,-.06],.09);L2([.7,.56],[.53,.4],.09);L2([.83,.17],[.6,.17],.063);K(g,sym(NOC,bw,l),c,.8);
+const XETRANG='#fffdf6',VANGHOE='#e9b32c';
+const muiTen=(g,y,r)=>{for(const [w,c] of [[.3,I],[.2,VANGHOE]]){g.strokeStyle=c;g.lineWidth=w;g.lineCap='butt';g.lineJoin='miter';const q=w==.3?r+.02:r;g.beginPath();g.moveTo(-q,y+q*.8);g.lineTo(0,y);g.lineTo(q,y+q*.8);g.stroke()}};
+const conDau=(g,y,s,t)=>{fill(g,box(-s/2,y-s/2,s,s,.12),SON);edge(g,box(-s/2+.07,y-s/2+.07,s-.14,s-.14,.07),XETRANG,.04);if(t)chu(g,t,0,y+.01,s*(t.length>2?.42:.56),XETRANG,{max:s*.74})};
+/* mẫu trang trí (skin.js). than: trên thân, dưới đèn và kính; noc: trên nóc; gu: màu gương; cong: giữ nét cong ca-pô */
+const MAUXE={lc:{gu:SON,than:g=>{muiTen(g,-1.95,.4);muiTen(g,-1.5,.44)},noc:(g,t)=>conDau(g,.39,.84,t)},
+ song:{gu:CHAM,cong:1,than:(g,w,l)=>{const q=.52,X=w/2,M=[CHAM,mix(CHAM,'#ffffff',.35),mix(CHAM,'#ffffff',.68)];fill(g,box(-X,.65,w,l/2,0),M[1]);for(let y=2.5,j=0;y>.55;y-=q*.5,j++)for(let x=-X-q+(j%2?q/2:0);x<X+q;x+=q){fill(g,ell(x,y,q*.5),M[j%3]);for(const k of [.48,.28]){g.strokeStyle=I;g.lineWidth=.035;g.beginPath();g.arc(x,y,q*k,Math.PI,Math.PI*2);g.stroke()}}}}};
+// tron: không vẽ nét nóc (xe công an); mau: mẫu trong MAUXE; chuDau: chữ trên con dấu
+function oto(g,w,l,c,br,tron,mau,chuDau){if(mau)c=c=='#fffdf6'?XETRANG:c;const bw=w*.98,L2=(a,b,W)=>{for(const k of [-1,1])ln(g,k*a[0]*bw/2,a[1]*l/2,k*b[0]*bw/2,b[1]*l/2,W,c)};guong(g,bw,-l*.15,mau?mau.gu:c);{const P=sym(THAN,bw,l);K(g,P,c);if(mau){g.save();g.clip(P);mau.than(g,bw,l);g.restore();vienThan(g,P)}denOto(g,P,bw,l,br)}kinh(g,sym(KCAR,bw,l));
+ L2([.74,-.28],[.54,-.06],.09);L2([.7,.56],[.53,.4],.09);L2([.83,.17],[.6,.17],.063);K(g,sym(NOC,bw,l),c,.8);if(mau){if(mau.noc)mau.noc(g,chuDau);if(!mau.cong)return;tron=1}
  for(const k of [-1,1]){g.strokeStyle=I;g.lineWidth=.045;g.beginPath();g.moveTo(k*bw*.22,-l*.235);g.quadraticCurveTo(k*bw*.26,-l*.36,k*bw*.1,-l*.45);g.stroke();if(!tron)flat(g,k*bw*.18,l*.005,k*bw*.18,l*.165,.032,I,[.5,.07,.25,.05])}}
-const khung=(w,l,d=.6)=>[-w/2-d,-l/2-.35,w/2+d,l/2+.4];
+const khung=(w,l,d=.6)=>[-w/2-d,-l/2-.35,w/2+d,l/2+1];
 const phanh=()=>lampBrake?1:0;
 const dat=(t,f)=>{model[t]=(g,w,l,col,a,o)=>f(g,w,l,tone(col),a||0,o)};
-dat('car',(g,w,l,c,a)=>{const b=phanh();banh4(g,'car',w*.98,l,a,.3,.72,[AXLE.car.r]);sp(g,`car${c}${b}`,khung(w,l),g=>oto(g,w,l,c,b))});
+dat('car',(g,w,l,c,a,o)=>{const b=phanh(),s=skinOf(o),t=s=='lc'?skinText(o.v):'';if(s&&o.v.color=='#fffdf6')c='#fffdf6';banh4(g,'car',w*.98,l,a,.3,.72,[AXLE.car.r]);sp(g,`car${c}${b}${s}${t}`,khung(w,l),g=>oto(g,w,l,c,b,0,MAUXE[s],t))});
 
 /* thanh đèn ưu tiên: nháy theo đúng nhịp của app (beaconOn, sirenOn) */
 function thanhDen(g,y,w,kind,o){const on=o&&o.v&&beaconOn(o),ph=(T*(on&&sirenOn(o)?4:2.4))%1,lit=on&&ph*8%1<.7?(ph<.5?-1:1):0,doHet=kind=='fire';
@@ -49,33 +69,47 @@ dat('police',(g,w,l,c,a,o)=>{const b=phanh(),bw=w*.98,X='#1f53b5';banh4(g,'polic
  thanhDen(g,l*.04,w*.62,'police',o)});
 
 /* ---- xe thùng ---- */
-function cabin(g,w,y0,h,c){K(g,box(-w/2,y0,w,h,.3),c);kinhLai(g,w,y0+.2);K(g,box(-w*.38,y0+.82,w*.76,h-.98,.18),sh(c,.1),.7);denPha(g,w,y0)}
+function cabin(g,w,y0,h,c){const P=box(-w/2,y0,w,h,.3);K(g,P,c);den(g,P,w/2,y0,-1,HOP.f);kinhLai(g,w,y0+.2);K(g,box(-w*.38,y0+.82,w*.76,h-.98,.18),sh(c,.1),.7)}
 function gam(g,w,l){guong(g,w,-l/2+.62,I,.3);fill(g,box(-w*.3,-l/2+1.65,w*.6,.5,.05),'#20262d')}
 const sau2=t=>[AXLE[t].r-.065,AXLE[t].r+.065];
-dat('truck',(g,w,l,c,a)=>{const b=phanh(),bw=w*.94;banh4(g,'truck',bw,l,a,.36,.86,sau2('truck'));sp(g,`tai${c}${b}`,khung(w,l),g=>{gam(g,bw,l);cabin(g,bw,-l/2,1.75,c);const y=-l/2+1.93,h=l-1.93;K(g,box(-bw/2,y,bw,h,.07),GIAY);for(let i=1;i<6;i++)flat(g,-bw*.43,y+h*i/6,bw*.43,y+h*i/6,.035,'#8a734f',[.5,.12]);denHop(g,bw,l,b)})});
+dat('truck',(g,w,l,c,a)=>{const b=phanh(),bw=w*.94;banh4(g,'truck',bw,l,a,.36,.86,sau2('truck'));sp(g,`tai${c}${b}`,khung(w,l),g=>{gam(g,bw,l);cabin(g,bw,-l/2,1.75,c);const y=-l/2+1.93,h=l-1.93;K(g,box(-bw/2,y,bw,h,.07),GIAY);for(let i=1;i<6;i++)flat(g,-bw*.43,y+h*i/6,bw*.43,y+h*i/6,.035,'#8a734f',[.5,.12]);den(g,box(-bw/2,-l/2+1.93,bw,l-1.93,.07),bw/2,l/2,1,HOP.r,b)})});
 dat('fire',(g,w,l,c,a,o)=>{const b=phanh(),bw=w*.94,x=bw*.2;banh4(g,'fire',bw,l,a,.36,.86,sau2('fire'));sp(g,`ch${c}${b}`,khung(w,l),g=>{gam(g,bw,l);cabin(g,bw,-l/2,1.75,c);const y=-l/2+1.93,h=l-1.93;K(g,box(-bw/2,y,bw,h,.07),c);for(const k of [-1,1])fill(g,box(k*bw*.43-.05,y+.2,.1,h-.5,.03),'#f4d35e');
-  for(const [W,C] of [[.2,I],[.1,'#f5f7f8']])for(const k of [-1,1])ln(g,k*x,y+.25,k*x,l/2-.5,W,C);for(let q=y+.4;q<l/2-.5;q+=.36)ln(g,-x,q,x,q,.07,'#e9edf0');denHop(g,bw,l,b)});thanhDen(g,-l/2+1.15,bw*.66,'fire',o)});
+  for(const [W,C] of [[.2,I],[.1,'#f5f7f8']])for(const k of [-1,1])ln(g,k*x,y+.25,k*x,l/2-.5,W,C);for(let q=y+.4;q<l/2-.5;q+=.36)ln(g,-x,q,x,q,.07,'#e9edf0');den(g,box(-bw/2,-l/2+1.93,bw,l-1.93,.07),bw/2,l/2,1,HOP.r,b)});thanhDen(g,-l/2+1.15,bw*.66,'fire',o)});
 dat('army',(g,w,l,c,a,o)=>{const b=phanh(),bw=w*.94;banh4(g,'army',bw,l,a,.4,.9,sau2('army'));sp(g,`qs${c}${b}`,khung(w,l),g=>{gam(g,bw,l);cabin(g,bw,-l/2,1.75,c);const y=-l/2+1.93,h=l-1.93,B=box(-bw/2,y,bw,h,.07);K(g,B,c);g.save();g.clip(B);
   for(const [X,Y,r,q] of [[-.75,.1,.55,0],[.6,.75,.6,1],[-.3,1.7,.6,0],[.85,2.3,.45,0],[-.95,2.75,.5,1],[.2,-.75,.55,1],[1,-.5,.4,0],[-.8,-1.2,.4,1]])fill(g,shape([[X-r,Y],[X-r*.4,Y-r*.55],[X+r*.5,Y-r*.4],[X+r,Y+r*.1],[X+r*.3,Y+r*.55],[X-r*.5,Y+r*.45]]),q?sh(c,-.32):sh(c,.25));g.restore();
-  for(let i=1;i<5;i++)flat(g,-bw/2+.06,y+h*i/5,bw/2-.06,y+h*i/5,.055,I,[.7,.1]);net(g,B,.085);denHop(g,bw,l,b);K(g,ell(0,-1.97,.29),LOP,.7);K(g,ell(0,-1.97,.12),sh(c,.25),.5);
+  for(let i=1;i<5;i++)flat(g,-bw/2+.06,y+h*i/5,bw/2-.06,y+h*i/5,.055,I,[.7,.1]);net(g,B,.085);den(g,box(-bw/2,-l/2+1.93,bw,l-1.93,.07),bw/2,l/2,1,HOP.r,b);K(g,ell(0,-1.97,.29),LOP,.7);K(g,ell(0,-1.97,.12),sh(c,.25),.5);
   const s=shape([...Array(10)].map((_,i)=>{const q=-Math.PI/2+i*Math.PI/5,r=i%2?.2:.48;return[Math.cos(q)*r,1+Math.sin(q)*r]}),0);edge(g,s,I,.12);fill(g,s,VG)});if(o&&o.v&&o.v.prio)thanhDen(g,-l/2+1,bw*.62,'police',o)});
-dat('bus',(g,w,l,c,a)=>{const b=phanh(),bw=w*.96,y=-l/2;banh4(g,'bus',bw,l,a,.36,.95,[AXLE.bus.r]);sp(g,`buyt${c}${b}`,khung(w,l),g=>{guong(g,bw,y+.4,I,.32);K(g,box(-bw/2,y,bw,l,.3),c);kinhLai(g,bw,y+.14);for(const k of [-1,1])for(let i=0;i<6;i++)fill(g,box(k*bw*.455-.055,y+1.05+i*1.15,.11,.98,.05),KINH);
-  K(g,box(-bw*.37,y+.95,bw*.74,l-1.65,.16),GIAY,.8);for(const q of [-2.35,2.5]){K(g,box(-.46,q-.5,.92,1,.1),'#c9bd9c',.6);for(let i=-1;i<=1;i++)ln(g,-.26,q+i*.22,.26,q+i*.22,.05,I)}fill(g,box(-bw*.36,l/2-.45,bw*.72,.17,.05),KINH);denHop(g,bw,l,b);denPha(g,bw,y-.02)})});
-dat('ambulance',(g,w,l,c,a,o)=>{const b=phanh(),bw=w*.95,y=-l/2,R='#e0322c';banh4(g,'ambulance',bw,l,a,.32,.76,[AXLE.ambulance.r]);sp(g,`ct${c}${b}`,khung(w,l),g=>{guong(g,bw,y+1.15,c);K(g,shape([[-bw*.3,y],[bw*.3,y],[bw*.46,y+.25],[bw*.5,y+.9],[bw*.5,l/2],[-bw*.5,l/2],[-bw*.5,y+.9],[-bw*.46,y+.25]],.22),c);kinhLai(g,bw,y+.62);
-  K(g,box(-bw*.41,y+1.45,bw*.82,l-1.75,.16),'#ffffff',.7);for(const k of [-1,1])fill(g,box(k*bw*.455-.05,y+1.5,.1,l-2,.03),R);fill(g,box(-.14,.15,.28,1.1,.03),R);fill(g,box(-.55,.56,1.1,.28,.03),R);denHop(g,bw,l,b);denPha(g,bw*.8,y+.03)});thanhDen(g,y+1.72,bw*.66,'ambulance',o)});
-dat('pickup',(g,w,l,c,a)=>{const b=phanh(),bw=w*.96;banh4(g,'pickup',bw,l,a,.34,.8,[AXLE.pickup.r]);sp(g,`bt${c}${b}`,khung(w,l),g=>{guong(g,bw,-l*.17,c);K(g,sym(THAN,bw,l),c);denTron(g,bw,l,b);kinh(g,sym([[0,-.47],[.44,-.455],[.76,-.36],[.82,-.2],[.8,.06],[.6,.15],[0,.16]],bw,l,.08));K(g,sym([[0,-.21],[.5,-.2],[.62,-.12],[.6,.04],[.4,.07],[0,.07]],bw,l,.08),c,.8);
+dat('bus',(g,w,l,c,a)=>{const b=phanh(),bw=w*.96,y=-l/2;banh4(g,'bus',bw,l,a,.36,.95,[AXLE.bus.r]);sp(g,`buyt${c}${b}`,khung(w,l),g=>{guong(g,bw,y+.4,I,.32);const P=box(-bw/2,y,bw,l,.3);K(g,P,c);den(g,P,bw/2,y,-1,HOP.f);kinhLai(g,bw,y+.16);for(const k of [-1,1])for(let i=0;i<6;i++)fill(g,box(k*bw*.455-.055,y+1.05+i*1.15,.11,.98,.05),KINH);
+  K(g,box(-bw*.37,y+.95,bw*.74,l-1.65,.16),GIAY,.8);for(const q of [-2.35,2.5]){K(g,box(-.46,q-.5,.92,1,.1),'#c9bd9c',.6);for(let i=-1;i<=1;i++)ln(g,-.26,q+i*.22,.26,q+i*.22,.05,I)}fill(g,box(-bw*.3,l/2-.42,bw*.6,.15,.05),KINH);den(g,P,bw/2,l/2,1,HOP.rb,b)})});
+dat('ambulance',(g,w,l,c,a,o)=>{const b=phanh(),bw=w*.95,y=-l/2,R='#e0322c';banh4(g,'ambulance',bw,l,a,.32,.76,[AXLE.ambulance.r]);sp(g,`ct${c}${b}`,khung(w,l),g=>{guong(g,bw,y+1.15,c);const P=shape([[-bw*.3,y],[bw*.3,y],[bw*.46,y+.25],[bw*.5,y+.9],[bw*.5,l/2],[-bw*.5,l/2],[-bw*.5,y+.9],[-bw*.46,y+.25]],.22);K(g,P,c);den(g,P,bw/2,y,-1,{xi:.4,d1:.42,d2:.72,t:.15});kinhLai(g,bw,y+.62);
+  K(g,box(-bw*.41,y+1.45,bw*.82,l-1.75,.16),'#ffffff',.7);for(const k of [-1,1])fill(g,box(k*bw*.455-.05,y+1.5,.1,l-2,.03),R);fill(g,box(-.14,.15,.28,1.1,.03),R);fill(g,box(-.55,.56,1.1,.28,.03),R);den(g,P,bw/2,l/2,1,HOP.rb,b)});thanhDen(g,y+1.72,bw*.66,'ambulance',o)});
+dat('pickup',(g,w,l,c,a)=>{const b=phanh(),bw=w*.96;banh4(g,'pickup',bw,l,a,.34,.8,[AXLE.pickup.r]);sp(g,`bt${c}${b}`,khung(w,l),g=>{guong(g,bw,-l*.17,c);{const P=sym(THAN,bw,l);K(g,P,c);denOto(g,P,bw,l,b)}kinh(g,sym([[0,-.47],[.44,-.455],[.76,-.36],[.82,-.2],[.8,.06],[.6,.15],[0,.16]],bw,l,.08));K(g,sym([[0,-.21],[.5,-.2],[.62,-.12],[.6,.04],[.4,.07],[0,.07]],bw,l,.08),c,.8);
   K(g,box(-bw*.39,l*.11,bw*.78,l*.28,.06),'#7a5a3c',.8);for(let i=-3;i<=3;i++)flat(g,i*bw*.1,l*.13,i*bw*.1,l*.38,.035,I,[.5,.1])})});
 
 /* ---- container ---- */
 dat('container',(g,w,l,c,a,o)=>{const v=o&&o.v,D=contDim(v),us=v&&v.cab=='us',thung=tone(v&&v.boxColor||'#b8442f'),b=phanh(),x=1.06;
  for(const k of [-1,1]){lop(g,k*x,-AXLE.container.f*l,.38,.95,a);for(const y of [-.09,.09])lop(g,k*1.08,(AXLE.container.r+y)*l,.38,.95)}
  sp(g,`dk${c}${us?1:0}`,[-1.75,-3.4,1.75,3.3],g=>{K(g,box(-.52,-1,1.04,4.05,.06),'#8c7a62',.8);K(g,ell(0,KP,.5),'#b5a482',.7);(us?dauMy:dauBang)(g,c);const y0=us?.05:-.75;[SON,HOE,CHAM].forEach((q,i)=>{const P=[[(i-1)*.24,y0],[(i-1)*.36,(y0+.6)/2],[(i-1)*.2,.62]];chi(g,P,.105,I);chi(g,P,.06,q)})});
- put(g,0,KP,bendOf(o),g=>{for(const q of D.axles)for(const k of [-1,1])lop(g,k*1.07,D.axle+q,.4,.95);sp(g,`rm${thung}${D.len}${b}`,[-1.6,-FRONT-.2,1.6,D.len-FRONT+.5],g=>{const y0=-FRONT,y1=D.len-FRONT-.08;K(g,box(-1.22,y0,2.44,y1-y0,.05),thung,1.3);for(let y=y0+.45;y<y1-.35;y+=.45){flat(g,-1.02,y,1.02,y,.055,I,[.9,.08,.5,.08]);flat(g,-1,y+.09,1,y+.09,.05,sh(thung,.3))}
-   for(const k of [-1,1])for(const y of [y0+.04,y1-.26]){const q=box(k*1.07-.13,y,.26,.22,.03);fill(g,q,GIAY);edge(g,q,I,.035)}flat(g,0,y1-.36,0,y1,.04,I);for(const k of [-1,1]){const q=box(k*.62-.24,y1-.2,.48,.16,.05);if(b)quangPhanh(g,q);fill(g,q,b?'#ff4034':DO);edge(g,q,KEM,.06);edge(g,q,I,.02)}})})});
-function dauBang(g,c){const w=2.34,y=-3.08;guong(g,w,y+.55,I,.3);K(g,box(-w/2,y,w,2.3,.28),c,1.1);kinhLai(g,w,y+.2);K(g,box(-w*.38,y+.88,w*.76,1.22,.16),sh(c,.12),.8);for(const k of [-1,1]){const q=box(k*w*.33-.2,y+.05,.4,.14,.06);fill(g,q,'#f7d977');edge(g,q,I,.03)}}
-function dauMy(g,c){const y=-3.08;for(const k of [-1,1])K(g,box(k*.98-.2,-2.72,.4,1.3,.18),c,.8);guong(g,2.2,-1.02,I,.3);K(g,shape([[-.62,y],[.62,y],[.84,y+.3],[.95,-1.2],[-.95,-1.2],[-.84,y+.3]],.12),c,1.1);
- for(const k of [-1,1]){g.strokeStyle=I;g.lineWidth=.05;g.beginPath();g.moveTo(k*.34,y+.36);g.quadraticCurveTo(k*.6,-2.2,k*.46,-1.45);g.stroke()}const r=box(-.5,y+.04,1,.2,.04);fill(g,r,GIAY);for(let i=-3;i<=3;i++)flat(g,i*.13,y+.05,i*.13,y+.23,.04,I);edge(g,r,I,.04);for(const k of [-1,1]){const f=ell(k*.9,-2.72,.14,.12);fill(g,f,'#f7d977');edge(g,f,I,.035)}
+ put(g,0,KP,bendOf(o),g=>{for(const q of D.axles)for(const k of [-1,1])lop(g,k*1.07,D.axle+q,.4,.95);sp(g,`rm${thung}${D.len}${b}`,[-1.9,-FRONT-.2,1.9,D.len-FRONT+.95],g=>{const y0=-FRONT,y1=D.len-FRONT-.08;K(g,box(-1.22,y0,2.44,y1-y0,.05),thung,1.3);for(let y=y0+.45;y<y1-.35;y+=.45){flat(g,-1.02,y,1.02,y,.055,I,[.9,.08,.5,.08]);flat(g,-1,y+.09,1,y+.09,.05,sh(thung,.3))}
+   for(const k of [-1,1])for(const y of [y0+.04,y1-.26]){const q=box(k*1.07-.13,y,.26,.22,.03);fill(g,q,GIAY);edge(g,q,I,.035)}flat(g,0,y1-.36,0,y1,.04,I);den(g,box(-1.22,y0,2.44,y1-y0,.05),1.22,y1,1,HOP.r,b)})})});
+function dauBang(g,c){const w=2.34,y=-3.08;guong(g,w,y+.55,I,.3);const P=box(-w/2,y,w,2.3,.28);K(g,P,c,1.1);den(g,P,w/2,y,-1,HOP.f);kinhLai(g,w,y+.2);K(g,box(-w*.38,y+.88,w*.76,1.22,.16),sh(c,.12),.8);}
+function dauMy(g,c){const y=-3.08;for(const k of [-1,1]){const P=box(k*.98-.2,-2.72,.4,1.3,.18);K(g,P,c,.8);const V=new Path2D();V.rect(k*.98-.4,-2.9,.8,.42);daiKinh(g,P,V,.19,I);const U=new Path2D();U.rect(k*.98-.4,-2.9,.8,.37);daiKinh(g,P,U,.14,'#ffeeb4');const Z=new Path2D();Z.rect(k*1.1-.1,-2.6,.2,.2);daiKinh(g,P,Z,.09,VANG.tat);vienThan(g,P,.8)}guong(g,2.2,-1.02,I,.3);K(g,shape([[-.62,y],[.62,y],[.84,y+.3],[.95,-1.2],[-.95,-1.2],[-.84,y+.3]],.12),c,1.1);
+ for(const k of [-1,1]){g.strokeStyle=I;g.lineWidth=.05;g.beginPath();g.moveTo(k*.34,y+.36);g.quadraticCurveTo(k*.6,-2.2,k*.46,-1.45);g.stroke()}const r=box(-.5,y+.04,1,.2,.04);fill(g,r,GIAY);for(let i=-3;i<=3;i++)flat(g,i*.13,y+.05,i*.13,y+.23,.04,I);edge(g,r,I,.04);
  K(g,box(-1.14,-1.25,2.28,1.3,.12),c,1.1);kinh(g,shape([[-1,-1.18],[0,-1.36],[1,-1.18],[.9,-.82],[0,-.95],[-.9,-.82]],.05));K(g,box(-.88,-.72,1.76,.66,.1),sh(c,.12),.7);for(let i=-2;i<=2;i++)fill(g,ell(i*.3,-.58,.055),VG);for(const k of [-1,1]){K(g,ell(k*1.14,-.12,.18),'#cfc3a4',.6);fill(g,ell(k*1.14,-.12,.085),I)}}
+
+/* ---- xi nhan sáng: đúng miếng kính vàng ở góc xe bật sáng, ánh vàng hắt ra đường ---- */
+const THANXE={car:.98,police:.98,pickup:.96,truck:.94,fire:.94,army:.94,bus:.96,ambulance:.95};
+function thanDen(ty,w,l,truoc){const bw=w*THANXE[ty],X=bw/2,y=-l/2;if(ty=='car'||ty=='police'||ty=='pickup')return[sym(THAN,bw,l),X,truoc?XE.f:XE.r];if(ty=='bus')return[box(-X,y,bw,l,.3),X,truoc?HOP.f:HOP.rb];
+ if(ty=='ambulance')return[shape([[-bw*.3,y],[bw*.3,y],[bw*.46,y+.25],[bw*.5,y+.9],[bw*.5,l/2],[-bw*.5,l/2],[-bw*.5,y+.9],[-bw*.46,y+.25]],.22),X,truoc?{xi:.4,d1:.42,d2:.72,t:.15}:HOP.rb];return truoc?[box(-X,y,bw,1.75,.3),X,HOP.f]:[box(-X,y+1.93,bw,l-1.93,.07),X,HOP.r]}
+function xiNhan(g,P,X,yE,h,q,k,c){const V=vungDen(X,yE,h,q,k,1,.02),x=k*(X+.02),y=yE-h*(q.d1+q.d2)/2;hatSang(g,P,x,y,.82*c,'255,170,20',.9);daiKinh(g,P,vungDen(X,yE,h,q,k,1,.06),q.t+.06,I);daiKinh(g,P,V,q.t,VANG.sang);daiKinh(g,P,vungDen(X,yE,h,q,k,1,-.05),q.t*.5,'#fff6cf');vienThan(g,P)}
+ve.drawBlinkLamp=function(g,o,sx,x,y,k,narrow){const t=o.v.type,A=TYPES[t],truoc=y<0,c=Math.sqrt(k);
+ if(narrow){put(g,x,y,0,g=>sp(g,'xn2'+k,[-.6*c,-.6*c,.6*c,.6*c],g=>{hatSang(g,null,0,0,.5*c,'255,170,20',.9);const p=ell(0,0,.085,.06);fill(g,p,VANG.sang);edge(g,p,I,.025);fill(g,ell(0,0,.04,.028),'#fff6cf')}));return}
+ const B=(X,y0,y1)=>[-X-1.1*c,y0-1.1*c,X+1.1*c,y1+1.1*c];
+ if(t=='container'){if(truoc){const us=o.v.cab=='us';sp(g,`xnk${us?1:0}${sx}${k}`,B(1.2,-3.1,-1.5),g=>{if(us){const p=box(sx*1.12-.07,-2.6,.14,.24,.05);hatSang(g,null,sx*1.16,-2.48,.95*c,'255,170,20',.9);fill(g,p,VANG.sang);edge(g,p,I,.035)}else xiNhan(g,box(-1.17,-3.08,2.34,2.3,.28),1.17,-3.08,-1,HOP.f,sx,c)})}
+  else{const D=contDim(o.v),y1=D.len-FRONT-.08;put(g,0,KP,bendOf(o),g=>sp(g,`xnr${D.len}${sx}${k}`,B(1.22,y1-.6,y1),g=>xiNhan(g,box(-1.22,-FRONT,2.44,y1+FRONT,.05),1.22,y1,1,HOP.r,sx,c)))}return}
+ sp(g,`xn${t}${sx}${truoc?1:0}${k}`,truoc?B(A.w/2,-A.l/2,-A.l/2+.8):B(A.w/2,A.l/2-.7,A.l/2),g=>{const [P,X,q]=thanDen(t,A.w,A.l,truoc);xiNhan(g,P,X,truoc?-A.l/2:A.l/2,truoc?-1:1,q,sx,c)})};
+// quầng đỏ nằm sau đuôi xe, không nhuộm thân xe
+ve.tailGlow=function(g,o){const [x,y]=tailPt(o),h=o.v.type=='container'&&o.th!=null?o.th:o.h;const d=twoWheel(o.v)?.4:.95;return[x-Math.cos(h)*d,y-Math.sin(h)*d]};
 
 /* ---- hai bánh và người ---- */
 const chi=(g,P,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();P.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};

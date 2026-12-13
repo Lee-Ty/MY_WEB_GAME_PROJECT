@@ -32,6 +32,8 @@ const BRAKE_HOLD=.6;
 const stopLampOn=o=>o.v.stopLamp!==false&&o.v.type!='ped'&&o.sp<.05&&!(o.manual&&o.gear=='P');
 function brakeStep(){for(const o of sim){if(o.psp!=null&&(o.psp-o.sp)/DT>1.2)o.brkT=T;o.brkLit=(o.brkT!=null&&T-o.brkT<BRAKE_HOLD)||stopLampOn(o)}}
 const brakingOf=o=>!!o.brkLit;
+// một đèn xi nhan đang sáng ở điểm x,y (toạ độ vẽ của xe); sx −1 trái, 1 phải; k cỡ quầng. Kiểu hình có thể thay (STYLE_HOOKS)
+function drawBlinkLamp(g,o,sx,x,y,k,narrow){g.fillStyle='#ffaa0055';g.beginPath();g.arc(x,y,(narrow?.2:.42)*k,0,7);g.fill();g.fillStyle=narrow?'#ff9a00':'#ffb814';g.beginPath();g.arc(x,y,(narrow?.09:.17)*Math.sqrt(k),0,7);g.fill()}
 function drawVehicle(g,o,t){const A=TYPES[o.v.type],l=A.l,w=A.w,col=o.v.color,a=clamp(o.wheel||0,-.75,.75),ty=o.v.type;
  g.save();if(o.fade!=null)g.globalAlpha*=o.fade;drawShadow(g,o);g.translate(o.x,o.y);g.rotate(o.h+Math.PI/2);
   // người đi bộ và xe đạp được vẽ to hơn kích thước thật một chút cho dễ nhìn (chỉ ảnh hưởng hình vẽ)
@@ -39,6 +41,6 @@ function drawVehicle(g,o,t){const A=TYPES[o.v.type],l=A.l,w=A.w,col=o.v.color,a=
  if(ty=='ped'||ty=='bike'){const k=clamp(+VIEW().actorScale||1.3,.8,2.2);g.save();g.scale(k,k);MODEL[ty](g,w,l,col,a,o);g.restore()}else MODEL[ty](g,w,l,col,a,o);
  if(o.v.id&&isPrio(o.v))drawBeaconGlow(g,o,w,l);
  const sg=o.v.id?sigOf(o):o.sig;
- if(sg&&ty!='ped'&&blinkLit(o.v,t)){const k=clamp(+o.v.blinkGlow||1,.5,2.5),narrow=ty=='moto'||ty=='bike';for(const sx of [-1,1])if(sg=='H'||sg==(sx<0?'L':'R'))for(const [x,y] of blinkLocal(o,sx)){g.fillStyle='#ffaa0055';g.beginPath();g.arc(x,y,(narrow?.2:.42)*k,0,7);g.fill();g.fillStyle=narrow?'#ff9a00':'#ffb814';g.beginPath();g.arc(x,y,(narrow?.09:.17)*Math.sqrt(k),0,7);g.fill()}}
+ if(sg&&ty!='ped'&&blinkLit(o.v,t)){const k=clamp(+o.v.blinkGlow||1,.5,2.5),narrow=ty=='moto'||ty=='bike';for(const sx of [-1,1])if(sg=='H'||sg==(sx<0?'L':'R'))for(const [x,y] of blinkLocal(o,sx))drawBlinkLamp(g,o,sx,x,y,k,narrow)}
  g.restore();
  if(sg=='H'&&o.v.hzIcon&&o.v.id&&blinkLit(o.v,t)){g.save();g.translate(o.x+w/2+1.1,o.y-.4);poly(g,[[0,-.85],[.95,.75],[-.95,.75]],'#ffcf1f','#c62832',.2);txt(g,'!',0,.2,1,'#111');g.restore()}}

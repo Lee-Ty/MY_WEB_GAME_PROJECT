@@ -1,9 +1,35 @@
 # CURRENT STATUS (13/12/2026)
 
+## Mới nhất (lần 82): mẫu xe chính mặc định là mẫu 6 "Sóng chàm"
+- Người dùng đổi mẫu chính từ 11 sang 6. `v.skin`: 'song' (Sóng chàm, mặc định), 'lc' (Mũi tên + con dấu), '' (không). Vẽ trong `MAUXE` (style_dongho.js) và `skinGoc` (skin.js).
+- Ô "Mẫu mặc định của xe chính (mọi cảnh)" ở tab Xe: Sóng chàm / Mũi tên + con dấu / Không tự đổi (`localStorage sabanXeChinh`). File đã lưu với mẫu LC tự mặc từ bản trước (`S.mainSkin===true`) được chuyển sang mẫu mặc định một lần.
+- "Áp cho mọi ô tô cùng màu" tính theo màu trước khi mặc mẫu (`v.color0`), nên dùng được cả khi xe đã mặc mẫu khác.
+- Bản trước: `history/app_v99.html`. **Bản kế tiếp lưu thành `history/app_v100.html`.**
+
+## Mới nhất (lần 81): cảnh đêm, cây tối theo cảnh, cột đèn nằm trên ánh đèn
+- Cây vẫn ở lớp trên cùng của cảnh nhưng giờ cùng bị phủ tối (đêm, chạng vạng, mưa) và sáng lên trong quầng đèn đường, đèn pha: `drawTrees` (render.js) vẽ cây ra lớp riêng, `envOnTrees` (env.js) phủ lớp tối và ánh đèn lên đúng chỗ có cây.
+- Đèn đường bật thì cột đèn được vẽ lại TRÊN quầng sáng (`drawLampsLit`), bóng đèn rực; cột khuất dưới tòa nhà thì không vẽ lại. Áp dụng cho mọi kiểu hình.
+- Kiểm tra: cảnh ban ngày như cũ (hai cảnh có highlight lệch tối đa 1/255 ở mép cây do làm tròn). Cảnh đêm vẽ chậm thêm khoảng 4 ms mỗi khung. Bản trước: `history/app_v98.html`. Bản sau đó: `history/app_v99.html`.
+
+## Mới nhất (lần 80): mẫu "Mũi tên + LC" là mặc định của XE CHÍNH
+- Người dùng yêu cầu: xe chính luôn ưu tiên mẫu này, vẫn tự đổi được. Mở file cũ, tạo cảnh, thêm ô tô đầu tiên, bấm "Đặt làm xe chính" đều tự mặc mẫu (`skinCfg`, `skinMain` trong skin.js). Ô tô trùng màu xe chính cũng được mặc (các bản của xe chính cho từng trường hợp).
+- Mỗi file chỉ tự mặc một lần (`S.mainSkin`), sau đó theo lựa chọn của người dùng. `v.color0` giữ màu cũ để trả lại khi chọn "Không". Công tắc chung và chữ mặc định: `localStorage sabanXeChinh`.
+- `chup_khung.js` chế độ so hình tự tắt mẫu này. Bản trước: `history/app_v97.html`. Bản sau đó: `history/app_v98.html`.
+
+## Mới nhất (lần 79): mẫu xe chính màu trắng "Mũi tên + LC"
+- Người dùng chọn mẫu 11 trong 20 mẫu (`deliverables/model_thiet_ke/xe_chinh_trang/`). Module `skin.js`: `v.skin` ('' hoặc 'lc'), `v.skinText` (chữ trên nóc, tối đa 3 ký tự, mặc định LC). Chỉ cho ô tô con; có ở cả kiểu Gốc và Đông Hồ.
+- Cảnh mẫu và 4 map mẫu: xe chính dùng mẫu này (`xeChinh`). File cũ giữ nguyên xe cũ; bật bằng nút "★ Dùng mẫu xe chính" hoặc "Áp cho mọi ô tô cùng màu" ở tab Xe.
+- Kiểm tra: kiểu Gốc giống bản cũ từng điểm ảnh ở 21 cảnh, 0 lỗi JS. Bản trước: `history/app_v96.html`. Bản sau đó: `history/app_v97.html`.
+
+## Mới nhất (lần 78): vẽ lại đèn xe kiểu Đông Hồ đúng góc nhìn từ trên
+- Đèn pha, đèn hậu, xi nhan là dải kính ôm theo góc thân xe (`den`, `vungDen`, `daiKinh`, `XE`, `HOP` trong style_dongho.js), không còn hình tròn đặt trên ca-pô. Xi nhan sáng ngay trên miếng kính vàng ở góc xe; ánh đèn hắt ra mặt đường, gần như không nhuộm thân xe.
+- Thêm hai chỗ cắm cho kiểu hình: `drawBlinkLamp` (actors.js), `tailGlow` (env.js). Kiểu Gốc giống bản cũ từng điểm ảnh ở 21 cảnh.
+- Bản trước: `history/app_v95.html`. Bản sau đó: `history/app_v96.html`.
+
 ## Mới nhất (lần 77): kéo chỉnh dải quét quan sát ngay trên bản đồ
 - Module mới `lookdrag.js` (sau rotate.js). Tab Xe, đang dừng ở giây có hiệu ứng `look` của xe đang chọn: 5 nút kéo quanh xe (Từ, Tới, ↔ độ rộng, ⤢ tầm nhìn, ✥ xoay cả dải), nấc 5°, giữ Shift là 1°. Chạy ở màn hình thường và "Khung xuất"; hoàn tác được; không vào video.
 - Nút "✋ Kéo chỉnh trên bản đồ" trong ô hiệu ứng: dừng cảnh và nhảy tới đoạn có hiệu ứng.
-- Kiểm tra bằng thao tác chuột thật (Playwright) ở hai chế độ, 0 lỗi JS. Bản trước: `history/app_v94.html`. **Bản kế tiếp lưu thành `history/app_v95.html`.**
+- Kiểm tra bằng thao tác chuột thật (Playwright) ở hai chế độ, 0 lỗi JS. Bản trước: `history/app_v94.html`. Bản sau đó: `history/app_v95.html`.
 
 ## Mới nhất (13/12/2026, lần 76): màu xe chọn nhanh, ô xuất phát/ẩn ở Lịch trình, dải quét quan sát
 - Tab Xe: dưới ô "Màu" (và "Màu thùng" của container) có 14 ô màu bấm nhanh (`mauNhanh` trong ui.js). Bảng màu theo kiểu hình: `mauXe`, `hienMau` trong `addStyle` (styles.js). Bấm màu không đưa cảnh về đầu.

@@ -3,6 +3,11 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] Xác nhận lần 82: mẫu xe chính Sóng chàm.
+- [ ] Xác nhận lần 81: cây và cột đèn trong cảnh đêm.
+- [ ] Xác nhận lần 80: mẫu xe chính là mặc định cho mọi cảnh.
+- [ ] Xác nhận lần 79: mẫu xe chính "Mũi tên + LC".
+- [ ] Xác nhận lần 78: đèn xe kiểu Đông Hồ.
 - [ ] Xác nhận lần 77: kéo chỉnh dải quét quan sát trên bản đồ.
 - [ ] (13/12/2026) Xác nhận lần 76: màu xe chọn nhanh, ô xuất phát/ẩn ở Lịch trình, dải quét quan sát.
 - [ ] (13/12/2026) Xác nhận lần 75: kiểu Tranh Đông Hồ và ô chọn kiểu hình trong app chính.

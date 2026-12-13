@@ -93,7 +93,7 @@ ve.drawZooms=function(g,W,H,c,k,preview){for(const z of S.zooms||[]){if(!z.on)co
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=e;
  if(z.line){const d=Math.hypot(bx-sx,by-sy)||1,ux=(bx-sx)/d,uy=(by-sy)/d,P=[sx+ux*rs,sy+uy*rs,bx-ux*r,by-uy*r];for(const [w,m] of [[10,I],[5,z.color]]){g.setLineDash(w>6?[]:[16*k,9*k]);g.strokeStyle=m;g.lineWidth=w*k;g.lineCap='butt';g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(P[2],P[3]);g.stroke();g.setLineDash([]);g.lineWidth=w*k;g.beginPath();g.arc(sx,sy,rs,0,7);g.stroke()}}
  fill(g,moved(khung,10*k,13*k),'#1a120c66');fill(g,khung,'#2b211a');
- g.save();g.clip(khung);const zc=c.z*mag,cz={x:tx-(bx-W/2)/zc,y:ty-(by-H/2)/zc,z:zc};drawScene(g,W,H,cz,false);drawEnv(g,W,H,cz,k);if(z.noLamps){g.setTransform(cz.z,0,0,cz.z,W/2-cz.x*cz.z,H/2-cz.y*cz.z);for(const o of S.objs)if(o.k=='tree'&&objOn(o))drawObj(g,o)}else drawTop(g,W,H,cz);g.restore();
+ g.save();g.clip(khung);const zc=c.z*mag,cz={x:tx-(bx-W/2)/zc,y:ty-(by-H/2)/zc,z:zc};drawScene(g,W,H,cz,false);drawEnv(g,W,H,cz,k);if(z.noLamps)drawTrees(g,W,H,cz);else drawTop(g,W,H,cz);g.restore();
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=e;edge(g,khung,I,17*k);edge(g,khung,z.color,8*k);dash(g,moved(khung,1.5*k,2*k),z.color,10.5*k,[90*k,60*k,50*k,80*k],20*k);
  g.textAlign='center';g.textBaseline='middle';
  if(!z.noTag){g.font=`800 ${26*k}px system-ui,sans-serif`;const tag='×'+mag,tw=g.measureText(tag).width+62*k,y0=by-hh,q=box(bx-tw/2,y0-20*k,tw,40*k,7*k);fill(g,moved(q,3*k,4*k),'#1a120c66');fill(g,q,NEN);edge(g,q,I,4*k);const lx=bx-tw/2+24*k;edge(g,ell(lx-2*k,y0-2*k,7.5*k),I,3.6*k);ln(g,lx+4*k,y0+4*k,lx+9.5*k,y0+9.5*k,4.5*k,I);g.fillStyle=CHU;g.fillText(tag,bx+14*k,y0+1*k)}
