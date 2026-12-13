@@ -56,7 +56,7 @@ car Ô tô 4,4×1,9 · moto Xe máy 2×0,8 · truck Xe tải 7×2,4 · bus Xe bu
 - Hiện theo giây hoặc khi xe chính đi hết lịch trình (`atEnd`). Có thời lượng (0 = tới hết), thanh đếm, vị trí (auto né xe chính / bottom / middle / top), dịch ngang/dọc, độ rộng, cỡ chữ.
 - Bố cục 4 phần: **Tiêu đề · Biển báo · Nội dung luật (tự lấy theo biển hoặc tự nhập) · Mẹo/lưu ý**.
 - Kéo popup bằng chuột. **Mẫu vị trí** (`popPresets`, localStorage `sabanPopPresets`). Nút × để tắt popup khi xem trước (không có trong video).
-- **🔍 Khung phóng to** (`zooms`): phóng một điểm hoặc bám theo xe; 2–8 lần; tròn hoặc chữ nhật; màu viền, đường nối, chú thích, giây bắt đầu, thời lượng; kéo được.
+- **🔍 Khung phóng to** (`zooms`): phóng một điểm hoặc bám theo xe; 1–8 lần; tròn hoặc chữ nhật; màu viền, đường nối, chú thích, giây bắt đầu, thời lượng; kéo được.
 
 ## Tab Camera
 - Camera mặc định của video: theo xe nào, độ phóng (mặc định 36 px/m), nhìn trước xe (mặc định 6 m).
@@ -66,7 +66,7 @@ car Ô tô 4,4×1,9 · moto Xe máy 2×0,8 · truck Xe tải 7×2,4 · bus Xe bu
 ## Tab Âm thanh
 - Còi theo loại xe (`HORNS`): car1 còi đôi, car2 bíp bíp, moto1 tít, moto2 tít tít, truck1 còi hơi trầm, truck2 còi hơi hai hồi, bus1 hai nốt, bell chuông xe đạp.
 - Còi hú (`SIRENS`): wail, yelp, hilo, none. Có âm lượng.
-- Tiếng camera phạt nguội; tiếng xi nhan (ting tong / tích tắc rơ-le / tắt; cho xe chính / xe đang theo / tất cả); tiếng hiệu ứng focus/✗/✓.
+- Tiếng camera phạt nguội; tiếng xi nhan (ting tong / tích tắc rơ-le / tắt; xe chính luôn có tiếng; thêm xe đang theo / tất cả); tiếng hiệu ứng focus/✗/✓.
 - Nạp tệp âm thanh riêng (dưới 12 MB, lưu base64 trong dự án) và đặt theo giây (`tracks`), có âm lượng và lặp.
 - Mọi tiếng có sẵn đều **tổng hợp bằng mã** (`synth` trong `audio2.js`), không cần tệp ngoài.
 

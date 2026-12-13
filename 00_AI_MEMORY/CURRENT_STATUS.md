@@ -1,5 +1,33 @@
 # CURRENT STATUS (13/12/2026)
 
+## Mới nhất (lần 86): xuất luôn "Rất cao"; skill dựng cảnh
+- Người dùng yêu cầu chất lượng xuất luôn rất cao: `migrate()` đặt `S.rec.rate=20` mỗi lần mở app hoặc mở file (kể cả file cũ lưu 12); mặc định `recCfg`, `export.js` cũng 20; quay trực tiếp 20 Mbps. Vẫn chọn thấp hơn được trong phiên đang mở.
+- Skill của dự án `.claude/skills/dung-canh-sa-ban/`: quy trình từ kịch bản tới JSON, tài liệu engine và nội dung, bộ script (`gen_common`, `ky_thuat`, `bien`, `tim_bien`, `do_xe`, `kiem_tra`, `chup_luoi`, `xuat_thu`, khung mẫu `mau_3_truong_hop`). Quy tắc mới về dựng cảnh thì ghi vào skill này.
+- Kiểm tra: `quick_check.js` 0 lỗi JS; mở file cũ lưu 12 Mbps → xuất ở 20.000.000 bit/giây; khung mẫu và mọi script của skill đã chạy. Bản trước: `history/app_v103.html`. **Bản kế tiếp lưu thành `history/app_v104.html`.**
+
+## Mới nhất (lần 85): vệt gió giảm thêm 50%
+- Hệ số độ đậm trong `windLines` (wind.js) từ `.6` xuống `.3` (bằng 30% bản đầu). `windK` 1 vẫn là chuẩn.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS, xem ảnh video 13 và 18. Bản trước: `history/app_v102.html`. Bản sau đó: `history/app_v103.html`.
+
+## Mới nhất (lần 84): vệt gió giảm còn 60%
+- Người dùng thấy vệt gió ổn, yêu cầu giảm mức độ còn khoảng 60%: hệ số `.6` cho độ đậm trong `windLines` (wind.js); độ dài, số vệt giữ nguyên, `windK` 1 vẫn là chuẩn.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS, xem ảnh video 13 và 18. Bản trước: `history/app_v101.html`. Bản sau đó: `history/app_v102.html`.
+
+## Mới nhất (lần 83): xi nhan xe chính luôn có tiếng, zoom nhập được số âm, vệt gió sau xe
+- Tiếng xi nhan: xe chính luôn có tiếng, kể cả các bản của xe chính ở từng trường hợp (`laXeChinh` trong audio2.js: cùng loại và cùng mặc mẫu xe chính, hoặc trùng màu và cùng hiện tốc độ). Trước đây chỉ xe có id = `S.mainId` nên TH2, TH3 bị câm. Vẫn tắt được từng xe ("Không tiếng") hoặc tắt hẳn ở tab Âm thanh.
+- Zoom: tọa độ y âm bị ép về 0 vì `NONNEG` có 'y' (giây đèn vàng). Sửa trong events.js: đối tượng có cả x thì y được âm (sửa luôn mốc camera và vật khác). Mức phóng nay từ 1 lần (trước tối thiểu 1,5 khi vẽ).
+- Vệt gió: module mới `src/modules/wind.js` (trước skin.js). `S.view.wind` 'all' (mặc định) | 'main' | 'off', `S.view.windK`, `v.wind`. Có từ 20 km/h, rõ nhất ở 100 km/h. Chỉ là hình vẽ; kiểu hình thay được qua `windLines` (STYLE_HOOKS) hoặc màu `mau.wind`.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; tắt gió thì 21 cảnh cũ giống bản trước từng điểm ảnh, chuyển động giống hệt; gõ thật số âm trong bảng zoom; xuất thử MP4 8 giây được. Bản trước: `history/app_v100.html`. Bản sau đó: `history/app_v101.html`.
+
+## Cảnh mới (13/12/2026): video 18 "Lỡ lối ra cao tốc" (chỉ thêm JSON, không sửa mã app)
+- `data/video_mau/video18_lo_loi_ra_cao_toc.json`, bộ sinh `data/video_mau/cong_cu_top6/v18.py`. 65,8 giây (bản 2 theo yêu cầu người dùng: xuất phát xa hơn, TH1 cho xe tải đâm luôn, cả 2 lối ra có biển GIẢM TỐC ĐỘ IE.473, P.127 60 rồi 40 kèm biển phụ LỐI RA, xe TH3 chạy đúng theo biển): TH1 phanh gấp rồi lùi, TH2 quay đầu chạy ngược chiều, TH3 chạy tiếp tới lối ra sau.
+- Bảng lối ra "LỐI RA EXIT · BẾN LỨC · TT. BẾN LỨC · TT. ĐỨC HÒA" vẽ theo ảnh mẫu người dùng gửi, đã bỏ chữ "2 km" theo yêu cầu (`board_benluc` trong v18.py, biển tự tạo `xbenluc`, ảnh rời `deliverables/bien_loi_ra_ben_luc.png`), đặt trước cả hai lối ra; biển LỐI RA nhỏ dời về sát mũi. `video18_..._3.json` = bản `_2` người dùng chỉnh + bảng này; bản `_2` giữ nguyên.
+- QUY TẮC (người dùng yêu cầu): mọi xe trong cảnh JSON đi bằng Lịch trình (`pts`), không dùng bản ghi lái tay `rec`.
+- Lùi xe bằng Lịch trình: điểm kế tiếp nằm ngay phía đuôi xe, cùng x; điểm quay chiều đặt xa hơn chỗ dừng khoảng 3-4 m vì app bo góc. Đứng lại ở cuối mà vẫn phanh gấp giữa đường: `end:'hide'` và chặng cuối 0 km/h (`end:'stop'` làm xe giảm tốc từ rất sớm).
+- Lối ra cao tốc dựng bằng các vật `ramp` (hàm `build_exit` trong v18.py) vì `AREA.merge` chỉ có chiều nhập.
+- Luật đã đối chiếu văn bản Luật 36/2024/QH15 (Công báo số 977+978): Điều 15 khoản 4, Điều 16 khoản 2, Điều 25 khoản 1.
+- Kiểm tra: 0 lỗi JS, chỉ có 2 va chạm cố ý (TH1 giây 14,6; TH2 giây 32,1), xuất thử MP4 được (65,8 giây, 60 hình/giây).
+
 ## Mới nhất (lần 82): mẫu xe chính mặc định là mẫu 6 "Sóng chàm"
 - Người dùng đổi mẫu chính từ 11 sang 6. `v.skin`: 'song' (Sóng chàm, mặc định), 'lc' (Mũi tên + con dấu), '' (không). Vẽ trong `MAUXE` (style_dongho.js) và `skinGoc` (skin.js).
 - Ô "Mẫu mặc định của xe chính (mọi cảnh)" ở tab Xe: Sóng chàm / Mũi tên + con dấu / Không tự đổi (`localStorage sabanXeChinh`). File đã lưu với mẫu LC tự mặc từ bản trước (`S.mainSkin===true`) được chuyển sang mẫu mặc định một lần.

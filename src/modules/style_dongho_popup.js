@@ -88,7 +88,7 @@ ve.popCard=function(g,p,W,H,k,age,left,preview){const PAD0=44;k*=clamp((+p.wpct|
 const hinh=(shape,x,y,r)=>shape=='rect'?box(x-r,y-r*.75,2*r,1.5*r,Math.min(14,r*.1)):ell(x,y,r);
 ve.drawZooms=function(g,W,H,c,k,preview){for(const z of S.zooms||[]){if(!z.on)continue;let age=T-z.t,dur=+z.dur||3;const sel_=preview&&sel.zoom==z.id;if(!(age>=0&&age<=dur)&&!sel_)continue;if(sel_&&!(age>=0&&age<=dur)){age=9;dur=99}
  let tx=+z.x,ty=+z.y;if(z.target&&z.target!='point'){const o=sim.find(o=>o.v.id==z.target);if(o&&o.visible){tx=o.x;ty=o.y}}
- const ap=clamp(Math.min(age/.3,(dur-age)/.3),0,1),e=1-Math.pow(1-ap,3),mag=clamp(+z.mag||3,1.5,8);
+ const ap=clamp(Math.min(age/.3,(dur-age)/.3),0,1),e=1-Math.pow(1-ap,3),mag=clamp(+z.mag||3,1,8);
  const bx=(+z.px||70)/100*W,by=(+z.py||30)/100*H,r=Math.max(10,(+z.size||34)/100*Math.min(W,H)/2*(.4+.6*e)),sx=W/2+(tx-c.x)*c.z,sy=H/2+(ty-c.y)*c.z,rs=Math.max(8*k,r/mag),khung=hinh(z.shape,bx,by,r),hh=z.shape=='rect'?r*.75:r;
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=e;
  if(z.line){const d=Math.hypot(bx-sx,by-sy)||1,ux=(bx-sx)/d,uy=(by-sy)/d,P=[sx+ux*rs,sy+uy*rs,bx-ux*r,by-uy*r];for(const [w,m] of [[10,I],[5,z.color]]){g.setLineDash(w>6?[]:[16*k,9*k]);g.strokeStyle=m;g.lineWidth=w*k;g.lineCap='butt';g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(P[2],P[3]);g.stroke();g.setLineDash([]);g.lineWidth=w*k;g.beginPath();g.arc(sx,sy,rs,0,7);g.stroke()}}

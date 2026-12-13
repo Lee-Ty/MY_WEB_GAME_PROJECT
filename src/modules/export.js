@@ -49,7 +49,7 @@ function exportBusy(){if(exporting){exporting.cancel=true;say('Đang hủy…')}
 async function exportVideo(){if(exportBusy())return;
  if(!window.VideoEncoder||!window.VideoFrame){say('Trình duyệt này chưa hỗ trợ xuất từng khung. Hãy dùng Chrome hoặc Edge mới.');return}
  const R=recCfg(),fps=+R.fps==30?30:60,per=60/fps,F_=frameDim(),W_=F_.w,H_=F_.h;
- let vcfg=null;for(const codec of ['avc1.64002A','avc1.640028','avc1.4D402A','avc1.42E02A']){const c={codec,width:W_,height:H_,bitrate:(+R.rate||12)*1e6,framerate:fps,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
+ let vcfg=null;for(const codec of ['avc1.64002A','avc1.640028','avc1.4D402A','avc1.42E02A']){const c={codec,width:W_,height:H_,bitrate:(+R.rate||20)*1e6,framerate:fps,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
  if(!vcfg){say('Máy này không mã hóa được H.264. Hãy dùng nút Quay video.');return}
  audioInit();try{await AC.resume()}catch(e){}loadAudio();for(let i=0;i<50&&Object.keys(S.audio||{}).some(k=>!buffers[k]||!buffers[k].buf);i++)await new Promise(r=>setTimeout(r,100));
  const job=exporting={cancel:false};stop();playing=false;frameLock=F_;

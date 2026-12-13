@@ -21,6 +21,7 @@ Chạy Python: `PYTHONIOENCODING=utf8 python ...` (máy Windows, Git Bash). Play
 - `keep:true` = giữ khoảng cách xe phía trước; nó coi xe ở làn sát bên (cách < ~1.5 m ngang) là "phía trước" → xe kẹt. Xe chính / xe ưu tiên nên `keep:False` khi đi sát hàng xe khác.
 - Va chạm: hai hộp xe chạm nhau → cả hai đứng yên (`crash.stop`). Kiểm tra bằng probe: chỉ được có va chạm CỐ Ý.
 - `brakeAt`/`brakeTo` (giây tuyệt đối) = phanh gấp tối đa 9 m/s²; `skid:'on'` để có vệt bánh.
+- **MỚI (13/12/2026): mọi xe đi bằng Lịch trình (`pts`), KHÔNG dùng `rec`.** Cách lùi bằng `pts`: xem TH1 trong `v18.py`. Dòng dưới là cách cũ.
 - Lùi xe: dùng `rec` + `recHz:60` (xem `recveh` trong v9.py). Đèn lùi tự sáng (app đã có), có `revBeep:'on'` nếu muốn tiếng bíp.
 - Hiệu ứng `fx`: `x` (✗), `v` (✓), `horn`, `hazard`, `focus`, `cam` (camera phạt nguội), `talk` (bong bóng: text, style 'angry'|'say'|'think', side), `look` (nhìn gương, side), `path` (vệt đường đi phía trước), `siren`.
 - Đèn: `light(up,down,left,right,num)` mỗi hướng là kế hoạch `[{t,c:'G'|'Y'|'R'}]`. Mũi tên riêng: sửa `heads[dir]['L'|'S'|'R']` thành `lamp('manual', plan)`.

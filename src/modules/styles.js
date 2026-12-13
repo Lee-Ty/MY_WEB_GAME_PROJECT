@@ -13,7 +13,7 @@
  3. Vật vẽ nhiều nét thì bọc bằng STK.sp(...) để lưu sẵn thành ảnh. Không dùng Math.random() (dùng STK.ban). */
 const STYLES={},STYLE_DEF='dongho',STYLE_GOC={},STYLE_MODEL={};
 const STYLE_HOOKS=['drawObj','drawArea','drawBuilding','drawLampPost','drawLampShadow','drawRail','drawField','drawMedian','drawIsland','drawRoundabout','drawParking','drawTreeShade','drawShadow',
- 'roadText','roadMoto','drawArc','drawRamp','drawMerge','mRail','drawSkids','drawYellowZones','drawPathGuides','drawMotionArrows',
+ 'roadText','roadMoto','drawArc','drawRamp','drawMerge','mRail','drawSkids','drawYellowZones','windLines','drawPathGuides','drawMotionArrows',
  'housing','bulb','countBox','arrowIcon','pedIcon','drawGantry','drawPanelBoard','drawDoors','drawFallen','drawRevLamps','drawBeaconGlow','drawBlinkLamp','tailGlow',
  // lớp thông tin trên video (toạ độ màn hình)
  'popCard','popLayout','popLayoutDark','drawZooms','drawTitle','drawBubbles','drawMarks','drawHud','drawCaseBar','drawCut','drawScore','drawFlash','drawCamFx','drawCrash','drawFx','drawLook','drawRevTags','speedTags'];
