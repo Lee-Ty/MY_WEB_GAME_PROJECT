@@ -1,5 +1,50 @@
 # CURRENT STATUS (13/12/2026)
 
+## Skill dựng cảnh mở rộng (14/12/2026, không đổi app)
+- Gom cách làm video 19 vào `.claude/skills/dung-canh-sa-ban/`: thêm `references/bien-tap.md` (nhịp, không che, so sánh khoảng cách, âm thanh, 8 câu tự chấm), `scripts/nghe_canh.py`, `scripts/nghe_mp4.py`, hàm thước đo, phanh gấp, hàng rơi, vạch chữ V, trộn âm (`ky_thuat.py`), biển và giá long môn (`bien.py`). `chup_luoi.py` nhận mốc không theo thứ tự.
+- Kiểm tra: sinh lại video 19 bằng bộ script mới giống hệt file đã giao; khung mẫu và cảnh thử dùng mọi hàm mới đều ĐẠT.
+- QUY TẮC (người dùng, 14/12/2026): sau MỌI việc phải đổi vai chuyên gia, tự đánh giá, sửa rồi mới báo. Quy trình ở `SKILL.md`, mục "Tự đánh giá sau mỗi việc".
+- `.agents/skills/dung-canh-sa-ban` là bản chép riêng, chưa cập nhật theo.
+
+## Mới nhất (14/12/2026, lần 92): tiếng nhịp vụt, ting cho popup và khung phóng to
+- Module mới `src/modules/nhip.js` (sau squeal.js, trước ui.js). `S.nhip` {on, vol .5, vut, ting, cut, thuoc, sai, dung, coi}; riêng popup, khung phóng to: `tieng` '' | 'canh' | 'vut' | 'off'. Mặc định bật cho mọi cảnh. Chỉnh: tab Âm thanh > Tiếng nhịp.
+- Nguyên tắc trộn ghi ở đầu module: hai tiếng vụt cách ≥ 0,9 giây, popup sát dấu ✓ ✗ không ting thêm, đang phanh/còi/va chạm thì nhỏ còn 60%, khung báo nguy không dùng ting vui.
+- Cảnh 19 trộn lại: dấu ✗ .35, dấu ✓ .6, còi .55, va chạm .65, xi nhan .35.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; hình video 18 giống bản trước; xuất MP4 80 giây, đỉnh 0,87. Âm sắc chưa có người nghe duyệt. Bản trước: `history/app_v109.html`. **Bản kế tiếp lưu thành `history/app_v110.html`.**
+
+## Mới nhất (14/12/2026, lần 91): tiếng phanh gấp mẫu 1, âm lượng 60%
+- Người dùng chọn mẫu 1 "Két dài tự nhiên" (`deliverables/am_thanh_phanh/`), âm lượng còn 60%: `S.squeal.vol` mặc định .3 (trước .5). Cảnh lưu bằng bản lần 90 với .5 được đổi sang .3 một lần (`S.squeal.ban`).
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; phổ âm trong app khớp mẫu 1; xuất MP4 video 19 đủ 80 giây có tiếng phanh. Bản trước: `history/app_v108.html`. Bản sau đó: `history/app_v109.html`.
+
+## Mới nhất (14/12/2026, lần 90): tiếng phanh gấp cho mọi xe
+- Module mới `src/modules/squeal.js` (sau gap.js, trước ui.js). `S.squeal` {on: true mặc định, vol .5, sound}; riêng xe `v.squeal` '' | 'on' | 'off'. Kêu khi phanh theo giờ (`brakeAt`) hoặc tốc độ tụt hơn 4,5 m/s trong 0,6 giây; tắt khi đâm, dừng. Ngoài khung hình nhỏ tiếng hơn; xe chính luôn đủ tiếng. Cảnh cũ có phanh gấp cũng có tiếng này.
+- Chỉnh: tab Âm thanh > Tiếng phanh gấp; tab Xe > Phanh gấp và vệt bánh.
+- Cảnh 19: trường hợp 3 dừng xong thì quan sát, xi nhan trái, sang làn trái đi tiếp tới hết video (80 giây).
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; hình video 13, 18 giống bản trước; xuất MP4 80 giây, đo thấy tiếng phanh trong file. Chưa ai nghe bằng tai để chỉnh âm sắc. Bản trước: `history/app_v107.html`. Bản sau đó: `history/app_v108.html`.
+
+## Mới nhất (14/12/2026, lần 89): mũi tên thước đo không đè vạch gióng
+- `gap.js`: mũi tên dừng trước vạch gióng một khe nhỏ; thước quá ngắn thì bỏ đầu mũi tên; hai thước cạnh nhau cách 54 (trước 40) nên không chạm nhau.
+- Cảnh 19: vạch chữ V dời phải 0,38 m cho đúng giữa làn (chữ '>' xoay 90° lệch khỏi tâm ô chữ).
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; xuất thử 10 giây. Bản trước: `history/app_v106.html`. Bản sau đó: `history/app_v107.html`.
+
+## Mới nhất (lần 88): thước đo mẫu A, nhãn "PHANH GẤP!"
+- Người dùng chọn mẫu A vì thước cũ nằm giữa hai xe che đèn phanh. `gap.js`: thước mảnh đặt cạnh xe, bảng số bên ngoài, thước cố định (`len`) tự nép cạnh thước thật; thêm `f.ben`. Hiệu ứng mới `phanh`: nhãn cảnh báo cạnh xe và quầng đèn phanh đậm hơn (`text`, `ben`), chỉ là hình vẽ.
+- QUY TẮC: không đặt gì che phần đường giữa hai xe và đèn phanh của xe trước; xe trước phanh gấp phải có lý do nhìn thấy được.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; video 8, 13, 18 giống bản trước từng điểm ảnh; xuất MP4 video 19 đủ 73,5 giây. Bản trước: `history/app_v105.html`. Bản sau đó: `history/app_v106.html`.
+
+## Mới nhất (lần 87): hiệu ứng "Thước đo khoảng cách"
+- Người dùng đồng ý thêm vào app. Module mới `src/modules/gap.js` (sau style_*, trước ui.js): hiệu ứng `gap` gắn vào xe phía sau, vẽ hai vạch chặn, đường nối, số mét thật từ đầu xe tới đuôi xe trước; `len` > 0 là thước dài cố định ("PHẢI CÁCH 70 m"). Các trường: `to, len, off, need, cap, mau, at, size`. Chỉnh ở tab Xe > Hiệu ứng.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; video 8, 13, 18 giống bản trước từng điểm ảnh; bấm thêm hiệu ứng trong giao diện được; đủ cả kiểu Gốc và Đông Hồ; xuất MP4 73,5 giây được. Bản trước: `history/app_v104.html`. Bản sau đó: `history/app_v105.html`.
+
+## Cảnh mới (13/12/2026): video 19 "Giữ khoảng cách trên cao tốc" (chỉ thêm JSON, không sửa mã app)
+- `data/video_mau/video19_giu_khoang_cach_cao_toc.json`, bộ sinh `data/video_mau/cong_cu_top6/v19.py`. 80 giây (giãn nhịp theo yêu cầu người dùng), kiểu Đông Hồ, dùng thước đo `gap`. TH1 bám đuôi 15 m, đâm đuôi (giây 18,15); TH2 cách 35 m, lách trái, xe tải suýt đâm; TH3 cách 72 m, dừng thẳng làn còn dư hơn 40 m.
+- Lý do xe trước phanh gấp (người dùng yêu cầu): TH1 xe trước gặp sự cố, bật đèn khẩn cấp; TH2, TH3 thùng hàng rơi chắn làn (`hang_roi` trong v19.py, vật `building` hiện theo giờ).
+- 4 mẫu thước đã thử: `deliverables/mau_thuoc_do/`, mã nháp `cong_cu_top6/mau_thuoc_do.js`. Người dùng chọn A.
+- Bối cảnh CT.01 Cầu Giẽ - Ninh Bình, tối đa 100 km/h (báo cafef 10/10/2026: VEC dự kiến áp dụng từ 12/10/2026; chưa xác nhận đã đổi biển). Bảng trên giá long môn là tự vẽ, không phải bản chụp biển thật.
+- Luật: Thông tư 38/2024/TT-BGTVT Điều 11 (35/55/70/100 m), đọc trên trang thứ cấp (hoatieu.vn, lsvn.vn 20/09/2026), chưa mở được bản gốc.
+- Bản sửa theo người dùng: một giá long môn có một bảng xanh ghi tối đa 100 và tối thiểu 60 cạnh nhau (ảnh vẽ bằng `bien_toc_do`, đổi số thì sửa bộ sinh); biển IE.471 thay bằng bảng vàng "GIỮ KHOẢNG CÁCH AN TOÀN / SAFE STOPPING DISTANCE" vẽ theo ảnh, kèm P.127 100 cạnh cột. Bảng rộng trên giá long môn ghép từ các ô vuông (`bang_ghep` trong v19.py) để không có mảng bóng thừa.
+- Kiểm tra: 0 lỗi JS, chỉ 1 va chạm cố ý, xuất thử MP4 đủ 73,5 giây.
+
 ## Mới nhất (lần 86): xuất luôn "Rất cao"; skill dựng cảnh
 - Người dùng yêu cầu chất lượng xuất luôn rất cao: `migrate()` đặt `S.rec.rate=20` mỗi lần mở app hoặc mở file (kể cả file cũ lưu 12); mặc định `recCfg`, `export.js` cũng 20; quay trực tiếp 20 Mbps. Vẫn chọn thấp hơn được trong phiên đang mở.
 - Skill của dự án `.claude/skills/dung-canh-sa-ban/`: quy trình từ kịch bản tới JSON, tài liệu engine và nội dung, bộ script (`gen_common`, `ky_thuat`, `bien`, `tim_bien`, `do_xe`, `kiem_tra`, `chup_luoi`, `xuat_thu`, khung mẫu `mau_3_truong_hop`). Quy tắc mới về dựng cảnh thì ghi vào skill này.

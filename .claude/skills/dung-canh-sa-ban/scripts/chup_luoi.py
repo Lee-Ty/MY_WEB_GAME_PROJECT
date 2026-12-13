@@ -29,7 +29,7 @@ with sync_playwright() as p:
       const log=[];let seen={};
       const snapPairs=()=>{for(const k in pairHit)if(pairHit[k]&&!seen[k]){seen[k]=1;log.push(T.toFixed(2)+' '+k)}};
       seeking=true;
-      times.forEach((t,i)=>{while(T<t-DT/2){step();snapPairs()}
+      times.forEach((t,i)=>{if(T>t+DT){reset();seen={}}while(T<t-DT/2){step();snapPairs()}
         renderVideo(false);g.drawImage(out,(i%cols)*W,Math.floor(i/cols)*H,W,H);
         g.fillStyle='#ff0';g.font='bold 20px sans-serif';g.fillText(t.toFixed(1),(i%cols)*W+4,Math.floor(i/cols)*H+20)});
       seeking=false;

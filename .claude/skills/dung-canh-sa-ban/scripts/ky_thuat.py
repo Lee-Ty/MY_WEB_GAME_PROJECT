@@ -1,6 +1,6 @@
 """Các kỹ thuật điều khiển xe bằng LỊCH TRÌNH đã kiểm chứng (video 18). Mọi hàm giả định xe chạy trên đường dọc, chiều đi lên (y giảm dần).
 Giờ là giây tuyệt đối của video. Làm xong luôn đo lại bằng do_xe.py, vì app bo góc và làm mượt đường đi nên có thể lệch 0,5–1 m."""
-from gen_common import P, veh
+from gen_common import P, veh, fx, obj, zoom, cue
 
 PHANH = 9.0                      # m/s², mức phanh gấp của app (brakeAt)
 
@@ -43,3 +43,58 @@ def phanh_roi_lui(id, name, color, x, y0, t0, v, t_phanh, t_lui, lui=9, v_lui=11
                [P(x, y0, v), P(x, (y0 + y_dung) / 2, v), P(x, y_dung - 4.6, v), P(x, y_cuoi - 2.6, v_lui), P(x, y_cuoi + 3, 0)],
                end='hide', main=True, keep=False, skid='on', skidFrom=0, skidTo=0, brakeAt=round(t_phanh, 2), brakeTo=round(t_lui, 2),
                revBeep='on', **kw), y_dung
+
+
+# ---------- khoảng cách, phanh gấp, vật chắn (từ video 19; cần app từ lần 92) ----------
+def thuoc(t, dai, toi, mau='do', chu='ĐANG CÁCH', **kw):
+    """Thước đo thật từ đầu xe này tới đuôi xe `toi`, số mét tự nhảy. Gắn vào fx của xe PHÍA SAU. mau: 'do' thiếu, 'xanh' đủ, 'vang' mốc phải có."""
+    return fx('gap', t, round(dai, 2), to=toi, mau=mau, cap=chu, **kw)
+
+
+def thuoc_chuan(t, dai, met, chu='PHẢI CÁCH'):
+    """Thước vàng dài cố định, app tự đặt cạnh thước thật. Cho hiện SAU thước thật khoảng 2 giây để người xem kịp so."""
+    return fx('gap', t, round(dai, 2), len=met, mau='vang', cap=chu, at=.8)
+
+
+def nhan_phanh(t, dai=2.2, chu='PHANH GẤP!'):
+    """Nhãn cạnh xe trước đúng lúc phanh, kèm đèn phanh rực hơn. Chỉ là hình: xe vẫn phải có brakeAt."""
+    return fx('phanh', t, dai, text=chu)
+
+
+def phanh(t, nha=0):
+    """Phanh gấp có vệt bánh: veh(..., **phanh(16.0)). nha: giờ nhả phanh để đi tiếp, 0 = đứng luôn."""
+    return dict(skid='on', skidFrom=0, skidTo=0, brakeAt=round(t, 2), brakeTo=round(nha, 2))
+
+
+def hang_roi(x, y_dung, t0, t1=0):
+    """Ba thùng hàng chắn làn x (chiều đi lên), thùng gần nhất cách đầu xe dừng ở tâm y_dung khoảng 4 m. Hiện từ t0 tới t1 (0 = tới hết). Trả về danh sách vật.
+    Cho hiện đúng lúc xe tải phía trước vừa đi qua chỗ đó, khoảng 1 giây trước khi xe sau nó phanh."""
+    out = []
+    for dx, dy, w, c, r in ((-.35, -7.6, 1.7, '#b98645', 12), (.75, -9.3, 1.4, '#a06d35', -18), (-.9, -10.2, 1.3, '#c99a5b', 34)):
+        out.append(obj('building', x + dx, round(y_dung + dy, 2), r, w=w, len=w, color=c, sign='', style='plain'))
+        out[-1].update(tOn=round(t0, 2), tOff=round(t1, 2))
+    return out
+
+
+def vach_v(x, y):
+    """Một cặp vạch chữ V (cách nhau 5 m) ở tim làn x, chiều đi lên. Chữ '>' lệch khỏi tâm ô chữ 0,38 m nên phải bù."""
+    return [obj('roadtext', round(x + .38, 2), y + d, -90, w=3, len=3, text='>', size=3.7, color='white') for d in (0, -5)]
+
+
+def khung_nguy(id, t, dai, dich, chu, x=0, y=0, mag=1.9, px=22, py=21):
+    """Khung phóng to báo sự cố: tiếng gõ báo nguy thay cho ting. dich: id xe hoặc 'point' (kèm x, y)."""
+    z = zoom(id, round(t, 2), dai, x, y, mag=mag, caption=chu, color='#ffd21f', px=px, py=py, size=34, target=dich)
+    z['tieng'] = 'canh'
+    return z
+
+
+def bam(t, z, vid, tr=0):
+    """Camera bám xe. Khung thấy cao 1920/z mét, ngang 1080/z mét (z càng lớn càng gần)."""
+    return cue(round(t, 2), 0, 0, z, tr, mode='follow', vid=vid)
+
+
+def tron_am(S):
+    """Trộn âm dễ nghe (đã đo ở video 19): dấu, còi, va chạm, xi nhan gốc to gấp 2–4 lần tiếng phanh."""
+    S['nhip'] = {'sai': .35, 'dung': .6, 'coi': .55}
+    S['crash']['vol'] = .65
+    S['blink']['vol'] = .35

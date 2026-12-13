@@ -31,7 +31,7 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 - Mép phải khung hình cách xe chính khoảng 11 m khi camera zoom 48, khoảng 10 m khi zoom 44. Tâm biển + nửa cỡ phải nằm trong đó.
 
 ## 5. Camera và khung phóng to
-- `cue(t, x, y, zoom, trans, mode, vid)`: `mode='follow'` bám xe `vid`; `zoom` càng lớn càng thấy rộng: khung thấy khoảng 0,84 × zoom mét theo chiều cao, 0,47 × zoom theo chiều ngang. Mỗi trường hợp cần một cue riêng vì xe chính là xe khác.
+- `cue(t, x, y, zoom, trans, mode, vid)`: `mode='follow'` bám xe `vid`; `zoom` càng LỚN càng GẦN: khung thấy khoảng 1920/zoom mét theo chiều cao, 1080/zoom mét theo chiều ngang (48 → 40×22 m; 18,5 → 104×58 m). Muốn thấy xa phía trước xe chính (70 m trở lên) thì bám một xe làn bên chạy cùng tốc độ, đi trước xe chính nửa quãng đó (`DC` trong `v19.py`). Mỗi trường hợp cần một cue riêng vì xe chính là xe khác.
 - Popup chiếm khoảng 35–40% phía trên: lúc popup hiện, xe chính phải ở nửa dưới. `S['camera']['offY']=3` cho cảnh bám xe; cảnh va chạm thì đổi sang cue `point` ngay sau cú đâm.
 - `zoom(id, t, dur, x, y, mag, caption, px, py, size, target)`: nhắm đúng toạ độ biển, bật khi biển đã vào khung. `px, py` là vị trí khung theo %, né xe và popup. Bảng chữ nhật rộng thì đặt `shape='rect'`.
 
@@ -43,4 +43,10 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 ## 7. Đèn và hiệu ứng
 - Đèn: `light(up, down, left, right)`, mỗi hướng là danh sách `{t, c}` với c là G, Y, R.
 - `fx(loại, giây, dài, ...)`: `x`, `v`, `horn`, `flash` (`mode`, `bright`), `talk` (`text`, `style` say/angry/think, `side` tr/tl/br/bl), `look` (`side`), `path` (`color`, `len`), `focus`, `cam`, `siren`, `hazard`.
+- Khoảng cách giữa hai xe: `thuoc()` trên xe phía sau (hiệu ứng `gap`, số mét tự tính), mức phải có `thuoc_chuan()`, nhãn xe trước `nhan_phanh()` (hiệu ứng `phanh`, chỉ là hình). Cách dùng cho dễ hiểu: `bien-tap.md` mục 3, 4.
+- Popup, khung phóng to, thẻ trường hợp, thước đo tự có tiếng vụt, ting. Khung báo sự cố, nguy hiểm đặt `z['tieng']='canh'` (viền đỏ thì tự nhận). Trộn dễ nghe: `tron_am(S)`.
+- Tiếng phanh gấp tự có cho mọi xe phanh gấp, không cần khai báo (`S['squeal']`, `v.squeal='off'` để tắt một xe).
+- Dừng rồi đi tiếp: `brakeTo` = giờ đi, điểm có `sig='L'` đặt trước chỗ dừng 2 m; bật `hazard` che tới lúc muốn hiện xi nhan (mẫu: r3 trong `v19.py`).
+- Vạch chữ V giữ khoảng cách: `vach_v(tim_làn, y)`.
+- Bảng rộng trên giá long môn: ghép ô vuông bằng `bang_ghep` + `gia_long_mon` (ảnh không vuông sẽ có mảng bóng thừa; ảnh phải có tỉ lệ ngang:dọc là số nguyên). Nhiều biển tốc độ thì gộp một bảng trên một giá.
 - Vệt gió sau xe và đèn phanh tự có, không cần khai báo.

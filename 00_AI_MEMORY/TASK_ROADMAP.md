@@ -3,8 +3,11 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (14/12/2026) Xác nhận lần 91, 92: tiếng phanh gấp mẫu 1; tiếng nhịp vụt, ting (âm sắc, âm lượng).
+- [ ] (13/12/2026) Xác nhận lần 88, 89: thước đo mẫu A, nhãn "PHANH GẤP!", mũi tên không đè vạch gióng.
 - [ ] (13/12/2026) Xác nhận lần 86: xuất luôn Rất cao; skill dựng cảnh.
 - [ ] (13/12/2026) Xác nhận lần 83: tiếng xi nhan xe chính, zoom số âm. (Vệt gió: người dùng đã thấy ổn, lần 84 giảm còn 60%, lần 85 giảm thêm 50%.)
+- [ ] (13/12/2026) Xem và xác nhận cảnh video 19 "Giữ khoảng cách trên cao tốc"; đối chiếu Điều 11 Thông tư 38/2024 với bản gốc.
 - [ ] (13/12/2026) Xem và xác nhận cảnh video 18 "Lỡ lối ra cao tốc".
 - [ ] Xác nhận lần 82: mẫu xe chính Sóng chàm.
 - [ ] Xác nhận lần 81: cây và cột đèn trong cảnh đêm.

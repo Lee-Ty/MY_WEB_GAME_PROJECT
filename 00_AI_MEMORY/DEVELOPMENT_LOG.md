@@ -15,6 +15,22 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 14/12/2026: gom cách làm video 19 vào skill `dung-canh-sa-ban`
+
+## 14/12/2026 (lần 92): tiếng nhịp cho popup, khung phóng to, module `nhip.js` (bản trước lưu `history/app_v109.html`)
+
+## 14/12/2026 (lần 91): tiếng phanh gấp mẫu 1, âm lượng mặc định 0,3 (bản trước lưu `history/app_v108.html`)
+
+## 14/12/2026 (lần 90): tiếng phanh gấp, module `squeal.js`; cảnh 19 trường hợp 3 chuyển làn đi tiếp (bản trước lưu `history/app_v107.html`)
+- Bản thử đầu dùng ngưỡng giảm tốc trung bình nên kêu nhầm khi xe giảm tốc theo lịch trình; đổi sang xét tốc độ tụt trong 0,6 giây.
+
+## 14/12/2026 (lần 89): mũi tên thước đo không đè vạch gióng; vạch chữ V cảnh 19 về giữa làn (bản trước lưu `history/app_v106.html`)
+
+## 13/12/2026 (lần 88): thước đo mẫu A đặt cạnh xe, hiệu ứng nhãn phanh gấp (bản trước lưu `history/app_v105.html`)
+
+## 13/12/2026 (lần 87): hiệu ứng Thước đo khoảng cách, module `gap.js` (bản trước lưu `history/app_v104.html`)
+- Người dùng muốn thấy khoảng cách giữa hai xe thay cho vệt hướng đi ở video 19. Cảnh 19 làm lại nhịp: mỗi lúc một thông tin, thước thật trước, thước "PHẢI CÁCH 70 m" hiện sau khoảng 2 giây.
+
 ## 13/12/2026 (lần 86): xuất luôn "Rất cao" (bản trước lưu `history/app_v103.html`); thêm skill `.claude/skills/dung-canh-sa-ban`
 
 ## 13/12/2026 (lần 85): vệt gió giảm thêm 50% (bản trước lưu `history/app_v102.html`)

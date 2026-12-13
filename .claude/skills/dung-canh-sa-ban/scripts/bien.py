@@ -8,6 +8,7 @@ Dùng khi danh mục biển của app chưa có. Kiểm tra trước: grep mã b
 """
 import base64, io, math
 from PIL import Image, ImageDraw, ImageFont
+from gen_common import obj
 
 XANH, XANH_DUONG, VANG = '#0b7a45', '#1f4fb0', '#f5a623'
 
@@ -30,6 +31,13 @@ def chu(co, dam=True):
         return f
     except Exception:
         return ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', int(co))
+
+
+def chu_vua(g, t, co, rong):
+    """Phông cỡ co, tự thu nhỏ cho chữ t vừa bề rộng (điểm ảnh)."""
+    while co > 20 and g.textlength(t, font=chu(co)) > rong:
+        co *= .96
+    return chu(co)
 
 
 def ma_hoa(im, size, mau=96):
@@ -87,3 +95,75 @@ def bang_loi_ra(ten, dia_danh, km=''):
               [(250, 268), (235, 338), (212, 318), (200, 306), (180, 283)]):
         g.polygon([(x * k, y * k) for x, y in P], fill=T)
     return ma_hoa(im, (w, h))
+
+
+# ---------- bảng treo trên giá long môn, biển cự ly (từ video 19) ----------
+O_TRONG = dict(icons=[], arrow='S', variant='', value='', text='', bg='green', light='none')
+
+
+def bien_cu_ly(t):
+    """Bảng xanh '50 m' trên hai cột sọc trắng đỏ, theo ảnh người dùng gửi."""
+    k, w, h = 2, 640, 600
+    im = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
+    for x in (150, 466):
+        for i in range(5):
+            g.rectangle((x * k, (360 + i * 48) * k, (x + 26) * k, (360 + i * 48 + 48) * k), fill='#d71920' if i % 2 == 0 else 'white')
+    g.rounded_rectangle((0, 0, w * k - 1, 364 * k), 22 * k, fill=XANH)
+    g.rounded_rectangle((12 * k, 12 * k, (w - 12) * k, 352 * k), 18 * k, outline='white', width=9 * k)
+    g.text((w * k / 2, 186 * k), t, font=chu(220 * k), fill='white', anchor='mm')
+    return ma_hoa(im, (w, h), 64)
+
+
+def bien_cao_toc(so="CT.01", ten="CẦU GIẼ - NINH BÌNH", huong="NINH BÌNH"):
+    """Bảng trên giá long môn: số hiệu CT.01, tên cao tốc, hướng đi."""
+    k, w, h = 2, 1100, 550
+    im = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
+    rr = lambda a, b, c, d, r, **q: g.rounded_rectangle((a * k, b * k, c * k, d * k), r * k, **q)
+    tx = lambda t, x, y, z, col='white', rong=1010: g.text((x * k, y * k), t, font=chu_vua(g, t, z * k, rong * k), fill=col, anchor='mm')
+    rr(0, 0, w - 1, h - 1, 24, fill=XANH); rr(12, 12, w - 13, h - 13, 18, outline='white', width=8 * k)
+    rr(44, 44, 296, 158, 14, fill='#fff200', outline='#111', width=5 * k); tx(so, 170, 101, 84, '#111', 226)
+    tx('CAO TỐC', 690, 101, 104)
+    tx(ten, w / 2, 250, 100)
+    g.line((44 * k, 328 * k, (w - 44) * k, 328 * k), fill='white', width=5 * k)
+    tx(huong, 640, 434, 124, rong=780)
+    g.line((170 * k, 502 * k, 170 * k, 412 * k), fill='white', width=26 * k)
+    g.polygon([(x * k, y * k) for x, y in ((170, 358), (112, 430), (228, 430))], fill='white')
+    return im
+
+
+def bien_toc_do(toi_da=100, toi_thieu=60):
+    """Một bảng xanh: tối đa (viền đỏ) và tối thiểu (tròn xanh dương) cạnh nhau, theo ảnh người dùng gửi."""
+    k, w, h = 2, 1100, 550
+    im = Image.new('RGBA', (w * k, h * k), XANH); g = ImageDraw.Draw(im)
+    g.rectangle((10 * k, 10 * k, (w - 11) * k, (h - 11) * k), outline='white', width=8 * k)
+    tron = lambda x, R, c: g.ellipse(((x - R) * k, (275 - R) * k, (x + R) * k, (275 + R) * k), fill=c)
+    tron(290, 215, '#d71920'); tron(290, 166, 'white'); tron(810, 215, 'white'); tron(810, 207, '#0b57a8')
+    g.text((290 * k, 279 * k), str(toi_da), font=chu(178 * k), fill='#111', anchor='mm')
+    g.text((810 * k, 279 * k), str(toi_thieu), font=chu(250 * k), fill='white', anchor='mm')
+    return im
+
+
+def bien_vang(dong1="GIỮ KHOẢNG CÁCH AN TOÀN", dong2="SAFE STOPPING DISTANCE"):
+    """Bảng vàng chữ đen hai dòng (tỉ lệ 4:1), theo ảnh người dùng gửi."""
+    k, w, h = 2, 1280, 320
+    im = Image.new('RGBA', (w * k, h * k), '#e5a11c'); g = ImageDraw.Draw(im)
+    g.rounded_rectangle((12 * k, 12 * k, (w - 13) * k, (h - 13) * k), 22 * k, outline='#1a2233', width=6 * k)
+    for t, z, y in ((dong1, 88, 124), (dong2, 68, 226)):
+        g.text((w * k / 2, y * k), t, font=chu_vua(g, t, z * k, (w - 90) * k), fill='#1a2233', anchor='mm')
+    return im
+
+
+def bang_ghep(B, id, ten, im, x, rong, gx):
+    """B: KhoBien; x: tâm bảng trên đường (m); rong: bề rộng (m); gx: tâm giá long môn. Trả về danh sách ô cho gia_long_mon.
+    Bảng rộng trên giá long môn = nhiều ô vuông sát nhau (app vẽ bóng bảng theo khung vuông nên một ảnh rộng sẽ có mảng bóng thừa)."""
+    n = round(im.width / im.height); c = im.height; o = rong / n; out = []
+    for i in range(n):
+        B.them(f'{id}{i + 1}', f'{ten} {i + 1}/{n}', f'{ten}, mảnh {i + 1}', ma_hoa(im.crop((i * c, 0, i * c + c, c)), (c // 2, c // 2), 64))
+        d = round(o / .96 - .2 + .02, 3)      # app vẽ ảnh bằng 96% khung (w + 0,2 m)
+        out.append(dict(O_TRONG, u=round(x - rong / 2 + o * (i + .5) - gx, 3), kind='sign', sid=f'{id}{i + 1}', w=d, h=d))
+    return out
+
+
+def gia_long_mon(x_trai, x_phai, y, o, huong='up'):
+    """Một giá bắc từ x_trai tới x_phai. o: danh sách ô, thường là bang_ghep(..., gx=(x_trai + x_phai) / 2)."""
+    return obj('gantry', (x_trai + x_phai) / 2, y, 0, dir=huong, span=round(x_phai - x_trai, 2), alpha=1, arch=True, stopBack=0, ctrl=False, panels=o)

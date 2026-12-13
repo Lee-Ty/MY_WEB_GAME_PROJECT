@@ -72,6 +72,9 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 18l | skin.js | Trang trí xe `v.skin`, `v.skinText`: `SKINS`, `skinOf`, `xeChinh`, `skinGoc`, `skinUI`. **Bọc** `MODEL.car`, ghép trước styles.js; bản Đông Hồ nằm trong `oto()` |
 | 18m | styles.js | Khung KIỂU HÌNH VẼ: `addStyle`, `styleOf`, `styleSync`, `styleC`, `styleSide`, `STYLE_HOOKS`, `STYLE_GOC`, `STK` (đồ nghề + lưu sẵn hình `sp`), `stylePanel`. **Bọc** mọi hàm trong `STYLE_HOOKS` và `MODEL`: ghép sau merge.js, trước ui.js. Hàm vẽ mới muốn đổi được theo kiểu thì thêm tên vào `STYLE_HOOKS` |
 | 18n | style_dongho*.js | Kiểu Tranh Đông Hồ (4 file), đồ nghề riêng `DH` |
+| 18o | gap.js | Hiệu ứng thước đo `gap`: `gapDef`, `gapOf`, `drawGaps`; nhãn phanh gấp `phanh`: `phanhDef`, `drawPhanh`. **Bọc** `drawMarks`, `speedTags`, `playFx`, `fxExtraUI` (sau style_*, trước ui.js) |
+| 18p | squeal.js | Tiếng phanh gấp `S.squeal`, `v.squeal`: `squealCfg`, `squealBuf`, `squealStep`, `squealPanel`, `squealUI`. **Bọc** `step`, `migrate` (sau gap.js, trước ui.js) |
+| 18q | nhip.js | Tiếng nhịp `S.nhip`: `nhipCfg`, `nhipBuf`, `nhipStep`, `nhipPanel`, `nhipRieng`. **Bọc** `step`, `migrate`, `playFx` (sau squeal.js, trước ui.js) |
 | 18h | roundabout.js | Vòng xuyến `AREA.roundabout`: `rbR`, `drawRoundabout`. **Bọc** `drawArea`, `hitArea`, `footprint` |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |

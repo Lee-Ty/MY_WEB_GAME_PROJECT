@@ -62,6 +62,7 @@ S = scene('CÓ ĐIỆN THOẠI, DỪNG XE Ở ĐÂU?', 'r1', ROADS, {}, OBJS, V,
           (T4 + .6, [('TH 1', False), ('TH 2', False), ('TH 3', True)]), CUES, ZOOMS, END)
 S['camera']['offY'] = 3
 S['caseBar'] = {'on': True}
+tron_am(S)                       # trộn âm dễ nghe
 assert not any(v['rec'] for v in V)
 save(S, 'canh.json')
 print('xe', len(V), 'mốc', dict(T2=T2, T3=T3, T4=T4, END=END))

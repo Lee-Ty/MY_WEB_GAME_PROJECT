@@ -36,6 +36,6 @@ function drawSkids(g){g.save();g.lineCap='butt';g.lineJoin='round';
 function skidUI(v){if(v.type=='ped')return'';if(v.skid!='on')v.skid='off';for(const k of ['brakeAt','brakeTo','skidFrom','skidTo'])if(v[k]===undefined)v[k]=0;
  let h='<h4>Phanh gấp và vệt bánh</h4>'+field('Phanh gấp lúc (giây, 0 = không phanh)',v,'brakeAt','number','min="0" step="0.1"')
   +(+v.brakeAt>0?field('Thả phanh, chạy tiếp lúc (giây, 0 = đứng yên tới hết)',v,'brakeTo','number','min="0" step="0.1"'):'');
- if(v.type=='bike')return h;
+ if(v.type=='bike')return h;h+=squealUI(v);
  return h+select('Vệt bánh khi phanh gấp (xe này)',v,'skid',{off:'Tắt',on:'Bật'})
   +(v.skid=='on'?field('Vệt bánh: bắt đầu từ giây (0 = từ đầu)',v,'skidFrom','number','min="0" step="0.1"')+field('Vệt bánh: kết thúc ở giây (0 = tới hết)',v,'skidTo','number','min="0" step="0.1"'):'')}
