@@ -3,6 +3,9 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (13/12/2026) Xác nhận lần 86: xuất luôn Rất cao; skill dựng cảnh.
+- [ ] (13/12/2026) Xác nhận lần 83: tiếng xi nhan xe chính, zoom số âm. (Vệt gió: người dùng đã thấy ổn, lần 84 giảm còn 60%, lần 85 giảm thêm 50%.)
+- [ ] (13/12/2026) Xem và xác nhận cảnh video 18 "Lỡ lối ra cao tốc".
 - [ ] Xác nhận lần 82: mẫu xe chính Sóng chàm.
 - [ ] Xác nhận lần 81: cây và cột đèn trong cảnh đêm.
 - [ ] Xác nhận lần 80: mẫu xe chính là mặc định cho mọi cảnh.

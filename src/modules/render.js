@@ -13,6 +13,7 @@ function drawScene(g,W,H,c,editing,mat){styleSync();
  for(const o of OB)if(o.k=='lamp')drawLampShadow(g,o);
  drawPathGuides(g);
  drawMotionArrows(g);
+ drawWinds(g); // vệt gió sau xe đang chạy (wind.js): trên mặt đường, dưới xe
  for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))hlDraw(g,o.v,g=>drawVehicle(g,o,T));
  // đèn đường ở trên cao: nằm trên xe và người đi bộ, dưới nhà
  for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));

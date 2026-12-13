@@ -15,6 +15,18 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 13/12/2026 (lần 86): xuất luôn "Rất cao" (bản trước lưu `history/app_v103.html`); thêm skill `.claude/skills/dung-canh-sa-ban`
+
+## 13/12/2026 (lần 85): vệt gió giảm thêm 50% (bản trước lưu `history/app_v102.html`)
+
+## 13/12/2026 (lần 84): vệt gió giảm còn 60% (bản trước lưu `history/app_v101.html`)
+
+## 13/12/2026 (lần 83): tiếng xi nhan xe chính, zoom số âm, vệt gió (bản trước lưu `history/app_v100.html`)
+- Người dùng yêu cầu ba việc trên. Lỗi zoom do tên trường 'y' trùng với giây đèn vàng trong `NONNEG`.
+
+## 13/12/2026: cảnh video 18 "Lỡ lối ra cao tốc"
+- Thêm JSON và bộ sinh `v18.py`, không sửa mã app. Bản đầu dùng `rec` cho xe lùi và quay đầu; người dùng yêu cầu mọi xe đi bằng Lịch trình nên đã đổi hết sang `pts`.
+
 ## 12/12/2026 (lần 73): đầu kéo Mỹ theo ảnh mẫu đầu đỏ (bản trước lưu `history/app_v87.html`)
 - Người dùng gửi 3 ảnh mẫu mới (trắng kiểu khí động, đỏ có hình nhìn từ trên, ảnh thật đỏ). Chọn ảnh đầu đỏ vì có hình nhìn từ trên rõ nhất và cùng kiểu với ảnh thật; giữ quy tắc bánh trước chỉ lộ khi đánh lái.
 

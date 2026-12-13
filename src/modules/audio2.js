@@ -26,7 +26,10 @@ function playFx(f,v){if(!AC)return;if(f.type=='horn')return playHorn(f,v);if(f.t
  if(id=='synth')playBuf(synth(f.type));else if(buffers[id]&&buffers[id].buf)playBuf(buffers[id].buf)}
 function playBlink(rise){const B=blinkCfg(),id=B.sound;if(id=='none')return;if((S.audio||{})[id]){if(rise&&buffers[id]&&buffers[id].buf)playBuf(buffers[id].buf,{vol:+B.vol,dur:.6});return}
  playBuf(synth(id=='relay'?(rise?'tick':'tock'):(rise?'ting':'tong')),{vol:+B.vol})}
-function blinkWanted(o){const v=o.v;if(v.type=='ped'||!o.visible||!sigOf(o)||v.blinkSound=='off')return false;if(v.blinkSound=='on')return true;const w=blinkCfg().who;return w=='all'||(w=='follow'?v.id==followedId():v.id==S.mainId)}
+// xe chính, kể cả các bản của nó ở từng trường hợp: cùng loại, và cùng mặc mẫu xe chính (skin.js) hoặc trùng màu và cùng hiện tốc độ
+function laXeChinh(v){if(v.id==S.mainId)return true;const m=S.vehicles.find(q=>q.id==S.mainId);if(!m||v.type!=m.type)return false;return m.skin?!!v.skin:!v.skin&&v.color==m.color&&!!v.showSpeed&&!!m.showSpeed}
+// xe chính luôn có tiếng xi nhan (người dùng yêu cầu 13/12/2026), trừ khi xe đó chọn 'Không tiếng' hoặc tắt hẳn kiểu tiếng ở tab Âm thanh
+function blinkWanted(o){const v=o.v;if(v.type=='ped'||!o.visible||!sigOf(o)||v.blinkSound=='off')return false;if(v.blinkSound=='on'||laXeChinh(v))return true;const w=blinkCfg().who;return w=='all'||(w=='follow'&&v.id==followedId())}
 function previewSound(kind,id){if(!audioInit()){say('Trình duyệt không phát được âm thanh');return}stopAudio();
  if(id=='none')return;if((S.audio||{})[id]){const b=buffers[id]&&buffers[id].buf;b?playBuf(b,{dur:1.5}):say('Đang tải âm thanh, bấm lại sau giây lát');return}
  if(kind=='crash'){playBuf(synth('crash'),{vol:+crashCfg().vol});return}

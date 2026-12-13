@@ -113,7 +113,7 @@ def scene(title, mainId, roads, lights, objs, vehicles, popups, cuts, score, cue
               "score": {"on": True, "t": score[0], "title": "KẾT QUẢ", "pos": "top", "size": 1, "dy": 0,
                         "items": [{"label": l, "ok": ok} for l, ok in score[1]]},
               "camera": {"zoom": camzoom, "offY": 0, "vid": "main", "cues": cues},
-              "rec": {"from": 0, "to": end, "restart": True, "fps": 60, "rate": 12, "frame": "doc"}})
+              "rec": {"from": 0, "to": end, "restart": True, "fps": 60, "rate": 20, "frame": "doc"}})
     S['view'].update({"speed": "each", "yzone": "off", "blockTalk": "off", "flash": "off", "skid": "off"})
     S['view'].pop('skid', None)
     S['map'].update({"autoScene": False})

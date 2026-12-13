@@ -1,6 +1,6 @@
 /* ---------- thao tác trên bảng và thanh công cụ ---------- */
 function migrate(){S.popups=S.popups||[];S.map=S.map||{};if(!S.map.sideColor)S.map.sideColor='#c4b296';if(S.tip){S.popups.push(newPopup({atEnd:true,dur:0,bar:false,title:'MẸO GHI NHỚ',body:S.tip}));S.tip=''}
- if(S.popupsOn===undefined)S.popupsOn=true;S.zooms=S.zooms||[];envCfg();recCfg();sirenCfg();crashCfg();titleCfg();{let loc=[];try{loc=JSON.parse(localStorage.getItem('sabanPopPresets'))||[]}catch(e){}const L=popPresets();for(const q of loc)if(!L.some(x=>x.name==q.name))L.push(q)}S.map=S.map||{};if(S.map.hideNames===undefined)S.map.hideNames=false;if(S.sfx)delete S.sfx.horn;S.objs=S.objs||[];S.roads.forEach(roadDef);camCfg();hornCfg();blinkCfg();styleCfg();migrate3();skinCfg()}
+ if(S.popupsOn===undefined)S.popupsOn=true;S.zooms=S.zooms||[];envCfg();recCfg().rate=20;sirenCfg();crashCfg();titleCfg();{let loc=[];try{loc=JSON.parse(localStorage.getItem('sabanPopPresets'))||[]}catch(e){}const L=popPresets();for(const q of loc)if(!L.some(x=>x.name==q.name))L.push(q)}S.map=S.map||{};if(S.map.hideNames===undefined)S.map.hideNames=false;if(S.sfx)delete S.sfx.horn;S.objs=S.objs||[];S.roads.forEach(roadDef);camCfg();hornCfg();blinkCfg();styleCfg();migrate3();skinCfg()}
 const keepLib=n=>{for(const k of ['audio','sfx','horns','blink','siren','popPresets','signImg','custom','review','lawEdit'])if(S[k]!==undefined)n[k]=S[k];n.view=VIEW();return n};
 function changed(){save();reset();ui()}
 function stop(){playing=false;if(recording)endRec();if(mode=='drive'){const m=mainSim();if(m&&m.trace.length>10)lastTrace=m.trace.slice();mode='edit'}}
@@ -22,7 +22,8 @@ $('#panel').addEventListener('change',e=>{const t=e.target;
  if(t.id=='fin'){const f=t.files[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!Array.isArray(d.roads)||!Array.isArray(d.vehicles)||!Array.isArray(d.objs)||!d.lights)throw 0;
    const old=S;S=d;thumbCache.clear();signUI.pick=null;try{migrate();loadAudio();stop();changed();render();say('Đã mở file')}catch(err){console.error(err);S=old;changed();throw err}}catch(err){say('File không hợp lệ')}});return}
  const b=binds[t.dataset.b];if(!b)return;const [o,k,ty,after]=b;
- let v=ty=='check'?t.checked:t.value;if(ty=='number'||k=='lanes'||(k=='r'&&ty=='select')){v=parseFloat(v);if(!isFinite(v))v=0;if(NONNEG.includes(k))v=Math.max(0,v);if(k=='gv'||k=='gh')v=Math.max(1,v)}
+ let v=ty=='check'?t.checked:t.value;if(ty=='number'||k=='lanes'||(k=='r'&&ty=='select')){v=parseFloat(v);if(!isFinite(v))v=0;if(NONNEG.includes(k)&&!(k=='y'&&'x' in o))v=Math.max(0,v); // 'y' là giây đèn vàng; đối tượng có cả x thì y là tọa độ, được âm
+  if(k=='gv'||k=='gh')v=Math.max(1,v)}
  o[k]=v;if(after){after(v);return}stop();changed()});
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fn){const f=acts[b.dataset.fn];if(f)f();return}
  const a=b.dataset.act,val=b.dataset.v,v=S.vehicles.find(v=>v.id==sel.veh);
@@ -89,7 +90,7 @@ $('#bRec').onclick=async()=>{if(exporting){say('Đang xuất video từng khung'
  const types=hasAudio?['video/mp4;codecs=avc1.64002A,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm','video/mp4']:['video/mp4;codecs=avc1.64002A','video/mp4','video/webm;codecs=vp9','video/webm'];
  const type=types.find(t=>MediaRecorder.isTypeSupported(t));
  try{frameLock=frameDim();const W_=frameLock.w,H_=frameLock.h;syncOut();const stream=out.captureStream(60);if(hasAudio)for(const t of recDest.stream.getAudioTracks())stream.addTrack(t.clone());
-  const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:1e7,audioBitsPerSecond:160000}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:2e7,audioBitsPerSecond:160000}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());download(new Blob(chunks,{type}),`video-giao-thong-${W_>H_?'ngang':'doc'}.`+(type.includes('mp4')?'mp4':'webm'));say('Đã xuất video')};
   recording=rec;render();rec.start(500);playing=true;say('Đang quay…')}catch(e){recording=null;frameLock=null;say('Không quay được video trên trình duyệt này')}ui()};
 
