@@ -202,6 +202,7 @@ function drawMotionArrows(g){if(VIEW().hud!='on'||VIEW().arrows=='off')return;co
  g.restore()}
 /* ---------- ô chỉnh của thoại và vệt đường đi ---------- */
 function fxExtraUI(f,q){
+ if(f.type=='look')return lookUI(f,q);
  if(f.type=='talk'){talkDef(f);return field('Lời thoại',f,'text','text','',q)+row(...TALK_QUICK.map(t=>btn(t,()=>{f.text=t;q()})))+select('Kiểu bong bóng',f,'style',BUBBLES,q)+select('Vị trí quanh xe',f,'side',{auto:'Tự chọn chỗ trống',tr:'Trên phải',tl:'Trên trái',br:'Dưới phải',bl:'Dưới trái'},q)+field('Cỡ (1 = chuẩn)',f,'size','number','min="0.5" max="2" step="0.1"',q)+field('Dịch ngang (m)',f,'dx','number','step="0.5"',q)+field('Dịch dọc (m, âm = lên trên)',f,'dy','number','step="0.5"',q)}
  if(f.type=='path'){pathDef(f);return field('Độ dài phía trước (m)',f,'len','number','min="3" max="80" step="1"',q)+field('Màu',f,'color','color','',q)+field('Vùng thân xe quét qua',f,'area','check','',q)+field('Vệt bánh (trước: nét liền, sau: vàng đứt)',f,'wheels','check','',q)+field('Mũi tên hướng đi',f,'arrows','check','',q)+field('Nhãn ở đầu xe',f,'tag','check','',q)+field('Chữ trên nhãn',f,'tagText','text','',q)}
  return''}

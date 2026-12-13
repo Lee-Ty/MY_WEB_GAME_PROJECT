@@ -1,4 +1,4 @@
-function drawScene(g,W,H,c,editing,mat){
+function drawScene(g,W,H,c,editing,mat){styleSync();
  g.setTransform(1,0,0,1,0,0);g.fillStyle=groundCol();g.fillRect(0,0,W,H);g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));
  drawRoads(g);
  const OB=S.objs.filter(objOn); // vật có giờ hiện/ẩn (tOn, tOff)
@@ -21,19 +21,24 @@ function drawScene(g,W,H,c,editing,mat){
  for(const o of OB)if(o.k=='sign')hlDraw(g,o,g=>drawSign(g,o));
  for(const o of OB)if(o.k=='gantry')hlDraw(g,o,g=>drawGantry(g,o));
  g.setTransform(1,0,0,1,0,0)}
-function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
+function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.skin?'#e9b32c':v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}
 // đèn tín hiệu là lớp trên cùng của cảnh: không bị xe, biển hay hiệu ứng che
 // lớp trên cùng của cảnh: đèn tín hiệu, rồi cây (cây nằm trên đèn và biển)
 // độ tối của hiệu ứng "Highlight xe cần chú ý" (giống drawFx): 0 = không có
 function focusDim(){let d=0;for(const e of activeFx())if(e.f.type=='focus')d=Math.max(d,clamp(Math.min(e.age/.25,e.left/.25),0,1));return d}
 let treeCv=null;
 // cây vẽ sau lớp tối của highlight nên phải tự tối theo: vẽ cây lên lớp riêng, phủ tối đúng chỗ có cây, rồi ghép vào khung
-function drawTop(g,W,H,c,mat){const M=mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z];g.setTransform(...M);drawSignals(g,T);
- const trees=S.objs.filter(o=>o.k=='tree'&&objOn(o)),dim=trees.length?focusDim():0;
- if(dim>0){const cw=g.canvas.width,ch=g.canvas.height;if(!treeCv)treeCv=document.createElement('canvas');if(treeCv.width!=cw||treeCv.height!=ch){treeCv.width=cw;treeCv.height=ch}
-  const t=treeCv.getContext('2d');t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,cw,ch);t.globalCompositeOperation='source-over';t.setTransform(...M);for(const o of trees)hlDraw(t,o,t=>drawObj(t,o));
-  t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-atop';t.fillStyle=`rgba(6,8,14,${(.55*dim).toFixed(3)})`;t.fillRect(0,0,cw,ch);t.globalCompositeOperation='source-over';
-  g.setTransform(1,0,0,1,0,0);g.drawImage(treeCv,0,0)}
+function drawTop(g,W,H,c,mat){const M=mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z];g.setTransform(...M);drawSignals(g,T);drawTrees(g,W,H,c,mat)}
+// cây: lớp trên cùng của cảnh. Đêm, mưa thì cây cũng tối theo và được đèn đường chiếu sáng (envOnTrees, env.js)
+function drawTrees(g,W,H,c,mat){const M=mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z],trees=S.objs.filter(o=>o.k=='tree'&&objOn(o)),dim=trees.length?focusDim():0,env=trees.length&&!mat&&envSame(W,H,c);g.setTransform(...M);
+ if(dim>0||env){const cw=g.canvas.width,ch=g.canvas.height;if(!treeCv)treeCv=document.createElement('canvas');if(treeCv.width!=cw||treeCv.height!=ch){treeCv.width=cw;treeCv.height=ch}
+  // chỉ xử lý các ô vuông quanh từng cây trong khung hình cho nhanh
+  const vung=new Path2D(),k=Math.hypot(M[0],M[1]),hien=trees.filter(o=>{const r=(2.6*(treeK(o)||1)+1.2)*k,x=M[0]*o.x+M[2]*o.y+M[4],y=M[1]*o.x+M[3]*o.y+M[5];if(x+r<0||y+r<0||x-r>cw||y-r>ch)return false;vung.rect(Math.floor(x-r),Math.floor(y-r),Math.ceil(2*r)+1,Math.ceil(2*r)+1);return true});
+  if(!hien.length){g.setTransform(1,0,0,1,0,0);return}
+  const t=treeCv.getContext('2d');t.save();t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-over';t.clip(vung);t.clearRect(0,0,cw,ch);t.setTransform(...M);for(const o of hien)hlDraw(t,o,t=>drawObj(t,o));
+  if(env)envOnTrees(t,W,H,c);
+  if(dim>0){t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-atop';t.fillStyle=`rgba(6,8,14,${(.55*dim).toFixed(3)})`;t.fillRect(0,0,cw,ch);t.globalCompositeOperation='source-over'}
+  t.restore();g.save();g.setTransform(1,0,0,1,0,0);g.clip(vung);g.drawImage(treeCv,0,0);g.restore()}
  else for(const o of trees)hlDraw(g,o,g=>drawObj(g,o));g.setTransform(1,0,0,1,0,0)}
 function drawEdit(g,W,H,c){g.setTransform(c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z);
  const ring=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.stroke()};

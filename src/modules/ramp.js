@@ -29,7 +29,7 @@ const rampOff=(P,d)=>P.map(p=>[p.x+p.nx*d,p.y+p.ny*d]);
 const rampLine=(g,Q,wid,dash)=>{g.strokeStyle=WH;g.lineWidth=wid;g.setLineDash(dash||[]);g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])};
 function drawRamp(g,o){const P=rampPts(o),w=Math.max(1,+o.w||3.5)/2,sh=Math.max(0,+o.shoulder||0),vw=Math.max(0,+o.vergeW||0),ew=clamp(+o.edgeW||.15,.05,1),
   poly=(A,B,col)=>{g.fillStyle=col;g.beginPath();A.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));for(let i=B.length-1;i>=0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath();g.fill()};
- if(o.verge&&o.verge!='none'&&vw>0){const col=o.verge=='grass'?groundCol():((S.map&&S.map.sideColor)||'#c4b296'),sd=o.vergeSide||'both';
+ if(o.verge&&o.verge!='none'&&vw>0){const col=o.verge=='grass'?groundCol():(styleSide()),sd=o.vergeSide||'both';
   poly(rampOff(P,sd=='right'?-w:-w-vw),rampOff(P,sd=='left'?w+sh:w+sh+vw),col)}
  poly(rampOff(P,-w),rampOff(P,w+sh),ASPHALT);
  if(sh>0)rampLine(g,rampOff(P,w+sh-.12),.12);

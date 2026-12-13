@@ -1,0 +1,2 @@
+Ban sao phan thu nhan dien (tong kem, xanh reu, hoat hinh trung tinh) chua commit, luc 13/12/2026.
+App chua bao gio chay phan nay (app la v88). Khoi phuc: chep cac file trong src/ o day de len src/ cua du an.

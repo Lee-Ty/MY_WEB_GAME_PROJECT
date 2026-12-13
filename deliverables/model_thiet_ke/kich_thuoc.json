@@ -1,0 +1,868 @@
+{
+ "huong": "Nhìn từ trên xuống, đầu xe hướng lên",
+ "model": [
+  {
+   "file": "1_xe/o_to",
+   "ten": "Ô tô con",
+   "anh_px": [
+    221,
+    460
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    110,
+    230
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 4.4,
+    "rong": 1.9
+   }
+  },
+  {
+   "file": "1_xe/xe_ban_tai",
+   "ten": "Xe bán tải",
+   "anh_px": [
+    231,
+    550
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    115,
+    275
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 5.3,
+    "rong": 1.95
+   }
+  },
+  {
+   "file": "1_xe/xe_tai",
+   "ten": "Xe tải",
+   "anh_px": [
+    300,
+    715
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    150,
+    360
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 7,
+    "rong": 2.4
+   }
+  },
+  {
+   "file": "1_xe/xe_buyt",
+   "ten": "Xe buýt",
+   "anh_px": [
+    310,
+    931
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    155,
+    470
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 9,
+    "rong": 2.5
+   }
+  },
+  {
+   "file": "1_xe/container_dau_bang_40",
+   "ten": "Container đầu bằng, thùng 40 feet",
+   "anh_px": [
+    320,
+    1611
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    160,
+    320
+   ],
+   "kich_thuoc_that_m": {
+    "dai_dau_keo": 6.2,
+    "rong": 2.5,
+    "dai_ro_mooc": 12.4
+   }
+  },
+  {
+   "file": "1_xe/container_dau_bang_20",
+   "ten": "Container đầu bằng, thùng 20 feet",
+   "anh_px": [
+    320,
+    1070
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    160,
+    320
+   ],
+   "kich_thuoc_that_m": {
+    "dai_dau_keo": 6.2,
+    "rong": 2.5,
+    "dai_ro_mooc": 7
+   }
+  },
+  {
+   "file": "1_xe/container_dau_my_40",
+   "ten": "Container đầu Mỹ, thùng 40 feet",
+   "anh_px": [
+    280,
+    1611
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    140,
+    320
+   ],
+   "kich_thuoc_that_m": {
+    "dai_dau_keo": 6.2,
+    "rong": 2.5,
+    "dai_ro_mooc": 12.4
+   }
+  },
+  {
+   "file": "1_xe/xe_cong_an",
+   "ten": "Xe công an",
+   "anh_px": [
+    221,
+    490
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    110,
+    245
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 4.7,
+    "rong": 1.9
+   }
+  },
+  {
+   "file": "1_xe/xe_cuu_thuong",
+   "ten": "Xe cứu thương",
+   "anh_px": [
+    240,
+    560
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    120,
+    280
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 5.4,
+    "rong": 2.05
+   }
+  },
+  {
+   "file": "1_xe/xe_cuu_hoa",
+   "ten": "Xe cứu hỏa",
+   "anh_px": [
+    310,
+    840
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    155,
+    420
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 8.4,
+    "rong": 2.5
+   }
+  },
+  {
+   "file": "1_xe/xe_quan_su",
+   "ten": "Xe quân sự",
+   "anh_px": [
+    290,
+    690
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    145,
+    350
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 6.8,
+    "rong": 2.4
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/xe_may",
+   "ten": "Xe máy + người lái",
+   "anh_px": [
+    520,
+    840
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    260,
+    420
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 2,
+    "rong": 0.8
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/xe_may_nga",
+   "ten": "Xe máy ngã, người nằm trên đường",
+   "anh_px": [
+    1060,
+    960
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    220,
+    600
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 2,
+    "rong": 0.8
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/xe_dap_mu_bao_hiem",
+   "ten": "Xe đạp, đội mũ bảo hiểm",
+   "anh_px": [
+    320,
+    800
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    160,
+    400
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 1.75,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/xe_dap_non_la",
+   "ten": "Xe đạp, đội nón lá",
+   "anh_px": [
+    320,
+    800
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    160,
+    400
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 1.75,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/xe_dap_tre_em",
+   "ten": "Xe đạp, trẻ em",
+   "anh_px": [
+    320,
+    800
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    160,
+    400
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 1.75,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/nguoi_di_bo_nguoi_lon",
+   "ten": "Người đi bộ: người lớn",
+   "anh_px": [
+    441,
+    500
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    220,
+    280
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 0.6,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/nguoi_di_bo_non_la",
+   "ten": "Người đi bộ: đội nón lá",
+   "anh_px": [
+    441,
+    500
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    220,
+    280
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 0.6,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/nguoi_di_bo_tre_em",
+   "ten": "Người đi bộ: trẻ em",
+   "anh_px": [
+    360,
+    400
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    180,
+    220
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 0.6,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "2_hai_banh_va_nguoi/nguoi_di_bo_mu_bao_hiem",
+   "ten": "Người đi bộ: đội mũ bảo hiểm",
+   "anh_px": [
+    441,
+    500
+   ],
+   "px_moi_met": 400,
+   "tam_xoay_px": [
+    220,
+    280
+   ],
+   "kich_thuoc_that_m": {
+    "dai": 0.6,
+    "rong": 0.65
+   }
+  },
+  {
+   "file": "3_trang_thai_xe/o_to_lai_trai",
+   "ten": "Ô tô đánh lái trái",
+   "anh_px": [
+    250,
+    480
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    125,
+    240
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/o_to_phanh",
+   "ten": "Ô tô đang phanh",
+   "anh_px": [
+    240,
+    480
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    120,
+    240
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/o_to_xi_nhan_trai",
+   "ten": "Ô tô xi nhan trái",
+   "anh_px": [
+    265,
+    520
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    145,
+    260
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/o_to_den_khan_cap",
+   "ten": "Ô tô đèn khẩn cấp",
+   "anh_px": [
+    290,
+    520
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    145,
+    260
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/o_to_mo_cua",
+   "ten": "Ô tô mở cửa trái",
+   "anh_px": [
+    340,
+    480
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    220,
+    240
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/xe_may_lai_phai",
+   "ten": "Xe máy đánh lái phải",
+   "anh_px": [
+    140,
+    230
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    75,
+    115
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/container_dau_my_re",
+   "ten": "Container đầu Mỹ đang rẽ phải",
+   "anh_px": [
+    620,
+    1045
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    170,
+    330
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/xe_cong_an_bat_den",
+   "ten": "Xe công an bật đèn ưu tiên",
+   "anh_px": [
+    246,
+    510
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    125,
+    255
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/xe_cuu_thuong_bat_den",
+   "ten": "Xe cứu thương bật đèn ưu tiên",
+   "anh_px": [
+    260,
+    580
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    130,
+    290
+   ]
+  },
+  {
+   "file": "3_trang_thai_xe/xe_cuu_hoa_bat_den",
+   "ten": "Xe cứu hỏa bật đèn ưu tiên",
+   "anh_px": [
+    330,
+    861
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    165,
+    430
+   ]
+  },
+  {
+   "file": "4_canh_quan/cay",
+   "ten": "Cây",
+   "anh_px": [
+    258,
+    258
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    129,
+    129
+   ]
+  },
+  {
+   "file": "4_canh_quan/nha_nho_1",
+   "ten": "Nhà nhỏ 1",
+   "anh_px": [
+    306,
+    390
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    153,
+    195
+   ]
+  },
+  {
+   "file": "4_canh_quan/nha_nho_2",
+   "ten": "Nhà nhỏ 2",
+   "anh_px": [
+    306,
+    390
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    153,
+    195
+   ]
+  },
+  {
+   "file": "4_canh_quan/nha_nho_3",
+   "ten": "Nhà nhỏ 3",
+   "anh_px": [
+    306,
+    390
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    153,
+    195
+   ]
+  },
+  {
+   "file": "4_canh_quan/nha_nho_4",
+   "ten": "Nhà nhỏ 4",
+   "anh_px": [
+    306,
+    390
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    153,
+    195
+   ]
+  },
+  {
+   "file": "4_canh_quan/toa_nha_1",
+   "ten": "Tòa nhà 1",
+   "anh_px": [
+    547,
+    613
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    249,
+    279
+   ]
+  },
+  {
+   "file": "4_canh_quan/toa_nha_2",
+   "ten": "Tòa nhà 2",
+   "anh_px": [
+    547,
+    613
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    249,
+    279
+   ]
+  },
+  {
+   "file": "4_canh_quan/toa_nha_3",
+   "ten": "Tòa nhà 3",
+   "anh_px": [
+    547,
+    613
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    249,
+    279
+   ]
+  },
+  {
+   "file": "4_canh_quan/toa_nha_mai_tron",
+   "ten": "Tòa nhà mái trơn",
+   "anh_px": [
+    547,
+    613
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    249,
+    279
+   ]
+  },
+  {
+   "file": "4_canh_quan/cot_den_duong",
+   "ten": "Cột đèn đường",
+   "anh_px": [
+    216,
+    60
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    30,
+    30
+   ]
+  },
+  {
+   "file": "4_canh_quan/cot_den_hai_can",
+   "ten": "Cột đèn hai cần",
+   "anh_px": [
+    372,
+    60
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    186,
+    30
+   ]
+  },
+  {
+   "file": "4_canh_quan/tram_xe_buyt",
+   "ten": "Trạm xe buýt",
+   "anh_px": [
+    363,
+    990
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    108,
+    495
+   ]
+  },
+  {
+   "file": "4_canh_quan/bai_giu_xe",
+   "ten": "Bãi giữ xe",
+   "anh_px": [
+    1293,
+    1488
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    669,
+    744
+   ]
+  },
+  {
+   "file": "4_canh_quan/loi_re_vao_bai",
+   "ten": "Lối rẽ vào bãi",
+   "anh_px": [
+    384,
+    523
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    195,
+    261
+   ]
+  },
+  {
+   "file": "4_canh_quan/tieu_dao",
+   "ten": "Tiểu đảo tam giác",
+   "anh_px": [
+    216,
+    336
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    108,
+    168
+   ]
+  },
+  {
+   "file": "4_canh_quan/vong_xuyen",
+   "ten": "Vòng xuyến",
+   "anh_px": [
+    2238,
+    2238
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    1119,
+    1119
+   ]
+  },
+  {
+   "file": "4_canh_quan/ho_lan",
+   "ten": "Hộ lan tôn sóng",
+   "anh_px": [
+    48,
+    747
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    18,
+    372
+   ]
+  },
+  {
+   "file": "4_canh_quan/ruong_lua",
+   "ten": "Ruộng lúa",
+   "anh_px": [
+    738,
+    678
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    369,
+    339
+   ]
+  },
+  {
+   "file": "4_canh_quan/dai_phan_cach_be_tong",
+   "ten": "Dải phân cách: bê tông",
+   "anh_px": [
+    66,
+    990
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    27,
+    489
+   ]
+  },
+  {
+   "file": "4_canh_quan/dai_phan_cach_rao_sat",
+   "ten": "Dải phân cách: rào sắt",
+   "anh_px": [
+    66,
+    990
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    27,
+    489
+   ]
+  },
+  {
+   "file": "4_canh_quan/dai_phan_cach_tham_co",
+   "ten": "Dải phân cách: thảm cỏ",
+   "anh_px": [
+    210,
+    990
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    99,
+    489
+   ]
+  },
+  {
+   "file": "4_canh_quan/dai_phan_cach_cay_xanh",
+   "ten": "Dải phân cách: cây xanh",
+   "anh_px": [
+    210,
+    990
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    99,
+    489
+   ]
+  },
+  {
+   "file": "4_canh_quan/dai_phan_cach_cay_bui",
+   "ten": "Dải phân cách: cây bụi",
+   "anh_px": [
+    210,
+    990
+   ],
+   "px_moi_met": 60,
+   "tam_xoay_px": [
+    99,
+    489
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/den_3_mau_doc",
+   "ten": "Đèn 3 màu dọc + số giây",
+   "anh_px": [
+    320,
+    750
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    160,
+    505
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/den_3_mau_ngang",
+   "ten": "Đèn 3 màu ngang",
+   "anh_px": [
+    535,
+    490
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    245,
+    345
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/den_co_mui_ten",
+   "ten": "Đèn có mũi tên rẽ",
+   "anh_px": [
+    465,
+    750
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    160,
+    505
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/den_2_mau",
+   "ten": "Đèn 2 màu",
+   "anh_px": [
+    320,
+    656
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    160,
+    435
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/den_vang_nhay",
+   "ten": "Đèn vàng nháy",
+   "anh_px": [
+    290,
+    290
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    145,
+    145
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/den_nguoi_di_bo",
+   "ten": "Đèn người đi bộ",
+   "anh_px": [
+    320,
+    610
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    160,
+    430
+   ]
+  },
+  {
+   "file": "5_den_va_gia_long_mon/gia_long_mon",
+   "ten": "Giá long môn + bảng",
+   "anh_px": [
+    1630,
+    581
+   ],
+   "px_moi_met": 100,
+   "tam_xoay_px": [
+    790,
+    415
+   ]
+  }
+ ]
+}

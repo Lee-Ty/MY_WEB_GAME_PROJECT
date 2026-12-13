@@ -1,8 +1,54 @@
-# CURRENT STATUS (05/12/2026)
+# CURRENT STATUS (13/12/2026)
+
+## Mới nhất (lần 82): mẫu xe chính mặc định là mẫu 6 "Sóng chàm"
+- Người dùng đổi mẫu chính từ 11 sang 6. `v.skin`: 'song' (Sóng chàm, mặc định), 'lc' (Mũi tên + con dấu), '' (không). Vẽ trong `MAUXE` (style_dongho.js) và `skinGoc` (skin.js).
+- Ô "Mẫu mặc định của xe chính (mọi cảnh)" ở tab Xe: Sóng chàm / Mũi tên + con dấu / Không tự đổi (`localStorage sabanXeChinh`). File đã lưu với mẫu LC tự mặc từ bản trước (`S.mainSkin===true`) được chuyển sang mẫu mặc định một lần.
+- "Áp cho mọi ô tô cùng màu" tính theo màu trước khi mặc mẫu (`v.color0`), nên dùng được cả khi xe đã mặc mẫu khác.
+- Bản trước: `history/app_v99.html`. **Bản kế tiếp lưu thành `history/app_v100.html`.**
+
+## Mới nhất (lần 81): cảnh đêm, cây tối theo cảnh, cột đèn nằm trên ánh đèn
+- Cây vẫn ở lớp trên cùng của cảnh nhưng giờ cùng bị phủ tối (đêm, chạng vạng, mưa) và sáng lên trong quầng đèn đường, đèn pha: `drawTrees` (render.js) vẽ cây ra lớp riêng, `envOnTrees` (env.js) phủ lớp tối và ánh đèn lên đúng chỗ có cây.
+- Đèn đường bật thì cột đèn được vẽ lại TRÊN quầng sáng (`drawLampsLit`), bóng đèn rực; cột khuất dưới tòa nhà thì không vẽ lại. Áp dụng cho mọi kiểu hình.
+- Kiểm tra: cảnh ban ngày như cũ (hai cảnh có highlight lệch tối đa 1/255 ở mép cây do làm tròn). Cảnh đêm vẽ chậm thêm khoảng 4 ms mỗi khung. Bản trước: `history/app_v98.html`. Bản sau đó: `history/app_v99.html`.
+
+## Mới nhất (lần 80): mẫu "Mũi tên + LC" là mặc định của XE CHÍNH
+- Người dùng yêu cầu: xe chính luôn ưu tiên mẫu này, vẫn tự đổi được. Mở file cũ, tạo cảnh, thêm ô tô đầu tiên, bấm "Đặt làm xe chính" đều tự mặc mẫu (`skinCfg`, `skinMain` trong skin.js). Ô tô trùng màu xe chính cũng được mặc (các bản của xe chính cho từng trường hợp).
+- Mỗi file chỉ tự mặc một lần (`S.mainSkin`), sau đó theo lựa chọn của người dùng. `v.color0` giữ màu cũ để trả lại khi chọn "Không". Công tắc chung và chữ mặc định: `localStorage sabanXeChinh`.
+- `chup_khung.js` chế độ so hình tự tắt mẫu này. Bản trước: `history/app_v97.html`. Bản sau đó: `history/app_v98.html`.
+
+## Mới nhất (lần 79): mẫu xe chính màu trắng "Mũi tên + LC"
+- Người dùng chọn mẫu 11 trong 20 mẫu (`deliverables/model_thiet_ke/xe_chinh_trang/`). Module `skin.js`: `v.skin` ('' hoặc 'lc'), `v.skinText` (chữ trên nóc, tối đa 3 ký tự, mặc định LC). Chỉ cho ô tô con; có ở cả kiểu Gốc và Đông Hồ.
+- Cảnh mẫu và 4 map mẫu: xe chính dùng mẫu này (`xeChinh`). File cũ giữ nguyên xe cũ; bật bằng nút "★ Dùng mẫu xe chính" hoặc "Áp cho mọi ô tô cùng màu" ở tab Xe.
+- Kiểm tra: kiểu Gốc giống bản cũ từng điểm ảnh ở 21 cảnh, 0 lỗi JS. Bản trước: `history/app_v96.html`. Bản sau đó: `history/app_v97.html`.
+
+## Mới nhất (lần 78): vẽ lại đèn xe kiểu Đông Hồ đúng góc nhìn từ trên
+- Đèn pha, đèn hậu, xi nhan là dải kính ôm theo góc thân xe (`den`, `vungDen`, `daiKinh`, `XE`, `HOP` trong style_dongho.js), không còn hình tròn đặt trên ca-pô. Xi nhan sáng ngay trên miếng kính vàng ở góc xe; ánh đèn hắt ra mặt đường, gần như không nhuộm thân xe.
+- Thêm hai chỗ cắm cho kiểu hình: `drawBlinkLamp` (actors.js), `tailGlow` (env.js). Kiểu Gốc giống bản cũ từng điểm ảnh ở 21 cảnh.
+- Bản trước: `history/app_v95.html`. Bản sau đó: `history/app_v96.html`.
+
+## Mới nhất (lần 77): kéo chỉnh dải quét quan sát ngay trên bản đồ
+- Module mới `lookdrag.js` (sau rotate.js). Tab Xe, đang dừng ở giây có hiệu ứng `look` của xe đang chọn: 5 nút kéo quanh xe (Từ, Tới, ↔ độ rộng, ⤢ tầm nhìn, ✥ xoay cả dải), nấc 5°, giữ Shift là 1°. Chạy ở màn hình thường và "Khung xuất"; hoàn tác được; không vào video.
+- Nút "✋ Kéo chỉnh trên bản đồ" trong ô hiệu ứng: dừng cảnh và nhảy tới đoạn có hiệu ứng.
+- Kiểm tra bằng thao tác chuột thật (Playwright) ở hai chế độ, 0 lỗi JS. Bản trước: `history/app_v94.html`. Bản sau đó: `history/app_v95.html`.
+
+## Mới nhất (13/12/2026, lần 76): màu xe chọn nhanh, ô xuất phát/ẩn ở Lịch trình, dải quét quan sát
+- Tab Xe: dưới ô "Màu" (và "Màu thùng" của container) có 14 ô màu bấm nhanh (`mauNhanh` trong ui.js). Bảng màu theo kiểu hình: `mauXe`, `hienMau` trong `addStyle` (styles.js). Bấm màu không đưa cảnh về đầu.
+- "Xuất phát sau" và "Ẩn lúc" chuyển xuống đầu mục Lịch trình.
+- Hiệu ứng "Quan sát gương, điểm mù" (`look`): chọn bên trái/phải/cả hai, góc quét từ–tới, độ rộng chùm, tầm nhìn, tốc độ, tô mờ cả dải, 4 nút chọn sẵn (`lookUI`, `lookArc`, `lookCone` trong doorfall.js; mọi kiểu hình dùng chung). File cũ không có trường này thì vẽ như trước.
+- Kiểm tra: 0 lỗi JS; kiểu Gốc giống bản v92 từng điểm ảnh ở 21 cảnh. Bản trước: `history/app_v93.html`. Bản sau đó: `history/app_v94.html`.
+
+## Mới nhất (13/12/2026, lần 75): nhiều KIỂU HÌNH VẼ, kiểu mặc định "Tranh Đông Hồ"
+- App chính đã có ô chọn kiểu: tab Map > "Kiểu hình vẽ" (ảnh xem trước vẽ bằng chính kiểu đó). Hiện có `goc` (Gốc) và `dongho` (Tranh Đông Hồ). Lưu ở `S.view.style`; file cũ chưa có thì lấy kiểu dùng gần nhất trên máy (`localStorage sabanStyle`), chưa có nữa thì Đông Hồ.
+- Khung chung: `src/modules/styles.js` (`addStyle`, `STYLE_HOOKS`, `STYLE_GOC`, `STK`). CÁCH THÊM KIỂU MỚI ghi ở đầu file này.
+- Kiểu Đông Hồ: `style_dongho.js` (xe, người, cây, nhà, đèn), `style_dongho_popup.js` (thẻ mẹo, khung phóng to), `style_dongho_chu.js` (tiêu đề, bong bóng, dấu ✓ ✗, tốc độ, thanh trường hợp, chuyển cảnh, bảng điểm), `style_dongho_canh.js` (trạm buýt, bãi xe, bóng, quầng đèn, va chạm, camera phạt nguội). Người dùng yêu cầu KHÔNG vẽ hoa trên xe.
+- Kiểu chỉ đổi hình vẽ; không đổi vật lý, luật, biển báo, vạch. Bảng điều khiển của app chưa đổi màu theo kiểu.
+- Kiểm tra (Playwright): kiểu Gốc giống bản cũ TỪNG ĐIỂM ẢNH ở 21 cảnh × 3 mốc giờ; kiểu Đông Hồ vị trí xe giống hệt, 0 lỗi JS, thời gian vẽ tương đương (video 8: 16,0 → 5,8 ms; video 13: 5,5 → 8,8 ms); xuất MP4 12 giây 1080×1920 được.
+- `src/` nay KHỚP app. Phần thử "nhận diện đô thị/hoạt hình trung tính" chưa commit (chưa từng chạy trong app) đã chuyển nguyên vẹn vào `history/src_thu_nhan_dien_2026-12-13/`. Bản app trước: `history/app_v92.html`. Bản sau đó: `history/app_v93.html`.
+- Điểm yếu đã biết: viền highlight vật (`hlDraw`) vẫn là kiểu phát sáng cũ; con dấu ✓/✗ che phần giữa xe nhiều hơn bản gốc; chưa thử khung ngang 16:9 và chế độ tự lái với kiểu Đông Hồ.
 
 ## Mới nhất (12/12/2026, lần 73): đầu kéo Mỹ vẽ lại theo ảnh mẫu đầu kéo đỏ (hình nhìn từ trên)
 - trailer.js `usCab` viết lại theo ảnh mẫu thứ 2 người dùng gửi (đầu đỏ, có hình nhìn từ trên): capô rộng hết bề ngang (y −3,06 tới −1,86), mũi bo tròn có cản crôm, chắn bùn hai bên tối hơn tách bằng gân chéo, 2 bầu lọc gió tròn ở góc sau capô; cabin hẹp hơn (0,74 bề ngang) có kính lái cong, 5 đèn nóc, gương dựng đứng; 2 bình dầu crôm hai bên cabin (chấm đen ở đầu sau); giường ngủ loe ra 0,88 bề ngang tới y 0,36. Bánh trước dưới capô tại y −2,42, mép ngoài trùng mép capô: chỉ lộ khi đánh lái.
-- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Đã xuất thử MP4 cảnh `video13_nhap_cao_toc_2.json` (có đầu kéo Mỹ, đá đèn far): 1080×1920, 40,2 giây, có tiếng, giải mã lại được, 0 lỗi JS. Bản trước: `history/app_v87.html`. **Bản kế tiếp lưu thành `history/app_v88.html`.**
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; vẽ thử đỏ (thẳng) và trắng (lái 0,45), quay ngang so với ảnh mẫu. Đã xuất thử MP4 cảnh `video13_nhap_cao_toc_2.json` (có đầu kéo Mỹ, đá đèn far): 1080×1920, 40,2 giây, có tiếng, giải mã lại được, 0 lỗi JS. Bản trước: `history/app_v87.html`. Bản giao sau đó: `history/app_v88.html` (thử màu) và `history/app_v89.html` (lưu trước bản vẽ lại model). Bản v91 giữ bản v88 trước khi áp dụng phong cách đã chọn; bản kế tiếp lưu thành `history/app_v92.html`.
 
 ## Mới nhất (12/12/2026, lần 72): đầu kéo Mỹ theo ảnh mẫu; bánh trước chỉ lộ khi đánh lái
 - Người dùng: lần 71 chưa đúng ý, vẽ theo mẫu; bánh chỉ lộ ra khi chuyển hướng. trailer.js `usCab` trở lại hình của lần 70 (capô gần rộng bằng xe, kính cong, cabin thắt rồi phình ở giường ngủ, gương ở hai đầu kính). Bánh trước vẽ TRƯỚC capô tại y −2,35, mép ngoài trùng mép capô (`wx=hw-.225`), lốp dài 1,06 m có gai: chạy thẳng bị capô che kín, đánh lái (`o.wheel`, tối đa 0,75) thì góc lốp lộ ra hai bên capô. `MODEL.container` với đầu Mỹ chỉ vẽ bánh sau.

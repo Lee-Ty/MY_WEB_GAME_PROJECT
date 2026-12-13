@@ -7,7 +7,7 @@
 AREA.roundabout={n:'Vòng xuyến',g:'build',d:{w:34,len:34,isl:7,arm:7.4,lanes2:true,yield:true,arrows:true,grass:true},
  f:[['Đường kính ngoài (m)','w'],['Bán kính đảo giữa (m)','isl'],['Nửa bề rộng nhánh đường (m)','arm'],['Vạch chia 2 làn trên vòng','lanes2','check'],['Vạch nhường đường ở lối vào','yield','check'],['Mũi tên chiều chạy','arrows','check'],['Đảo giữa có cỏ, cây','grass','check']]};
 const rbR=o=>Math.max(6,+o.w/2||17);
-function drawRoundabout(g,o){const R=rbR(o),ri=clamp(+o.isl||7,1,R-3),arm=clamp(+o.arm||7.4,1,R*.9),side=(S.map&&S.map.sideColor)||'#c4b296';
+function drawRoundabout(g,o){const R=rbR(o),ri=clamp(+o.isl||7,1,R-3),arm=clamp(+o.arm||7.4,1,R*.9),side=styleSide();
  // vỉa hè bo theo vòng giữa các nhánh, rồi mặt đường
  const da=Math.asin(clamp(arm/R,0,.99));
  for(let q=0;q<4;q++){const a0=q*Math.PI/2+da,a1=(q+1)*Math.PI/2-da;if(a1<=a0)continue;
