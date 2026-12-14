@@ -1,4 +1,23 @@
-# CURRENT STATUS (13/12/2026)
+# CURRENT STATUS (14/12/2026)
+
+## Mới nhất (14/12/2026, lần 94): tựa đề mở đầu clip 1 giây, có logo Lái Cứng
+- Người dùng chọn mẫu 3 "Mặt trời" trong 5 mẫu (`deliverables/mau_tua_de/`) và thêm logo page Lái Cứng: vòng tròn nền trắng, ở giữa trên, cỡ vừa đủ nhìn. Logo gốc: `reference_from_user/logo_lai_cung.png`.
+- Module mới `src/modules/tuade.js` (sau tiengmay.js, trước ui.js). `S.tuaDe` {on: false, dai: 1, logo: true, chu: ''}. Cảnh cũ mặc định tắt; cảnh 19 đã bật; cảnh mới từ `gen_common.scene()` tự bật. Chỉnh: tab Tệp & xuất > Tựa đề mở đầu clip.
+- Cảnh đứng ở giây 0 khi tựa đề chạy (đồng hồ riêng `tdT`), video dài thêm 1 giây, mốc giờ trong cảnh không đổi; `renderAudio` lùi tiếng của cảnh 1 giây. Chỉ có khi phát hoặc xuất từ giây 0. Có bố cục riêng cho khung ngang.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; chạy, dừng giữa chừng, tua, về 0, xem cả map đều đúng; xuất 25 giây đầu bài 19: tiếng đâm ở 19,16 giây (18,15 + 1). Chưa thử nút "Quay video" trực tiếp. Bản trước: `history/app_v111.html`. **Bản kế tiếp lưu thành `history/app_v112.html`.**
+
+## Mới nhất (14/12/2026, lần 93): tiếng máy xe chính theo tua máy
+- Người dùng chọn mẫu 3 "V6 êm, sang" trong 5 mẫu (`deliverables/am_thanh_may/`) và yêu cầu làm MẶC ĐỊNH cho xe chính từ nay. Popup tổng kết cuối cùng ("LUẬT NÓI GÌ?", "GHI NHỚ"…) hiện lên thì tắt tiếng máy tới hết.
+- Module mới `src/modules/tiengmay.js` (sau nhip.js, trước ui.js). `S.may` {on: true, vol: 1, tatCuoi: true}, mở cảnh cũ cũng có. Chỉ xe chính là ô tô (xe máy, xe đạp, người đi bộ không có). Chỉnh: tab Âm thanh > Tiếng máy xe chính.
+- `playBuf()` giờ trả về tay cầm và nhận `luc` (giờ bắt đầu); mục ghi lúc xuất có thêm `auto` [[giờ, tua, độ to]…], `renderAudio()` (export.js) dựng lại theo đó.
+- Cảnh 19: JSON và `v19.py` chỉ thêm `may`. `nghe_canh.py` của skill gom tiếng máy thành một dòng.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; chạy, dừng, tua, nghe thử trong app đúng; tiếng trong cảnh 1, 8, 14, 17, 18 không lỗi; xuất MP4 video 19 đủ 80 giây, độ to khớp mẫu đã chọn (lệch dưới 1 dB), từ giây 72,4 im hẳn. Bản trước: `history/app_v110.html`. Bản sau đó: `history/app_v111.html`.
+
+## Gom đợt tiếng máy, tựa đề vào history; cập nhật skill (14/12/2026, không đổi app)
+- `history/dot_tieng_may_tua_de_2026-12-14/` (đọc `DOC_TRUOC.txt`): 5 mẫu tiếng máy, 5 mẫu tựa đề, trang xem, mã thử, ảnh chụp `src/` sau lần 94, bản vá so với commit acf020a. Bản gốc ở `deliverables/am_thanh_may/` và `deliverables/mau_tua_de/` vẫn giữ nguyên.
+- Skill `dung-canh-sa-ban`: thêm `references/lam-mau.md` (làm mẫu cho người dùng chọn rồi gắn vào app), `scripts/chup_tua_de.py`, `scripts/khung_mp4.py`, mục 8 trong `engine.md`, cách trộn tiếng máy trong `bien-tap.md`. Đã làm theo từ đầu với khung mẫu 3 trường hợp: ĐẠT.
+- `.agents/skills/dung-canh-sa-ban` vẫn là bản chép cũ (theo commit c363fd9), chưa cập nhật.
+- Người dùng đã lưu `data/video_mau/video19_giu_khoang_cach_cao_toc_2.json` (22:14): nội dung giống bản đã giao, chỉ có thêm giá trị app tự điền. Sửa tiếp bài 19 thì lấy bản `_2` làm gốc, không ghi đè.
 
 ## Skill dựng cảnh mở rộng (14/12/2026, không đổi app)
 - Gom cách làm video 19 vào `.claude/skills/dung-canh-sa-ban/`: thêm `references/bien-tap.md` (nhịp, không che, so sánh khoảng cách, âm thanh, 8 câu tự chấm), `scripts/nghe_canh.py`, `scripts/nghe_mp4.py`, hàm thước đo, phanh gấp, hàng rơi, vạch chữ V, trộn âm (`ky_thuat.py`), biển và giá long môn (`bien.py`). `chup_luoi.py` nhận mốc không theo thứ tự.
@@ -10,7 +29,7 @@
 - Module mới `src/modules/nhip.js` (sau squeal.js, trước ui.js). `S.nhip` {on, vol .5, vut, ting, cut, thuoc, sai, dung, coi}; riêng popup, khung phóng to: `tieng` '' | 'canh' | 'vut' | 'off'. Mặc định bật cho mọi cảnh. Chỉnh: tab Âm thanh > Tiếng nhịp.
 - Nguyên tắc trộn ghi ở đầu module: hai tiếng vụt cách ≥ 0,9 giây, popup sát dấu ✓ ✗ không ting thêm, đang phanh/còi/va chạm thì nhỏ còn 60%, khung báo nguy không dùng ting vui.
 - Cảnh 19 trộn lại: dấu ✗ .35, dấu ✓ .6, còi .55, va chạm .65, xi nhan .35.
-- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; hình video 18 giống bản trước; xuất MP4 80 giây, đỉnh 0,87. Âm sắc chưa có người nghe duyệt. Bản trước: `history/app_v109.html`. **Bản kế tiếp lưu thành `history/app_v110.html`.**
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; hình video 18 giống bản trước; xuất MP4 80 giây, đỉnh 0,87. Âm sắc chưa có người nghe duyệt. Bản trước: `history/app_v109.html`. Bản sau đó: `history/app_v110.html`.
 
 ## Mới nhất (14/12/2026, lần 91): tiếng phanh gấp mẫu 1, âm lượng 60%
 - Người dùng chọn mẫu 1 "Két dài tự nhiên" (`deliverables/am_thanh_phanh/`), âm lượng còn 60%: `S.squeal.vol` mặc định .3 (trước .5). Cảnh lưu bằng bản lần 90 với .5 được đổi sang .3 một lần (`S.squeal.ban`).

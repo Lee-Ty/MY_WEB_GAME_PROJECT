@@ -75,6 +75,8 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 18o | gap.js | Hiệu ứng thước đo `gap`: `gapDef`, `gapOf`, `drawGaps`; nhãn phanh gấp `phanh`: `phanhDef`, `drawPhanh`. **Bọc** `drawMarks`, `speedTags`, `playFx`, `fxExtraUI` (sau style_*, trước ui.js) |
 | 18p | squeal.js | Tiếng phanh gấp `S.squeal`, `v.squeal`: `squealCfg`, `squealBuf`, `squealStep`, `squealPanel`, `squealUI`. **Bọc** `step`, `migrate` (sau gap.js, trước ui.js) |
 | 18q | nhip.js | Tiếng nhịp `S.nhip`: `nhipCfg`, `nhipBuf`, `nhipStep`, `nhipPanel`, `nhipRieng`. **Bọc** `step`, `migrate`, `playFx` (sau squeal.js, trước ui.js) |
+| 18r | tiengmay.js | Tiếng máy xe chính `S.may`: `mayCfg`, `mayBuoc` (hộp số), `mayTron`, `mayVong`, `mayStep`, `mayHet`, `mayPanel`. **Bọc** `step`, `migrate` (sau nhip.js, trước ui.js) |
+| 18s | tuade.js | Tựa đề mở đầu clip `S.tuaDe`, logo `LOGO_LC`: `tuaDeCfg`, `tdCho`, `tdHien`, `tdVe`, `tuaDePanel`. **Bọc** `reset`, `step`, `renderVideo`, `render`, `drawSelRing`, `cutFade`, `renderAudio`, `migrate` (sau tiengmay.js, trước ui.js) |
 | 18h | roundabout.js | Vòng xuyến `AREA.roundabout`: `rbR`, `drawRoundabout`. **Bọc** `drawArea`, `hitArea`, `footprint` |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nghe thử tiếng máy ô tô</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4ecd8;color:#2b211a;font:16px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:24px;align-items:start}
+h1{font-size:26px;margin:0 0 4px}p{margin:0 0 14px;color:#5d4c3c}video{width:100%;max-height:calc(100vh - 150px);background:#000;border:2px solid #2b211a;border-radius:10px;display:block}
+.dong{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-variant-numeric:tabular-nums}.dong div{flex:1;background:#fffaf0;border:2px solid #2b211a;border-radius:8px;text-align:center;padding:6px 4px;font-size:14px;color:#5d4c3c}.dong b{display:block;font-size:20px;color:#2b211a}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}button{font:600 15px "Segoe UI",system-ui,sans-serif;padding:10px 14px;border-radius:8px;border:2px solid #2b211a;background:#fffaf0;color:#2b211a;cursor:pointer}button:focus-visible{outline:3px solid #2f5570;outline-offset:2px}
+#ds{display:grid;gap:8px;margin:0 0 16px}#ds button{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;text-align:left;font-weight:400}#ds i{font:800 26px "Segoe UI",system-ui,sans-serif;color:#b03420;text-align:center}#ds b,#ds span{display:block}#ds span{color:#5d4c3c;font-size:15px}#ds button.dang{background:#ffc72e}#ds button.dang span{color:#2b211a}
+label{display:flex;gap:12px;align-items:center;margin:0 0 10px}input[type=range]{flex:1;max-width:280px;accent-color:#b03420}input[type=checkbox]{width:20px;height:20px;accent-color:#b03420}@media(max-width:720px){main{grid-template-columns:1fr}video{max-height:60vh}}</style>
+<main><section><video id=v src="video19.mp4" controls playsinline preload=auto></video><div class=dong><div><b id=kmh>0</b>km/h</div><div><b id=so>–</b>số</div><div><b id=tua>0</b>vòng/phút</div></div></section>
+<section><h1>Nghe thử tiếng máy ô tô</h1><p id=tb>Đang tạo 5 tiếng máy…</p>
+<div class=nut id=nhay><button data-t=6.5>▶ Chạy đều 100 km/h</button><button data-t=14.5>▶ Phanh gấp rồi đâm</button><button data-t=58>▶ Nổ máy tại chỗ rồi tăng tốc</button></div>
+<div id=ds></div>
+<label>Tiếng máy to nhỏ <input id=to type=range min=0 max=200 step=10 value=100><b id=tos>100%</b></label><label><input id=rieng type=checkbox> Chỉ nghe tiếng máy, tắt các tiếng khác</label></section></main>
+<script>
+/*MAY*/
+const HOSO=/*HOSO*/;
+/* xếp tiếng máy của mẫu P vào ngữ cảnh âm thanh, bắt đầu từ giây t0 của video */
+function xep(ac,noi,P,bo,C,t0,luc){const i0=Math.min(C.length-2,Math.floor(t0/.05)),n=C.length-i0,dai=(n-1)*.05,nut=[];
+ const lay=f=>{const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=f(C[i0+i]);return a};
+ bo.forEach((b,j)=>{const g=lay(c=>c.g[j]);if(!g.some(x=>x>1e-4))return;const s=ac.createBufferSource(),k=ac.createGain();s.buffer=b;s.loop=true;if(j<8)s.playbackRate.setValueCurveAtTime(lay(c=>c.tua/P.moc[j%4]),luc,dai);k.gain.setValueCurveAtTime(g,luc,dai);s.connect(k);k.connect(noi);s.start(luc);s.stop(luc+dai);nut.push(s)});return nut}
+const $=q=>document.querySelector(q),v=$('#v'),CONG=MAY.map(P=>mayCong(P,HOSO)),BO=[];let ac,mau=1,nut=[],ra=null,moc=null;
+const thanhBuf=(c,d)=>{const b=c.createBuffer(1,d.length,48000);b.copyToChannel(d,0);return b};
+function mo(){if(!ac){ac=new AudioContext({sampleRate:48000});BO.forEach((bo,i)=>BO[i]=bo.map(d=>thanhBuf(ac,d)))}if(ac.state!='running')ac.resume()}
+function tat(){if(ra){const r=ra,c=nut;r.gain.setTargetAtTime(0,ac.currentTime,.02);setTimeout(()=>{c.forEach(s=>{try{s.stop()}catch(e){}});r.disconnect()},160)}ra=null;nut=[];moc=null}
+function chay(){if(!ac||BO.length<5)return;tat();if(v.paused||v.seeking||!mau)return;const P=MAY[mau-1],luc=ac.currentTime+.03;ra=ac.createGain();ra.gain.setValueAtTime(0,luc);ra.gain.linearRampToValueAtTime(to.value/100,luc+.06);ra.connect(ac.destination);
+ const t=v.currentTime+.03;nut=xep(ac,ra,P,BO[mau-1],CONG[mau-1],t,luc);moc=luc-t}
+const to=$('#to');to.oninput=()=>{$('#tos').textContent=to.value+'%';if(ra)ra.gain.setTargetAtTime(to.value/100,ac.currentTime+.07,.03)};
+$('#rieng').onchange=e=>v.muted=e.target.checked;
+$('#ds').innerHTML=MAY.map(m=>`<button data-m=${m.id}><i>${m.id}</i><div><b>${m.ten}</b><span>${m.mo}</span></div></button>`).join('')+'<button data-m=0><i>0</i><div><b>Không có tiếng máy</b><span>Video đang dùng, để bạn so sánh.</span></div></button>';
+const to_mau=()=>document.querySelectorAll('#ds button').forEach(b=>{b.classList.toggle('dang',+b.dataset.m==mau);b.setAttribute('aria-pressed',+b.dataset.m==mau)});to_mau();
+$('#ds').onclick=e=>{const b=e.target.closest('button');if(!b)return;mau=+b.dataset.m;to_mau();mo();if(v.paused)v.play();else chay()};
+$('#nhay').onclick=e=>{const b=e.target.closest('button');if(!b)return;mo();v.currentTime=+b.dataset.t;v.play()};
+v.addEventListener('play',mo);for(const k of ['playing','seeked'])v.addEventListener(k,chay);for(const k of ['pause','seeking','waiting','ended'])v.addEventListener(k,()=>ac&&tat());
+setInterval(()=>{if(moc!=null&&!v.paused&&Math.abs(ac.currentTime-moc-v.currentTime)>.12)chay()},700);
+(function ve(){const c=CONG[(mau||1)-1],q=c[Math.min(c.length-1,Math.floor(v.currentTime/.05))];$('#kmh').textContent=Math.round(q.v*3.6);$('#so').textContent=q.so&&q.tua>50?q.so:'–';$('#tua').textContent=Math.round(q.tua/10)*10;requestAnimationFrame(ve)})();
+(async()=>{for(const P of MAY){await new Promise(r=>setTimeout(r,20));const bo=mayBo(P,48000);BO.push(ac?bo.map(d=>thanhBuf(ac,d)):bo)}$('#tb').textContent='Đang phát vẫn đổi mẫu được, bấm số nào nghe ngay số đó tại đúng chỗ ấy.';chay()})();
+</script></html>

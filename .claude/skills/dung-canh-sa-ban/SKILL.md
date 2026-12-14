@@ -1,11 +1,13 @@
 ---
 name: dung-canh-sa-ban
-description: Dựng cảnh giao thông (file JSON) cho app Sa Bàn Giao Thông từ kịch bản hoặc caption tiếng Việt, biên tập nhịp, hình minh hoạ và âm thanh, rồi chạy thử, tự chấm và giao file. Dùng skill này mỗi khi người dùng đưa kịch bản, "tình huống mới", "trường hợp 1/2/3", bản thảo reel/TikTok về luật giao thông, hoặc nhờ làm/sửa file json cảnh, thêm biển báo, vẽ bảng chỉ dẫn theo ảnh, cho xe đâm/lùi/quay đầu, đổi chỗ xuất phát, vẽ thước đo khoảng cách, thêm tiếng phanh, tiếng vụt ting, "đóng vai editor", "làm cho dễ hiểu hơn", "tự đánh giá rồi sửa", kể cả khi họ không nhắc tới "skill" hay "JSON".
+description: Dựng cảnh giao thông (file JSON) cho app Sa Bàn Giao Thông từ kịch bản hoặc caption tiếng Việt, biên tập nhịp, hình minh hoạ và âm thanh, rồi chạy thử, tự chấm và giao file. Dùng skill này mỗi khi người dùng đưa kịch bản, "tình huống mới", "trường hợp 1/2/3", bản thảo reel/TikTok về luật giao thông, hoặc nhờ làm/sửa file json cảnh, thêm biển báo, vẽ bảng chỉ dẫn theo ảnh, cho xe đâm/lùi/quay đầu, đổi chỗ xuất phát, vẽ thước đo khoảng cách, thêm tiếng phanh, tiếng máy, tiếng vụt ting, làm tựa đề mở đầu clip có logo, xin vài mẫu để chọn, "đóng vai editor", "làm cho dễ hiểu hơn", "tự đánh giá rồi sửa", kể cả khi họ không nhắc tới "skill" hay "JSON".
 ---
 
 # Dựng cảnh Sa Bàn Giao Thông từ kịch bản
 
 Đầu vào: kịch bản tiếng Việt, thường là 3 trường hợp (sai, vẫn sai, đúng). Đầu ra: `data/video_mau/videoN_<ten_khong_dau>.json`, mở được trong app bằng 📂 Mở file. Trả lời người dùng bằng tiếng Việt, ngắn, kèm bảng mốc giờ.
+
+Người dùng xin vài mẫu để chọn (tiếng, hình, tựa đề), hoặc một việc có nhiều hướng: đọc `references/lam-mau.md` trước.
 
 Việc này chỉ thêm JSON, không sửa mã app. Nếu cảnh cần tính năng app chưa có, nói rõ và hỏi trước; sửa app thì theo quy trình trong `CLAUDE.md`.
 
@@ -17,9 +19,10 @@ Việc này chỉ thêm JSON, không sửa mã app. Nếu cảnh cần tính nă
 4. **Đo và chỉnh** bằng `do_xe.py`: giờ phanh, giờ đâm, giờ dừng. Popup và dấu ✓ ✗ phải khớp lúc sự việc thật sự xảy ra.
 5. **Kiểm tra máy** bằng `kiem_tra.py` tới khi ĐẠT, khai báo các cặp va chạm cố ý.
 6. **Xem hình bằng mắt**: `chup_luoi.py` ở 16–24 mốc (dày hơn quanh lúc phanh, đâm, đổi camera), mở ảnh ra xem. Soi: popup che xe chính, biển bị cắt mép, khung phóng to lệch khỏi vật, vạch gãy, xe đè vật cản. Sửa rồi chụp lại.
+   Xem riêng tựa đề mở đầu bằng `chup_tua_de.py`: chữ có kịp đọc không, có lấn logo không.
 7. **Nghe bằng số**: gọi `tron_am(S)` trong bộ sinh, chạy `nghe_canh.py`, sửa các điểm NHẮC.
 8. **Tự đánh giá** theo mục dưới đây, dùng 8 câu ở mục 6 của `references/bien-tap.md`; ít nhất hai vòng.
-9. **Xuất thử** bằng `xuat_thu.py` rồi đo bằng `nghe_mp4.py` (vài giây là đủ, cả video nếu cảnh nặng hoặc đổi âm thanh). Lộ lỗi thì sửa và quay lại bước 8.
+9. **Xuất thử** bằng `xuat_thu.py` rồi đo bằng `nghe_mp4.py`, xem khung hình bằng `khung_mp4.py` (vài giây là đủ, cả video nếu cảnh nặng hoặc đổi âm thanh). Lộ lỗi thì sửa và quay lại bước 8.
 10. **Giao**: chép JSON vào `data/video_mau/`, bộ sinh vào `data/video_mau/cong_cu_top6/`, ghi vài dòng vào `00_AI_MEMORY/CURRENT_STATUS.md` (có thêm việc chờ xác nhận thì `TASK_ROADMAP.md`). Không commit hay push khi chưa được yêu cầu.
 
 Khi người dùng nhờ sửa tiếp: kiểm tra họ đã tự chỉnh chưa (so với file đã giao). Nếu đã chỉnh, vá lên bản của họ và lưu thành số kế tiếp (`_3`, `_4`), không ghi đè bản họ lưu.
@@ -57,6 +60,8 @@ TW=270 python chup_luoi.py canh.json anh.png 1.5,4,7.2,9 4 [canh_co_nha.json]
 python nghe_canh.py canh.json                   # liệt kê mọi tiếng, bắt tiếng vọt lên, sát nhau, quãng im
 python xuat_thu.py canh.json thu.mp4 5 10
 python nghe_mp4.py thu.mp4                      # độ dài, đỉnh, quãng im của file đã xuất
+python chup_tua_de.py canh.json tua.png "TIÊU ĐỀ: THỬ KHÁC?"   # tựa đề mở đầu, so nhiều tiêu đề
+python khung_mp4.py thu.mp4 khung.png 0,.5,1.1,19.2   # khung hình trong MP4 (giờ của file = giờ cảnh + 1)
 TW=1080 python chup_luoi.py canh.json to.png 14.2,17.1 2   # ảnh cỡ thật để cắt góc ra soi
 ```
 Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và lưu cảnh đầy đủ: dùng cho cảnh trong phố. Cao tốc thì tự đặt ruộng, hộ lan như `v13.py`, `v18.py`.
@@ -94,4 +99,6 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 - Nhiều biển tốc độ thì một bảng trên một giá long môn, không tách hai giá.
 - Trường hợp đúng kết thúc khi xe vẫn chạy, không đứng im.
 - Tiếng phanh gấp là mẫu "Két dài tự nhiên", âm lượng 0,3; tiếng vụt, ting bật sẵn.
+- Tiếng máy xe chính là mẫu 3 "V6 êm", app tự bật (`S.may`), chỉ khi xe chính là ô tô, tự tắt khi popup tổng kết cuối (kiểu `dark`) hiện lên; không cần khai trong bộ sinh.
+- Đầu clip có 1 giây tựa đề "Mặt trời" kèm logo Lái Cứng, `scene()` tự bật (`S["tuaDe"]`). Đặt tiêu đề dạng `NHÃN NGẮN: CÂU HỎI NGẮN` (phần sau dấu hai chấm khoảng 4–6 chữ) để đọc kịp trong 1 giây. Mọi mốc giờ trong bộ sinh vẫn tính từ giây 0 của cảnh; video xuất ra dài thêm 1 giây.
 - Chất lượng xuất luôn "Rất cao" (20 Mbps), app tự đặt khi mở file.

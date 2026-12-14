@@ -107,7 +107,7 @@ def scene(title, mainId, roads, lights, objs, vehicles, popups, cuts, score, cue
           camzoom=36, env=None, view=None, mapo=None):
     S = {k: copy.deepcopy(BASE[k]) for k in ['horns', 'siren', 'blink', 'crash', 'env', 'view', 'map',
                                                'titleStyle', 'popPresets', 'review', 'popupsOn']}
-    S.update({"title": title, "titleDur": 3, "tip": "", "mainId": mainId, "roads": roads,
+    S.update({"tuaDe": {"on": True, "dai": 1, "logo": True}, "title": title, "titleDur": 3, "tip": "", "mainId": mainId, "roads": roads,
               "lights": lights, "objs": objs, "vehicles": vehicles, "popups": popups, "cuts": cuts,
               "zooms": zooms,
               "score": {"on": True, "t": score[0], "title": "KẾT QUẢ", "pos": "top", "size": 1, "dy": 0,

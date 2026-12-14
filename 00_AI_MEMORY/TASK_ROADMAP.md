@@ -3,6 +3,8 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (14/12/2026) Xác nhận lần 94: tựa đề mở đầu "Mặt trời" có logo Lái Cứng (bài 19 đã bật).
+- [ ] (14/12/2026) Xác nhận lần 93: tiếng máy V6 êm mặc định cho xe chính, tắt khi popup tổng kết hiện lên.
 - [ ] (14/12/2026) Xác nhận lần 91, 92: tiếng phanh gấp mẫu 1; tiếng nhịp vụt, ting (âm sắc, âm lượng).
 - [ ] (13/12/2026) Xác nhận lần 88, 89: thước đo mẫu A, nhãn "PHANH GẤP!", mũi tên không đè vạch gióng.
 - [ ] (13/12/2026) Xác nhận lần 86: xuất luôn Rất cao; skill dựng cảnh.

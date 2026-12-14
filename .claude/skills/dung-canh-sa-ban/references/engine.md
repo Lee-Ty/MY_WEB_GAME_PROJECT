@@ -1,6 +1,6 @@
 # Toạ độ, lịch trình và mẹo của app (đã kiểm chứng)
 
-Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đầu · 4 Vật, biển · 5 Camera, khung phóng to · 6 Chuyển cảnh, đi đường dài · 7 Đèn, hiệu ứng
+Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đầu · 4 Vật, biển · 5 Camera, khung phóng to · 6 Chuyển cảnh, đi đường dài · 7 Đèn, hiệu ứng · 8 Tiếng máy, tựa đề mở đầu
 
 ## 1. Toạ độ
 - Đơn vị mét; x sang phải, **y hướng xuống** nên xe đi lên là y giảm. Đi bên phải đường. Góc vật `r` tính bằng độ.
@@ -50,3 +50,10 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 - Vạch chữ V giữ khoảng cách: `vach_v(tim_làn, y)`.
 - Bảng rộng trên giá long môn: ghép ô vuông bằng `bang_ghep` + `gia_long_mon` (ảnh không vuông sẽ có mảng bóng thừa; ảnh phải có tỉ lệ ngang:dọc là số nguyên). Nhiều biển tốc độ thì gộp một bảng trên một giá.
 - Vệt gió sau xe và đèn phanh tự có, không cần khai báo.
+
+## 8. Tiếng máy, tựa đề mở đầu
+- `S['may']` {on, vol, tatCuoi}: mặc định bật, không cần khai. Tua máy tính từ tốc độ thật của xe, nên đoạn nào cũng chạy đều một tốc độ thì tiếng đều; có tăng tốc, phanh mới nghe lên xuống, sang số.
+- `S['tuaDe']` {on, dai, logo, chu}: `scene()` đã bật. Chữ lấy từ tiêu đề: trước dấu `:` (không có thì `·`, rồi `,`) là nhãn nhỏ, phần sau là chữ lớn. Chữ riêng cho tựa đề thì đặt `chu`.
+- Tựa đề chạy khi `T` còn bằng 0: mọi mốc giờ (`t`, `start`, `cut`, popup) vẫn tính từ giây 0 của cảnh, đừng cộng 1. Chỉ giờ trong file MP4 mới cộng thêm `dai`.
+- Chuyển cảnh đầu tiên để ở `.35` như khung mẫu: thẻ TRƯỜNG HỢP 1 nối ngay sau tựa đề. Đặt muộn hơn 0,7 thì cảnh hiện ra trước rồi mới tới thẻ.
+- `do_xe.py`, `chup_luoi.py`, `kiem_tra.py` bỏ qua tựa đề; chỉ Chạy từ đầu và xuất từ giây 0 mới có.

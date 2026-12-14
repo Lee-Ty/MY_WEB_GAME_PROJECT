@@ -15,6 +15,14 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 14/12/2026: gom đợt tiếng máy, tựa đề vào `history/dot_tieng_may_tua_de_2026-12-14/`, cập nhật skill `dung-canh-sa-ban`
+
+## 14/12/2026 (lần 94): tựa đề mở đầu clip, module `tuade.js` (bản trước lưu `history/app_v111.html`)
+- Quyết định: tựa đề chạy trên đồng hồ riêng, `T` đứng yên, thay vì dời mọi mốc giờ của cảnh đi 1 giây. Cảnh cũ mặc định tắt để video đã làm không đổi.
+
+## 14/12/2026 (lần 93): tiếng máy xe chính, module `tiengmay.js` (bản trước lưu `history/app_v110.html`)
+- Làm 5 mẫu nghe trên chính video 19 trước, người dùng chọn mẫu 3 rồi mới sửa app. Bài học: các vòng tiếng ở nhiều mức tua phải bắt đầu cùng một thời điểm, nếu không sẽ lệch pha và triệt nhau khi chuyển; đổi sang xe chính của trường hợp khác phải tính lại số và tua từ đầu, nếu không tua vọt lên.
+
 ## 14/12/2026: gom cách làm video 19 vào skill `dung-canh-sa-ban`
 
 ## 14/12/2026 (lần 92): tiếng nhịp cho popup, khung phóng to, module `nhip.js` (bản trước lưu `history/app_v109.html`)

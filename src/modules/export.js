@@ -81,6 +81,7 @@ async function exportVideo(){if(exportBusy())return;
 // dựng lại toàn bộ âm thanh theo thời gian rồi mã hóa
 async function renderAudio(events,dur){const sr=48000,len=Math.max(1,Math.ceil(dur*sr)),oac=new OfflineAudioContext(2,len,sr);
  for(const e of events){if(e.at>=dur)continue;const s=oac.createBufferSource(),gn=oac.createGain();s.buffer=e.buf;s.loop=!!e.loop;gn.gain.value=e.vol??1;s.connect(gn);gn.connect(oac.destination);
+  if(e.auto){let d=0;for(const [t,r,v] of e.auto){const k=Math.max(0,t);if(!d){if(r)s.playbackRate.setValueAtTime(r,k);gn.gain.setValueAtTime(v,k);d=1}else{if(r)s.playbackRate.linearRampToValueAtTime(r,k);gn.gain.linearRampToValueAtTime(v,k)}}} // tiếng máy: tua và độ to đổi theo thời gian
   const at=Math.max(0,e.at),off=e.loop?(e.offset||0)%e.buf.duration:(e.offset||0);if(!e.loop&&off>=e.buf.duration)continue;s.start(at,off);if(e.dur!=null)s.stop(at+Math.max(.01,e.dur))}
  const buf=await oac.startRendering();
  let codec=null;for(const c of ['mp4a.40.2','opus'])try{if((await AudioEncoder.isConfigSupported({codec:c,sampleRate:sr,numberOfChannels:2,bitrate:160000})).supported){codec=c;break}}catch(e){}

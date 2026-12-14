@@ -21,6 +21,8 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 - Trường mới trong `S`: đặt mặc định trong `migrate()` để file cũ vẫn mở được.
 - Hình vẽ theo thời gian dùng `T` và hàm băm, không dùng `Math.random()`. Âm thanh phải đi qua `playBuf()`.
 - Kiểu hình vẽ (13/12/2026): cách thêm kiểu mới ghi ở đầu `src/modules/styles.js`. Sửa hình gốc thì kiểm tra cả kiểu `goc` và `dongho`. Kiểu Đông Hồ không vẽ hoa trên xe.
+- Tiếng máy xe chính mặc định là mẫu 3 "V6 êm" (`tiengmay.js`, `S.may`), bật ở mọi cảnh; tắt khi popup tổng kết cuối cùng hiện lên.
+- Tựa đề mở đầu clip (`tuade.js`, `S.tuaDe`): mẫu "Mặt trời" có logo Lái Cứng, 1 giây; cảnh mới từ bộ sinh tự bật, cảnh cũ mặc định tắt. Thời gian cảnh `T` đứng yên khi tựa đề chạy.
 - Xe chính luôn ưu tiên mẫu trắng "Sóng chàm" (mẫu 6, `skin.js`), người dùng vẫn tự đổi được.
 - Dựng cảnh JSON từ kịch bản: dùng skill `dung-canh-sa-ban` (`.claude/skills/dung-canh-sa-ban/SKILL.md`). Mọi xe trong cảnh đi bằng Lịch trình (`pts`), không dùng `rec`.
 - Giữ offline: không thêm CDN hay gọi mạng.
@@ -29,6 +31,6 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v110).
+1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v112).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

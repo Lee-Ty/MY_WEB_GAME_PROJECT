@@ -1,0 +1,21 @@
+Đợt làm việc 14/12/2026: tiếng máy xe chính (lần 93) và tựa đề mở đầu clip (lần 94)
+
+ĐÃ CHỌN
+- Tiếng máy: mẫu 3 "V6 êm, sang" -> src/modules/tiengmay.js, mặc định cho xe chính ở mọi cảnh.
+- Tựa đề: mẫu 3 "Mặt trời" + logo Lái Cứng nền trắng tròn -> src/modules/tuade.js, bật cho bài 19 và cảnh mới.
+
+TRONG THƯ MỤC NÀY
+tieng_may/            trang nghe 5 mẫu (nghe_thu.html, cần video19.mp4 nằm cạnh), mã 5 mẫu (tieng_may.js)
+tieng_may/cong_cu/    lấy tốc độ xe từ cảnh (hoso.py), dựng ra wav (render.js), đo độ to và phổ (do.py, khac.py, tong.py), ghép trang (ghep.py), thử trong app (thu_app.py, so.py)
+tua_de/               trang xem 5 mẫu (xem_thu.html), ảnh tổng hợp, mã 5 mẫu (tua_de.js)
+tua_de/cong_cu/       chụp ảnh (anh.py: mã mẫu, anh2.py: bản trong app), xuất đoạn thử (xuat.py), thử trang và thử app
+src/                  mã nguồn của app sau lần 94 (chỉ để tra lại; bản đang dùng là src/ ở gốc dự án)
+thay_doi_so_voi_commit_acf020a.patch   mọi thay đổi mã, skill, cảnh 19, ghi chép so với commit acf020a (không gồm file mới và file app dựng ra)
+
+BẢN APP
+history/app_v110.html   trước khi có tiếng máy
+history/app_v111.html   có tiếng máy, chưa có tựa đề
+app/sa-ban-giao-thong.html   bản lúc gom: đủ cả hai
+
+Muốn đổi sang mẫu khác: lấy thông số trong tieng_may.js (mảng MAY) hoặc hàm vẽ trong tua_de.js (cuon, trien, banLan, bang) đưa vào module tương ứng.
+Các file trong cong_cu là bản nháp, có đường dẫn thư mục tạm bên trong, phải sửa trước khi chạy lại.

@@ -30,8 +30,9 @@ Mục lục: 1 Một lúc một ý · 2 Không che điều cần thấy · 3 Pha
 - Lúc đâm hoặc dừng: chuyển sang cảnh gần, thước vẫn chạy để thấy số tụt.
 
 ## 5. Âm thanh
-- App tự phát: lốp rít khi phanh gấp, vụt + ting khi popup, khung phóng to, thẻ trường hợp, thước hiện ra. Gọi `tron_am(S)` trước khi lưu để các tiếng ngang nhau.
+- App tự phát: tiếng máy xe chính theo tua máy, vụt và ting ở tựa đề mở đầu, lốp rít khi phanh gấp, vụt + ting khi popup, khung phóng to, thẻ trường hợp, thước hiện ra. Gọi `tron_am(S)` trước khi lưu để các tiếng ngang nhau.
 - Cảm xúc phải khớp: chuyện nguy hiểm dùng `tieng='canh'`, không dùng ting vui tai; SAI đi xuống, ĐÚNG đi lên.
+- Tiếng máy là lớp nền, nhỏ hơn vụt, ting khoảng 14 dB; tự nhỏ khi có phanh, còi, va chạm, popup, tắt khi xe đâm và khi popup tổng kết (kiểu `dark`, đứng cuối) hiện lên. Popup tổng kết vì thế phải là popup sau cùng. Muốn to nhỏ thì đặt `S["may"]["vol"]` (0–2).
 - Hai tiếng vụt cách nhau ít nhất 0,9 giây. Khi đang phanh, bóp còi hay va chạm thì tiếng khác nhường.
 - Chạy `nghe_canh.py` tới khi hết điểm phải chỉnh (trừ quãng im có chủ ý). Mức tham khảo (RMS): phanh 0,05; vụt 0,05–0,06; ting 0,04–0,055; dấu ✗ 0,08; còi 0,085; va chạm 0,1.
 - Bạn không nghe được: nói thật là đo bằng số, nhờ người dùng nghe duyệt âm sắc. Khi họ chê tiếng, làm 4–6 mẫu cân cùng độ to trong một trang HTML bấm nghe, có cả bản trong tình huống thật và tiếng đang dùng để so (mẫu: `deliverables/am_thanh_phanh/`).
@@ -39,7 +40,7 @@ Mục lục: 1 Một lúc một ý · 2 Không che điều cần thấy · 3 Pha
 ## 6. Tự chấm như người xem khó tính, rồi sửa
 Đây là bộ câu hỏi cho việc dựng cảnh; quy trình chung cho mọi việc ở `SKILL.md`, mục "Tự đánh giá sau mỗi việc". Xem ảnh ở 16–24 mốc (nhiều mốc quanh lúc phanh, đâm, đổi camera) và trả lời thật lòng. Mọi câu đều phải trả lời được "có"; câu nào "không" thì sửa rồi chụp lại, tối thiểu hai vòng.
 
-1. Tắt tiếng, 3 giây đầu có hiểu video nói về gì không?
+1. Tắt tiếng, 3 giây đầu có hiểu video nói về gì không? Tựa đề 1 giây có đọc kịp hết không?
 2. Nhìn ra ngay ai làm gì, vì sao xe trước phanh không?
 3. Mỗi chữ có đủ giờ đọc hết, đọc xong còn kịp nhìn xe không?
 4. Mọi thứ trên hình đều cần thiết, không lặp, không đè nhau, không bị cắt mép?
@@ -48,4 +49,4 @@ Mục lục: 1 Một lúc một ý · 2 Không che điều cần thấy · 3 Pha
 7. Các tiếng đều nhau, đúng lúc hình hiện, đúng cảm xúc?
 8. Kết thúc gọn, xe còn chạy, không bỏ lửng?
 
-**Đổi cách vẽ hay âm thanh có nhiều hướng:** làm vài mẫu trên khung hình thật của chính cảnh đó, có tên A B C D, nói mẫu nào bạn nghiêng về và vì sao, rồi để người dùng chọn. Đừng sửa app trước khi họ chọn.
+**Đổi cách vẽ hay âm thanh có nhiều hướng:** làm vài mẫu trên khung hình thật của chính cảnh đó, có tên A B C D, nói mẫu nào bạn nghiêng về và vì sao, rồi để người dùng chọn. Đừng sửa app trước khi họ chọn. Cách làm đầy đủ: `references/lam-mau.md`.

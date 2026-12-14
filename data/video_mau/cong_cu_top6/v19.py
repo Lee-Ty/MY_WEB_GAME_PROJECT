@@ -2,7 +2,7 @@
 # Thông tư 38/2024/TT-BGTVT Điều 11: trên 80 tới 100 km/h phải cách xe trước tối thiểu 70 m.
 # TH1 bám đuôi 15 m, đâm đuôi. TH2 cách 35 m, phanh không yên tâm, lách sang trái suýt gây tai nạn. TH3 cách 72 m, dừng êm.
 # Vạch chữ V trên đường: từng cặp cách nhau 5 m, các cặp cách nhau 50 m, thẳng hàng biển 0/50/100/150/200 m (theo hình người dùng gửi).
-# Cần app từ lần 92 (hiệu ứng 'gap', 'phanh', tiếng nhịp S.nhip). Chạy lại: chép file này vào thư mục nháp cùng .claude/skills/dung-canh-sa-ban/scripts/*.py, đặt SABAN_ROOT, python v19.py -> canh.json
+# Cần app từ lần 94 (hiệu ứng 'gap', 'phanh', tiếng nhịp S.nhip, tiếng máy S.may, tựa đề mở đầu S.tuaDe do gen_common bật). Chạy lại: chép file này vào thư mục nháp cùng .claude/skills/dung-canh-sa-ban/scripts/*.py, đặt SABAN_ROOT, python v19.py -> canh.json
 from gen_common import *
 from ky_thuat import *
 from bien import *
@@ -268,6 +268,7 @@ for z in ZOOMS[:3]:
 S = scene('CAO TỐC: GIỮ CÁCH BAO NHIÊU?', 'r1', ROADS, {}, OBJS, V, POPS, CUTS, (T4 + 1.7, [('TH 1', False), ('TH 2', False), ('TH 3', True)]), CUES, ZOOMS, END)
 S['camera']['offY'] = 3
 S['nhip'] = {'sai': .35, 'dung': .6, 'coi': .55}          # dấu ✗ ✓ và còi gốc to gấp 3–4 lần tiếng phanh, hạ cho dễ chịu
+S['may'] = {'on': True, 'vol': 1}         # tiếng máy V6 êm của xe chính, theo tua máy
 S['blink']['vol'] = .35             # đèn khẩn cấp + xi nhan kêu 11 giây liền ở TH3
 S['crash']['vol'] = .65
 S['score']['pos'] = 'bottom'     # bảng luật 5 dòng che mất bảng kết quả nếu cùng ở trên
