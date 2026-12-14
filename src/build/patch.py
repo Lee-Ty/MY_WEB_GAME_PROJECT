@@ -247,9 +247,13 @@ sub("  path([[0,2.4],[0,.4]]);if(o.k.includes('S')){path([[0,.5],[0,-1.2]]);head
 # ---- dấu ✓/✗: tùy chọn bỏ khung ngắm (khung ngoặc và khung đỏ nhấp nháy quanh xe), f.noFrame ----
 sub("  if(age<1.5){const u=clamp(age/.45,0,1)","  if(age<1.5&&!f.noFrame){const u=clamp(age/.45,0,1)")
 sub("  if(ty=='x'){const p=.5+.5*Math.sin(age*9);","  if(ty=='x'&&!f.noFrame){const p=.5+.5*Math.sin(age*9);")
+# ---- playBuf trả về tay cầm (nút phát, hoặc mục ghi khi xuất video) và nhận giờ bắt đầu, để tiengmay.js đổi tua và độ to ----
+sub("vol=1,loop=false}={}){if(!AC||!buf)return;if(capture){capture.push({buf,at:T-capFrom,offset,dur,vol,loop});return}","vol=1,loop=false,luc=0}={}){if(!AC||!buf)return;if(capture){const e={buf,at:T-capFrom,offset,dur,vol,loop};capture.push(e);return e}")
+sub("n.start(0,loop?offset%buf.duration:offset)","n.gn=gn;n.start(luc,loop?offset%buf.duration:offset)")
+sub("live.add(n);n.onended=()=>live.delete(n)}","live.add(n);n.onended=()=>live.delete(n);return n}")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','wind.js','skin.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','wind.js','skin.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','gap.js','squeal.js','nhip.js','tiengmay.js','tuade.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
 sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+","field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='x'||f.type=='v'?field('Ẩn khung ngắm quanh xe',f,'noFrame','check','',q):'')+")
 sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
