@@ -1,12 +1,14 @@
 function drawScene(g,W,H,c,editing,mat){styleSync();
  g.setTransform(1,0,0,1,0,0);g.fillStyle=groundCol();g.fillRect(0,0,W,H);g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));
- drawRoads(g);
  const OB=S.objs.filter(objOn); // vật có giờ hiện/ẩn (tOn, tOff)
+ // sông rồi cầu (song.js) nằm dưới mặt đường: vẽ trước đường
+ for(const k of ['river','bridge'])for(const o of OB)if(o.k==k)hlDraw(g,o,g=>drawArea(g,o));
+ drawRoads(g);
  for(const o of OB)if(o.k=='tree')drawTreeShade(g,o);
  // lớp mặt đất: vạch vùng, bãi xe, lối rẽ, trạm, mũi tên
- const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp')||ARROWK.includes(o.k);
+ const ground=o=>(AREA[o.k]&&o.k!='building'&&o.k!='lamp'&&o.k!='river'&&o.k!='bridge')||ARROWK.includes(o.k);
  const order={field:-3,ramp:-2,merge:-2,roundabout:-1,parking:0,driveway:1}; // mặt đường nhánh, vòng xuyến vẽ trước để vạch sơn nằm trên
- for(const o of OB.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))hlDraw(g,o,g=>AREA[o.k]?drawArea(g,o):drawObj(g,o));
+ for(const o of OB.filter(ground).sort((a,b)=>(order[a.k]??2)-(order[b.k]??2)))hlDraw(g,o,g=>AREA[o.k]?drawArea(g,o):drawObj(g,o),hlBox(o));
  drawYellowZones(g); // vùng phanh khi đèn vàng (lawfx.js), dưới xe
  drawSkids(g); // vệt bánh phanh gấp: trên mặt đường và vạch sơn, dưới xe
  if(editing&&tab=='car')drawPathLine(g);
@@ -14,12 +16,13 @@ function drawScene(g,W,H,c,editing,mat){styleSync();
  drawPathGuides(g);
  drawMotionArrows(g);
  drawWinds(g); // vệt gió sau xe đang chạy (wind.js): trên mặt đường, dưới xe
- for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))hlDraw(g,o.v,g=>drawVehicle(g,o,T));
+ drawQuang(g); // quầng sáng xe chính (quang.js): dưới mọi xe nên không che gì
+ for(const type of ['ped','other'])for(const o of sim)if(o.visible&&(o.v.type=='ped')==(type=='ped'))hlDraw(g,o.v,g=>drawVehicle(g,o,T),hlBox(o));
  // đèn đường ở trên cao: nằm trên xe và người đi bộ, dưới nhà
  for(const o of OB)if(o.k=='lamp')hlDraw(g,o,g=>drawLampPost(g,o));
  // cây, nhà và tòa nhà nằm trên xe và người đi bộ
- for(const o of OB){if(o.k=='building')hlDraw(g,o,g=>drawArea(g,o));else if(o.k=='house')hlDraw(g,o,g=>drawObj(g,o))}
- for(const o of OB)if(o.k=='sign')hlDraw(g,o,g=>drawSign(g,o));
+ for(const o of OB){if(o.k=='building')hlDraw(g,o,g=>drawArea(g,o),hlBox(o));else if(o.k=='house')hlDraw(g,o,g=>drawObj(g,o))}
+ for(const o of OB)if(o.k=='sign')hlDraw(g,o,g=>drawSign(g,o),hlBox(o));
  for(const o of OB)if(o.k=='gantry')hlDraw(g,o,g=>drawGantry(g,o));
  g.setTransform(1,0,0,1,0,0)}
 function drawPathLine(g){const v=S.vehicles.find(v=>v.id==sel.veh);if(v&&v.pts.length){const p=pathOf(v);g.strokeStyle=v.skin?'#e9b32c':v.color;g.lineWidth=.35;g.setLineDash([1,.6]);g.beginPath();(v.rec?v.rec.map(r=>({x:r[0],y:r[1]})):p.pts.filter(q=>q.s<=p.len)).forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.stroke();g.setLineDash([])}}

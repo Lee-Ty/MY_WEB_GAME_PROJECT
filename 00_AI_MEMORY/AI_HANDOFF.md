@@ -69,9 +69,11 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 18k | merge.js | Nút nhập cao tốc `AREA.merge`: `mergeGeo`, `mergeOff`, `mLine`, `mRail`, `drawMerge`, `mergeBox`. **Bọc** `drawArea`, `hitArea`, `footprint` (sau decor.js) |
 | 18f2 | lookdrag.js | Nút kéo dải quét quan sát: `lookHandles`, `drawLookHandles`, `lookHit`. **Bọc** `drawSelRing`; nghe chuột trên `cv` (phải trước events.js) |
 | 18k2 | wind.js | Vệt gió sau xe chạy: `windOn`, `windLevel`, `windLines`, `drawWinds` (drawScene gọi, trên mặt đường, dưới xe), `windPanel`, `windUI` |
+| 18k3 | quang.js | Quầng sáng xe chính `S.view.quang`: `quangOn`, `drawQuang` (drawScene gọi, dưới mọi xe), `quangPanel`, `quangUI` |
 | 18l | skin.js | Trang trí xe `v.skin`, `v.skinText`: `SKINS`, `skinOf`, `xeChinh`, `skinGoc`, `skinUI`. **Bọc** `MODEL.car`, ghép trước styles.js; bản Đông Hồ nằm trong `oto()` |
 | 18m | styles.js | Khung KIỂU HÌNH VẼ: `addStyle`, `styleOf`, `styleSync`, `styleC`, `styleSide`, `STYLE_HOOKS`, `STYLE_GOC`, `STK` (đồ nghề + lưu sẵn hình `sp`), `stylePanel`. **Bọc** mọi hàm trong `STYLE_HOOKS` và `MODEL`: ghép sau merge.js, trước ui.js. Hàm vẽ mới muốn đổi được theo kiểu thì thêm tên vào `STYLE_HOOKS` |
 | 18n | style_dongho*.js | Kiểu Tranh Đông Hồ (4 file), đồ nghề riêng `DH` |
+| 18n2 | guong.js | Khung nhìn ra sau `z.nhin`: `GUONG` (khung, thay, loai), `NHINK`, `nhinThay`, `nhinGoi`, `nhinUI` (zoomPanel gọi). **Bọc** `drawZooms` (sau style_*, trước gap.js) |
 | 18o | gap.js | Hiệu ứng thước đo `gap`: `gapDef`, `gapOf`, `drawGaps`; nhãn phanh gấp `phanh`: `phanhDef`, `drawPhanh`. **Bọc** `drawMarks`, `speedTags`, `playFx`, `fxExtraUI` (sau style_*, trước ui.js) |
 | 18p | squeal.js | Tiếng phanh gấp `S.squeal`, `v.squeal`: `squealCfg`, `squealBuf`, `squealStep`, `squealPanel`, `squealUI`. **Bọc** `step`, `migrate` (sau gap.js, trước ui.js) |
 | 18q | nhip.js | Tiếng nhịp `S.nhip`: `nhipCfg`, `nhipBuf`, `nhipStep`, `nhipPanel`, `nhipRieng`. **Bọc** `step`, `migrate`, `playFx` (sau squeal.js, trước ui.js) |

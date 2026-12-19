@@ -12,6 +12,7 @@ with sync_playwright() as p:
     g.goto('file:///' + os.environ.get('APP', ROOT + '/app/sa-ban-giao-thong.html')); g.wait_for_timeout(1200)
     bat = g.evaluate('t=>{S=JSON.parse(t);migrate();stop();reset();return S.tuaDe.on&&!!tdChu()}', open(sys.argv[1], encoding='utf8').read())
     if not bat: print('NHẮC: cảnh này chưa bật tựa đề (S["tuaDe"]["on"]) hoặc chưa có tiêu đề; ảnh dưới đây là bật thử')
+    print('bộ màu:', g.evaluate('TDMAU[S.tuaDe.mau].n'))
     im = Image.new('RGB', ((w + 6) * len(G), (h + 6) * len(thu)), 'white')
     for j, t in enumerate(thu):
         for i, s in enumerate(G):

@@ -59,7 +59,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  changed()});
 $('#tabs').onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;tool='';ui()}};
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('#bPlay').onclick=()=>{audioInit();if(playing){if(recording)endRec();playing=false}else{playing=true;tool=''}ui()};
+$('#bPlay').onclick=()=>{audioInit();if(playing){if(recording)endRec();playing=false}else{if(tlHet())reset();playing=true;tool=''}ui()};
 $('#bReset').onclick=()=>{stop();reset();ui()};
 $('#bDrive').onclick=()=>{if(mode=='drive'){stop();say(lastTrace?'Vào File/Video để dùng lại lượt lái':'')}else{stop();if(!mainSim()){say('Hãy thêm xe chính');return}mode='drive';follow=true;cam.z=Math.max(cam.z,9);tool='';reset();playing=true;say('Q/E: xi nhan · X: đèn khẩn cấp · H: còi · mũi tên: lái')}$('#bDrive').blur();ui()};
 $('#bCam').onclick=()=>{if(frameViewOn()){frameFree=false;$('#bCam').blur();ui();return}if(recording){camLive=camLive?null:'hold';say(camLive?'Camera trong video đang đứng yên':'Camera theo tiếp')}else{follow=!follow;if(follow&&!playing)camSnap()}$('#bCam').blur();ui()};
@@ -187,9 +187,12 @@ for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{if(k)keys[k]=false})}
 let seen=0;setInterval(()=>{if(events.length!=seen){seen=events.length;if(tab=='file'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))ui()}},500);
 $('#bUndo').onclick=()=>{undo();$('#bUndo').blur()};$('#bRedo').onclick=()=>{redo_();$('#bRedo').blur()};
+// Space luôn là chạy/dừng, chỉ trừ lúc đang gõ chữ
+const dangGoChu=el=>!!el&&(el.isContentEditable||el.tagName=='TEXTAREA'||el.tagName=='INPUT'&&/^(text|search|url|email|password|tel)$/.test(el.type));
+addEventListener('keydown',e=>{if(e.code!='Space'||e.ctrlKey||e.metaKey||e.altKey||exporting||mode=='drive'||dangGoChu(e.target))return;
+ e.preventDefault();if(e.repeat)return;const a=document.activeElement;if(a&&a!=document.body)a.blur();$('#bPlay').click()});
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||exporting)return;const ctl=e.ctrlKey||e.metaKey;
- if(ctl&&e.code=='KeyZ'){e.preventDefault();e.shiftKey?redo_():undo();return}if(ctl&&e.code=='KeyY'){e.preventDefault();redo_();return}
- if(e.code=='Space'&&!ctl&&mode!='drive'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement.tagName=='BUTTON')document.activeElement.blur();$('#bPlay').click()}});
+ if(ctl&&e.code=='KeyZ'){e.preventDefault();e.shiftKey?redo_():undo();return}if(ctl&&e.code=='KeyY'){e.preventDefault();redo_()}});
 // chế độ Đơn giản/Nâng cao (nhớ trong trình duyệt) và bảng phím tắt
 try{if(localStorage.getItem('sabanAdv')=='1')document.body.classList.add('adv')}catch(e){}
 $('#bMode').onclick=()=>{document.body.classList.toggle('adv');try{localStorage.setItem('sabanAdv',document.body.classList.contains('adv')?'1':'0')}catch(e){}ui()};

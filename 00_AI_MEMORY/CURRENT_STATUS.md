@@ -1,10 +1,144 @@
-# CURRENT STATUS (14/12/2026)
+# CURRENT STATUS (17/12/2026)
+
+## Mới nhất (19/12/2026, lần 108): sửa app đơ khi có người, vật được viền sáng
+- Nguyên nhân: `hlDraw` (`extra3.js`) chép cả khung hình hơn 50 lần cho mỗi vật đang nháy viền (`hl`); app vẽ lại cả khi đang dừng nên kim đứng ở đoạn đó là đơ. Bài dính: 10, 12, 15, 34, 35, 44, 45.
+- Sửa: chỉ dựng viền trong ô nhỏ quanh vật (`hlBox`), cho xe, người, biển, nhà, vật vùng. Đèn, cây, cột đèn, giá long môn có `hl` vẫn vẽ cả khung như cũ.
+- Đo trên Chromium không có card đồ họa, bài 34 giây 38: một khung 1.880 → 81 ms, bấm tab 3,7 → 0,2 giây. So ảnh với bản cũ: kiểu Đông Hồ lệch tối đa 226 giá trị màu trên 8 triệu, không quá 5/255; kiểu gốc tối đa khoảng 100 giá trị lệch quá 2/255 (lớn nhất 27), mắt không thấy. `quick_check.js` 0 lỗi JS. Bản trước: `history/app_v126.html`. **Bản kế tiếp lưu thành `history/app_v127.html`.**
+
+## Mới nhất (18/12/2026): bài 37 bản `_7`, chỗ quay đầu có vạch vàng đứt (không sửa app)
+- `video37_sot_bien_cam_re_trai_7.json`, vá từ `_6` bằng `cong_cu_top6/va37.py`. App luôn kẻ vạch vàng liền qua chỗ mở dải phân cách (`medOpen`); script phủ các miếng nhựa ngắn (`ramp`) để thành nét đứt. Xe, giờ, popup giữ nguyên. `kiem_tra.py` ĐẠT, 0 lỗi JS; chưa xuất lại MP4.
+
+## Mới nhất (19/12/2026): bài 39 bản `_6`, vạch làn xe buýt màu trắng (không sửa app)
+- `video39_lan_brt_quay_dau_6.json`, vá từ `_5` bằng `cong_cu_top6/va39b.py`: vạch làn xe buýt trắng (liền, rồi đứt ở đoạn được sang); chữ "vạch vàng liền" đổi thành "vạch liền" ở khung phóng to, popup, caption. `kiem_tra.py` ĐẠT; chưa xuất lại MP4.
+
+## Mới nhất (19/12/2026): bài 39 bản `_5`, vạch ở chỗ quay đầu là nét đứt (không sửa app)
+- `video39_lan_brt_quay_dau_5.json`, vá từ `_4` bằng `cong_cu_top6/va39.py`: app kẻ vạch vàng sát dải phân cách liền qua cả khe mở (`medOpen`); phủ nhựa rồi kẻ lại nét đứt ở khe. Dời hai khung phóng to cho chữ không bị cắt mép. Xe, giờ giữ nguyên. `kiem_tra.py` ĐẠT; chưa xuất lại MP4.
+
+## Mới nhất (19/12/2026): bài 38 bản `_5`, TH3 chờ cách xe làn trái đủ 55 m mới sang làn (không sửa app)
+- `video38_rinh_vuot_xe_tai_5.json`, vá từ `_4` bằng `cong_cu_top6/va38.py`; TH1, TH2 giữ nguyên, video 49,0 giây. TH3: xe làn trái qua hẳn (gương trái), thước đỏ chạy từ 5 m tới 55 m, đủ thì thước xanh rồi mới sang làn; giữ dưới 80 km/h tới khi cách trên 70 m mới tăng tốc. `kiem_tra.py` ĐẠT, đã xuất thử trọn MP4.
+
+## Mới nhất (18/12/2026): bài 34 bản `_6` đường thật đông, kẹt xe (không sửa app)
+- `video34_bien_1_gach_2_gach_6.json`, vá từ bản `_5` người dùng tự lưu (giữ câu "1 giờ sau") bằng `cong_cu_top6/va34.py`: thay toàn bộ xe nền, 210 xe và người, 54,3 giây. TH1 làn phải đứng sau xe chính, làn trái nhích 4 km/h; TH2 xe buýt lách ra kẹt chéo, khóa cả hai làn; TH3 xe làn phải xi nhan, nhập làn trái xen kẽ đi qua rồi về làn. Máy quay lùi ra khi xe dừng để thấy hàng kẹt. `kiem_tra.py` ĐẠT, đã xuất thử trọn MP4.
+
+## Mới nhất (18/12/2026): bài 33 bản `_5` sửa lỗi map lối ra, thêm bộ biển (không sửa app)
+- `video33_ket_loi_ra_cao_toc_5.json`, vá từ `_4` bằng `cong_cu_top6/va33.py` (xe, nhịp, popup giữ nguyên, 50,9 giây). Lỗi: làn khẩn cấp hết ngay đầu đoạn vát nên lộ nền lề màu be; vá bằng dải nhựa nở dần. Biển: LỐI RA BẾN LỨC, 100 m (đúng 100 m trước đoạn vát), GIẢM TỐC ĐỘ, tối đa 60 rồi 40 (biển phụ LỐI RA), LỐI RA ở mũi; hai khung phóng to biển 40 (TH2), 60 (TH3). `kiem_tra.py` ĐẠT, đã xuất thử trọn MP4.
+
+## Mới nhất (18/12/2026): bài 32 bản `_5` có đoàn xe, kẹt cầu; bài 31 bản `_7` đổi tiêu đề (không sửa app)
+- Bài 32 `video32_vuot_tren_cau_5.json` (bộ sinh `cong_cu_top6/v32b.py`, 35 xe, 53,9 giây kể cả tựa đề): hai chiều đều có container, xe tải, xe con. TH1 vượt trên cầu, đối đầu container, xe vượt theo chặn sau, xe con phía kia lách ra khóa nốt làn kia. TH2 vượt từ vạch đứt, tạt về làn quệt xe tải (va chạm cố ý `r2|l2_tk`), hai xe chắn ngang cầu. TH3 theo hàng qua cầu rồi mới vượt, xe tải giảm tốc nhường. `kiem_tra.py` ĐẠT, đã xuất thử trọn MP4.
+- Bài 31 `video31_khu_dong_dan_40_7.json`: vá lên bản `_6` người dùng tự lưu (đảo hai biển, xi nhan trái giữ suốt lúc vượt ở TH1 và TH2, kết thúc ở giây 48). Tiêu đề "HẾT GIỚI HẠN TỐC ĐỘ: TRONG KHU DÂN CƯ CHẠY MẤY?", thoại, khung phóng to, popup đổi theo; TH3 cũng giữ xi nhan trái. `kiem_tra.py` chỉ báo popup cuối dài quá giây 48, do người dùng đặt mốc đó. Đã xuất thử trọn MP4, 49 giây.
+
+## Mới nhất (18/12/2026): bỏ dải LUẬT dưới khung ở bài 31–46; bài 31 bản `_5` (không sửa app)
+- Người dùng chê dải LUẬT xấu, chiếm chỗ. Bản mới nhất từng bài đã tắt `luatDai` và lưu số kế tiếp: bài 32–36, 38–46 là `_4`, bài 37 là `_5`, bài 31 là `_5`; mọi thứ khác giữ nguyên. Cả 16 bài `kiem_tra.py` ĐẠT, 0 lỗi JS. Tính năng trong app còn nguyên, mặc định tắt.
+- Bài 31 `_5`: làn xe máy hẹp 2,3 m, chữ XE / MÁY xếp dọc; TH3 xi nhan trái và nháy đèn khoảng 2,5 giây trước, xe tải giảm 25 → 15 km/h nép phải nhường, rồi mới vượt. Chưa xuất lại MP4.
+- Skill `dung-canh-sa-ban`: không dùng dải LUẬT (`kiem_tra.py` báo LỖI nếu bật), chữ dài xếp dọc, làn xe máy hẹp, các bước vượt xe.
+
+## Mới nhất (18/12/2026): bài 31 làm lại, hết biển 40 nhưng vẫn trong khu đông dân cư (không sửa app)
+- `data/video_mau/video31_khu_dong_dan_40_4.json` (bộ sinh `cong_cu_top6/v31b.py`, 52,2 giây kể cả tựa đề, màu chàm). Theo yêu cầu người dùng: bỏ biển tối đa 40, chỉ còn biển hết 40 (DP.134 tự vẽ cho rõ số) + R.420; mỗi chiều 1 làn ô tô + 1 làn xe máy, tim đường một vạch vàng nét đứt nên qua xe tải là VƯỢT. Bỏ ngã tư. TH1 phóng 72; TH2 chạy 60; TH3 vượt và giữ 49, qua R.421 mới tăng tốc.
+- Luật: Điều 6 Bảng 1 Thông tư 38/2024/TT-BGTVT, khu đông dân cư: đường đôi 60, đường hai chiều (không có dải phân cách giữa) 50 (đọc toàn văn trên hoatieu.vn). `kiem_tra.py` ĐẠT, 0 va chạm. Đã xuất thử trọn MP4, sau đó chỉ dời xe ngược chiều TH3 ra xa hơn. Caption: `CAPTION_VIDEO31.md`, `soat_caption.py` ĐẠT.
+
+## Mới nhất (18/12/2026, lần 107): Space luôn là chạy/dừng; hết timeline thì về giây 0 và dừng
+- Space chạy/dừng cả khi con trỏ đang ở ô số, ô tick, thanh trượt, danh sách chọn, nút; chỉ trừ lúc gõ chữ (ô chữ, ô tìm, vùng văn bản), đang tự lái, đang xuất video (`events.js`, `dangGoChu`).
+- Hết timeline (`timeline.js`, `tlHet`): kim đi qua mốc kết thúc video `S.rec.to` (nếu có đặt), hoặc tới cuối thanh khi xe chính đã chạy xong (tối đa 150 giây) thì dừng, về giây 0. Tua qua mốc rồi bấm chạy vẫn xem tiếp tới cuối thanh. Không áp dụng khi tự lái và khi quay video. Vòng lặp gọi ở `patch.py` (`loop`).
+- Đã thử bằng Chromium: cảnh demo, cảnh không có xe chính, bài 37 (dừng ở 53,6 giây), bài 45 (47,2 giây); `quick_check.js` 0 lỗi JS. Chưa thử lại quay và xuất MP4. Bản trước: `history/app_v125.html`. **Bản kế tiếp lưu thành `history/app_v126.html`.**
+
+## Mới nhất (18/12/2026, lần 106): dải LUẬT dưới khung, hiệu ứng nổ lốp và thước đặt biển; bài 45 làm lại; bài 32–46 rút ngắn
+- App: module mới `luatdai.js` (`S.luatDai {on, chu, y=79, size}`; bảng KẾT QUẢ ở dưới tự dời lên trên dải; mặc định tắt) và `nolop.js` (hiệu ứng `nolop` nổ lốp có tiếng, `domet` thước từ đuôi xe tới người đặt biển). Thêm vào danh sách module trong `patch.py` (`luatdai.js` sau `tuade.js`; `nolop.js` sau `gap.js`). 0 lỗi JS; cảnh cũ (bài 23, 34) chụp ảnh giống hệt bản trước. Bản trước: `history/app_v123.html` (trước dải LUẬT) và `history/app_v124.html` (có dải LUẬT, chưa có nổ lốp). **Bản kế tiếp lưu thành `history/app_v125.html`.**
+- Người dùng chọn mẫu B: chữ LUẬT tách thành dải dưới khung, tiêu đề trở lại kiểu câu hỏi. Bài 32–46 bản `_2` (sinh bằng `cong_cu_top6/luat_hoa.py`) rồi `_3` (rút ngắn bằng `rut_ngan.py`). Độ dài `_3` kể cả tựa đề: 32: 50,8; 33: 50,9; 34: 54,3; 35: 54,9; 36: 44,0; 37: 56,4; 38: 43,4; 39: 48,5; 40: 43,8; 41: 51,4; 42: 49,6; 43: 49,2; 44: 54,4; 46: 45,6. Mọi bài ĐẠT `kiem_tra.py`.
+- Bài 45 làm lại (`video45_no_lop_cao_toc_3.json`, bộ sinh `cong_cu_top6/v45b.py`, 47,9 giây): cao tốc có làn khẩn cấp; TH1 dừng giữa làn; TH2 lấn làn, tam giác 8 m; TH3 vào hẳn làn khẩn cấp, người đi ngoài hộ lan (tua nhanh, có nhãn) đặt biển 150 m, thước chạy theo, biển hiện đúng lúc người tới, camera hạ xuống thấy xe tải sang làn. Tiếng nổ đo trên MP4: RMS 0,12.
+- Người dùng chốt (18/12/2026): video dưới 55 giây thì khỏi cần sửa. Chỉ bài 37 vượt: bản mới `video37_sot_bien_cam_re_trai_4.json` (54,6 giây, sửa từ `_3` bằng `cong_cu_top6/rut37.py`: xe ngược chiều TH3 xuất phát xa hơn, xe chính bớt 1,8 giây chờ quay đầu). Skill và `kiem_tra.py` chỉ nhắc khi video từ 55 giây trở lên.
+- Caption `data/video_mau/CAPTION_VIDEO32_46.md` đã viết lại phần bài 45; `soat_caption.py` ĐẠT.
+
+## Mới nhất (18/12/2026): bài 32–46 theo cách "luật lên hình" (bản `_2`) + caption mới
+- 15 file `data/video_mau/videoNN_*_2.json` (bản cũ giữ nguyên): tiêu đề mở bằng LUẬT, nhãn popup `· SAI LUẬT` / `· ĐÚNG LUẬT`, gạch đầu dòng đầu của popup cuối "Theo luật, ...". Xe, giờ, màu tựa đề không đổi. Sinh bằng `data/video_mau/cong_cu_top6/luat_hoa.py`. `kiem_tra.py` ĐẠT cả 15; đã chụp tiêu đề và popup cuối bài 34, 40, 45.
+- Caption Facebook, TikTok, YouTube Shorts, bình luận ghim: `data/video_mau/CAPTION_VIDEO32_46.md` (có nhóm A/B/C và thứ tự đăng gợi ý), `soat_caption.py` ĐẠT 45 caption.
+- CHƯA rút độ dài: chỉ bài 38 (44,7 giây) và 40 (45,1 giây) đạt mục tiêu, các bài khác 47–60 giây. Rút ngắn phải sửa lịch trình xe trong bộ sinh `v32.py`…`v46.py`.
+
+## Mới nhất (18/12/2026): skill thêm vai xây kênh để nền tảng hiểu đúng chủ đề (không sửa app)
+- Lý do: trợ lý Trang Facebook báo trang bị gắn nhãn "Travel & Exploration" vì hình và chữ toàn đường xá; clip 56K dài 30–45 giây giữ chân 37%, clip 48–52 giây chỉ 20–25%.
+- Skill `dung-canh-sa-ban`: file mới `references/kenh.md` (3 nhóm người xem A/B/C xoay vòng, từ khoá luật và từ cần tránh, chữ LUẬT trên hình 3 giây đầu, video 30–45 giây, mẫu caption Facebook/TikTok/YouTube Shorts, hashtag cố định `#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong` + tối đa 1 tag chủ đề luật, bảng 4 vai tự chấm, theo dõi kết quả). Script mới `scripts/soat_caption.py`. `kiem_tra.py` nhắc khi tiêu đề không bắt đầu bằng LUẬT, video ngoài 30–45 giây, nhãn popup thiếu SAI LUẬT/ĐÚNG LUẬT, popup cuối thiếu "Theo luật, ...". Khung mẫu, `noi-dung.md`, `bien-tap.md`, `SKILL.md` đổi theo.
+- Đã thử: cảnh khung mẫu ĐẠT `kiem_tra.py`, nhãn popup mới vừa khung; `soat_caption.py` bắt đúng lỗi ở caption bài 27–31 cũ (chưa sửa các file đó).
+
+## Mới nhất (17/12/2026, lần 105): nước quanh trụ cầu thật hơn; bài 32 đổi tên "CẦU PHÚ THỨ"
+- `song.js`: sóng ôm mũi trụ, bọt dọc thân trụ, vệt nước sau trụ mềm (không cạnh), bọt trôi, xoáy nhỏ; gợn sông có mặt tối. Bản trước: `history/app_v122.html`. **Bản kế tiếp lưu thành `history/app_v123.html`.**
+
+## Mới nhất (17/12/2026, lần 104): vẽ lại cầu, sông; đường thu hẹp trước cầu (bài 32)
+- App: `ramp.js` có `w1` (dải đường thu hẹp, nở dần). `song.js` vẽ lại sông (bờ tự nhiên, nước chảy nhanh giữa dòng) và cầu (trụ có vệt nước rẽ trôi theo dòng, bóng cầu, lan can có cột, hộ lan dẫn vào cầu `apron`/`flare`, bia tên `name`). Cảnh cũ không đổi (bài 23, 30 giống hệt). 0 lỗi JS. Bản trước: `history/app_v121.html`. **Bản kế tiếp lưu thành `history/app_v122.html`.**
+- Bài 32 (`video32_vuot_tren_cau.json`, 51,1 giây): đường 10,4 m thu còn 6,6 m trước cầu; biển W.212 cầu hẹp rồi P.125; TH1 xuất phát trước cả hai biển. `kiem_tra.py` ĐẠT, chưa xuất trọn MP4.
+
+## Mới nhất (17/12/2026, lần 103): sông và cầu; sửa bài 28, 30, 31, 32, 33, 34 theo góp ý
+- App: module mới `src/modules/song.js` (thêm vào danh sách module trong `patch.py` sau `decor.js`): vật `river` (mặt nước có gợn sóng trôi theo `T`, bờ kè đá) và `bridge` (mặt cầu bê tông, lề bộ hành, lan can, khe co giãn, bóng cầu trên nước). `render.js` vẽ sông rồi cầu TRƯỚC đường nên mặt đường nằm trên. Cảnh cũ không đổi (so ảnh bài 21, 23, 27_3). `node --check`, `quick_check.js` 0 lỗi JS. Bản trước: `history/app_v120.html`. **Bản kế tiếp lưu thành `history/app_v121.html`.**
+- Bài 34: đối chiếu Điều 18 khoản 1, 2 (văn bản hợp nhất 55/VBHN-VPQH): khi dừng được rời ghế lái để đóng mở cửa, xếp dỡ hàng, kiểm tra xe nếu kéo phanh đỗ; đỗ = đứng yên không giới hạn thời gian. TH2 đổi thành tắt máy, khóa xe, vào quán ngồi chờ (= đỗ); TH3 nổ máy, kéo phanh tay, tài xế xuống mở cửa nhận túi cà phê rồi đi.
+- Bài 28: TH3 rẽ phải vào đường ngang (2 làn mỗi chiều, tim vạch đứt sau đoạn liền 12 m), quay đầu ở đoạn vạch đứt, ra ngã tư rẽ trái.
+- Bài 30: bỏ đường ngang (app tự kẻ vạch đi bộ, trông như ngã ba lớn); hẻm vẽ bằng dải `ramp` rộng 4,4 m, đường chính liền vạch liền đôi qua miệng hẻm.
+- Bài 31: lưu `video31_khu_dong_dan_40_3.json` (vá lên bản _2 của người dùng): biển R.420, R.421 tự vẽ nền xanh lam (`bien_khu_dan_cu()` trong `bien.py`).
+- Bài 32: sông, cầu bằng vật mới. Bài 33: chữ LÀN KHẨN CẤP chạy dọc làn; vạch mép phải cao tốc (liền) không kéo qua đoạn lối ra nữa; hàng chờ sang làn giảm tốc trong đoạn vát; TH2 dừng ở làn giữa cạnh làn giảm tốc, xe sau 80 km/h phanh cách 8,6 m.
+- 19 bài 28–46: bảng KẾT QUẢ ở dưới; xe xuất phát trễ sau mốc chuyển cảnh được cho xuất phát đúng mốc (giữ nguyên chuyển động), bước này nằm trong `cong_cu_top6/xay.py`. Mọi bài ĐẠT `kiem_tra.py`.
+
+## Mới nhất (16/12/2026, lần 102): bánh trước thẳng khi xe lùi
+- Người dùng báo: bài 21 lùi xe mà bánh trước bị bẻ lái sang một bên. Nguyên nhân: `followPath` tính góc bánh từ cầu trước tới điểm kế tiếp; khi lùi điểm đó nằm sau đuôi nên góc ra 180°, lúc vẽ bị kẹp còn 43°. Mọi xe lùi bằng lịch trình đều dính (bài 18 cả 3 bản, bài 21).
+- Sửa trong `src/build/patch.py` (một `sub` ngay sau dòng sửa `followPath` cho người đi bộ): góc bánh lệch quá 90° thì xoay lại 180°.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; bài 18 (3 bản), 21 bánh trước lệch 0° lúc lùi; bài 16, 23, 27 ảnh giống hệt bản cũ. Bản trước: `history/app_v119.html`. **Bản kế tiếp lưu thành `history/app_v120.html`.**
+- Skill: `kiem_tra.py` báo LỖI khi xe lùi mà bánh trước lệch quá 8°; quy tắc ghi ở `SKILL.md` và `references/engine.md` mục 3. Thêm quy tắc: khu vực đội cứu hỏa dùng xe loại `fire` (xe cứu hỏa), không dùng `truck`.
+
+## Mới nhất (16/12/2026): 20 cảnh từ top 20 reel trang "Lái Lụa" (video 27–46)
+- Phân tích: `data/video_mau/TOP20_REELS_LAI_LUA.md` (30 reel xem được khi chưa đăng nhập, bỏ 3 reel không phải tình huống, xếp theo lượt xem; bảng mốc giờ, 3 trường hợp từng cảnh, chỗ tự quyết định).
+- 20 file `data/video_mau/video27_…json` tới `video46_…json`, dài 44,7–59,7 giây kể cả 1 giây tựa đề. Bộ sinh `cong_cu_top6/v27.py` … `v46.py` + `t20.py` (khung chung), `cao_toc.py` (nền cao tốc), `dung.py` (đo giờ dừng), `xay.py` (đóng gói, màu tựa đề xoay vòng).
+- Không sửa app. `kiem_tra.py` ĐẠT cả 20 file giao, không có va chạm. Xuất thử 6 giây đầu cảnh 27 ra MP4: 0 lỗi JS. Chưa xuất trọn bài nào.
+- `nghe_canh.py`: tiếng bíp của hiệu ứng camera phạt nguội to 0,109 (nên ≤ 0,09); âm lượng này cố định trong `camfx.js` (vol .8), chưa sửa vì là sửa app. Quãng im ở bảng LUẬT cuối như các bài cũ.
+- Mẹo đã gặp: chặng cuối `v=0` làm xe đứng ở điểm trước đó (đặt 6 km/h và `end='stop'`); `veh()` mặc định `keep=True` nên xe chính phải truyền `keep=False`; xe bắt đầu trước mốc chuyển cảnh bị xoá; ngã ba, ngã tư không đèn phải tắt đèn (`tat_den`); đường cong (đèo) dựng bằng `ramp` có `ang`.
+
+## Mới nhất (15/12/2026, lần 101): cảnh 23 "Cao tốc: nhường tốc hay làn?", lựa chọn nhả ga
+- Bài 13 đang nhiều người xem, người dùng yêu cầu làm bài đổi góc nhìn: xe chính trên cao tốc, xe khác nhập làn. Kịch bản: `data/video_mau/KICH_BAN_VIDEO23_NHUONG_XE_NHAP_LAN.md`; người dùng chọn đủ 4 trường hợp.
+- `data/video_mau/video23_nhuong_xe_nhap_lan.json` (76,1 giây), bộ sinh `cong_cu_top6/v23.py`, `nen23.py`. Tựa đề màu xanh lá.
+- Sửa cùng ngày theo người dùng (không đổi app): đưa bộ biển bài 13 bản `_2` vào, giá long môn ghi 100/60 cho khớp tốc độ xe trong bài; thêm bảng xanh NHẬP LÀN 200 m; TH1 xuất phát sớm hơn để thấy bảng, cảnh dài 80,1 giây, đâm ở giây 17,8. Đã xuất lại MP4 trọn bài.
+- App: `v.nhaGa` (actors.js, ô "Giảm tốc bằng nhả ga" trong tab Xe) để xe chậm lại mà đèn phanh không sáng. Cảnh cũ không đổi.
+- Kiểm tra: ĐẠT, chỉ 1 va chạm cố ý (giây 13,8); `nghe_canh.py` không có gì phải chỉnh; xuất MP4 trọn bài 77 giây; 6 cảnh cũ giống từng điểm ảnh. Bản trước: `history/app_v118.html`. **Bản kế tiếp lưu thành `history/app_v119.html`.**
+
+## Mới nhất (15/12/2026, lần 100): xe trong gương hiện liền mạch; chốt lật ngang
+- Người dùng chốt GIỮ lật ngang ảnh gương và camera ("lật như vậy mới như gương thật").
+- Lỗi xe máy xanh hiện rồi tắt: do giới hạn 3 xe gần nhất (xe đỗ chiếm chỗ) và bỏ xe khi tâm xe ra khỏi mép. `guong.js`: `xeThay` vẽ mọi xe trong 75 m, mờ dần ở xa, chỉ bỏ khi cả thân ra ngoài; `z.them` danh sách xe cần chú ý, `xeNhan` nhấn lần lượt chiếc gần nhất.
+- Skill: `nhin_sau` nhận danh sách xe; `kiem_tra.py` báo xe hiện, mất, xuất phát đột ngột trong gương; thêm `scripts/guong_soi.py`.
+- Cảnh 22: khung gương chú ý m3 rồi m3b; ô tô `c3b` xuất phát sớm và xa hơn. Cảnh 20, 21 không đổi file.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; 3 cảnh ĐẠT; soi gương từng 0,2 giây. Bản trước: `history/app_v117.html`. Bản sau đó: `history/app_v118.html`.
+
+## Mới nhất (15/12/2026, lần 99): gương đứng yên, lật ngang ảnh gương và camera
+- Người dùng góp ý: giây 29 ảnh trong gương tự trôi (do góc nhìn tự mở rộng ở lần 98), và ảnh bị ngược bên. `guong.js`: bỏ góc nhìn tự đổi, mỗi loại khung một góc cố định; ô chữ rộng cố định; `S.view.guongLat` mặc định 'on' lật ngang ảnh trong gương và camera. Tắt ở tab Mẹo > Khung phóng to > Chiều ảnh trong gương.
+- Đã báo người dùng: gương thật giữ bên trái ở bên trái (kiểu "Không lật"); họ quyết định dùng chiều nào. Ảnh so: `deliverables/mau_guong/lat_va_khong_lat.png`.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; cảnh 20 (_3), 21, 22 ĐẠT, file cảnh không đổi. Bản trước: `history/app_v116.html`. Bản sau đó: `history/app_v117.html`.
+
+## Mới nhất (15/12/2026, lần 98): vệt bánh đậm dần, chùm nhìn từ gương, gương giữ tới khi xe qua
+- `skid.js`: vệt bánh mờ, mảnh lúc mới phanh, đậm dần theo quãng trượt tới chỗ dừng. Áp cho mọi cảnh.
+- `doorfall.js`, `lookdrag.js`: hiệu ứng `look` có `f.kieu`: guong (từ chiếc gương, đứng yên), ngoai (ngoái lại, từ ghế lái, đứng yên), truoc (nhìn phía trước, có quét). File cũ tự đổi khi mở: nhìn ra sau thành `guong`.
+- `guong.js`: góc nhìn rộng dần khi xe tới gần; chữ tự đổi "XE ĐANG QUA", "ĐÃ TRỐNG".
+- Skill: `nhin()`, quy tắc giữ khung; `kiem_tra.py` báo lỗi khung tắt sớm. Cảnh 20 (_3), 21, 22 đã cập nhật; cảnh 22 TH3 dời thêm 0,8 giây, dài 47,5 giây.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; cảnh cũ chỉ khác ở những mốc có vệt bánh, chùm nhìn; xuất MP4 cảnh 21, 22. Bản trước: `history/app_v115.html`. Bản sau đó: `history/app_v116.html`.
+
+## Mới nhất (14/12/2026, lần 97): gương chiếu hậu, camera lùi như thật
+- Người dùng chọn mẫu A, B, C trong 4 mẫu (`deliverables/mau_guong/`), bỏ mẫu D khung tròn; yêu cầu đúng ngữ cảnh, đủ và không rối, lưu vào skill.
+- Module mới `src/modules/guong.js`: khung phóng to có `z.nhin` (trai, phai, trong, cam) vẽ phối cảnh phía sau theo vị trí thật; đủ mọi loại xe, đường, nhà, cây, hộ lan, đêm, mưa. Chỉnh ở tab Mẹo > Khung phóng to > Kiểu khung, nút "✨ Tự chọn theo tình huống". Cảnh cũ không đổi.
+- Skill: `nhin_sau()` trong `ky_thuat.py`; `kiem_tra.py` báo lỗi khi gương không thấy xe cần chú ý.
+- Cảnh 21 (camera lùi), 22 (gương cửa trái) sửa tại chỗ vì người dùng chưa tự chỉnh. Cảnh 20: người dùng đã lưu bản `_2` (màu xanh ngọc, mũi tên kiểu vuông, ẩn tên), nên thêm gương vào bản mới `video20_xe_may_tat_dau_den_xanh_3.json`; bộ sinh v20.py không có thay đổi này.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; 6 cảnh cũ giống từng điểm ảnh (tắt quầng); xuất MP4 trọn 3 cảnh. Chưa vẽ trong gương: nút nhập cao tốc, vòng xuyến, biển, đèn tín hiệu. Bản trước: `history/app_v114.html`. Bản sau đó: `history/app_v115.html`.
+
+## Mới nhất (14/12/2026, lần 96): tựa đề mở đầu đổi màu ngẫu nhiên
+- Người dùng yêu cầu màu tựa đề ngẫu nhiên cho sinh động, thêm vào skill. `tuade.js`: 8 bộ màu `TDMAU` (son, cham, la, tim, ngoc, hoe, hong, dem), `S.tuaDe.mau`, `tdChonMau`; nút 🎲 và ô "Bộ màu" ở tab Tệp & xuất > Tựa đề mở đầu clip. Màu được ghi vào file nên xem, tua, xuất giống nhau.
+- Skill: `mau_tua_de()` trong `gen_common.py` chọn màu, tránh 3 clip gần nhất; cảnh cùng tiêu đề giữ màu cũ. Cảnh 20 vàng hòe, 21 tím sim, 22 xanh ngọc; cảnh 19 vẫn đỏ son.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; bấm nút 10 lần không trùng liền; xuất thử 2 giây đầu cảnh 22. Bản trước: `history/app_v113.html`. Bản sau đó: `history/app_v114.html`.
+
+## Mới nhất (14/12/2026, lần 95): quầng sáng xe chính, xe máy chính Sóng chàm, cảnh 20, 21, 22
+- Người dùng yêu cầu: xe chính có quầng sáng nhẹ nhận ra ngay, không che vật khác; cảnh mà xe máy là chính thì màu giống ô tô chính.
+- `src/modules/quang.js` (sau wind.js, trước skin.js): `S.view.quang` on/off (mặc định on, cả cảnh cũ), `quangK`, `quangMau` (#8fe6ff), `v.quang`. `drawScene` gọi ngay trước khi vẽ xe nên nằm dưới mọi xe, người, nhà, cây. Chỉnh ở tab Xe > Hiển thị.
+- `skin.js`: mẫu `song` mặc được cho xe máy (kiểu Gốc `skinMoto`, kiểu Đông Hồ `songXM`).
+- `doorfall.js`: cửa có nấc mở hé `he`, `heGiu`. `reverse.js`: `v.revVol` độ to bíp lùi; popup tổng kết cuối hiện thì thôi bíp.
+- Cảnh mới trong `data/video_mau/`: `video20_xe_may_tat_dau_den_xanh.json` (46,7 s, xe chính là xe máy), `video21_lui_xe_trong_hem.json` (50,1 s), `video22_mo_cua_kieu_ha_lan.json` (46,7 s). Bộ sinh `cong_cu_top6/v20.py`, `v21.py`, `v22.py`. v20, v22 chạy thêm `chup_luoi.py` có tham số cuối để sinh nhà; v22 chạy tiếp `don_cay.py canh22n.json 5 12 -3 12`.
+- Luật đã đọc trong bản hợp nhất 55/VBHN-VPQH (datafiles.chinhphu.vn): Điều 12 khoản 3, Điều 15, Điều 16, Điều 19 (mở cửa xe).
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; 6 cảnh cũ (6, 8, 11, 13, 18, 19) giống bản trước từng điểm ảnh khi tắt quầng; xuất MP4 trọn cả 3 cảnh. Chưa có người nghe duyệt âm thanh. Xe máy chính chưa có tiếng máy. Bản trước: `history/app_v112.html`. Bản sau đó: `history/app_v113.html`.
 
 ## Mới nhất (14/12/2026, lần 94): tựa đề mở đầu clip 1 giây, có logo Lái Cứng
 - Người dùng chọn mẫu 3 "Mặt trời" trong 5 mẫu (`deliverables/mau_tua_de/`) và thêm logo page Lái Cứng: vòng tròn nền trắng, ở giữa trên, cỡ vừa đủ nhìn. Logo gốc: `reference_from_user/logo_lai_cung.png`.
 - Module mới `src/modules/tuade.js` (sau tiengmay.js, trước ui.js). `S.tuaDe` {on: false, dai: 1, logo: true, chu: ''}. Cảnh cũ mặc định tắt; cảnh 19 đã bật; cảnh mới từ `gen_common.scene()` tự bật. Chỉnh: tab Tệp & xuất > Tựa đề mở đầu clip.
 - Cảnh đứng ở giây 0 khi tựa đề chạy (đồng hồ riêng `tdT`), video dài thêm 1 giây, mốc giờ trong cảnh không đổi; `renderAudio` lùi tiếng của cảnh 1 giây. Chỉ có khi phát hoặc xuất từ giây 0. Có bố cục riêng cho khung ngang.
-- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; chạy, dừng giữa chừng, tua, về 0, xem cả map đều đúng; xuất 25 giây đầu bài 19: tiếng đâm ở 19,16 giây (18,15 + 1). Chưa thử nút "Quay video" trực tiếp. Bản trước: `history/app_v111.html`. **Bản kế tiếp lưu thành `history/app_v112.html`.**
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; chạy, dừng giữa chừng, tua, về 0, xem cả map đều đúng; xuất 25 giây đầu bài 19: tiếng đâm ở 19,16 giây (18,15 + 1). Chưa thử nút "Quay video" trực tiếp. Bản trước: `history/app_v111.html`. Bản sau đó: `history/app_v112.html`.
 
 ## Mới nhất (14/12/2026, lần 93): tiếng máy xe chính theo tua máy
 - Người dùng chọn mẫu 3 "V6 êm, sang" trong 5 mẫu (`deliverables/am_thanh_may/`) và yêu cầu làm MẶC ĐỊNH cho xe chính từ nay. Popup tổng kết cuối cùng ("LUẬT NÓI GÌ?", "GHI NHỚ"…) hiện lên thì tắt tiếng máy tới hết.

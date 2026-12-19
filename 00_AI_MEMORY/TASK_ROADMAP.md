@@ -3,6 +3,28 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (19/12/2026) Xác nhận lần 108: app hết đơ ở cảnh có người được viền sáng (bài 34, 35, 44, 45).
+- [ ] (18/12/2026) Xem bài 37 bản `_7` (vạch vàng đứt ở chỗ quay đầu).
+- [ ] (18/12/2026) Xem bài 31 bản `_7` (tiêu đề mới), bài 32 bản `_5` (đoàn xe, kẹt cầu) bài 33 bản `_5` (sửa map lối ra, thêm biển) bài 34 bản `_6` (đường đông, kẹt xe) bài 38 bản `_5` (TH3 chờ đủ 55 m mới sang làn) bài 39 bản `_6` (vạch đứt chỗ quay đầu, vạch làn xe buýt trắng) và các bài 35–46 còn lại đã bỏ dải LUẬT (`_4`, bài 37 `_7`). Bài 31 (hết biển 40, khu đông dân cư, tối đa 50, vượt qua vạch vàng nét đứt) và `CAPTION_VIDEO31.md`.
+- [ ] (18/12/2026) Xác nhận lần 107: Space luôn là chạy/dừng (trừ lúc gõ chữ); hết timeline thì về giây 0 và dừng (dừng ở mốc kết thúc video nếu có đặt).
+- [ ] (18/12/2026) Xem bài 45 bản `_4` (nổ lốp, làn khẩn cấp, biển 150 m, tua nhanh) và bản mới nhất của bài 32–44, 46 (đã rút ngắn, đã bỏ dải LUẬT). Nghe duyệt tiếng nổ lốp.
+- [x] (18/12/2026) Người dùng chốt: dưới 55 giây thì khỏi sửa. Chỉ rút bài 37 → `_4`, 54,6 giây.
+- [ ] (18/12/2026) Xem bản `_3` bài 32–46 (bài 37 là `_4`) và `CAPTION_VIDEO32_46.md`.
+- [ ] (18/12/2026) Duyệt quy tắc xây kênh mới trong skill (`references/kenh.md`): tiêu đề `LUẬT ...`, nhãn popup `· SAI LUẬT` / `· ĐÚNG LUẬT`, video 30–45 giây, bộ hashtag. Sau 5–7 clip, gửi số liệu Bảng điều khiển chuyên nghiệp để ghi `data/video_mau/THEO_DOI_KENH.md`.
+- [ ] (18/12/2026) Đề xuất, chờ đồng ý: thêm chữ "học luật" vào dòng chân popup (`FOOT` trong `gen_common.py`); viết lại chữ trên hình và caption cho các clip đã lên lịch.
+- [ ] (17/12/2026) Xem lại bài 32 lần 104–105 (tên CẦU PHÚ THỨ, nước quanh trụ): đường thu hẹp trước cầu, biển cầu hẹp, cầu và sông vẽ lại, TH1 xuất phát trước biển.
+- [ ] (17/12/2026) Xem lại bài 28, 30, 31_3, 32 (sông, cầu mới), 33, 34 sau góp ý; lần 103 thêm vật sông, cầu trong app.
+- [ ] (16/12/2026) Xem lại bài 18, 21 trên app mới (lần 102): bánh trước thẳng khi lùi.
+- [ ] (16/12/2026) Xem 20 cảnh top Lái Lụa (video 27–46), nhất là chỗ tự quyết định ở cảnh 27, 32, 43, 44; chọn có giảm tiếng bíp camera phạt nguội trong app không.
+- [ ] (15/12/2026) Xem và nghe cảnh video 23 "Cao tốc: nhường tốc hay làn?".
+- [ ] (15/12/2026) Xác nhận lần 100: xe trong gương hiện liền mạch, đúng thứ tự.
+- [x] (15/12/2026) Chiều ảnh trong gương, camera: người dùng chốt lật ngang.
+- [ ] (15/12/2026) Xác nhận lần 98: vệt bánh đậm dần, chùm nhìn từ gương, gương giữ tới khi xe qua.
+- [ ] (14/12/2026) Xác nhận lần 97: gương chiếu hậu, camera lùi trong cảnh 20 (bản _3), 21, 22.
+- [ ] (14/12/2026) Xác nhận lần 96: 8 bộ màu ngẫu nhiên của tựa đề mở đầu.
+- [x] (14/12/2026) Quầng sáng xe chính (lần 95): người dùng đã duyệt, giữ nguyên màu #8fe6ff và độ sáng 1.
+- [ ] (14/12/2026) Xác nhận phần còn lại của lần 95: xe máy chính Sóng chàm; xem và nghe cảnh video 20, 21, 22.
+- [ ] (14/12/2026) Đề xuất, chờ đồng ý: tiếng máy riêng cho xe máy chính.
 - [ ] (14/12/2026) Xác nhận lần 94: tựa đề mở đầu "Mặt trời" có logo Lái Cứng (bài 19 đã bật).
 - [ ] (14/12/2026) Xác nhận lần 93: tiếng máy V6 êm mặc định cho xe chính, tắt khi popup tổng kết hiện lên.
 - [ ] (14/12/2026) Xác nhận lần 91, 92: tiếng phanh gấp mẫu 1; tiếng nhịp vụt, ting (âm sắc, âm lượng).

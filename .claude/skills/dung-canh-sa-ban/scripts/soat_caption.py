@@ -1,0 +1,50 @@
+"""Soát caption trước khi đăng. python soat_caption.py data/video_mau/CAPTION_VIDEO47.md
+Mỗi mục "### Facebook", "### TikTok", "### YouTube": dòng đầu mở bằng LUẬT, đủ 4 hashtag cố định,
+tối đa 5 tag, không tag địa danh hay du lịch, không ghi mức phạt. Quy tắc: references/kenh.md mục 6.
+Thoát mã 1 nếu có mục LỖI."""
+import sys, re, unicodedata
+sys.stdout.reconfigure(encoding='utf8')
+CO_DINH = ['#LaiCung', '#LaiXeAnToan', '#HocLuatLaiXe', '#LuatGiaoThong']
+CHU_DE = {'#BienBao', '#VachKeDuong', '#NhuongDuong', '#DungDoXe', '#KhoangCachAnToan', '#MeoThiBangLai', '#XeMayAnToan'}
+CAM_DUNG = {'caotoc', 'nhaplan', 'vongxuyen', 'hem', 'hemnho', 'quoclo', 'deo', 'deonui', 'cau', 'pho', 'phoco', 'ngatu',
+            'duongpho', 'trip', 'tour'}   # trùng nguyên tag
+CAM_DAU = ['caotoc', 'vongxuyen', 'hemnho', 'quoclo', 'dulich', 'phuot', 'review', 'khampha', 'hanhtrinh', 'travel',
+           'roadtrip', 'saigon', 'hanoi', 'dalat', 'checkin', 'cungduong', 'deodoc']   # tag bắt đầu bằng
+
+
+def khong_dau(x):
+    return ''.join(c for c in unicodedata.normalize('NFD', x) if unicodedata.category(c) != 'Mn').replace('đ', 'd').replace('Đ', 'D').lower()
+
+
+txt = open(sys.argv[1], encoding='utf8').read()
+loi, nhac, dem = [], [], 0
+bai = re.split(r'^## ', txt, flags=re.M)
+for b in bai[1:]:
+    ten = b.split('\n', 1)[0].strip()
+    for m in re.finditer(r'^### (Facebook|TikTok|YouTube[^\n]*)\n(.*?)(?=^### |^---|\Z)', b, flags=re.M | re.S):
+        nen, than = m[1].split()[0], m[2].strip()
+        dem += 1
+        noi = f'{ten} / {nen}'
+        dau = next((l for l in than.splitlines() if l.strip() and not l.startswith(('-', '`'))), '')
+        dau = re.sub(r'^(Tiêu đề|Mô tả)\s*:\s*', '', dau.strip(' *'))
+        if not khong_dau(dau).startswith('luat'): loi.append(f'{noi}: dòng đầu không mở bằng "LUẬT": {dau[:60]}')
+        if nen == 'YouTube' and len(dau) > 70: nhac.append(f'{noi}: tiêu đề {len(dau)} ký tự, nên ≤ 60 (chưa kể #Shorts)')
+        tags = re.findall(r'#\w+', than)
+        tags = [t for t in tags if t.lower() != '#shorts']
+        if nen != 'YouTube' or tags:
+            thieu = [t for t in CO_DINH if t not in tags]
+            if thieu: loi.append(f'{noi}: thiếu hashtag cố định {thieu}')
+            if tags[:4] != CO_DINH and not thieu: nhac.append(f'{noi}: 4 hashtag cố định nên đứng đầu, đúng thứ tự')
+            if len(tags) > 5: loi.append(f'{noi}: {len(tags)} hashtag, tối đa 5')
+            for t in tags:
+                k = khong_dau(t[1:])
+                if t in CO_DINH or t in CHU_DE: continue
+                if k in CAM_DUNG or any(k.startswith(c) for c in CAM_DAU): loi.append(f'{noi}: hashtag địa danh, đường xá hoặc du lịch {t}')
+                else: nhac.append(f'{noi}: hashtag {t} ngoài danh sách chủ đề luật, cân nhắc thay bằng một trong {sorted(CHU_DE)}')
+        if not re.search(r'theo luật', than, re.I): nhac.append(f'{noi}: chưa có câu "Theo luật, ..."')
+        if re.search(r'(phạt|tước)\D{0,25}\d|\d[\d.]*\s*(đồng|triệu)|trừ \d+ điểm', than, re.I): loi.append(f'{noi}: có vẻ ghi mức phạt')
+if not dem: loi.append('không tìm thấy mục "### Facebook", "### TikTok", "### YouTube" nào dưới tiêu đề "## ..."')
+print(f'đã soát {dem} caption')
+for x in nhac: print('NHẮC:', x)
+for x in loi: print('LỖI:', x)
+print('ĐẠT' if not loi else 'CHƯA ĐẠT'); sys.exit(bool(loi))

@@ -88,6 +88,39 @@ def khung_nguy(id, t, dai, dich, chu, x=0, y=0, mag=1.9, px=22, py=21):
     return z
 
 
+def nhin(t, dai, kieu='guong', ben='left'):
+    """Tài xế nhìn (fx 'look'). 'guong': chùm nhìn từ chính chiếc gương bên đó, đứng yên. 'ngoai': ngoái lại nhìn điểm mù, từ ghế lái, đứng yên.
+    'truoc': nhìn phía trước, có quét. Chỉ nhìn phía trước mới quét (người dùng chốt 15/12/2026). ben: 'left' | 'right' | 'both'."""
+    a0, a1, wide, far = {'guong': (14, 14, 28, 14), 'ngoai': (50, 50, 50, 9), 'truoc': (115, 165, 34, 12)}[kieu]
+    return fx('look', t, round(dai, 2), side=ben, kieu=kieu, a0=a0, a1=a1, wide=wide, far=far)
+
+
+# ---------- nhìn ra phía sau như thật (cần app từ lần 97) ----------
+NHIN = {'lui': 'cam',                                                     # đang lùi: màn hình camera lùi
+        'mo_cua': 'trai', 'chuyen_trai': 'trai', 're_trai': 'trai', 'ra_le': 'trai',   # gương cửa trái
+        'mo_cua_phai': 'phai', 'chuyen_phai': 'phai', 're_phai': 'phai', 'tap_le': 'phai',
+        'bam_duoi': 'trong', 'phanh': 'trong'}                             # xe ngay sau lưng: gương trong xe
+TEN_NHIN = {'cam': 'CAMERA LÙI', 'trai': 'GƯƠNG TRÁI', 'phai': 'GƯƠNG PHẢI', 'trong': 'GƯƠNG GIỮA'}
+
+
+def nhin_sau(id, t, dai, xe, canh, chu='CÓ XE MÁY', px=None, py=None, nguy=False):
+    """Khung gương hoặc camera lùi đúng ngữ cảnh, nhìn từ xe chính. xe: id xe cần chú ý; canh: khoá trong NHIN.
+    CHỈ dùng khi tài xế thật sự đang nhìn (cùng lúc fx 'look', đang lùi, sắp mở cửa, sắp chuyển làn). Tài xế không quan sát thì dùng khung_nguy.
+    GIỮ KHUNG tới khi xe cần chú ý qua hẳn xe chính (xe máy qua mặt thì khung mới tắt); nhiều xe nối nhau thì `xe` là danh sách id theo thứ tự tới, ví dụ ['m3', 'm3b']; khung tự nhấn từng chiếc.
+    Xe nào chạy vào gương cũng phải xuất phát trước đó, từ xa trên 60 m hoặc ngoài khung, để không hiện ra đột ngột.
+    nguy=True: viền đỏ, tiếng báo nguy. Để ít nhất 2 giây; mỗi trường hợp tối đa một khung."""
+    ds = [xe] if isinstance(xe, str) else list(xe)
+    k = NHIN[canh]
+    x, y = {'trong': (50, 17), 'phai': (75, 33)}.get(k, (25, 33))
+    z = zoom(id, round(t, 2), dai, 0, 0, caption=f'{TEN_NHIN[k]}: {chu}', color='#ff4d4f' if nguy else '#2fd17a', px=px or x, py=py or y, size=34, target=ds[-1])
+    z['nhin'] = k
+    if len(ds) > 1:
+        z['them'] = ds[:-1]
+    if nguy:
+        z['tieng'] = 'canh'
+    return z
+
+
 def bam(t, z, vid, tr=0):
     """Camera bám xe. Khung thấy cao 1920/z mét, ngang 1080/z mét (z càng lớn càng gần)."""
     return cue(round(t, 2), 0, 0, z, tr, mode='follow', vid=vid)

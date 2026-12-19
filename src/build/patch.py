@@ -38,12 +38,15 @@ sub("k=Math.min(6,d1/2,d2/2);","k=Math.min(corner,d1/2,d2/2);")
 sub("const SG=1.1/step,","const SG=smooth/step,")
 sub("const pathOf=v=>buildPath(v.pts,frontOff(v));","const pathOf=v=>v.type=='ped'?buildPath(v.pts,0,.3,1):v.type=='bike'?buildPath(v.pts,frontOff(v),.8,4):buildPath(v.pts,frontOff(v));")
 sub("function followPath(o){","function followPath(o){if(o.v.type=='ped'){const q=at(o.path,o.s);o.x=q.x;o.y=q.y;o.h=q.h;o.wheel=0;return}\n ")
+# ---- 16/12/2026: lùi theo lịch trình thì điểm kế tiếp nằm sau đuôi, góc bánh tính ra ~180° rồi bị kẹp 43° khi vẽ (bánh trước bẻ hết lái).
+#      Lệch quá 90° nghĩa là đang lùi: xoay góc bánh lại 180° để bánh thẳng theo thân xe. ----
+sub("o.wheel=wrapA(phi-o.h+(d*Math.sin(wrapA(phi-o.h))/L)/2)}}","{const w=wrapA(phi-o.h+(d*Math.sin(wrapA(phi-o.h))/L)/2);o.wheel=Math.abs(w)>Math.PI/2?wrapA(w+Math.PI):w}}}")
 
 # ---- âm thanh ghi lại khi xuất từng khung, vòng lặp ----
 sub("{if(!AC||!buf)return;if(!loop&&offset>=buf.duration)return;","{if(!AC||!buf)return;if(capture){capture.push({buf,at:T-capFrom,offset,dur,vol,loop});return}if(!loop&&offset>=buf.duration)return;")
 sub("function startAudio(){audioOn=true;","function startAudio(){audioOn=true;resumeLoops();")
 sub("function loop(now){acc+=","function loop(now){if(exporting){last=now;requestAnimationFrame(loop);return}acc+=")
-sub("while(acc>=DT){step();acc-=DT}}","while(acc>=DT){step();acc-=DT}if(recording&&recStop>0&&T>=recStop-1e-6){endRec();playing=false;say('Đã quay xong đoạn đã chọn');ui()}}")
+sub("while(acc>=DT){step();acc-=DT}}","const t0=T;while(acc>=DT){step();acc-=DT}if(recording&&recStop>0&&T>=recStop-1e-6){endRec();playing=false;say('Đã quay xong đoạn đã chọn');ui()}else if(!recording&&tlHet(t0)){stop();reset();ui()}}")
 # ---- mô phỏng ----
 # số làn lệch (lanesA/lanesB): vạch dừng lùi theo bề rộng thật của chiều đường cắt ngang ở phía xe tới; wR/wL là nửa bề rộng bên phải/trái của xe
 sub("dist=hw(other)+CW,","dist=hwS(other,axis=='v'?-dy:-dx)+CW,")
@@ -253,7 +256,7 @@ sub("n.start(0,loop?offset%buf.duration:offset)","n.gn=gn;n.start(luc,loop?offse
 sub("live.add(n);n.onended=()=>live.delete(n)}","live.add(n);n.onended=()=>live.delete(n);return n}")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','merge.js','wind.js','skin.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','gap.js','squeal.js','nhip.js','tiengmay.js','tuade.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','song.js','merge.js','wind.js','quang.js','skin.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','guong.js','gap.js','nolop.js','squeal.js','nhip.js','tiengmay.js','tuade.js','luatdai.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
 sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+","field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='x'||f.type=='v'?field('Ẩn khung ngắm quanh xe',f,'noFrame','check','',q):'')+")
 sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
