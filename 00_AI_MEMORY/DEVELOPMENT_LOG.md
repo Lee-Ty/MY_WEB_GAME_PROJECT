@@ -15,6 +15,13 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 20/12/2026 (lần 132): 5 dòng thông tin mới trên bảng đào tạo (bản trước lưu `history/app_v149.html`)
+
+## 20/12/2026 (lần 131): hạng A1 – A – B – C trên bảng đào tạo, bảng KẾT QUẢ bài 5, 24, 25, 26 xuống dưới (bản trước lưu `history/app_v148.html`)
+
+## 20/12/2026 (lần 130): bảng đào tạo mẫu 2 ở màn tổng kết Thầy Hiếu (bản trước lưu `history/app_v147.html`)
+- `dtDay` tính lại mép trên bảng KẾT QUẢ theo công thức của `drawScore` (`style_dongho_chu.js`): sửa cỡ hay chỗ đặt bảng KẾT QUẢ thì sửa cả hai nơi.
+
 ## 20/12/2026 (lần 129): bài 30 dùng vệt bánh xe `path`, gỡ `hanhtrinh.js` (bản trước lưu `history/app_v146.html`)
 - Bài học: cần chỉ đường đi thì dùng hiệu ứng `path` sẵn có theo kiểu bài 9, đừng vẽ kiểu mới khi chưa hỏi.
 

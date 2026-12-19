@@ -3,6 +3,9 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (20/12/2026) Xác nhận lần 131: bài 5 (bản 4), 24, 25, 26 (bản 3) có bảng KẾT QUẢ ở dưới.
+- [ ] (20/12/2026) Xác nhận lần 130, 132: bảng đào tạo ở màn tổng kết kênh Thầy Hiếu, 5 dòng thông tin mới.
+- [x] (20/12/2026) Hạng bằng trên bảng đào tạo: người dùng chốt A1 – A – B – C (`DT_TH.hang`, lần 131).
 - [ ] (20/12/2026) Xác nhận lần 129: vệt bánh xe chỉ hướng ở trường hợp 3 bài 30 (bản `_4`).
 - [x] (20/12/2026) Nhãn góc video Thầy Hiếu có số điện thoại: người dùng chọn mẫu 1 "Dải số đỏ" (lần 127).
 - [ ] (20/12/2026) Xác nhận lần 125: mở đầu của 21 bài cũ (chữ, màu) và vệt gió Thầy Hiếu theo tốc độ.

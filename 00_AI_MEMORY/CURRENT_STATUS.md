@@ -1,10 +1,27 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (20/12/2026, lần 129): bài 30 dùng vệt bánh xe có sẵn, bỏ hiệu ứng Hành trình
+## Mới nhất (20/12/2026, lần 132): bảng đào tạo có 5 dòng mới
+- Người dùng gửi ảnh, thay hết 4 dòng cũ (`DT_TH.y`): Lịch học linh hoạt; Học phí minh bạch – không phát sinh; Đội ngũ giáo viên kinh nghiệm; Xe đời mới – sân tập đạt chuẩn; Hỗ trợ hồ sơ đến khi nhận bằng. `bangDT` tự chia khoảng cách theo số dòng, mọi dòng cùng cỡ chữ.
+- Kiểm tra: 46 bài có bảng; kênh Chính giống bản trước (mỗi bài 1 khung); `quick_check.js` 0 lỗi JS. Chưa xuất lại MP4.
+- Bản trước: `history/app_v149.html`. **Bản kế tiếp lưu thành `history/app_v150.html`.**
+
+## Trước đó (20/12/2026, lần 131): hạng A1 – A – B – C; bảng KẾT QUẢ bài 5, 24, 25, 26 xuống dưới
+- Bảng đào tạo ghi hạng **A1 – A – B – C** (`DT_TH.hang`), người dùng chốt.
+- Bản cảnh mới `video5_..._4`, `video24_..._3`, `video25_..._3`, `video26_..._3`: chỉ đổi `score.pos` từ `top` sang `bottom`, trước đó bảng KẾT QUẢ bị thẻ luật che. Bài 5 bản 2 đã vào `old/`. Bản gốc (không số) bài 24, 25, 26 giữ tại chỗ vì `cong_cu_top6/xay.py` đọc.
+- Kiểm tra: 46 bài có bảng đào tạo, không đè thẻ hay KẾT QUẢ; kênh Chính giống bản trước (mỗi bài 1 khung); `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v148.html`.
+
+## Trước đó (20/12/2026, lần 130): bảng đào tạo ở màn tổng kết kênh Thầy Hiếu
+- Người dùng xem 10 mẫu (`deliverables/mau_dao_tao/`) rồi chọn **mẫu 2 "Cột đỏ trái"**. `bangDT`, `dtVe` (`thayhieu.js`): hiện cùng thẻ tổng kết cuối video (thẻ nền đen hiện sau cùng), vào sau thẻ 0,35 giây, ra cùng thẻ; canh giữa khoảng trống giữa thẻ và bảng KẾT QUẢ. Bảng KẾT QUẢ không ở dưới thì nằm ngay dưới thẻ. Thiếu chỗ thì thu tới 70%, chật hơn (khung ngang) thì không vẽ. Ẩn/hiện: tab Map > Kênh (`S.view.dtTH`). Kênh Chính không có.
+- Chữ ở `DT_TH`. Hạng bằng đang ghi theo ảnh người dùng (A1 A2 B1 B2 C D E); đã đổi ở lần 131.
+- Kiểm tra: 46 bài đều có bảng, không đè thẻ hay KẾT QUẢ; kênh Chính và khung trước thẻ giống bản trước từng điểm ảnh (mỗi bài 1 khung); xuất thử MP4 3,5 giây bài 30; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v147.html`.
+
+## Trước đó (20/12/2026, lần 129): bài 30 dùng vệt bánh xe có sẵn, bỏ hiệu ứng Hành trình
 - Người dùng không thích dải xanh lần 128, muốn vệt bánh xe như bài 9. `video30_vong_xuyen_quay_ve_hem_4.json` (ghi đè bản lần 128): xe r3 có hiệu ứng `path` từ giây 26,1 tới 42,6, `len` 80, chỉ vệt bánh và mũi tên.
 - Đã gỡ `hanhtrinh.js` khỏi `src/` và `patch.py`. File cảnh còn hiệu ứng `tuyen` thì `migrate3` đổi sang `path`.
 - Kiểm tra: `kiem_tra.py` ĐẠT; vị trí xe giống bản `_3`; xem ảnh hai kênh; xuất thử 6 giây; `quick_check.js` 0 lỗi JS. So với `app_v145.html` chỉ khác một dòng trong `migrate3`.
-- Bản trước: `history/app_v146.html`. **Bản kế tiếp lưu thành `history/app_v147.html`.**
+- Bản trước: `history/app_v146.html`.
 
 ## Trước đó (20/12/2026, lần 128, ĐÃ BỎ): hiệu ứng "🧭 Hành trình", bài 30 bản 4
 - Module mới `hanhtrinh.js`, hiệu ứng `tuyen` gắn vào xe: vẽ trọn tuyến xe sẽ đi trên mặt đường theo Lịch trình, tự vẽ ra trong `ve` giây, phần đã đi mờ lại. Ô chỉnh: từ điểm, tới điểm, dài thêm, bề rộng, màu.

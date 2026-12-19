@@ -24,6 +24,7 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 - Tiếng máy xe chính mặc định là mẫu 3 "V6 êm" (`tiengmay.js`, `S.may`), bật ở mọi cảnh; tắt khi popup tổng kết cuối cùng hiện lên.
 - Tựa đề mở đầu clip (`tuade.js`, `S.tuaDe`): mẫu "Mặt trời" có logo Lái Cứng, 1 giây, màu ngẫu nhiên mỗi clip trong 8 bộ `TDMAU` (lưu ở `S.tuaDe.mau`); cảnh mới từ bộ sinh tự bật, cảnh cũ mặc định tắt. Thời gian cảnh `T` đứng yên khi tựa đề chạy.
 - Hai kênh Chính (Lái Cứng, mặc định) và Thầy Hiếu (19/12/2026, `thayhieu.js`, nút `#bKenh` trên thanh công cụ): tách biệt, chỉ dùng chung file cảnh. Kênh là cài đặt của app, không ghi vào file cảnh. Chữ nào mang tên kênh thì cho đi qua `kenhChu()`. Kiểu Thầy Hiếu: xe ngọc trai viền vàng, logo chỉ có trên xe chính, không đặt trên xe phụ. Thêm loại xe mới thì vẽ cả trong `THXE`.
+- Bảng đào tạo kênh Thầy Hiếu (20/12/2026, `bangDT`, chữ ở `DT_TH`, `thayhieu.js`): mẫu 2 "Cột đỏ trái", người dùng chọn; hiện cùng thẻ tổng kết cuối video, giữa thẻ và bảng KẾT QUẢ, không đè lên hai bảng đó; hạng bằng ghi A1 – A – B – C, 5 dòng thông tin theo ảnh người dùng gửi (đã chốt).
 - Cảnh vật kênh Thầy Hiếu: kiểu "Sa bàn ngọc trai" (19/12/2026, `style_ngoctrai.js`), không nét mực, không logo trên cảnh vật. Thêm vật mới trên map thì vẽ cho cả kiểu này.
 - Kênh Thầy Hiếu (người dùng chốt 19/12/2026): không hiện camera phạt nguội; logo luôn đủ chữ HIEUPHAN; số điện thoại 0945 614 614 (`SDT_TH`) có ở nhãn góc video (mẫu 1 "Dải số đỏ", đã chốt) và tựa đề mở đầu, không ghi lên xe (20/12/2026); chân thẻ mẹo là "Follow Thầy Hiếu để lái xe an toàn"; tựa đề mở đầu là mẫu "Đèn tín hiệu" (mặc định, đã chốt), còn mẫu phụ Vành logo, phong cách ít màu, chữ lớn, không viền vàng.
 - Nút chép caption (19/12/2026, `caption.js`, nhóm `#bCap` cạnh nút kênh): caption sinh lúc dựng từ `data/video_mau/CAPTION_TONG_HOP.md` (Chính) và `CAPTION_THAY_HIEU.md` (Thầy Hiếu). Sửa hay thêm caption thì sửa hai file này rồi dựng lại và giao bản mới. Số bài lấy từ tên file `videoN_...` lúc mở, nhớ ở `S.bai`. Thiếu caption thì báo, không lấy của kênh hay bài khác.
@@ -38,6 +39,6 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v147).
+1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v150).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

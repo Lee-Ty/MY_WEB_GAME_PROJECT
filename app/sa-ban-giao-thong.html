@@ -5013,7 +5013,7 @@ function luatDaiUI(){const c=luatCfg();
    Xe phụ: giữ màu riêng, viền crôm, không logo. Xe ưu tiên, xe quân sự giữ màu nhận diện và không bao giờ có logo.
  - Chữ trong thẻ mẹo, tiêu đề, tựa đề: kenhChu() đổi tên kênh và hashtag lúc vẽ. Dòng chân mọi thẻ: CHAN_TH; riêng từng thẻ: p.footerTH.
  - Cảnh vật, thẻ, chữ: kiểu 'Sa bàn ngọc trai' (style_ngoctrai.js), đổi được ở tab Map > Kiểu hình vẽ, nhớ riêng cho kênh này (styleTH, styles.js).
- - Tựa đề mở đầu: hình vô lăng, logo và nhãn THẦY HIẾU DẠY LÁI XE (tdVeTH, style_ngoctrai.js). Nhãn góc trái video (S.view.nhanTH: 'on' | 'off'). Tên file xuất thêm đuôi (kenhDuoi).
+ - Tựa đề mở đầu: hình vô lăng, logo và nhãn THẦY HIẾU DẠY LÁI XE (tdVeTH, style_ngoctrai.js). Nhãn góc trái video (S.view.nhanTH: 'on' | 'off'). Bảng đào tạo dưới thẻ tổng kết (S.view.dtTH). Tên file xuất thêm đuôi (kenhDuoi).
  Thêm chỗ nào mang tên kênh thì cho chữ đi qua kenhChu().
  Ghép sau mọi style_* và tuade.js, TRƯỚC ui.js: bọc MODEL, drawBlinkLamp, drawDoors, drawFallen, drawHud, popCard, drawTitle. */
 const KIEUXE={chinh:['Chính','Kênh Lái Cứng, xe như từ trước tới nay'],thayhieu:['Thầy Hiếu','Cảnh sa bàn ngọc trai, xe viền vàng, logo trên xe chính']};
@@ -5178,7 +5178,25 @@ function nhanTH(g,W,H){if(!thOn()||VIEW().nhanTH=='off')return;const {box,ell,fi
 // người dùng chốt: kênh Thầy Hiếu không có camera phạt nguội (khung quay, REC, khung bám xe, chấm đỏ, dòng ĐÃ GHI HÌNH, chớp và tiếng chụp)
 {const f=drawCamFx;drawCamFx=function(...a){if(!thOn())return f(...a)}}
 {const f=playCamSound;playCamSound=function(...a){if(!thOn())return f(...a)}}
-{const f=popCard;popCard=function(g,p,...a){return f(g,kenhThe(p),...a)}}
+/* ---- bảng đào tạo: hiện cùng thẻ tổng kết cuối video (thẻ nền đen, cùng điều kiện với mayHet), ở khoảng trống giữa thẻ và bảng KẾT QUẢ ----
+ Mẫu 2 "Cột đỏ trái" (người dùng chọn 20/12/2026 trong 10 mẫu ở deliverables/mau_dao_tao/). Vẽ trong khung 1000 × 400. Không đủ chỗ thì thu tới 70%, chật hơn nữa thì không vẽ. Ẩn: S.view.dtTH 'off' */
+const DT_TH={hang:'A1 – A – B – C',y:['Lịch học linh hoạt','Học phí minh bạch – không phát sinh','Đội ngũ giáo viên kinh nghiệm','Xe đời mới – sân tập đạt chuẩn','Hỗ trợ hồ sơ đến khi nhận bằng']};
+const CK_TH=new Path2D('M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z');
+function bangDT(g){const {box,ell,fill}=STK,DO='#bf1a2b',DEN='#101218',p=box(0,0,1000,400,28),t=(s,x,y,co,dam,mau,max,giua)=>{g.textAlign=giua?'center':'left';g.fillStyle=mau;do g.font=`${dam} ${co}px "Segoe UI",Arial,sans-serif`;while(g.measureText(s).width>max&&--co>12);g.fillText(s,x,y)};
+ g.save();g.textBaseline='alphabetic';g.letterSpacing='0px';g.save();g.shadowColor='#00000066';g.shadowBlur=16;g.shadowOffsetY=5;fill(g,p,'#ffffff');g.restore();g.save();g.clip(p);fill(g,box(0,0,316,400,0),DO);g.restore();
+ fill(g,ell(158,100,72),'#ffffff');logoTH(g,158,100,119.5);t('THẦY HIẾU',158,232,48,800,'#ffffff',280,1);t('ĐÀO TẠO LÁI XE',158,280,34,700,'#ffffff',276,1);fill(g,box(38,310,240,58,29),'#ffffff');t('Bổ túc tay lái',158,350,31,800,DO,216,1);
+ t('HẠNG',350,74,28,800,'#5c626c',96);t(DT_TH.hang,452,78,54,800,DEN,514);fill(g,box(350,108,616,3,1),'#dcdfe4');
+ const co=Math.min(34,...DT_TH.y.map(s=>{g.font='700 34px "Segoe UI",Arial,sans-serif';return Math.floor(34*562/g.measureText(s).width)})),n=DT_TH.y.length,d=Math.min(68,224/(n-1)); // mọi dòng cùng một cỡ chữ, 4 hay 5 dòng đều vừa
+ DT_TH.y.forEach((s,i)=>{const y=255+(i-(n-1)/2)*d;fill(g,ell(370,y,20),DO);g.save();g.translate(355.5,y-14.5);g.scale(29/24,29/24);g.fillStyle='#ffffff';g.fill(CK_TH);g.restore();t(s,406,y+co*.35,co,700,DEN,570)});g.restore()}
+// thẻ tổng kết: thẻ nền đen hiện sau cùng
+function theCuoi(){let p=null,t=-1;for(const q of S.popups||[]){if(!q.on)continue;const a=q.atEnd?1e9:+q.t;if(a>=t){t=a;p=q}}return p&&(p.atEnd||p.theme=='dark')?p:null}
+// mép trên bảng KẾT QUẢ nếu nó nằm dưới; công thức như drawScore (style_dongho_chu.js), kể cả khi dải LUẬT đẩy lên
+function dtDay(W,H){const s=S.score,k=Math.min(W,H)/1080;if(!s||!s.on||!(s.items||[]).length||s.pos!='bottom')return 0;const q=k*clamp(+s.size||1,.5,1.6),bh=190*q+(s.title?96*q:0)+40*q;return clamp(H-bh-120*k+((+s.dy||0)+luatScoreDy(H))*H/100,4,Math.max(4,H-bh-4))}
+function dtVe(g,p,W,H,age,left){if(g!==og||!thOn()||VIEW().dtTH=='off')return;const c=theCuoi(),r=popRects.find(q=>q.id==p.id&&q.box);if(!c||c.id!=p.id||!r)return;
+ const k=Math.min(W,H)/1080,y0=r.box[1]+r.box[3],ho=12*k,vua=d=>Math.min(1,(d-y0-2*ho)/(400*k));let day=dtDay(W,H);if(!day){day=H-446*k;if(vua(day)<1)day=H-120*k}const z=vua(day);if(z<.7)return;
+ const e=u=>1-Math.pow(1-clamp(u,0,1),3),al=Math.min(e((age-.35)/.35),e(left/.25));if(al<=0)return;
+ g.save();g.globalAlpha=al;g.translate((W-1000*k*z)/2,y0+(day-y0-400*k*z)/2+(1-al)*60*k);g.scale(k*z,k*z);bangDT(g);g.restore()}
+{const f=popCard;popCard=function(g,p,W,H,k,age,left,...a){const r=f(g,kenhThe(p),W,H,k,age,left,...a);dtVe(g,p,W,H,age,left);return r}}
 {const f=drawTitle;drawTitle=function(...a){const t=S.title,c=kenhChu(t);if(c===t)return f(...a);S.title=c;try{return f(...a)}finally{S.title=t}}}
 /* chuyển cảnh: không hiện thẻ "TRƯỜNG HỢP n" giữa màn tối (người dùng chốt 19/12/2026); màn tối và các thẻ khác ("LUẬT NÓI GÌ?"…) giữ nguyên */
 {const f0=cutFade;cutFade=function(){const r=f0.apply(this,arguments);return thOn()&&/^\s*TRƯỜNG HỢP(?!\p{L})/iu.test(String(r.lab||'').normalize('NFC'))?{...r,la:0,lab:''}:r}}
@@ -5188,8 +5206,8 @@ function kieuThumb(k){const id=[k,S.view&&S.view.style,styleTH].join();if(kieuAn
  try{styleSync();g.setTransform(22,0,0,22,0,0);g.fillStyle=styleC('ground');g.fillRect(0,0,14,8);g.fillStyle=styleC('side');g.fillRect(5.5,0,1,8);g.fillStyle=ASPHALT;g.fillRect(6.5,0,8,8);line(g,6.8,0,6.8,8,.13,WH);line(g,10.1,0,10.1,8,.14,WH,[1.5,1.2]);drawObj(g,{id:'d',k:'house',x:2.5,y:3.3,r:0});STK.put(g,4.6,6.5,0,g=>drawObj(g,{id:'t',k:'tree',x:0,y:0,r:0}),.6);const ve=(t,x,y,col,v)=>{g.save();g.translate(x,y);MODEL[t](g,TYPES[t].w,TYPES[t].l,col,0,{v:v||{type:t,color:col},sp:0});g.restore()};
   ve('car',8.4,3.9,'#fffdf6',m&&m.type=='car'?m:{type:'car',color:'#fffdf6',skin:'song'});ve('car',11.8,3.1,'#3770d4')}
  finally{kieuXeEp=null;lampBrake=keep}const u=c.toDataURL();if(m&&m.type=='car')kieuAnh[id]=u;return u}
-function kieuPanel(){const cur=kieuXe(),V=VIEW();if(!V.nhanTH)V.nhanTH='on';return sec('kieuxe','📺 Kênh: '+KIEUXE[cur][0],`<div class="styles">${Object.entries(KIEUXE).map(([k,[n,m]])=>btn(`<img src="${kieuThumb(k)}" alt=""><b>${n}</b><span>${m}</span>`,()=>setKieuXe(k),k==cur?'on':'')).join('')}</div>`
- +(cur=='thayhieu'?select('Nhãn logo + THẦY HIẾU DẠY LÁI XE trên video',V,'nhanTH',{on:'Hiện',off:'Ẩn'},soft):'')+'<small>Giống nút Chính / Thầy Hiếu trên thanh công cụ. Đổi kênh thì bản đồ, cảnh vật, xe, thẻ mẹo, tựa đề mở đầu, nhãn góc video và tên file xuất đổi theo. Hai kênh dùng chung file cảnh; app nhớ kênh bạn chọn lần cuối.</small>')}
+function kieuPanel(){const cur=kieuXe(),V=VIEW();if(!V.nhanTH)V.nhanTH='on';if(!V.dtTH)V.dtTH='on';return sec('kieuxe','📺 Kênh: '+KIEUXE[cur][0],`<div class="styles">${Object.entries(KIEUXE).map(([k,[n,m]])=>btn(`<img src="${kieuThumb(k)}" alt=""><b>${n}</b><span>${m}</span>`,()=>setKieuXe(k),k==cur?'on':'')).join('')}</div>`
+ +(cur=='thayhieu'?select('Nhãn logo + THẦY HIẾU DẠY LÁI XE trên video',V,'nhanTH',{on:'Hiện',off:'Ẩn'},soft)+select('Bảng đào tạo lái xe cùng thẻ tổng kết cuối video',V,'dtTH',{on:'Hiện',off:'Ẩn'},soft):'')+'<small>Giống nút Chính / Thầy Hiếu trên thanh công cụ. Đổi kênh thì bản đồ, cảnh vật, xe, thẻ mẹo, tựa đề mở đầu, nhãn góc video và tên file xuất đổi theo. Hai kênh dùng chung file cảnh; app nhớ kênh bạn chọn lần cuối.</small>')}
 /* nút chuyển trên thanh công cụ: dựng một lần, ui() gọi kenhNut() để tô nút đang chọn */
 function kenhNut(){const h=$('#bKenh');if(!h.childElementCount){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fill(STK.ell(32,32,32));logoTH(g,32,32,54,0);const A={chinh:LOGO_LC,thayhieu:c.toDataURL()};
   for(const k in KIEUXE){const b=document.createElement('button'),i=new Image();b.dataset.kenh=k;b.title='Chuyển sang kênh '+KIEUXE[k][0]+': bản đồ, xe, thẻ mẹo, tựa đề mở đầu, nhãn video đổi theo';i.src=A[k];i.alt='';b.append(i,KIEUXE[k][0]);b.onclick=()=>{setKieuXe(k);b.blur()};h.append(b)}}
