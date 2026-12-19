@@ -15,6 +15,61 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 20/12/2026 (lần 129): bài 30 dùng vệt bánh xe `path`, gỡ `hanhtrinh.js` (bản trước lưu `history/app_v146.html`)
+- Bài học: cần chỉ đường đi thì dùng hiệu ứng `path` sẵn có theo kiểu bài 9, đừng vẽ kiểu mới khi chưa hỏi.
+
+## 20/12/2026 (lần 128): hiệu ứng Hành trình `hanhtrinh.js`, bài 30 bản 4 (bản trước lưu `history/app_v145.html`)
+- Người dùng tự lưu bản sửa vào `data/video_mau` với số bản kế tiếp: trước khi tạo bản mới phải xem lại thư mục và dựng trên bản mới nhất.
+
+## 20/12/2026 (lần 127): nhãn góc video Thầy Hiếu mẫu 1 "Dải số đỏ" (bản trước lưu `history/app_v144.html`)
+
+## 20/12/2026 (lần 126): số điện thoại cạnh logo Thầy Hiếu (bản trước lưu `history/app_v143.html`)
+
+## 20/12/2026 (lần 125): mở đầu cho 21 bài cũ, vệt gió Thầy Hiếu theo tốc độ (bản trước lưu `history/app_v142.html`)
+- Vệt gió lần 123 đậm hết mức từ khoảng 17 km/h (`k*8`), nên xe chạy chậm vẫn thấy rõ. Nay độ đậm đi theo đường cong tốc độ.
+
+## 20/12/2026 (lần 124): sắp xếp lại thanh công cụ, thêm Mở, Lưu, Export (bản trước lưu `history/app_v141.html`)
+- `exportVideo` chờ bất đồng bộ trước khi đặt `exporting`, nên nhãn "Hủy xuất" trước đây không hiện ngay. Nay gọi `ui()` sau khi đặt, và `expCho` chặn bấm đúp.
+
+## 20/12/2026 (lần 123): vệt gió "Gạch gió rời" ở kênh Thầy Hiếu (bản trước lưu `history/app_v140.html`)
+- Bài học: hiệu ứng chuyển động phải tự chuyển động và tách khỏi xe; vệt đứng yên so với xe trông như vật gắn vào xe. Xem bằng ảnh động, đừng chỉ duyệt ảnh tĩnh. Việc thẩm mỹ thì gửi mẫu trước.
+
+## 19/12/2026 (lần 122): vệt gió thẳng, ngắn, sát đuôi ở kênh Thầy Hiếu (bản trước lưu `history/app_v139.html`)
+
+## 19/12/2026 (lần 121): bỏ thẻ "TRƯỜNG HỢP n" lúc chuyển cảnh ở kênh Thầy Hiếu (bản trước lưu `history/app_v138.html`)
+
+## 19/12/2026 (lần 120): nền thẻ tốc độ 50% ở kênh Thầy Hiếu (bản trước lưu `history/app_v137.html`)
+
+## 19/12/2026 (lần 119): ẩn quầng sáng xe chính ở kênh Thầy Hiếu (bản trước lưu `history/app_v136.html`)
+- Bản quầng đỏ chỉ tồn tại ở v136. `QUANG_TH` đã xoá.
+
+## 19/12/2026 (lần 117–118): nút chép caption `caption.js`, quầng đỏ kênh Thầy Hiếu (bản trước lưu `history/app_v135.html`)
+- `patch.py` đọc hai file caption và nhúng vào app; mục lạ, trùng bài, thiếu file thì dừng dựng. Các file `CAPTION_VIDEO*.md` không được app dùng.
+- Bài học: app trước đây không nhớ tên file đang mở, nên phải ghi số bài vào cảnh (`S.bai`). Số bài là số ngay sau `video`, không phải số cuối tên (`video31_khu_dong_dan_40_8` là bài 31).
+
+## 19/12/2026 (lần 116): màu vạch `edgeCol` cho `ramp` (bản trước lưu `history/app_v134.html`)
+- Bài học: tim đường ghép bằng `ramp` mảnh trước đây luôn trắng, sai quy ước vạch. Nay có màu riêng và có phép kiểm tra tự động.
+
+## 19/12/2026 (lần 115): chốt mở đầu kênh Thầy Hiếu là "Đèn tín hiệu" (bản trước lưu `history/app_v133.html`)
+
+## 19/12/2026 (lần 114): mở đầu kênh Thầy Hiếu theo kiểu nhận diện thương hiệu (bản trước lưu `history/app_v132.html`)
+- Bài học: việc thẩm mỹ thì cho xem nhiều mẫu khác hẳn nhau trước, đừng đưa thẳng một bản vào app. "Chuyên nghiệp" với người dùng là ít màu, chữ lớn, một hình chủ đạo; tránh viền vàng, viền chữ, nhiều chi tiết.
+
+## 19/12/2026 (lần 113): tựa đề vô lăng, góc nhìn ghế lái (bản trước lưu `history/app_v131.html`)
+- Người dùng không hợp kiểu vòng tròn gợi ý vô lăng và xe nhìn từ trên xuống chạy vào: hình tượng phải rõ là vật thật.
+
+## 19/12/2026 (lần 112): bỏ camera, logo đủ chữ, chân thẻ, xe ôm cua ở tựa đề Thầy Hiếu; bài 40 lề hẹp (bản trước lưu `history/app_v130.html`)
+- Bài học: thu hẹp làn phải thì phải tính lại khoảng hở giữa các xe (bề ngang xe tải 2,4 m, ô tô 1,9 m, xe máy 0,8 m) ở mọi trường hợp, không chỉ đổi mặt đường.
+
+## 19/12/2026 (lần 111): kiểu "Sa bàn ngọc trai" `style_ngoctrai.js` (bản trước lưu `history/app_v129.html`)
+- Bài học: khi cho một phần đọc tuỳ chọn từ bộ đồ nghề có sẵn (`GK=DH`), tên trường mới phải không trùng tên có trong bộ đó: `net` trùng hàm `DH.net` làm khung gương kênh Chính lệch, phép so điểm ảnh bắt được. Phép so phải có cả khung gương và tựa đề, và phải chọn bản cảnh mới nhất theo số đuôi.
+
+## 19/12/2026 (lần 110): hai kênh Chính / Thầy Hiếu (bản trước lưu `history/app_v128.html`)
+- Người dùng muốn hai kênh tách biệt, chỉ dùng chung file video mẫu. Vì vậy kênh là trạng thái của app, không phải của file; chữ mang tên kênh đổi lúc vẽ (bọc `popCard`, `drawTitle`, `tdChu`) chứ không ghi đè vào cảnh.
+
+## 19/12/2026 (lần 109): Kiểu Thầy Hiếu `thayhieu.js` (bản trước lưu `history/app_v127.html`)
+- Bài học: thay hình xe thì phải đổi luôn vị trí mắt đèn xi nhan (`THXE.XN`), cửa, xe ngã; khoá ảnh lưu sẵn `sp()` phải có tiền tố riêng (`th-`) để không lẫn với kiểu hình đang chọn. Chữ luật lặp lại từ caption cũ vẫn phải tra lại: bài 40 đã sai từ cảnh.
+
 ## 19/12/2026 (lần 108): sửa app đơ do viền sáng (bản trước lưu `history/app_v126.html`)
 - Bài học: vật nhỏ mà dựng trên canvas cỡ cả khung là rất chậm; luôn cắt theo ô quanh vật. Khi đo chậm, đo từ bên trong trang, đừng tin thời gian bấm của Playwright.
 

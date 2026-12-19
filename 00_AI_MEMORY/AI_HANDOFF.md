@@ -11,7 +11,7 @@
 ## 2. Quy trình sửa (bắt buộc)
 1. Dựng trong thư mục tạm, **không** dựng trong repo:
    ```bash
-   B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
+   B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js data/video_mau/CAPTION_T{ONG_HOP,HAY_HIEU}.md "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
    ```
    Trước khi sửa, kiểm tra `cmp "$B/app.html" app/sa-ban-giao-thong.html` (phải giống hệt) để chắc `src/` khớp bản đang chạy.
 2. Sửa ở đúng chỗ:
@@ -79,6 +79,9 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 18q | nhip.js | Tiếng nhịp `S.nhip`: `nhipCfg`, `nhipBuf`, `nhipStep`, `nhipPanel`, `nhipRieng`. **Bọc** `step`, `migrate`, `playFx` (sau squeal.js, trước ui.js) |
 | 18r | tiengmay.js | Tiếng máy xe chính `S.may`: `mayCfg`, `mayBuoc` (hộp số), `mayTron`, `mayVong`, `mayStep`, `mayHet`, `mayPanel`. **Bọc** `step`, `migrate` (sau nhip.js, trước ui.js) |
 | 18s | tuade.js | Tựa đề mở đầu clip `S.tuaDe`, logo `LOGO_LC`: `tuaDeCfg`, `tdCho`, `tdHien`, `tdVe`, `tuaDePanel`. **Bọc** `reset`, `step`, `renderVideo`, `render`, `drawSelRing`, `cutFade`, `renderAudio`, `migrate` (sau tiengmay.js, trước ui.js) |
+| 18t | thayhieu.js | Hai kênh Chính / Thầy Hiếu (cài đặt của app, không nằm trong file cảnh): `kenhNay`, `thOn`, `setKieuXe`, `kenhChu` (đổi tên kênh trong chữ), `kenhThe`, `kenhDuoi`, `kenhNut` (nút trên thanh công cụ), `THXE` (hình 12 loại xe), `logoTH`, `nhanTH`, `kieuPanel`. **Bọc** `MODEL`, `drawBlinkLamp`, `drawDoors`, `drawFallen`, `drawHud`, `popCard`, `drawTitle`. Thêm chỗ nào hiện tên kênh thì cho chữ đi qua `kenhChu()`. |
+| 18u | style_ngoctrai.js | Kiểu cảnh "Sa bàn ngọc trai" của kênh Thầy Hiếu: `NT` (đồ nghề), `ve.*`, `gk` (màu khung gương), `THMAU`, `tdVeTH` (tựa đề vô lăng). Nạp sau style_dongho_canh.js. Không dùng nét mực; không đặt logo lên cảnh vật. |
+| 18v | caption.js | Chép caption theo nền tảng và kênh: `CAPTIONS` (do `captions()` trong patch.py sinh từ hai file `CAPTION_TONG_HOP.md`, `CAPTION_THAY_HIEU.md`), `CAPNT`, `capNT`, `soBai` (số bài từ tên file), `baiNay` (`S.bai`), `capLay`, `capChep`, `chepTay`, `capNut` (ui() gọi). events.js ghi `S.bai` lúc mở file. Sau thayhieu.js, trước ui.js. |
 | 18h | roundabout.js | Vòng xuyến `AREA.roundabout`: `rbR`, `drawRoundabout`. **Bọc** `drawArea`, `hitArea`, `footprint` |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |

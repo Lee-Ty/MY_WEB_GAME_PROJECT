@@ -11,7 +11,7 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 - `app/sa-ban-giao-thong.html` là **file được sinh ra**. Không sửa tay. Sửa `src/modules/*.js`, hoặc thêm `sub()`/`cut()` vào `src/build/patch.py` cho phần bản nền `src/base/app_v5.html`.
 - Dựng trong thư mục tạm, không dựng trong repo:
   ```bash
-  B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
+  B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js data/video_mau/CAPTION_T{ONG_HOP,HAY_HIEU}.md "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
   ```
   Chưa sửa gì thì `cmp "$B/app.html" app/sa-ban-giao-thong.html` phải giống hệt.
 - Kiểm tra nhanh: `NODE_PATH=$(npm root -g) node 00_AI_MEMORY/tools/quick_check.js "$B/app.html"` (phải 0 lỗi JS).

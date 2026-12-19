@@ -20,7 +20,7 @@ const TDMAU={
  dem:{n:'Đêm trăng',nen:'#26314e',tia:'#364469',troi:'#e9c66f',bong:'#10172a',dat:'#8fa3b8',vay:'#4a5f7d',le:'#5f7a52'}};
 const tdChonMau=(hat,tru)=>{const K=Object.keys(TDMAU).filter(k=>k!=tru);return K[hash('tuade|'+hat)%K.length]};
 const tuaDeCfg=()=>{const c=S.tuaDe=S.tuaDe||{},d={on:false,dai:1,logo:true,chu:'',mau:''};for(const k in d)if(c[k]===undefined)c[k]=d[k];if(!TDMAU[c.mau])c.mau=c.on?tdChonMau(c.chu||S.title||''):'';return c};
-const tdDai=()=>clamp(+tuaDeCfg().dai||1,.6,4),tdChu=()=>String(tuaDeCfg().chu||S.title||'').trim();
+const tdDai=()=>clamp(+tuaDeCfg().dai||1,.6,4),tdChu=()=>kenhChu(String(tuaDeCfg().chu||S.title||'')).trim();
 let tdT=0,tdXong=false;
 const tdCho=()=>tuaDeCfg().on&&!!tdChu()&&!seeking&&mode!='drive'&&T<DT/2&&tdT<tdDai()-1e-6; // còn phải chạy tựa đề
 const tdHien=()=>tdCho()&&(playing||recording||!!exporting);
@@ -40,7 +40,8 @@ const tdVe=(()=>{const {box,ell,shape,moved,fill,edge,dash,ln,put,ban,sh}=STK,{I
  const nhan=(g,t,x,y,sz,mau)=>{g.font=`900 ${sz}px ${FO}`;sz=Math.min(sz,700/g.measureText(t).width*sz);g.font=`900 ${sz}px ${FO}`;const w=g.measureText(t).width+sz*1.1,h=sz*1.55,p=box(x-w/2,y-h/2,w,h,12);fill(g,moved(p,6,8),'#1b120c73');fill(g,p,TR);hat(g,p,TR,26,.22);vien(g,p,8);chu(g,t,x,y+2,sz,mau)};
  // logo trong vòng tròn trắng, viền mực cho hợp kiểu tranh
  const logo=(g,x,y,r,k)=>{if(k<=0)return;g.save();g.translate(x,y);g.scale(k,k);const p=ell(0,0,r);fill(g,moved(p,6,9),'#1b120c66');fill(g,p,'#ffffff');const q=r*.955;if(logoLC.complete&&logoLC.naturalWidth){g.save();g.clip(ell(0,0,r));g.imageSmoothingQuality='high';g.drawImage(logoLC,-q,-q,2*q,2*q);g.restore()}edge(g,p,I,7);g.restore()};
- return function(g,W0,H0){const c=tuaDeCfg(),Q=TDMAU[c.mau]||TDMAU.son,t=tdT,ng=W0>H0,k=Math.min(W0,H0)/1080,W=W0/k,H=H0/k,E=c01((t-(tdDai()-.17))/.17),[a,b]=tach(tdChu()),cx=W/2,cy=ng?545:800,R0=ng?385:455,v=nay(t/.3);
+ const DO_={c01,ra,vao,nay,tach,xep};
+ return function(g,W0,H0){if(thOn())return tdVeTH(g,W0,H0,DO_);const c=tuaDeCfg(),Q=TDMAU[c.mau]||TDMAU.son,t=tdT,ng=W0>H0,k=Math.min(W0,H0)/1080,W=W0/k,H=H0/k,E=c01((t-(tdDai()-.17))/.17),[a,b]=tach(tdChu()),cx=W/2,cy=ng?545:800,R0=ng?385:455,v=nay(t/.3);
   g.save();g.setTransform(k,0,0,k,0,0);g.globalAlpha=1;const N=box(0,0,W,H),L=Math.hypot(W,H);fill(g,N,Q.nen);
   g.save();g.translate(cx,cy);g.rotate(t*.16);g.fillStyle=Q.tia;for(let i=0;i<16;i++){const A=i*Math.PI/8;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(A)*L,Math.sin(A)*L);g.lineTo(Math.cos(A+.2)*L,Math.sin(A+.2)*L);g.closePath();g.fill()}g.restore();hat(g,N,Q.nen,170,.22);
   // đồng sóng ở chân tranh, đường chạy lên khuất sau mặt trời
@@ -48,14 +49,14 @@ const tdVe=(()=>{const {box,ell,shape,moved,fill,edge,dash,ln,put,ban,sh}=STK,{I
   fill(g,box(cx-w/2-30,cy,w+60,H),Q.le);edge(g,box(cx-w/2-30,cy,w+60,H),I,11);fill(g,box(cx-w/2,cy,w,H),'#716d67');edge(g,box(cx-w/2,cy,w,H),I,7);for(const x of [cx-w/2+20,cx+w/2-20])ln(g,x,cy+10,x,H,9,TR);for(let y=cy+(t*1100)%150;y<H;y+=150)ln(g,cx,y,cx,y+76,10,TR);
   const R=R0*(.62+.38*v),s=ell(cx,cy,R);fill(g,moved(s,12,16),Q.bong+'80');fill(g,s,Q.troi);hat(g,s,Q.troi,130,.4);vien(g,s,14);edge(g,ell(cx,cy,R-34),KEM,7);
   const m1=c01((t+.12)/.4);for(const [x,y,q,d] of ng?[[190,690,150,-1],[W-200,740,165,1],[330,215,110,-1],[W-320,170,120,1]]:[[130,1430,150,-1],[925,1490,165,1],[110,410,95,-1],[965,330,105,1]])may(g,x+d*(1-ra(m1))*320,y,q);
-  const xe=S.vehicles.find(q=>q.id==S.mainId);if(xe){const A=TYPES[xe.type]||TYPES.car,z=(ng?66:86)*Math.min(1,4.7/A.l);g.save();g.beginPath();g.rect(0,cy+R+10,W,H);g.clip();for(let i=0;i<5;i++)ln(g,cx-64+i*32,yx+A.l/2*z+26,cx-64+i*32,yx+A.l/2*z+110+60*ban(i,Math.floor(t*30)),6,'#fffaf0aa');
+  const xe=S.vehicles.find(q=>q.id==S.mainId)||S.vehicles.find(q=>q.type=='car');if(xe){const A=TYPES[xe.type]||TYPES.car,z=(ng?66:86)*Math.min(1,4.7/A.l);g.save();g.beginPath();g.rect(0,cy+R+10,W,H);g.clip();for(let i=0;i<5;i++)ln(g,cx-64+i*32,yx+A.l/2*z+26,cx-64+i*32,yx+A.l/2*z+110+60*ban(i,Math.floor(t*30)),6,'#fffaf0aa');
    put(g,cx,yx,0,g=>{fill(g,moved(box(-A.w/2,-A.l/2,A.w,A.l,.5),.22,.26),'#1b120c66');MODEL[xe.type](g,A.w,A.l,xe.color,0,{v:xe,sp:0,sig:''})},z);g.restore()}
   const q=xep(g,b,ng?1150:980,ng?430:500,ng?200:215),n=q.L.length,lh=q.sz*1.16,y0=cy+(a?50:20)+(c.logo?14:0);q.L.forEach((s,i)=>{const m=nay((t-.02-i*.05)/.22);if(m>0)put(g,cx,y0+(i-(n-1)/2)*lh,0,g=>chu(g,s,0,0,q.sz,TR,q.sz*.15),.6+.4*m)});
   if(a)nhan(g,a,cx,y0-n*lh/2-62,66,Q.chu||Q.nen);if(c.logo)logo(g,cx,cy-R0+(ng?4:-10),ng?98:128,.7+.3*nay((t+.05)/.25));
   if(E>0){g.globalAlpha=vao(E);fill(g,N,DEN)}g.restore()}})();
 /* khung hình: thay cảnh bằng tựa đề */
 {const f0=renderVideo;renderVideo=function(){if(tdHien()){const {w,h}=syncOut();popView={c:camPose(),W:w,H:h};popRects=[];ghostShown=false;og.setTransform(1,0,0,1,0,0);tdVe(og,w,h);return}
-  const r=f0.apply(this,arguments);if(tdXong&&T<.25&&!tdCat1()){og.save();og.setTransform(1,0,0,1,0,0);og.globalAlpha=1-T/.25;og.fillStyle='#1a110c';og.fillRect(0,0,out.width,out.height);og.restore()}return r}}
+  const r=f0.apply(this,arguments);if(tdXong&&T<.25&&!tdCat1()){og.save();og.setTransform(1,0,0,1,0,0);og.globalAlpha=1-T/.25;og.fillStyle=thOn()?'#0f1217':'#1a110c';og.fillRect(0,0,out.width,out.height);og.restore()}return r}}
 // đang xem cả map (không ở khung video) thì tựa đề hiện trong một khung giữa màn hình
 {const f0=render;render=function(){if(!playing&&!exporting&&!recording&&tdXong&&T<DT/2){tdT=0;tdXong=false}f0.apply(this,arguments);if(!tdHien()||frameViewOn()||recording||exporting||framed())return;renderVideo(false);const W=cv.width,H=cv.height,s=Math.min(W/out.width,H/out.height);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#1a110c';ctx.fillRect(0,0,W,H);ctx.drawImage(out,(W-out.width*s)/2,(H-out.height*s)/2,out.width*s,out.height*s)}}
 // chuyển cảnh đầu tiên: màn tối sẵn, thẻ chữ hiện ngay
@@ -69,5 +70,5 @@ function tdTieng(t0){const c=nhipCfg();if(!AC||!c.on)return;for(const [t,id,v] o
 // xuất video: tiếng của cảnh lùi lại đúng bằng thời gian tựa đề
 {const f0=renderAudio;renderAudio=function(ev,dur){const d=ev.td||0;return f0(d?ev.map(e=>e.td!=null?{...e,at:e.td}:{...e,at:e.at+d,auto:e.auto&&e.auto.map(q=>[q[0]+d,q[1],q[2]])}):ev,dur)}}
 {const mig0=migrate;migrate=function(){const r=mig0.apply(this,arguments);tuaDeCfg();return r}}
-function tuaDePanel(){const c=tuaDeCfg();return sec('tuade','🎬 Tựa đề mở đầu clip',field('Có tựa đề ở đầu clip',c,'on','check','',()=>{stop();reset();soft()})+(c.on?field('Dài (giây)',c,'dai','number','min="0.6" max="4" step="0.1"',v=>{c.dai=clamp(+v||1,.6,4);soft()})+select('Bộ màu',c,'mau',Object.fromEntries(Object.entries(TDMAU).map(([k,q])=>[k,q.n])),soft)+row(btn('🎲 Đổi màu ngẫu nhiên',()=>{c.mau=tdChonMau(uid(),c.mau);save();ui();say('Tựa đề: '+TDMAU[c.mau].n)}))+field('Hiện logo Lái Cứng',c,'logo','check','',soft)+field('Chữ riêng (để trống: lấy tiêu đề video)',c,'chu','text','',soft)
+function tuaDePanel(){const c=tuaDeCfg();return sec('tuade','🎬 Tựa đề mở đầu clip',field('Có tựa đề ở đầu clip',c,'on','check','',()=>{stop();reset();soft()})+(c.on?field('Dài (giây)',c,'dai','number','min="0.6" max="4" step="0.1"',v=>{c.dai=clamp(+v||1,.6,4);soft()})+(thOn()?tuaTHUI(c):select('Bộ màu',c,'mau',Object.fromEntries(Object.entries(TDMAU).map(([k,q])=>[k,q.n])),soft)+row(btn('🎲 Đổi màu ngẫu nhiên',()=>{c.mau=tdChonMau(uid(),c.mau);save();ui();say('Tựa đề: '+TDMAU[c.mau].n)})))+field(thOn()?'Hiện logo và tên Thầy Hiếu':'Hiện logo Lái Cứng',c,'logo','check','',soft)+field('Chữ riêng (để trống: lấy tiêu đề video)',c,'chu','text','',soft)
   +row(pvBtn('tuade',()=>{audioInit();stop();reset();playing=true;ui()})):'')+'<small>Chữ trước dấu hai chấm (không có thì dấu phẩy) thành nhãn nhỏ, phần sau là chữ lớn. Video dài thêm đúng số giây này, các mốc giờ trong cảnh không đổi.</small>')}

@@ -46,13 +46,16 @@ const toU8=x=>x instanceof ArrayBuffer?new Uint8Array(x.slice(0)):new Uint8Array
 // điểm kết thúc tự động: xe chính chạy xong, hết hiệu ứng, popup đã hiện đủ
 function sceneQuiet(){if(popEnd==null&&mainSim())return false;if(!mainSim()&&sim.some(o=>o.visible&&!o.done))return false;if(activeFx().length)return false;return popActive().every(a=>+a.p.dur==0&&a.age>4)}
 function exportBusy(){if(exporting){exporting.cancel=true;say('Đang hủy…')}return!!exporting}
+// nút Export trên thanh công cụ và nút trong tab Tệp: xuất, hoặc hủy khi đang xuất. expCho: đã bấm, đang chuẩn bị (chặn bấm đúp chạy hai lượt)
+let expCho=false;
+async function exportNut(){if(exportBusy()||expCho)return;if(recording){say('Đang quay video, dừng quay rồi hãy xuất');return}expCho=true;try{await exportVideo()}finally{expCho=false}}
 async function exportVideo(){if(exportBusy())return;
  if(!window.VideoEncoder||!window.VideoFrame){say('Trình duyệt này chưa hỗ trợ xuất từng khung. Hãy dùng Chrome hoặc Edge mới.');return}
  const R=recCfg(),fps=+R.fps==30?30:60,per=60/fps,F_=frameDim(),W_=F_.w,H_=F_.h;
  let vcfg=null;for(const codec of ['avc1.64002A','avc1.640028','avc1.4D402A','avc1.42E02A']){const c={codec,width:W_,height:H_,bitrate:(+R.rate||20)*1e6,framerate:fps,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
  if(!vcfg){say('Máy này không mã hóa được H.264. Hãy dùng nút Quay video.');return}
  audioInit();try{await AC.resume()}catch(e){}loadAudio();for(let i=0;i<50&&Object.keys(S.audio||{}).some(k=>!buffers[k]||!buffers[k].buf);i++)await new Promise(r=>setTimeout(r,100));
- const job=exporting={cancel:false};stop();playing=false;frameLock=F_;
+ const job=exporting={cancel:false};stop();playing=false;frameLock=F_;ui();
  const startT=R.restart?Math.max(0,+R.from):T;reset();if(startT>0)seek(startT);
  const endT=+R.to>startT?+R.to:null,maxT=startT+(endT?1e9:150);
  const vs=[];let vdesc=null,err=null;
@@ -74,7 +77,7 @@ async function exportVideo(){if(exportBusy())return;
   say('Đang ghép tệp MP4…');await new Promise(r=>setTimeout(r,0));
   const vdur=60000/fps;
   const V={width:W_,height:H_,desc:vdesc,samples:vs.map((x,i)=>({data:x.data,dur:vdur,key:x.key,cto:Math.round(x.ts*60000/1e6)-i*vdur}))};
-  const blob=mp4Mux(V,A);download(blob,`video-giao-thong-${W_>H_?'ngang':'doc'}-${fps}fps.mp4`);
+  const blob=mp4Mux(V,A);download(blob,`video-giao-thong${kenhDuoi()}-${W_>H_?'ngang':'doc'}-${fps}fps.mp4`);
   say(`Đã xuất ${dur.toFixed(1)} giây, ${fps} hình/giây (${(blob.size/1048576).toFixed(1)} MB) trong ${((performance.now()-t0)/1000).toFixed(0)} giây`)}
  catch(e){if(e!='cancel'){console.error(e);say('Xuất video lỗi: '+(e&&e.message||e))}else say('Đã hủy xuất video');try{enc.close()}catch(_){}}
  finally{capture=null;exporting=null;frameLock=null;seeking=false;reset();if(startT>0)seek(startT);ui()}}

@@ -36,6 +36,22 @@ if cuoi and 'theo luật' not in (cuoi[-1].get('body', '') + cuoi[-1].get('title
 if S['rec'].get('rate') != 20: nhac.append('rec.rate khác 20 (app tự nâng lên 20 khi mở)')
 thieu = {o['sid'] for o in S['objs'] if o['k'] == 'sign' and o['sid'].startswith('x')} - set(S.get('signImg') or {})
 if thieu: loi.append(f'biển tự tạo thiếu ảnh: {thieu}')
+# Màu vạch: trắng phân làn cùng chiều, vàng phân hai chiều (người dùng chốt 19/12/2026). Xét vạch dọc ghép bằng ramp mảnh:
+# cộng quãng đường xe chạy lên / xuống ở dải 3,8 m mỗi bên; hai bên ngược chiều nhau thì vạch là tim đường
+def dong_xe(x0, x1, y0, y1):
+    t = 0
+    for v in S['vehicles']:
+        if v['type'] == 'ped': continue
+        for p, q in zip(v['pts'], v['pts'][1:]):
+            if x0 < p['x'] < x1 and x0 < q['x'] < x1 and abs(q['x'] - p['x']) < 1: t += max(y0, min(y1, q['y'])) - max(y0, min(y1, p['y']))
+    return t
+for o in S['objs']:
+    if o['k'] != 'ramp' or float(o.get('w', 9)) > .1 or o.get('r') or o.get('ang') or o.get('ang0') or (o.get('edgeL') == 'none' and o.get('edgeR') == 'none'): continue
+    x, y0, y1 = o['x'], o['y'] - o['len'] / 2, o['y'] + o['len'] / 2
+    tr, ph = dong_xe(x - 3.8, x, y0, y1), dong_xe(x, x + 3.8, y0, y1)
+    if min(abs(tr), abs(ph)) < 30: continue
+    if tr * ph < 0 and o.get('edgeCol') != 'yellow': loi.append(f"vạch {o.get('id', '')} ở x={x} chia hai chiều xe chạy mà màu trắng, phải đặt edgeCol='yellow'")
+    if tr * ph > 0 and o.get('edgeCol') == 'yellow': loi.append(f"vạch {o.get('id', '')} ở x={x} phân làn cùng chiều mà màu vàng, phải để trắng")
 with sync_playwright() as p:
     b = p.chromium.launch(); g = b.new_page(); er = []
     g.on('pageerror', lambda e: er.append(str(e))); g.on('dialog', lambda d: d.accept())

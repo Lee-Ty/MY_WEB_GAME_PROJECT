@@ -106,6 +106,7 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 
 ## Những điều người dùng đã chốt
 
+- Màu vạch đường (19/12/2026): **trắng phân làn cùng chiều, vàng phân hai chiều xe chạy**. Tim đường ghép bằng `ramp` phải có `edgeCol='yellow'` (engine.md mục toạ độ, vật). Lời trong cảnh, caption nếu nhắc màu vạch thì nói đúng như vậy.
 - **Mọi xe đi bằng Lịch trình (`pts`)**, kể cả lùi và quay đầu, không dùng bản ghi lái tay `rec`. Nhờ vậy họ kéo từng điểm trong app được.
 - **Biển R.420 / R.421 (khu đông dân cư) tự vẽ nền xanh lam chuẩn** bằng `bien_khu_dan_cu(het)` trong `bien.py`, không dùng biểu tượng nhỏ của app (người dùng, 17/12/2026).
 - **Luật dừng, đỗ phải theo chữ gốc Điều 18** (`references/noi-dung.md`): tài xế ĐƯỢC xuống xe khi dừng để mở cửa, xếp dỡ hàng nếu kéo phanh tay; thành "đỗ" là khi đứng yên không giới hạn thời gian (người dùng, 17/12/2026).

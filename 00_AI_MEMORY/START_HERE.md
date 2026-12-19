@@ -31,7 +31,7 @@ Tài liệu chi tiết gốc (vẫn đúng, dùng để tra cứu sâu) ở thư
 ## Lệnh cần nhớ
 Dựng lại app từ mã nguồn (làm trong thư mục tạm, **không** dựng trong repo):
 ```bash
-B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js) && cmp "$B/app.html" app/sa-ban-giao-thong.html && echo "GIỐNG HỆT"
+B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js data/video_mau/CAPTION_T{ONG_HOP,HAY_HIEU}.md "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js) && cmp "$B/app.html" app/sa-ban-giao-thong.html && echo "GIỐNG HỆT"
 ```
 Kiểm tra nhanh trong Chromium (Node + Playwright, không cần cài thêm trong môi trường cloud):
 ```bash

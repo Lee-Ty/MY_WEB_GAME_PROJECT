@@ -1,4 +1,4 @@
-import re,sys
+import re,sys,json
 src=open('app_v5.html',encoding='utf-8').read()
 def read(n): return open(n,encoding='utf-8').read()
 def sub(old,new,count=1):
@@ -179,11 +179,14 @@ sub("o.sp=clamp(o.sp+acc*DT,0,(o.v.type=='bike'?25:60)/3.6);","o.pedal=clamp((o.
 # ---- ngã tư: bo tròn góc vỉa hè ----
 # ---- giao diện v21: thanh công cụ có nhóm, tab lưới, chế độ đơn giản, phím tắt ----
 cut('<div id="top">','<div id="main">',r"""<div id="top">
-<div class="grp"><button id="bPlay" class="pri" title="Chạy hoặc dừng cảnh (Space)">▶ Chạy</button><button id="bReset" title="Đưa cảnh về giây 0">⟲ Về đầu</button><button id="bDrive" title="Tự lái bằng bàn phím (W A S D, số 1–4)">🎮 Tự lái</button></div>
-<div class="grp"><button id="bUndo" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button><button id="bRedo" title="Làm lại (Ctrl+Y)">↷ Làm lại</button></div>
-<div class="grp"><button id="bFit" title="Thu toàn bộ map vừa khung hình">⛶ Toàn map</button><button id="bCam" title="Camera bám theo xe đã chọn">🎥 Theo xe</button><select id="camSel" title="Camera theo xe nào"></select><button id="bFrame" title="Xem và sửa đúng khung sẽ xuất">🖼 Khung xuất</button><button id="bSpeed" title="Hiện hoặc ẩn bảng tốc độ">🏷 Tốc độ</button><button id="bTl" title="Hiện hoặc ẩn thanh thời gian">🕒 Thanh thời gian</button></div>
-<div class="grp"><button id="bRec" title="Quay video trực tiếp">⏺ Quay video</button></div>
-<b id="clock">0.0 giây</b><span id="msg"></span>
+<div class="grp" id="bKenh" role="group" aria-label="Kênh"></div>
+<div class="grp"><button id="bOpen" class="ic" title="Mở file cảnh (.json)" aria-label="Mở file cảnh">📂</button><button id="bSave" class="ic" title="Lưu file cảnh về máy (.json)" aria-label="Lưu file cảnh">💾</button><input type="file" id="fin" accept=".json" hidden></div>
+<div class="grp"><button id="bUndo" class="ic" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">↶</button><button id="bRedo" class="ic" title="Làm lại (Ctrl+Y)" aria-label="Làm lại">↷</button></div>
+<div class="grp"><button id="bPlay" class="pri" title="Chạy hoặc dừng cảnh (Space)">▶ Chạy</button><button id="bReset" title="Đưa cảnh về giây 0">⟲ Về đầu</button><button id="bDrive" title="Tự lái bằng bàn phím (W A S D, số 1–4)">🎮 Tự lái</button><b id="clock">0.0 giây</b></div>
+<div class="grp"><button id="bFit" title="Thu toàn bộ map vừa khung hình">⛶ Toàn map</button><button id="bCam" title="Camera bám theo xe đã chọn">🎥 Theo xe</button><select id="camSel" title="Camera theo xe nào"></select><button id="bSpeed" title="Hiện hoặc ẩn bảng tốc độ">🏷 Tốc độ</button><button id="bTl" title="Hiện hoặc ẩn thanh thời gian">🕒 Thanh thời gian</button></div>
+<div class="grp"><button id="bFrame" title="Xem và sửa đúng khung sẽ xuất">🖼 Khung xuất</button><button id="bRec" title="Quay video trực tiếp">⏺ Quay video</button><button id="bExport"></button></div>
+<div class="grp" id="bCap" role="group" aria-label="Caption"><select id="capNT" title="Nền tảng sẽ đăng" aria-label="Nền tảng sẽ đăng"></select><button id="capChep"></button></div>
+<span id="msg"></span>
 <div class="grp end"><button id="bMode" title="Đơn giản: ẩn các tuỳ chỉnh nâng cao. Bấm để đổi">⚙ Đơn giản</button><button id="bHelp" title="Phím tắt (phím ?)">⌨ Phím tắt</button></div>
 </div>
 """)
@@ -193,6 +196,10 @@ sub('</style>', r"""/* ---- giao diện v21 ---- */
 #top .grp:last-of-type{border-right:0}
 #top .grp.end{margin-left:auto;border-right:0;margin-right:0}
 #top button{padding:7px 10px;white-space:nowrap}
+#bKenh button{display:inline-flex;align-items:center;gap:6px}#bKenh img{width:20px;height:20px;border-radius:50%;background:#fff}
+#capNT{width:auto;padding:7px 6px}#top #capChep.thieu{color:#9aa1b2;border-style:dashed}
+#top button.ic{min-width:38px;font-size:17px;line-height:20px}#top button:disabled{opacity:.4;cursor:default}
+#top button.xuat{background:#2360b5;border-color:#5b9bf0;font-weight:700}
 #top button.pri{background:#1d8a55;border-color:#35c47d;font-weight:700}
 #top #clock{font:600 15px ui-monospace,Consolas,monospace;min-width:104px;text-align:right;padding:0 4px}
 #top #msg{flex:1 1 160px;min-width:0;font-size:13px;color:#ffd166;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -254,12 +261,41 @@ sub("  if(ty=='x'){const p=.5+.5*Math.sin(age*9);","  if(ty=='x'&&!f.noFrame){co
 sub("vol=1,loop=false}={}){if(!AC||!buf)return;if(capture){capture.push({buf,at:T-capFrom,offset,dur,vol,loop});return}","vol=1,loop=false,luc=0}={}){if(!AC||!buf)return;if(capture){const e={buf,at:T-capFrom,offset,dur,vol,loop};capture.push(e);return e}")
 sub("n.start(0,loop?offset%buf.duration:offset)","n.gn=gn;n.start(luc,loop?offset%buf.duration:offset)")
 sub("live.add(n);n.onended=()=>live.delete(n)}","live.add(n);n.onended=()=>live.delete(n);return n}")
+# ---- nền thẻ tốc độ: kênh Thầy Hiếu trong hơn, số giữ nguyên (theMo, thayhieu.js) ----
+sub("g.fillStyle='#0f1116e6';rr(g,x-98*k,y-31*k,196*k,62*k,28*k);","{const mo=g.globalAlpha;g.globalAlpha=mo*theMo();g.fillStyle='#0f1116e6';rr(g,x-98*k,y-31*k,196*k,62*k,28*k);g.globalAlpha=mo}")
 # ---- ghép mô-đun mới + bảng điều khiển + sự kiện ----
 i=src.index("/* ---------- bảng điều khiển ---------- */"); j=src.index("</script>",i)
-mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','song.js','merge.js','wind.js','quang.js','skin.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','guong.js','gap.js','nolop.js','squeal.js','nhip.js','tiengmay.js','tuade.js','luatdai.js','ui.js','templates.js','events.js'])
+mods=''.join(read(n).rstrip()+'\n' for n in ['law.js','signals.js','roads.js','areas.js','actors.js','trailer.js','camera.js','popups.js','audio2.js','env.js','prio.js','yield.js','skid.js','camfx.js','extra.js','extra2.js','more.js','export.js','timeline.js','scenefx.js','extra3.js','lawfx.js','doorfall.js','flash.js','reverse.js','rotate.js','lookdrag.js','casebar.js','roundabout.js','ramp.js','decor.js','song.js','merge.js','wind.js','quang.js','skin.js','styles.js','style_dongho.js','style_dongho_popup.js','style_dongho_chu.js','style_dongho_canh.js','style_ngoctrai.js','guong.js','gap.js','nolop.js','squeal.js','nhip.js','tiengmay.js','tuade.js','luatdai.js','thayhieu.js','caption.js','ui.js','templates.js','events.js'])
 src=src[:i]+mods+src[j:]
 sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+","field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f.dur=Math.max(.2,x);q()})+(f.type=='x'||f.type=='v'?field('Ẩn khung ngắm quanh xe',f,'noFrame','check','',q):'')+")
 sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
+# ---- caption từng bài (caption.js): đọc từ data/video_mau/CAPTION_*.md, chép hai file này vào thư mục dựng ----
+def captions(fn):
+    """## Video N: … > ### Facebook | TikTok | YouTube → {N:{fb,tt,yt}}; bỏ dấu xuống dòng '  ' cuối dòng và vạch ---"""
+    try: t=read(fn)
+    except FileNotFoundError: sys.exit(f'Thiếu {fn}: hãy chép data/video_mau/CAPTION_TONG_HOP.md và CAPTION_THAY_HIEU.md vào thư mục dựng')
+    KEY={'Facebook':'fb','TikTok':'tt','YouTube':'yt','Bình luận ghim':None}; out={}
+    for bai in re.split(r'(?m)^## ',t)[1:]:
+        m=re.match(r'Video (\d+)\b',bai)
+        if not m: sys.exit(f'{fn}: mục không có số bài: ## {bai.splitlines()[0]}')
+        n=int(m[1])
+        if n in out: sys.exit(f'{fn}: bài {n} có hai mục')
+        out[n]=o={}
+        for muc in re.split(r'(?m)^### ',bai)[1:]:
+            ten,_,than=muc.partition('\n'); ten=ten.strip()
+            if ten not in KEY: sys.exit(f'{fn}: bài {n} có mục lạ: ### {ten}')
+            k=KEY[ten]
+            if not k: continue
+            if k in o: sys.exit(f'{fn}: bài {n} có hai mục {ten}')
+            than='\n'.join(l.rstrip() for l in re.sub(r'(?m)^---\s*$','',than).split('\n')).strip()
+            if than: o[k]=than
+        thieu=[ten for ten,k in KEY.items() if k and k not in o]
+        if thieu: print(f'CHÚ Ý {fn}: bài {n} thiếu {", ".join(thieu)}')
+    if not out: sys.exit(f'{fn}: không thấy bài nào')
+    return out
+CAP={'chinh':captions('CAPTION_TONG_HOP.md'),'thayhieu':captions('CAPTION_THAY_HIEU.md')}
+sub('/*CAPTIONS*/{}',json.dumps(CAP,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+print('caption:',', '.join(f'{k} {len(v)} bài' for k,v in CAP.items()))
 open('app.html','w',encoding='utf-8').write(src)
 js=src[src.index('<script>')+8:src.index('</script>')]
 open('combined.js','w',encoding='utf-8').write(js)

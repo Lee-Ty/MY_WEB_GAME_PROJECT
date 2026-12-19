@@ -1,5 +1,6 @@
 function drawScene(g,W,H,c,editing,mat){styleSync();
  g.setTransform(1,0,0,1,0,0);g.fillStyle=groundCol();g.fillRect(0,0,W,H);g.setTransform(...(mat||[c.z,0,0,c.z,W/2-c.x*c.z,H/2-c.y*c.z]));
+ if(styleCtx(g)&&styleOf().ve.nen)styleOf().ve.nen(g); // hoa văn nền riêng của kiểu hình
  const OB=S.objs.filter(objOn); // vật có giờ hiện/ẩn (tOn, tOff)
  // sông rồi cầu (song.js) nằm dưới mặt đường: vẽ trước đường
  for(const k of ['river','bridge'])for(const o of OB)if(o.k==k)hlDraw(g,o,g=>drawArea(g,o));

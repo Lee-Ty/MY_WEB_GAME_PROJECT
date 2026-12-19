@@ -67,7 +67,9 @@ Số liệu kênh: clip 56K view dài 30–45 giây, giữ chân 37%; các clip 
 - Cảnh đã dựng: `rut_ngan.py` cắt đầu trường hợp và rút khoảng đệm, thường bớt 1–6 giây (bài 32–46, 18/12/2026). Phần dài còn lại nằm GIỮA trường hợp (xe tấp vào, người xuống, chờ): muốn rút tiếp phải sửa lịch trình (bộ sinh hoặc sửa thẳng JSON như `cong_cu_top6/rut37.py`: cho xe khác xuất phát sớm hơn để xe chính bớt chờ, rồi `doi_gio` lùi mọi mốc sau). Cảnh mới thì tính đủ ngân sách giờ ngay từ bộ sinh.
 
 ## 6. Caption từng nền tảng
-Lưu vào `data/video_mau/CAPTION_VIDEO<N>.md` (nhiều bài một file thì `CAPTION_VIDEO<N>_<M>.md`), rồi chạy `python soat_caption.py <file>`.
+Lưu vào `data/video_mau/CAPTION_VIDEO<N>.md` (nhiều bài một file thì `CAPTION_VIDEO<N>_<M>.md`), rồi chạy `python soat_caption.py <file>`. Nút chép caption trong app chỉ đọc `CAPTION_TONG_HOP.md` và `CAPTION_THAY_HIEU.md`: thêm bài mới vào cả hai file đó (đúng tiêu đề `## Video N: ...`, `### Facebook`, `### TikTok`, `### YouTube`, `### Bình luận ghim`) rồi dựng lại app.
+
+**Xuống dòng** (người dùng, 19/12/2026): mỗi ý một dòng, và **cuối mỗi dòng có hai dấu cách** nếu dòng ngay sau còn chữ, vì khung xem `.md` gộp các dòng liền nhau thành một đoạn. `soat_caption.py` báo LỖI khi thiếu.
 
 **Hashtag cố định, đúng thứ tự**: `#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong`, thêm **tối đa 1** tag chủ đề luật: `#BienBao` `#VachKeDuong` `#NhuongDuong` `#DungDoXe` `#KhoangCachAnToan` `#MeoThiBangLai` `#XeMayAnToan` (xe chính là xe máy). Tổng ≤ 5 tag. Cấm tag địa danh, đường xá, du lịch: `#CaoToc #NhapLan #VongXuyen #HemNho #QuocLo #Deo #DuLich #Phuot #ReviewDuong` (danh sách đầy đủ trong `soat_caption.py`).
 

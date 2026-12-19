@@ -2,7 +2,7 @@
  Vật vùng k='ramp' (tab Map > Công trình > "Đoạn đường nhánh"). Dải mặt đường rộng w, dài len, bắt đầu ở đầu trên
  (toạ độ vật trước khi xoay). Hướng tim dải đổi đều từ ang0 (ở đầu trên) tới ang (ở đầu dưới), tính bằng độ so với
  phương thẳng đứng, dương = lệch sang phải khi đi xuống. ang0 = ang = 0 là dải thẳng. Xoay cả dải bằng o.r.
- edgeL/edgeR: vạch mép 'none' | 'solid' | 'dash'; edgeW: độ dày vạch mép (m); edgeWL: độ dày riêng vạch trái (0 = như edgeW).
+ edgeL/edgeR: vạch mép 'none' | 'solid' | 'dash'; edgeW: độ dày vạch mép (m); edgeWL: độ dày riêng vạch trái (0 = như edgeW). edgeCol: màu vạch mép '' trắng | 'yellow' vàng (dùng làm vạch tim đường).
   Vạch dày (≥ 0,3 m) kiểu đứt: nét 2,6 m, chu kỳ 5,5 m (vạch chia làn tăng tốc).
  w1 (m, 17/12/2026): bề rộng ở đầu dưới, đổi đều từ w ở đầu trên (đường thu hẹp trước cầu); 0 = như w.
  shoulder (m): lề nhựa bên phải ngoài vạch mép, có vạch ngoài mảnh.
@@ -11,10 +11,10 @@
   (= mép đường chính khi nhánh chập vào đường dọc). Mũi nhọn ở đầu trên, đáy kẻ vạch ngang. Xe chạy trên dải không đè lên.
  island: dưới đáy vùng xương cá là đảo cỏ có bó vỉa, mũi bo tròn; islandIn: khoảng cách từ mép đường chính tới bó vỉa (m).
  Vẽ ở lớp mặt đất, trước các vạch sơn khác (mũi tên, chữ, xương cá rời vẽ đè lên được). */
-AREA.ramp={n:'Đoạn đường nhánh (cong được)',g:'build',d:{w:3.5,w1:0,len:40,ang0:0,ang:0,edgeL:'solid',edgeR:'solid',edgeW:.15,edgeWL:0,shoulder:0,
+AREA.ramp={n:'Đoạn đường nhánh (cong được)',g:'build',d:{w:3.5,w1:0,len:40,ang0:0,ang:0,edgeL:'solid',edgeR:'solid',edgeW:.15,edgeWL:0,edgeCol:'',shoulder:0,
   verge:'side',vergeW:1.8,vergeSide:'both',gore:0,goreSide:'left',island:false,islandIn:1},
  f:[['Rộng mặt đường (m)','w'],['Rộng ở đầu dưới (m, 0 = như trên; khác thì thu hẹp hoặc nở dần)','w1'],['Dài (m)','len'],['Góc ở đầu trên (độ, dương = lệch phải)','ang0'],['Góc ở đầu dưới (độ)','ang'],
-  ['Vạch mép trái','edgeL',{solid:'Liền',dash:'Đứt',none:'Không kẻ'}],['Vạch mép phải','edgeR',{solid:'Liền',dash:'Đứt',none:'Không kẻ'}],
+  ['Màu vạch mép','edgeCol',{'':'Trắng',yellow:'Vàng (vạch tim đường)'}],['Vạch mép trái','edgeL',{solid:'Liền',dash:'Đứt',none:'Không kẻ'}],['Vạch mép phải','edgeR',{solid:'Liền',dash:'Đứt',none:'Không kẻ'}],
   ['Độ dày vạch mép (m)','edgeW'],['Độ dày riêng vạch mép trái (m, 0 = như trên)','edgeWL'],['Lề nhựa bên phải (m, 0 = không)','shoulder'],
   ['Lề ngoài','verge',{side:'Màu vỉa hè',grass:'Cỏ',none:'Không có'}],['Rộng lề ngoài (m)','vergeW'],['Lề ngoài ở','vergeSide',{both:'Hai bên',left:'Bên trái',right:'Bên phải'}],
   ['Vùng xương cá ở khe nêm, dài (m, 0 = không)','gore'],['Khe nêm ở mép','goreSide',{left:'Trái',right:'Phải'}],
@@ -30,7 +30,7 @@ const rampOff=(P,d)=>P.map((p,i)=>{const k=typeof d=='function'?d(i):d;return[p.
 // nửa bề rộng tại điểm thứ i (w1: thu hẹp, nở dần tới đầu dưới)
 const rampHalf=(o,P)=>{const a=Math.max(1,+o.w||3.5)/2,b=+o.w1>0?Math.max(1,+o.w1)/2:a;return a==b?a:i=>a+(b-a)*i/(P.length-1)};
 const rampAdd=(h,d)=>typeof h=='function'?i=>h(i)+d:h+d,rampMul=(h,s,d)=>typeof h=='function'?i=>s*(h(i)+d):s*(h+d);
-const rampLine=(g,Q,wid,dash)=>{g.strokeStyle=WH;g.lineWidth=wid;g.setLineDash(dash||[]);g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])};
+const rampLine=(g,Q,wid,dash,c)=>{g.strokeStyle=c||WH;g.lineWidth=wid;g.setLineDash(dash||[]);g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])};
 function drawRamp(g,o){const P=rampPts(o),w=Math.max(1,+o.w||3.5)/2,hw=rampHalf(o,P),sh=Math.max(0,+o.shoulder||0),vw=Math.max(0,+o.vergeW||0),ew=clamp(+o.edgeW||.15,.05,1),
   poly=(A,B,col)=>{g.fillStyle=col;g.beginPath();A.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));for(let i=B.length-1;i>=0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath();g.fill()};
  if(o.verge&&o.verge!='none'&&vw>0){const col=o.verge=='grass'?groundCol():(styleSide()),sd=o.vergeSide||'both';
@@ -39,7 +39,7 @@ function drawRamp(g,o){const P=rampPts(o),w=Math.max(1,+o.w||3.5)/2,hw=rampHalf(
  if(sh>0)rampLine(g,rampOff(P,rampAdd(hw,sh-.12)),.12);
  drawRampGore(g,o,P,w);
  for(const [k,s] of [['edgeL',-1],['edgeR',1]]){const m=o[k]||'solid';if(m=='none')continue;const wd=s<0&&+o.edgeWL>0?clamp(+o.edgeWL,.05,1):ew;
-  rampLine(g,rampOff(P,rampMul(hw,s,-.18)),wd,m=='dash'?(wd>=.3?[2.6,2.9]:[3,3]):[])}}
+  rampLine(g,rampOff(P,rampMul(hw,s,-.18)),wd,m=='dash'?(wd>=.3?[2.6,2.9]:[3,3]):[],o.edgeCol=='yellow'?YELLOW:WH)}}
 // vùng xương cá trong khe nêm + đảo cỏ mũi tròn (đầu nhọn ở đầu trên dải)
 function drawRampGore(g,o,P,w){const G=Math.max(0,+o.gore||0);if(!G)return;const sd=o.goreSide=='right'?1:-1,Q=rampOff(P,sd*(w-.18)),L=Math.max(1,+o.len||40),ds=L/(P.length-1);
  const n=Math.min(P.length-1,Math.max(1,Math.round(G/ds))),x0=Q[0][0],T=i=>[x0,Q[i][1]]; // T: đường thẳng đứng qua mép ở đầu trên (mép đường chính)

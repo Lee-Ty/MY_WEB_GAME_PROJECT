@@ -16,6 +16,7 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 - Vật có `tOn` dùng biển tự vẽ: đặt thêm một tấm cùng mã ngoài khung, không hẹn giờ, để app nạp sẵn ảnh.
 - Đoạn vát của lối ra: làn khẩn cấp phải nối liền bằng mặt nhựa nở dần tới hộ lan (`ramp` có `w`, `w1`), không thì lộ nền lề màu be (người dùng báo lỗi ở bài 33, 18/12/2026). Mẫu: `cong_cu_top6/va33.py`. Soi thêm ảnh cỡ lớn ngay tại đoạn vát.
 - Chỗ quay đầu ở khe mở dải phân cách (`medOpen`): vạch vàng hai bên khe phải là NÉT ĐỨT (người dùng, 19/12/2026, bài 39). App vẫn kẻ liền qua khe, nên phủ `ramp` nhựa rồi kẻ lại bằng `chevron` vàng hẹp. Mẫu: `cong_cu_top6/va39.py`.
+- **Màu vạch (người dùng chốt, 19/12/2026): TRẮNG phân làn cùng chiều, VÀNG phân hai chiều xe chạy.** Áp cho mọi vạch liền, đứt, đơn, kép; vạch mép đường vẫn trắng. `road` của app tự kẻ đúng. Khi ghép tim đường bằng `ramp` mảnh (w=.02, cao tốc, cầu, đèo, quốc lộ) thì PHẢI thêm `edgeCol='yellow'` (app từ lần 116; mặc định trắng), ví dụ tim liền kép: `ramp(-.17, ..., w=.02, edgeL='solid', edgeR='none', edgeW=.14, edgeCol='yellow')` và một dải nữa ở `.17`. Đường một chiều, hoặc hai chiều có dải phân cách giữa, thì các vạch giữa làn đều trắng. `kiem_tra.py` báo LỖI nếu vạch trắng nằm giữa hai dòng xe ngược chiều.
 - Vạch phân làn xe buýt phải màu TRẮNG (người dùng, 19/12/2026, bài 39); app chỉ kẻ vàng, nên phủ `ramp` có `edgeL` trắng lên. Mẫu: `cong_cu_top6/va39b.py`. Chữ trong cảnh đừng gọi là "vạch vàng".
 - Chữ trên làn dọc (`roadtext`): đặt `r=-90`, `w` = chiều dài chữ dọc theo làn, để chữ chạy theo làn và không lấn ra ngoài.
 - Loại xe ưu tiên có sẵn: `fire` (xe cứu hỏa, đỏ, có đèn và còi riêng), `ambulance`, `police`. Cảnh có đội cứu hỏa thì xe ra vào là `fire`, không dùng `truck` tô đỏ.
@@ -62,7 +63,7 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 
 ## 7. Đèn và hiệu ứng
 - Đèn: `light(up, down, left, right)`, mỗi hướng là danh sách `{t, c}` với c là G, Y, R.
-- `fx(loại, giây, dài, ...)`: `x`, `v`, `horn`, `flash` (`mode`, `bright`), `talk` (`text`, `style` say/angry/think, `side` tr/tl/br/bl), `look` (dùng `nhin()` trong `ky_thuat.py`: `guong`, `ngoai`, `truoc`), `path` (`color`, `len`), `focus`, `cam`, `siren`, `hazard`.
+- `fx(loại, giây, dài, ...)`: `x`, `v`, `horn`, `flash` (`mode`, `bright`), `talk` (`text`, `style` say/angry/think, `side` tr/tl/br/bl), `look` (dùng `nhin()` trong `ky_thuat.py`: `guong`, `ngoai`, `truoc`), `path` (`color`, `len` tối đa 80; chỉ đường đi ở trường hợp ĐÚNG theo kiểu bài 9 và 30: `area=False, wheels=True, arrows=True, tag=False, tagText=''`, `len` 60–80, người dùng chốt 20/12/2026), `focus`, `cam`, `siren`, `hazard`.
 - Khoảng cách giữa hai xe: `thuoc()` trên xe phía sau (hiệu ứng `gap`, số mét tự tính), mức phải có `thuoc_chuan()`, nhãn xe trước `nhan_phanh()` (hiệu ứng `phanh`, chỉ là hình). Cách dùng cho dễ hiểu: `bien-tap.md` mục 3, 4.
 - Popup, khung phóng to, thẻ trường hợp, thước đo tự có tiếng vụt, ting. Khung báo sự cố, nguy hiểm đặt `z['tieng']='canh'` (viền đỏ thì tự nhận). Trộn dễ nghe: `tron_am(S)`.
 - Tiếng phanh gấp tự có cho mọi xe phanh gấp, không cần khai báo (`S['squeal']`, `v.squeal='off'` để tắt một xe).

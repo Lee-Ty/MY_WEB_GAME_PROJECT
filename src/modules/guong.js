@@ -8,7 +8,9 @@
  Góc nhìn trong khung phải CỐ ĐỊNH, không tự phóng hay trôi (người dùng góp ý). Toạ độ trong canh() tính theo kiểu chưa lật; việc lật làm ở khung(). Hình chỉ phụ thuộc T và vị trí xe. Cảnh không có z.nhin giữ nguyên hình cũ.
  Bọc drawZooms: ghép sau các file style_*, trước ui.js. */
 const NHINK={'':'Phóng to từ trên xuống (như cũ)',trai:'Gương cửa trái',phai:'Gương cửa phải',trong:'Gương trong xe',cam:'Màn hình camera lùi'};
-const GUONG=(()=>{const {box,ell,shape,moved,fill,edge,ln,put,ban,sh}=STK,{I,KEM,TR,KINH,SKIN,LOP,tone,K,nho,may}=DH,N=1.1,SON='#c8452e';
+const GUONG=(()=>{const {box,ell,shape,moved,fill,ln,put,ban,sh}=STK,N=1.1,SON='#c8452e';
+// gk: bộ màu của kiểu hình đang dùng (styles.js: gk); kiểu không có thì theo Đông Hồ. nap() gọi đầu mỗi lần vẽ khung
+let GK=DH,{I,KEM,TR,KINH,SKIN,LOP,tone,K,nho,may}=DH;const nap=()=>{GK=styleOf().gk||DH;({I,KEM,TR,KINH,SKIN,LOP,tone,K,nho,may}=GK)},edge=(g,p,c,w)=>STK.edge(g,p,c,c==I&&GK.manh?w*GK.manh:w);
 // mắt nhìn: l lệch ngang (m, dương = phải), d lùi về đuôi xe (m), cao (m), f độ gần, hor vị trí chân trời, lech lệch tâm khung
 const mat=(nhin,o)=>{const A=TYPES[o.v.type]||TYPES.car,hai=twoWheel(o.v),s=nhin=='phai'?1:-1;
  if(nhin=='trai'||nhin=='phai')return hai?{l:s*.45,d:-.3,cao:1.3,f:1.6,hor:.42,lech:-s*.2,s}:{l:s*(A.w/2+.15),d:-A.l*.17,cao:A.l>6?1.9:1.05,f:1.8,hor:A.l>6?.36:.42,lech:-s*.16,s};
@@ -62,23 +64,23 @@ function canh(g,cx,cy,w,h,o,E,nham){const F=w*E.f,hor=cy-h/2+h*E.hor,vx=cx+E.lec
  // mặt đứng từ điểm a tới b, cao z0 → z1; trả về hàm lấy điểm theo tỉ lệ dọc mặt
  const dung=(a,b,z0,z1,c,v,lw)=>{let [l0,d0]=TD(...a),[l1,d1]=TD(...b);if(d0<N&&d1<N)return null;let u0=0,u1=1;if(d0<N)u0=(N-d0)/(d1-d0);if(d1<N)u1=(N-d0)/(d1-d0);const at=(u,z)=>P(l0+(l1-l0)*u,d0+(d1-d0)*u,z);ve([at(u0,z0),at(u0,z1),at(u1,z1),at(u1,z0)],c,v,lw);return{at,u0,u1}};
  // trời, chân trời
- const sky=g.createLinearGradient(0,cy-h/2,0,hor);sky.addColorStop(0,'#9cc4cc');sky.addColorStop(1,'#f1e3bd');g.fillStyle=sky;g.fillRect(cx-w,cy-h,2*w,2*h);may(g,cx-w*.2,hor-h*.22,w*.06);may(g,cx+w*.26,hor-h*.3,w*.045);g.fillStyle=groundCol();g.fillRect(cx-w,hor,2*w,h*2);
- const pho=S.objs.some(b=>b.k=='building');for(let i=-6;i<7;i++){const a=w*.1,H=h*(pho?.05+.06*ban(i,3):.03+.02*ban(i,3));g.fillStyle=i%2?'#a9b48a':'#8f9f78';g.fillRect(cx+i*a-a/2,hor-H,a+1,H+1)}
+ const sky=g.createLinearGradient(0,cy-h/2,0,hor);sky.addColorStop(0,GK.troi?GK.troi[0]:'#9cc4cc');sky.addColorStop(1,GK.troi?GK.troi[1]:'#f1e3bd');g.fillStyle=sky;g.fillRect(cx-w,cy-h,2*w,2*h);may(g,cx-w*.2,hor-h*.22,w*.06);may(g,cx+w*.26,hor-h*.3,w*.045);g.fillStyle=groundCol();g.fillRect(cx-w,hor,2*w,h*2);
+ const pho=S.objs.some(b=>b.k=='building');for(let i=-6;i<7;i++){const a=w*.1,H=h*(pho?.05+.06*ban(i,3):.03+.02*ban(i,3));g.fillStyle=(GK.xa||['#8f9f78','#a9b48a'])[Math.abs(i%2)];g.fillRect(cx+i*a-a/2,hor-H,a+1,H+1)}
  // mặt đường: hè, nhựa, dải phân cách, vạch
  const tram=130,D4=(r,a,b,s0,s1)=>r.dir=='v'?[[r.c+a,s0],[r.c+b,s0],[r.c+b,s1],[r.c+a,s1]]:[[s0,r.c+a],[s1,r.c+a],[s1,r.c+b],[s0,r.c+b]],kh=r=>{const m=r.dir=='v'?o.y:o.x;return[Math.max(r.a,m-tram),Math.min(r.b,m+tram)]},OB=S.objs.filter(objOn);
- for(const b of OB)if(b.k=='field'&&!b.r)dat([[b.x-b.w/2,b.y-b.len/2],[b.x+b.w/2,b.y-b.len/2],[b.x+b.w/2,b.y+b.len/2],[b.x-b.w/2,b.y+b.len/2]],'#a9bd62');
+ for(const b of OB)if(b.k=='field'&&!b.r)dat([[b.x-b.w/2,b.y-b.len/2],[b.x+b.w/2,b.y-b.len/2],[b.x+b.w/2,b.y+b.len/2],[b.x-b.w/2,b.y+b.len/2]],GK.ruong||'#a9bd62');
  if(pho)for(const r of S.roads){const [a,b]=kh(r),W=hw(r);if(b>a)dat(D4(r,-W-2.7,W+2.7,a,b),styleSide())}for(const r of S.roads){const [a,b]=kh(r),W=hw(r);if(b>a)dat(D4(r,-W,W,a,b),ASPHALT)}
  const IN=inters();for(const r of S.roads){const [a,b]=kh(r),W=hw(r),m=medH(r),cut=roadCuts(r,IN),ho=s=>!cut.some(k=>Math.abs(s-k.c)<k.d);if(b<=a)continue;
   const doc=(u,c,dut,bw=.09)=>{for(let s=Math.floor(a/5)*5;s<b;s+=5){const s0=Math.max(a,s),s1=Math.min(b,s+(dut?3:5));if(s1>s0&&ho((s0+s1)/2))dat(D4(r,u-bw,u+bw,s0,s1),c)}};
   if(m)doc(0,'#b9b29c',false,m);else if(r.center=='dash')doc(0,YELLOW,true,.1);else if(r.center=='solid')doc(0,YELLOW,false,.1);else if(r.center!='none'){doc(-.18,YELLOW,false,.07);doc(.18,YELLOW,false,.07)}
   for(let i=1;i<r.lanes;i++)for(const s of [-1,1])doc(s*(m+i*LW),WH,true);if(r.lanes>=1)for(const s of [-1,1])doc(s*(W-.35),WH,false)}
- for(const b of OB)if(b.k=='ramp'&&!+b.ang&&!+b.ang0){const a=(b.r||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),q=(x,y)=>[b.x+x*c-y*s,b.y+x*s+y*c],W=b.w/2,L=b.len/2;dat([q(-W,-L),q(W,-L),q(W,L),q(-W,L)],ASPHALT);for(const [k,e] of [[-1,b.edgeL],[1,b.edgeR]])if(e&&e!='none')dat([q(k*W-.08,-L),q(k*W+.08,-L),q(k*W+.08,L),q(k*W-.08,L)],WH)}
+ for(const b of OB)if(b.k=='ramp'&&!+b.ang&&!+b.ang0){const a=(b.r||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),q=(x,y)=>[b.x+x*c-y*s,b.y+x*s+y*c],W=b.w/2,L=b.len/2;dat([q(-W,-L),q(W,-L),q(W,L),q(-W,L)],ASPHALT);for(const [k,e] of [[-1,b.edgeL],[1,b.edgeR]])if(e&&e!='none')dat([q(k*W-.08,-L),q(k*W+.08,-L),q(k*W+.08,L),q(k*W-.08,L)],b.edgeCol=='yellow'?YELLOW:WH)}
  // gom vật đứng và xe, vẽ từ xa tới gần
  const V=[],SANG=[];for(const b of OB){const nha=b.k=='building'||b.k=='house';if(!nha&&b.k!='tree'&&b.k!='lamp'&&b.k!='rail')continue;const [l,d]=TD(b.x,b.y);
   if(b.k=='rail'){const a=(b.r||0)*Math.PI/180,L=(+b.len||10)/2,p=[b.x+Math.sin(a)*L,b.y-Math.cos(a)*L],q=[b.x-Math.sin(a)*L,b.y+Math.cos(a)*L];V.push([400,()=>dung(p,q,.4,.8,'#cfd3d2',I,w*.003)]);continue}
   if(d<-14||d>110||Math.abs(l)>60)continue;
-  if(b.k=='tree'||b.k=='lamp'){if(d<.6||Math.abs(E.lech+E.f*l/d)>.5+E.f*2.2/d)continue;V.push([d,()=>{const [x,y]=P(l,d,0),t=b.k=='tree'?treeK(b)||1:1;put(g,x,y,0,g=>{if(b.k=='lamp'){que(g,[[0,0],[0,-6.5],[l>0?-1.4:1.4,-6.9]],.14,'#8c8f8c');return}fill(g,ell(0,0,1,.16),'#1b120c44');K(g,box(-.13,-2,.26,2,.05),'#8a5f3c',1.2);K(g,shape([...Array(14)].map((_,i)=>{const a=i*Math.PI/7,q=1.5*(i%2?.9:1.08);return[Math.cos(a)*q,-3+Math.sin(a)*q]})),'#6f8a3c',1.4)},F/d*t)}]);continue}
-  const bw=b.k=='house'?5:+b.w,bl=b.k=='house'?5:+b.len,thap=b.style=='plain'&&bw<2,a=(b.r||0)*Math.PI/180,C=Math.cos(a),Q=Math.sin(a),goc=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>[b.x+x*bw/2*C-y*bl/2*Q,b.y+x*bw/2*Q+y*bl/2*C]),H=thap?bw*.85:4.2+3.2*ban(Math.round(b.x)+7,Math.round(b.y)),c=tone(b.color||['#c9694f','#6f8fa8','#d9c58f','#a9b48a'][hash(b.id)%4]),xa=Math.max(...goc.map(q=>TD(...q)[1]));if(xa<N)continue;
+  if(b.k=='tree'||b.k=='lamp'){if(d<.6||Math.abs(E.lech+E.f*l/d)>.5+E.f*2.2/d)continue;V.push([d,()=>{const [x,y]=P(l,d,0),t=b.k=='tree'?treeK(b)||1:1;put(g,x,y,0,g=>{if(b.k=='lamp'){que(g,[[0,0],[0,-6.5],[l>0?-1.4:1.4,-6.9]],.14,'#8c8f8c');return}fill(g,ell(0,0,1,.16),'#1b120c44');K(g,box(-.13,-2,.26,2,.05),'#8a5f3c',1.2);K(g,shape([...Array(14)].map((_,i)=>{const a=i*Math.PI/7,q=1.5*(i%2?.9:1.08);return[Math.cos(a)*q,-3+Math.sin(a)*q]})),GK.tan||'#6f8a3c',1.4)},F/d*t)}]);continue}
+  const bw=b.k=='house'?5:+b.w,bl=b.k=='house'?5:+b.len,thap=b.style=='plain'&&bw<2,a=(b.r||0)*Math.PI/180,C=Math.cos(a),Q=Math.sin(a),goc=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>[b.x+x*bw/2*C-y*bl/2*Q,b.y+x*bw/2*Q+y*bl/2*C]),H=thap?bw*.85:4.2+3.2*ban(Math.round(b.x)+7,Math.round(b.y)),c=tone((GK.nha?'':b.color)||(GK.nha||['#c9694f','#6f8fa8','#d9c58f','#a9b48a'])[hash(b.id)%4]),xa=Math.max(...goc.map(q=>TD(...q)[1]));if(xa<N)continue;
   V.push([thap?d:xa,()=>goc.forEach((p,i)=>{const q=goc[(i+1)%4],A=TD(...p),B=TD(...q);if(A[0]*B[1]-A[1]*B[0]>=0)return; // mặt quay đi
    const gan=Math.max(N,Math.min(A[1],B[1])),lw=clamp(F/gan*.05,w*.003,w*.02),f=dung(p,q,0,H,i%2?c:sh(c,-.18),I,lw);if(!f||thap)return;const dai=Math.hypot(p[0]-q[0],p[1]-q[1]),n=Math.max(1,Math.round(dai/3.2));if(gan>60)return;
    for(let j=0;j<n;j++){const u=(j+.2)/n,v=(j+.8)/n;if(u<f.u0||v>f.u1)continue;const o4=(z0,z1,c)=>ve([f.at(u,z0),f.at(u,z1),f.at(v,z1),f.at(v,z0)],c,I,lw*.6);o4(0,2.3,j%2?'#6b4a38':KINH);o4(2.45,2.85,j%2?SON:'#e9d9ae');if(H>5)o4(3.3,4.4,'#3d5f70')}})])}
@@ -94,7 +96,7 @@ function matKinh(g,p,cx,cy,w,h){g.save();g.clip(p);const a=g.globalAlpha;g.globa
 const da=(cx,cy,w,h,P,r,m=1)=>shape(P.map(([x,y])=>[cx+x*w*m,cy+y*h]),r);
 const kich={trai:[430,300],phai:[430,300],trong:[700,225],cam:[470,330]};
 /* ---- vẽ một khung. e: độ hiện 0–1 ---- */
-function khung(g,W,H,c,k,z,o,e){const L=loai(z,o),E=mat(L,o),n=k*clamp((+z.size||34)/34,.5,1.8),[w,h]=kich[L].map(q=>q*n),hai=twoWheel(o.v),lat=VIEW().guongLat!='off',lx=lat?-1:1,bx=w*.57+6*k,cx=clamp((+z.px||25)/100*W,Math.min(bx,W/2),Math.max(W-bx,W/2)),cy=(+z.py||30)/100*H,mau=z.color||'#2fd17a';
+function khung(g,W,H,c,k,z,o,e){nap();const L=loai(z,o),E=mat(L,o),n=k*clamp((+z.size||34)/34,.5,1.8),[w,h]=kich[L].map(q=>q*n),hai=twoWheel(o.v),lat=VIEW().guongLat!='off',lx=lat?-1:1,bx=w*.57+6*k,cx=clamp((+z.px||25)/100*W,Math.min(bx,W/2),Math.max(W-bx,W/2)),cy=(+z.py||30)/100*H,mau=z.color||'#2fd17a';
  const sc=(x,y)=>[W/2+(x-c.x)*c.z,H/2+(y-c.y)*c.z],C=Math.cos(o.h),Q=Math.sin(o.h),m=sc(o.x-Q*E.l-C*E.d,o.y+C*E.l-Q*E.d),xe=xeNhan(z,o,E),sau=p=>fill(g,moved(p,10*k,13*k),'#1a120c66');
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=e;
  // đường nối: từ khung tới đúng gương, camera trên xe chính
@@ -102,9 +104,9 @@ function khung(g,W,H,c,k,z,o,e){const L=loai(z,o),E=mat(L,o),n=k*clamp((+z.size|
   for(const [a,b] of [[10,I],[5,mau]]){g.setLineDash(a>6?[]:[16*k,9*k]);ln(g,A[0]+ux*rs,A[1]+uy*rs,cx-ux*ra,cy-uy*ra,a*k,b);g.setLineDash([]);edge(g,ell(A[0],A[1],rs),b,a*k)}}
  let day=h/2;const ve=gp=>{g.save();g.clip(gp);if(lat){g.translate(2*cx,0);g.scale(-1,1)}return canh(g,cx,cy,w,h,o,E,xe&&xe.v.id)},xong=(gp,v=4)=>{g.restore();matKinh(g,gp,cx,cy,w,h);edge(g,gp,I,9*n);edge(g,gp,mau,v*n)};
  if((L=='trai'||L=='phai')&&hai){const s=E.s,t=s*lx,gp=ell(cx,cy,w*.46,h*.48),vo=ell(cx,cy,w*.51,h*.55);for(const [a,b] of [[30,I],[16,'#59636c']])ln(g,cx-t*w*.2,cy+h*.45,cx-t*w*.36,cy+h*.78,a*n,b);sau(vo);fill(g,vo,'#2c333b');edge(g,vo,I,12*n);ve(gp);
-  const a=ell(cx-s*w*.47,cy+h*.46,w*.17,h*.3),m=skinOf(o)||o.v.skin?'#3d6680':ao(tone(o.v.color));fill(g,a,m);edge(g,a,I,8*n);xong(gp);day=h*.56}
+  const a=ell(cx-s*w*.47,cy+h*.46,w*.17,h*.3),m=skinOf(o)||o.v.skin?(GK.dai||['#3d6680'])[0]:ao(tone(o.v.color));fill(g,a,m);edge(g,a,I,8*n);xong(gp);day=h*.56}
  else if(L=='trai'||L=='phai'){const s=-E.s,c0=o.v.skin?'#fffdf6':tone(o.v.color),gp=da(cx,cy,w,h,[[-.5,-.36],[-.4,-.5],[.42,-.46],[.5,-.34],[.47,.34],[.36,.5],[-.34,.48],[-.48,.3]],34*n,s*lx),vo=da(cx,cy,w,h,[[-.565,-.42],[-.44,-.62],[.44,-.58],[.565,-.4],[.535,.4],[.4,.62],[-.38,.6],[-.545,.36]],44*n,s*lx);
-  sau(vo);fill(g,vo,c0);g.save();g.clip(vo);const d=o.v.skin?['#3d6680','#7fa3c2']:[sh(c0,-.35),sh(c0,-.15)];fill(g,box(cx-w*.6,cy+h*.42,w*1.2,h*.3),d[0]);fill(g,box(cx-w*.6,cy+h*.42,w*1.2,h*.05),d[1]);g.restore();edge(g,vo,I,13*n);const R=ve(gp);
+  sau(vo);fill(g,vo,c0);g.save();g.clip(vo);const d=o.v.skin?GK.dai||['#3d6680','#7fa3c2']:[sh(c0,-.35),sh(c0,-.15)];fill(g,box(cx-w*.6,cy+h*.42,w*1.2,h*.3),d[0]);fill(g,box(cx-w*.6,cy+h*.42,w*1.2,h*.05),d[1]);g.restore();edge(g,vo,I,13*n);const R=ve(gp);
   // sườn xe mình ở mép trong của gương: thân, kính cửa, đèn hậu, tay nắm
   const A=TYPES[o.v.type],to=A.l>6,dai=A.l/2-E.d-.05,px=(d,z)=>[R.vx+s*.13*R.F/d,R.hor+R.F*(E.cao-z)/d],q=(a,b,u,v,c,lw)=>R.ve([px(a,u),px(b,u),px(b,v),px(a,v)],c,I,lw*n);
   if(to){q(.3,dai,o.v.type=='bus'?3:2.8,.5,o.v.type=='truck'?'#f2e6c6':c0,8);if(o.v.type=='bus')q(.3,dai*.92,2.5,1.5,KINH,5)}else{q(.3,dai,.95,.28,c0,8);q(.3,dai*.93,1.42,.95,c0,6);q(.3,dai*.6,1.36,.99,KINH,5);q(dai*.64,dai*.85,1.34,.99,KINH,5);q(dai*.85,dai*.99,.82,.62,SON,4);q(dai*.4,dai*.5,.84,.78,'#d8cfb8',4)}xong(gp);day=h*.6}

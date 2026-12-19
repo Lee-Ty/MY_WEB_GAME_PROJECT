@@ -17,31 +17,31 @@ Bài 12 – 30: dòng "Theo luật" được rút từ câu 💡 cũ của chín
 
 ### Facebook
 
-LUẬT: biển cấm rẽ trái, cần quay lại thì làm sao?
-🚦 Gặp biển cấm rẽ trái nhưng bạn cần quay lại hướng cũ.
-Trường hợp 1 rẽ trái luôn dưới biển cấm.
-Trường hợp 2 đã quay đầu, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: biển cấm rẽ trái, cần quay lại thì làm sao?  
+🚦 Gặp biển cấm rẽ trái nhưng bạn cần quay lại hướng cũ.  
+Trường hợp 1 rẽ trái luôn dưới biển cấm.  
+Trường hợp 2 đã quay đầu, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ bánh xe đỏ lúc quay đầu.
 
-✅ Theo luật, biển cấm rẽ trái không cấm quay đầu.
-💡 Quay gọn trong nút giao, trước vạch người đi bộ.
+✅ Theo luật, biển cấm rẽ trái không cấm quay đầu.  
+💡 Quay gọn trong nút giao, trước vạch người đi bộ.  
 Bạn từng nghĩ cấm rẽ trái là cấm luôn quay đầu không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT cấm rẽ trái: cần quay lại thì sao? 🚦
-Trường hợp 2 đã quay đầu mà vẫn sai 👀
-Theo luật, cấm rẽ trái không cấm quay đầu.
-Bạn chọn trường hợp mấy? 👇
+LUẬT cấm rẽ trái: cần quay lại thì sao? 🚦  
+Trường hợp 2 đã quay đầu mà vẫn sai 👀  
+Theo luật, cấm rẽ trái không cấm quay đầu.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm rẽ trái: cần quay lại thì sao? #Shorts
-Mô tả: Theo luật, biển cấm rẽ trái không cấm quay đầu. Quay gọn trong nút giao, trước vạch người đi bộ.
+Tiêu đề: Luật biển cấm rẽ trái: cần quay lại thì sao? #Shorts  
+Mô tả: Theo luật, biển cấm rẽ trái không cấm quay đầu. Quay gọn trong nút giao, trước vạch người đi bộ.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ---
@@ -50,31 +50,31 @@ Mô tả: Theo luật, biển cấm rẽ trái không cấm quay đầu. Quay g�
 
 ### Facebook
 
-LUẬT: nhập làn từ đường nhánh lên cao tốc thế nào cho đúng?
-🚦 Xe trên cao tốc đang chạy 80 km/h, bạn từ đường nhánh lên.
-Trường hợp 1 nhập ngay khi còn chậm, xe tải phải phanh gấp.
-Trường hợp 2 đã tăng tốc, đã xi nhan, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: nhập làn từ đường nhánh lên cao tốc thế nào cho đúng?  
+🚦 Xe trên cao tốc đang chạy 80 km/h, bạn từ đường nhánh lên.  
+Trường hợp 1 nhập ngay khi còn chậm, xe tải phải phanh gấp.  
+Trường hợp 2 đã tăng tốc, đã xi nhan, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ vạch chia làn ở chỗ xe đỏ nhập vào.
 
-✅ Theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường xe đang chạy trên cao tốc.
-💡 Vạch liền là chưa được nhập. Chạy hết làn tăng tốc rồi mới nhập.
+✅ Theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường xe đang chạy trên cao tốc.  
+💡 Vạch liền là chưa được nhập. Chạy hết làn tăng tốc rồi mới nhập.  
 Bạn có hay nhập làn sớm khi lên cao tốc không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhập làn: lên cao tốc thì nhập chỗ nào? 🚦
-Trường hợp 2 đã xi nhan mà vẫn sai 👀
-Theo luật, nhập ở vạch đứt và nhường xe trên cao tốc.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhập làn: lên cao tốc thì nhập chỗ nào? 🚦  
+Trường hợp 2 đã xi nhan mà vẫn sai 👀  
+Theo luật, nhập ở vạch đứt và nhường xe trên cao tốc.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhập làn: từ đường nhánh lên cao tốc #Shorts
-Mô tả: Theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường xe đang chạy trên cao tốc.
+Tiêu đề: Luật nhập làn: từ đường nhánh lên cao tốc #Shorts  
+Mô tả: Theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường xe đang chạy trên cao tốc.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ---
@@ -83,31 +83,31 @@ Mô tả: Theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường
 
 ### Facebook
 
-LUẬT: phố hẹp có xe đỗ chắn, xe ngược chiều tới thì ai nhường?
-🚦 Phố hẹp, làn của bạn có xe đỗ chắn, xe ngược chiều đang tới.
-Trường hợp 1 cố lách, hai xe đối đầu.
-Trường hợp 2 đã dừng nhường, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: phố hẹp có xe đỗ chắn, xe ngược chiều tới thì ai nhường?  
+🚦 Phố hẹp, làn của bạn có xe đỗ chắn, xe ngược chiều đang tới.  
+Trường hợp 1 cố lách, hai xe đối đầu.  
+Trường hợp 2 đã dừng nhường, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ đầu xe đỏ lúc dừng.
 
-✅ Theo luật, bên nào có xe đỗ chắn thì bên đó nhường.
-💡 Dừng gọn trong làn mình, đường trống mới đi.
+✅ Theo luật, bên nào có xe đỗ chắn thì bên đó nhường.  
+💡 Dừng gọn trong làn mình, đường trống mới đi.  
 Gặp cảnh này bạn thường nhường hay cố đi trước? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhường đường: phố hẹp có xe đỗ chắn? 🚦
-Trường hợp 2 đã dừng nhường mà vẫn sai 👀
-Theo luật, bên có xe đỗ chắn thì bên đó nhường.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhường đường: phố hẹp có xe đỗ chắn? 🚦  
+Trường hợp 2 đã dừng nhường mà vẫn sai 👀  
+Theo luật, bên có xe đỗ chắn thì bên đó nhường.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: phố hẹp có xe đỗ chắn #Shorts
-Mô tả: Theo luật, bên nào có xe đỗ chắn thì bên đó nhường. Dừng gọn trong làn mình, đường trống mới đi.
+Tiêu đề: Luật nhường đường: phố hẹp có xe đỗ chắn #Shorts  
+Mô tả: Theo luật, bên nào có xe đỗ chắn thì bên đó nhường. Dừng gọn trong làn mình, đường trống mới đi.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ---
@@ -116,31 +116,31 @@ Mô tả: Theo luật, bên nào có xe đỗ chắn thì bên đó nhường. D
 
 ### Facebook
 
-LUẬT: đón người ở trạm xe buýt thì dừng ở đâu?
-🚦 Người nhà đang đứng chờ ở trạm xe buýt, bạn dừng đón ở đâu?
-Trường hợp 1 dừng ngay trong vùng vạch BUS.
-Trường hợp 2 dừng đúng chỗ người vẫy, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: đón người ở trạm xe buýt thì dừng ở đâu?  
+🚦 Người nhà đang đứng chờ ở trạm xe buýt, bạn dừng đón ở đâu?  
+Trường hợp 1 dừng ngay trong vùng vạch BUS.  
+Trường hợp 2 dừng đúng chỗ người vẫy, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ khoảng cách từ bánh xe đỏ tới lề.
 
-✅ Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.
-💡 Dừng sau trạm, sát lề phải, bật đèn khẩn cấp.
+✅ Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.  
+💡 Dừng sau trạm, sát lề phải, bật đèn khẩn cấp.  
 Bạn có hay dừng đón người ngay ở trạm xe buýt không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT dừng xe: đón người ở trạm xe buýt? 🚦
-Trường hợp 2 dừng đúng chỗ người vẫy mà vẫn sai 👀
-Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.
-Bạn chọn trường hợp mấy? 👇
+LUẬT dừng xe: đón người ở trạm xe buýt? 🚦  
+Trường hợp 2 dừng đúng chỗ người vẫy mà vẫn sai 👀  
+Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật dừng xe: đón người ở trạm xe buýt #Shorts
-Mô tả: Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt. Dừng sau trạm, sát lề phải, bật đèn khẩn cấp.
+Tiêu đề: Luật dừng xe: đón người ở trạm xe buýt #Shorts  
+Mô tả: Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt. Dừng sau trạm, sát lề phải, bật đèn khẩn cấp.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ---
@@ -149,31 +149,31 @@ Mô tả: Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe bu
 
 ### Facebook
 
-LUẬT: vào vòng xuyến, xe nào đi trước?
-🚦 Tới vòng xuyến, xe trên vòng và xe sắp vào, ai đi trước?
-Trường hợp 1 lao vào vòng không nhường.
-Trường hợp 2 đã nhường đúng, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: vào vòng xuyến, xe nào đi trước?  
+🚦 Tới vòng xuyến, xe trên vòng và xe sắp vào, ai đi trước?  
+Trường hợp 1 lao vào vòng không nhường.  
+Trường hợp 2 đã nhường đúng, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ xe đỏ ra khỏi vòng từ làn nào.
 
-✅ Theo luật, xe vào vòng xuyến nhường xe đang chạy trên vòng, tới từ bên trái.
-💡 Sắp ra thì về làn ngoài sớm, xi nhan phải.
+✅ Theo luật, xe vào vòng xuyến nhường xe đang chạy trên vòng, tới từ bên trái.  
+💡 Sắp ra thì về làn ngoài sớm, xi nhan phải.  
 Bạn đã biết quy tắc nhường bên trái ở vòng xuyến chưa? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhường đường: vào vòng xuyến ai đi trước? 🚦
-Trường hợp 2 đã nhường đúng mà vẫn sai 👀
-Theo luật, nhường xe đang chạy trên vòng, tới từ bên trái.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhường đường: vào vòng xuyến ai đi trước? 🚦  
+Trường hợp 2 đã nhường đúng mà vẫn sai 👀  
+Theo luật, nhường xe đang chạy trên vòng, tới từ bên trái.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: vào vòng xuyến ai đi trước? #Shorts
-Mô tả: Theo luật, xe vào vòng xuyến nhường xe đang chạy trên vòng, tới từ bên trái. Sắp ra thì về làn ngoài sớm, xi nhan phải.
+Tiêu đề: Luật nhường đường: vào vòng xuyến ai đi trước? #Shorts  
+Mô tả: Theo luật, xe vào vòng xuyến nhường xe đang chạy trên vòng, tới từ bên trái. Sắp ra thì về làn ngoài sớm, xi nhan phải.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ---
@@ -182,31 +182,31 @@ Mô tả: Theo luật, xe vào vòng xuyến nhường xe đang chạy trên vò
 
 ### Facebook
 
-LUẬT: đèn xanh mà xe máy phía trước đứng yên, làm gì?
-🚦 Đèn xanh rồi mà xe máy phía trước cứ đứng yên.
-Trường hợp 1 bấm còi giục liên tục.
-Trường hợp 2 lách sang làn phải, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: đèn xanh mà xe máy phía trước đứng yên, làm gì?  
+🚦 Đèn xanh rồi mà xe máy phía trước cứ đứng yên.  
+Trường hợp 1 bấm còi giục liên tục.  
+Trường hợp 2 lách sang làn phải, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ vạch chia làn ở chỗ xe đỏ lách sang.
 
-✅ Theo luật, chỉ chuyển làn ở đoạn vạch đứt; xe máy đứng chờ rẽ trái là đúng luật.
-💡 Muốn đi thẳng thì sang làn sớm, lúc vạch còn đứt.
+✅ Theo luật, chỉ chuyển làn ở đoạn vạch đứt; xe máy đứng chờ rẽ trái là đúng luật.  
+💡 Muốn đi thẳng thì sang làn sớm, lúc vạch còn đứt.  
 Gặp cảnh này bạn sẽ bấm còi hay kiên nhẫn chờ? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT đèn xanh: xe trước đứng yên thì sao? 🚦
-Trường hợp 2 lách sang phải mà vẫn sai 👀
-Theo luật, chỉ chuyển làn ở đoạn vạch đứt.
-Bạn chọn trường hợp mấy? 👇
+LUẬT đèn xanh: xe trước đứng yên thì sao? 🚦  
+Trường hợp 2 lách sang phải mà vẫn sai 👀  
+Theo luật, chỉ chuyển làn ở đoạn vạch đứt.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật đèn xanh: xe máy trước đứng yên thì sao? #Shorts
-Mô tả: Theo luật, chỉ chuyển làn ở đoạn vạch đứt. Xe máy đứng chờ rẽ trái là đúng luật.
+Tiêu đề: Luật đèn xanh: xe máy trước đứng yên thì sao? #Shorts  
+Mô tả: Theo luật, chỉ chuyển làn ở đoạn vạch đứt. Xe máy đứng chờ rẽ trái là đúng luật.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ---
@@ -217,41 +217,41 @@ Số liệu theo Thông tư 38/2024/TT-BGTVT, Điều 11 (đọc trên hoatieu.v
 
 ### Facebook
 
-LUẬT: chạy 100 km/h thì phải cách xe trước bao xa?
-🚦 Đang chạy 100 km/h trên cao tốc, cách xe trước 35 m. Bạn nghĩ đã đủ xa chưa?
-Trường hợp 1 bám đuôi 15 m, phanh không kịp.
-Trường hợp 2 đã cách 35 m, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: chạy 100 km/h thì phải cách xe trước bao xa?  
+🚦 Đang chạy 100 km/h trên cao tốc, cách xe trước 35 m. Bạn nghĩ đã đủ xa chưa?  
+Trường hợp 1 bám đuôi 15 m, phanh không kịp.  
+Trường hợp 2 đã cách 35 m, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ làn bên trái lúc xe trắng lách sang.
 
-✅ Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.
-💡 Nhớ nhanh khi đường khô, tầm nhìn tốt:
-• 60 km/h: 35 m
-• Trên 60 đến 80 km/h: 55 m
-• Trên 80 đến 100 km/h: 70 m
-• Trên 100 đến 120 km/h: 100 m
-Mưa, sương mù, đường trơn thì phải giữ xa hơn.
+✅ Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
+💡 Nhớ nhanh khi đường khô, tầm nhìn tốt:  
+• 60 km/h: 35 m  
+• Trên 60 đến 80 km/h: 55 m  
+• Trên 80 đến 100 km/h: 70 m  
+• Trên 100 đến 120 km/h: 100 m  
+Mưa, sương mù, đường trơn thì phải giữ xa hơn.  
 Giữ đủ 70 m mà bị xe khác chen vào, bạn làm gì? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT khoảng cách: 100 km/h mà cách xe trước 35 m, đủ hay thiếu? 🚦
-Trường hợp 2 nhiều người tưởng đúng 👀
-Theo luật, trên 80 – 100 km/h phải cách xe trước ít nhất 70 m.
-Bạn chọn trường hợp mấy? 👇
+LUẬT khoảng cách: 100 km/h mà cách xe trước 35 m, đủ hay thiếu? 🚦  
+Trường hợp 2 nhiều người tưởng đúng 👀  
+Theo luật, trên 80 – 100 km/h phải cách xe trước ít nhất 70 m.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật khoảng cách: 100 km/h phải cách xe trước bao xa? #Shorts
-Mô tả: Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m. Mưa, sương mù, đường trơn thì giữ xa hơn.
+Tiêu đề: Luật khoảng cách: 100 km/h phải cách xe trước bao xa? #Shorts  
+Mô tả: Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m. Mưa, sương mù, đường trơn thì giữ xa hơn.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
 
-Mẹo ước lượng khi không có biển cự ly: chọn một mốc bên đường, xe trước vừa qua thì đếm giây. Ở 100 km/h, 70 m là khoảng 2,5 giây. Đếm đủ 3 giây mới tới mốc là dư an toàn. Trời mưa thì đếm lâu hơn.
+Mẹo ước lượng khi không có biển cự ly: chọn một mốc bên đường, xe trước vừa qua thì đếm giây. Ở 100 km/h, 70 m là khoảng 2,5 giây. Đếm đủ 3 giây mới tới mốc là dư an toàn. Trời mưa thì đếm lâu hơn.  
 Bạn hay bị chen vào nhất ở cao tốc nào?
 
 ---
@@ -260,31 +260,31 @@ Bạn hay bị chen vào nhất ở cao tốc nào?
 
 ### Facebook
 
-LUẬT: đèn xanh mà bị xe máy tạt đầu, phanh hay đánh lái?
-🚦 Đèn xanh, ô tô đang đi thẳng, xe máy bên phải tạt ngang để rẽ trái.
-Trường hợp 1 ô tô phanh dúi dụi.
-Trường hợp 2 ô tô đánh lái né, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: đèn xanh mà bị xe máy tạt đầu, phanh hay đánh lái?  
+🚦 Đèn xanh, ô tô đang đi thẳng, xe máy bên phải tạt ngang để rẽ trái.  
+Trường hợp 1 ô tô phanh dúi dụi.  
+Trường hợp 2 ô tô đánh lái né, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, xem ô tô đỏ né được xe máy rồi quệt trúng ai.
 
-✅ Theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm và nhường xe ngược chiều.
-💡 Ô tô tới giao lộ: giữ làn, giảm tốc quan sát, nhường xe đã vào giao lộ trước.
+✅ Theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm và nhường xe ngược chiều.  
+💡 Ô tô tới giao lộ: giữ làn, giảm tốc quan sát, nhường xe đã vào giao lộ trước.  
 Bạn gặp kiểu tạt đầu này chưa? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhường đường: đèn xanh bị xe máy tạt đầu? 🚦
-Trường hợp 2 nhiều người hay làm 👀
-Theo luật, xe rẽ trái xi nhan, sang làn từ sớm, nhường xe ngược chiều.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhường đường: đèn xanh bị xe máy tạt đầu? 🚦  
+Trường hợp 2 nhiều người hay làm 👀  
+Theo luật, xe rẽ trái xi nhan, sang làn từ sớm, nhường xe ngược chiều.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: đèn xanh bị xe máy tạt đầu #Shorts
-Mô tả: Theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm và nhường xe ngược chiều.
+Tiêu đề: Luật nhường đường: đèn xanh bị xe máy tạt đầu #Shorts  
+Mô tả: Theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm và nhường xe ngược chiều.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
@@ -297,31 +297,31 @@ Mô tả: Theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm
 
 ### Facebook
 
-LUẬT: lùi xe trong hẻm hẹp thì quan sát thế nào?
-🚦 Hẻm hẹp, xe tải chặn phía trước, bạn phải lùi ra thì có xe máy lao tới.
-Trường hợp 1 lùi nhanh, không quan sát.
-Trường hợp 2 có người xi nhan mà vẫn lùi ẩu, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: lùi xe trong hẻm hẹp thì quan sát thế nào?  
+🚦 Hẻm hẹp, xe tải chặn phía trước, bạn phải lùi ra thì có xe máy lao tới.  
+Trường hợp 1 lùi nhanh, không quan sát.  
+Trường hợp 2 có người xi nhan mà vẫn lùi ẩu, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ người xi nhan đang đứng ở đâu.
 
-✅ Theo luật, khi lùi xe phải quan sát phía sau và bảo đảm an toàn.
-💡 Nhìn gương và camera, người xi nhan đứng phía sau, lùi chậm từng chút. Có xe tới thì dừng, nhường xong rồi lùi tiếp.
+✅ Theo luật, khi lùi xe phải quan sát phía sau và bảo đảm an toàn.  
+💡 Nhìn gương và camera, người xi nhan đứng phía sau, lùi chậm từng chút. Có xe tới thì dừng, nhường xong rồi lùi tiếp.  
 Nhà bạn có hẻm hẹp kiểu này không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT lùi xe: có người xi nhan rồi mà vẫn suýt tai nạn? 🚦
-Nhìn kỹ người xi nhan đứng ở đâu 👀
-Theo luật, lùi xe phải quan sát phía sau và bảo đảm an toàn.
-Bạn chọn trường hợp mấy? 👇
+LUẬT lùi xe: có người xi nhan rồi mà vẫn suýt tai nạn? 🚦  
+Nhìn kỹ người xi nhan đứng ở đâu 👀  
+Theo luật, lùi xe phải quan sát phía sau và bảo đảm an toàn.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật lùi xe: trong hẻm hẹp quan sát thế nào? #Shorts
-Mô tả: Theo luật, khi lùi xe phải quan sát phía sau và bảo đảm an toàn. Có xe tới thì dừng, nhường xong rồi lùi tiếp.
+Tiêu đề: Luật lùi xe: trong hẻm hẹp quan sát thế nào? #Shorts  
+Mô tả: Theo luật, khi lùi xe phải quan sát phía sau và bảo đảm an toàn. Có xe tới thì dừng, nhường xong rồi lùi tiếp.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
@@ -334,31 +334,31 @@ Người xi nhan phải đứng chỗ vừa thấy được phía sau xe, vừa 
 
 ### Facebook
 
-LUẬT: xe vừa đỗ sát lề, mở cửa thế nào cho an toàn?
-🚦 Xe vừa đỗ sát lề, mở cửa ra là có xe máy lao tới.
-Trường hợp 1 mở hết cửa.
-Trường hợp 2 chỉ mở hé nhưng không nhìn gương, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: xe vừa đỗ sát lề, mở cửa thế nào cho an toàn?  
+🚦 Xe vừa đỗ sát lề, mở cửa ra là có xe máy lao tới.  
+Trường hợp 1 mở hết cửa.  
+Trường hợp 2 chỉ mở hé nhưng không nhìn gương, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 3, đếm xem có mấy xe máy đi qua rồi cửa mới mở.
 
-✅ Theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.
-💡 Mở cửa kiểu Hà Lan: dùng tay xa cửa, nhìn gương, ngoái lại, mở hé rồi mới mở hẳn.
+✅ Theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.  
+💡 Mở cửa kiểu Hà Lan: dùng tay xa cửa, nhìn gương, ngoái lại, mở hé rồi mới mở hẳn.  
 Bạn hay mở cửa kiểu nào? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT mở cửa xe: mở hé thôi mà cũng sai? 🚦
-Trường hợp 2 nhiều người đang làm mỗi ngày 👀
-Theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.
-Bạn chọn trường hợp mấy? 👇
+LUẬT mở cửa xe: mở hé thôi mà cũng sai? 🚦  
+Trường hợp 2 nhiều người đang làm mỗi ngày 👀  
+Theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật mở cửa xe: mở kiểu Hà Lan là sao? #Shorts
-Mô tả: Theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn. Mở kiểu Hà Lan: dùng tay xa cửa, nhìn gương, ngoái lại rồi mới mở.
+Tiêu đề: Luật mở cửa xe: mở kiểu Hà Lan là sao? #Shorts  
+Mô tả: Theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn. Mở kiểu Hà Lan: dùng tay xa cửa, nhìn gương, ngoái lại rồi mới mở.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
@@ -371,31 +371,31 @@ Mẹo nhớ: ngồi ghế lái thì mở cửa bằng tay phải, ngồi bên ph
 
 ### Facebook
 
-LUẬT: đang trên cao tốc, xe bên phải nhập làn thì nhường thế nào?
-🚦 Đang chạy 80 km/h trên cao tốc, bên phải có xe sắp nhập làn. Bạn nhường tốc hay nhường làn?
-Trường hợp 1 giữ ga vì "đường mình mà".
-Trường hợp 2 có lòng nhường, vẫn sai.
-Trường hợp 3 và 4 mới đúng luật.
+LUẬT: đang trên cao tốc, xe bên phải nhập làn thì nhường thế nào?  
+🚦 Đang chạy 80 km/h trên cao tốc, bên phải có xe sắp nhập làn. Bạn nhường tốc hay nhường làn?  
+Trường hợp 1 giữ ga vì "đường mình mà".  
+Trường hợp 2 có lòng nhường, vẫn sai.  
+Trường hợp 3 và 4 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn kỹ lúc nào đèn xi nhan mới sáng.
 
-✅ Theo luật, xe nhập làn phải nhường xe đang chạy trên cao tốc.
-💡 Trái trống thì nhường làn. Trái bận thì nhường tốc. Thấy biển nhập làn 200 m là quyết định luôn, đừng đợi hai xe ngang hông nhau.
+✅ Theo luật, xe nhập làn phải nhường xe đang chạy trên cao tốc.  
+💡 Trái trống thì nhường làn. Trái bận thì nhường tốc. Thấy biển nhập làn 200 m là quyết định luôn, đừng đợi hai xe ngang hông nhau.  
 Gặp xe nhập làn bạn hay làm gì? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhường đường: xe nhập làn ngay bên hông? 🚦
-Trường hợp 2 có lòng nhường mà vẫn sai 👀
-Theo luật, xe nhập làn phải nhường xe trên cao tốc.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhường đường: xe nhập làn ngay bên hông? 🚦  
+Trường hợp 2 có lòng nhường mà vẫn sai 👀  
+Theo luật, xe nhập làn phải nhường xe trên cao tốc.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: xe nhập làn bên hông cao tốc #Shorts
-Mô tả: Theo luật, xe nhập làn phải nhường xe đang chạy trên cao tốc. Trái trống thì nhường làn, trái bận thì nhường tốc.
+Tiêu đề: Luật nhường đường: xe nhập làn bên hông cao tốc #Shorts  
+Mô tả: Theo luật, xe nhập làn phải nhường xe đang chạy trên cao tốc. Trái trống thì nhường làn, trái bận thì nhường tốc.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
@@ -410,31 +410,31 @@ Bài trước là mình đi nhập làn, bài này là mình bị nhập làn. T
 
 ### Facebook
 
-LUẬT: ô vàng kẻ lưới, đèn đỏ thì đứng chờ ở đâu?
-🚦 Đèn đỏ, hàng xe phía trước đứng im, ngay trước mặt là ô vàng kẻ lưới chắn cổng đội cứu hỏa.
-Trường hợp 1 nối đuôi rồi đứng luôn trên ô vàng.
-Trường hợp 2 sợ đứng ô vàng nên vọt qua, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: ô vàng kẻ lưới, đèn đỏ thì đứng chờ ở đâu?  
+🚦 Đèn đỏ, hàng xe phía trước đứng im, ngay trước mặt là ô vàng kẻ lưới chắn cổng đội cứu hỏa.  
+Trường hợp 1 nối đuôi rồi đứng luôn trên ô vàng.  
+Trường hợp 2 sợ đứng ô vàng nên vọt qua, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn màu đèn đúng lúc bánh xe qua vạch dừng.
 
-✅ Theo luật, ô vàng kẻ lưới là chỗ cấm dừng.
-💡 Thấy phía trước kẹt thì dừng chờ NGOÀI ô, để trống cho xe cứu hỏa ra vào. Đèn vàng là đèn dừng, không phải đèn tăng tốc.
+✅ Theo luật, ô vàng kẻ lưới là chỗ cấm dừng.  
+💡 Thấy phía trước kẹt thì dừng chờ NGOÀI ô, để trống cho xe cứu hỏa ra vào. Đèn vàng là đèn dừng, không phải đèn tăng tốc.  
 Chỗ bạn hay đi có ô vàng kiểu này không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT ô vàng kẻ lưới: đèn đỏ đứng yên hay vọt qua? 🚦
-Trường hợp 2 nhiều người làm lắm 👀
-Theo luật, ô vàng kẻ lưới là chỗ cấm dừng.
-Bạn chọn trường hợp mấy? 👇
+LUẬT ô vàng kẻ lưới: đèn đỏ đứng yên hay vọt qua? 🚦  
+Trường hợp 2 nhiều người làm lắm 👀  
+Theo luật, ô vàng kẻ lưới là chỗ cấm dừng.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật ô vàng kẻ lưới: đèn đỏ đứng ở đâu? #Shorts
-Mô tả: Theo luật, ô vàng kẻ lưới là chỗ cấm dừng. Thấy phía trước kẹt thì dừng chờ ngoài ô.
+Tiêu đề: Luật ô vàng kẻ lưới: đèn đỏ đứng ở đâu? #Shorts  
+Mô tả: Theo luật, ô vàng kẻ lưới là chỗ cấm dừng. Thấy phía trước kẹt thì dừng chờ ngoài ô.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
@@ -447,31 +447,31 @@ Cách chắc ăn nhất là đừng để mình kẹt trên ô vàng: tới gầ
 
 ### Facebook
 
-LUẬT: biển cấm quay đầu mà cần quay lại thì làm sao?
-🚦 Đi quá nhà, muốn quay lại, mà ngay ngã tư có biển cấm quay đầu.
-Trường hợp 1 quay đầu luôn dưới biển.
-Trường hợp 2 qua ngã tư rồi quay giữa đường, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: biển cấm quay đầu mà cần quay lại thì làm sao?  
+🚦 Đi quá nhà, muốn quay lại, mà ngay ngã tư có biển cấm quay đầu.  
+Trường hợp 1 quay đầu luôn dưới biển.  
+Trường hợp 2 qua ngã tư rồi quay giữa đường, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn vạch kẻ giữa đường chỗ xe quay đầu.
 
-✅ Theo luật, biển cấm quay đầu chỉ cấm quay đầu, không cấm rẽ phải; vạch vàng liền đôi giữa đường thì không đè, không cắt qua để quay đầu.
-💡 Rẽ phải vào đường ngang, tới đoạn tim đường là vạch đứt thì quay đầu, ra ngã tư rẽ trái là về được hướng cũ.
+✅ Theo luật, biển cấm quay đầu chỉ cấm quay đầu, không cấm rẽ phải; vạch vàng liền đôi giữa đường thì không đè, không cắt qua để quay đầu.  
+💡 Rẽ phải vào đường ngang, tới đoạn tim đường là vạch đứt thì quay đầu, ra ngã tư rẽ trái là về được hướng cũ.  
 Bạn hay quay đầu kiểu nào? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT biển cấm quay đầu: cần quay lại thì sao? 🚦
-Trường hợp 2 tưởng khéo mà vẫn sai 👀
-Theo luật, cấm quay đầu không cấm rẽ phải, không đè vạch liền đôi.
-Bạn chọn trường hợp mấy? 👇
+LUẬT biển cấm quay đầu: cần quay lại thì sao? 🚦  
+Trường hợp 2 tưởng khéo mà vẫn sai 👀  
+Theo luật, cấm quay đầu không cấm rẽ phải, không đè vạch liền đôi.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm quay đầu: cần quay lại thì sao? #Shorts
-Mô tả: Theo luật, biển cấm quay đầu không cấm rẽ phải; vạch vàng liền đôi giữa đường thì không đè, không cắt qua để quay đầu.
+Tiêu đề: Luật biển cấm quay đầu: cần quay lại thì sao? #Shorts  
+Mô tả: Theo luật, biển cấm quay đầu không cấm rẽ phải; vạch vàng liền đôi giữa đường thì không đè, không cắt qua để quay đầu.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
@@ -484,31 +484,31 @@ Quay đầu ở đường ngang thì chọn đoạn đã qua hết vạch liền
 
 ### Facebook
 
-LUẬT: biển cấm ô tô, chỉ vào thả người thì có được không?
-🚦 Nhà người nhà ở trong phố, đầu phố lại cắm biển cấm ô tô.
-Trường hợp 1 chạy vào phố thả người rồi ra ngay.
-Trường hợp 2 dừng sát đầu phố, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: biển cấm ô tô, chỉ vào thả người thì có được không?  
+🚦 Nhà người nhà ở trong phố, đầu phố lại cắm biển cấm ô tô.  
+Trường hợp 1 chạy vào phố thả người rồi ra ngay.  
+Trường hợp 2 dừng sát đầu phố, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn bánh xe đang đứng trên phần đường nào.
 
-✅ Theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.
-💡 Không dừng xe trên vạch đi bộ, ở nơi giao nhau và trong 5 m quanh đó. Đi qua hẳn ngã ba, dừng sát lề phải, cho người xuống phía vỉa hè rồi đi bộ vào phố.
+✅ Theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.  
+💡 Không dừng xe trên vạch đi bộ, ở nơi giao nhau và trong 5 m quanh đó. Đi qua hẳn ngã ba, dừng sát lề phải, cho người xuống phía vỉa hè rồi đi bộ vào phố.  
 Bạn từng bị "chỉ thả người thôi mà" chưa? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT biển cấm ô tô: vào thả người 1 phút được không? 🚦
-Trường hợp 2 nhiều người tưởng đúng 👀
-Theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.
-Bạn chọn trường hợp mấy? 👇
+LUẬT biển cấm ô tô: vào thả người 1 phút được không? 🚦  
+Trường hợp 2 nhiều người tưởng đúng 👀  
+Theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm ô tô: vào thả người được không? #Shorts
-Mô tả: Theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người. Không dừng xe trên vạch đi bộ, nơi giao nhau và trong 5 m quanh đó.
+Tiêu đề: Luật biển cấm ô tô: vào thả người được không? #Shorts  
+Mô tả: Theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người. Không dừng xe trên vạch đi bộ, nơi giao nhau và trong 5 m quanh đó.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
@@ -521,31 +521,31 @@ Dừng sát góc ngã ba vừa chắn xe rẽ, vừa che tầm nhìn của ngư�
 
 ### Facebook
 
-LUẬT: hẻm nằm sát vòng xuyến, quay đầu luôn hay đi hết vòng?
-🚦 Con hẻm cần vào nằm ngay bên kia đường, sát vòng xuyến. Đi thế nào cho đúng?
-Trường hợp 1 quay đầu ngay trước vòng xuyến để vào hẻm.
-Trường hợp 2 vào vòng rồi rẽ trái tắt, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: hẻm nằm sát vòng xuyến, quay đầu luôn hay đi hết vòng?  
+🚦 Con hẻm cần vào nằm ngay bên kia đường, sát vòng xuyến. Đi thế nào cho đúng?  
+Trường hợp 1 quay đầu ngay trước vòng xuyến để vào hẻm.  
+Trường hợp 2 vào vòng rồi rẽ trái tắt, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn mũi tên chiều chạy trên vòng xuyến.
 
-✅ Theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ; đoạn sát vòng xuyến là vạch liền đôi, không cắt qua để quay đầu.
-💡 Đi thêm 3/4 vòng chỉ mất vài giây, ra đúng lối rồi xi nhan phải vào hẻm.
+✅ Theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ; đoạn sát vòng xuyến là vạch liền đôi, không cắt qua để quay đầu.  
+💡 Đi thêm 3/4 vòng chỉ mất vài giây, ra đúng lối rồi xi nhan phải vào hẻm.  
 Gần nhà bạn có vòng xuyến kiểu này không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT vòng xuyến: hẻm sát lối ra thì quay đầu hay đi hết vòng? 🚦
-Trường hợp 2 nguy hiểm hơn bạn nghĩ 👀
-Theo luật, vòng xuyến đi một chiều, không cắt vạch liền đôi để quay đầu.
-Bạn chọn trường hợp mấy? 👇
+LUẬT vòng xuyến: hẻm sát lối ra thì quay đầu hay đi hết vòng? 🚦  
+Trường hợp 2 nguy hiểm hơn bạn nghĩ 👀  
+Theo luật, vòng xuyến đi một chiều, không cắt vạch liền đôi để quay đầu.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật vòng xuyến: hẻm sát lối ra đi thế nào? #Shorts
-Mô tả: Theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ; không cắt vạch liền đôi để quay đầu.
+Tiêu đề: Luật vòng xuyến: hẻm sát lối ra đi thế nào? #Shorts  
+Mô tả: Theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ; không cắt vạch liền đôi để quay đầu.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
@@ -558,32 +558,32 @@ Vào vòng xuyến nhớ nhường xe đang chạy trên vòng bên trái mình.
 
 ### Facebook
 
-LUẬT: hết giới hạn tốc độ, vẫn trong khu đông dân cư thì chạy bao nhiêu?
-🚦 Vừa qua biển hết giới hạn tốc độ, xe tải phía trước chạy chậm, hai bên vẫn là khu đông dân cư.
-Trường hợp 1 tưởng hết giới hạn nên vượt rồi phóng luôn.
-Trường hợp 2 chạy 60, tưởng đúng mà vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: hết giới hạn tốc độ, vẫn trong khu đông dân cư thì chạy bao nhiêu?  
+🚦 Vừa qua biển hết giới hạn tốc độ, xe tải phía trước chạy chậm, hai bên vẫn là khu đông dân cư.  
+Trường hợp 1 tưởng hết giới hạn nên vượt rồi phóng luôn.  
+Trường hợp 2 chạy 60, tưởng đúng mà vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn vạch vàng giữa đường.
 
-✅ Theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h.
-💡 Muốn vượt thì chờ phía trước trống, xi nhan, nháy đèn báo, xe trước nhường rồi mới vượt; lúc đang vượt cũng không được quá 50.
+✅ Theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h.  
+💡 Muốn vượt thì chờ phía trước trống, xi nhan, nháy đèn báo, xe trước nhường rồi mới vượt; lúc đang vượt cũng không được quá 50.  
 Qua biển hết giới hạn trong khu dân cư, bạn thường giữ bao nhiêu? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT tốc độ: hết giới hạn, trong khu đông dân cư có được chạy thoải mái? 🚦
-Trường hợp 2 nhiều người làm sai 👀
-Theo luật, khu đông dân cư, không có dải phân cách giữa thì tối đa 50.
-Bạn chọn trường hợp nào? 👇
+LUẬT tốc độ: hết giới hạn, trong khu đông dân cư có được chạy thoải mái? 🚦  
+Trường hợp 2 nhiều người làm sai 👀  
+Theo luật, khu đông dân cư, không có dải phân cách giữa thì tối đa 50.  
+Bạn chọn trường hợp nào? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật tốc độ: hết giới hạn trong khu dân cư chạy mấy? #Shorts
-Mô tả: LUẬT: hết giới hạn tốc độ, vẫn trong khu đông dân cư thì chạy bao nhiêu?
-Theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h.
+Tiêu đề: Luật tốc độ: hết giới hạn trong khu dân cư chạy mấy? #Shorts  
+Mô tả: LUẬT: hết giới hạn tốc độ, vẫn trong khu đông dân cư thì chạy bao nhiêu?  
+Theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
@@ -596,31 +596,31 @@ Cách nhớ nhanh trong khu đông dân cư: giữa đường có dải phân c�
 
 ### Facebook
 
-LUẬT: trên cầu hẹp có được vượt xe không?
-🚦 Một xe vượt ẩu, container, xe tải, xe con hai chiều đứng im trên cây cầu hẹp mỗi chiều một làn.
-Trường hợp 1 vượt ngay trên cầu, tiến không được lùi không xong.
-Trường hợp 2 bắt đầu vượt ở vạch đứt, tưởng đúng mà vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: trên cầu hẹp có được vượt xe không?  
+🚦 Một xe vượt ẩu, container, xe tải, xe con hai chiều đứng im trên cây cầu hẹp mỗi chiều một làn.  
+Trường hợp 1 vượt ngay trên cầu, tiến không được lùi không xong.  
+Trường hợp 2 bắt đầu vượt ở vạch đứt, tưởng đúng mà vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn vạch giữa đường trước khi xe lên cầu.
 
-✅ Theo luật, không vượt trên cầu hẹp có một làn xe mỗi chiều, không vượt nơi có vạch liền, biển cấm vượt.
-💡 Cả quãng vượt phải nằm trọn trong đoạn được vượt, không chỉ lúc bắt đầu.
+✅ Theo luật, không vượt trên cầu hẹp có một làn xe mỗi chiều, không vượt nơi có vạch liền, biển cấm vượt.  
+💡 Cả quãng vượt phải nằm trọn trong đoạn được vượt, không chỉ lúc bắt đầu.  
 Bạn hay vượt ở đâu khi gặp xe tải chậm? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT vượt xe: trên cầu có được vượt? 🚦
-Trường hợp 2 nhiều người tưởng đúng 👀
-Theo luật, không vượt trên cầu hẹp, không vượt nơi vạch liền.
-Bạn chọn trường hợp mấy? 👇
+LUẬT vượt xe: trên cầu có được vượt? 🚦  
+Trường hợp 2 nhiều người tưởng đúng 👀  
+Theo luật, không vượt trên cầu hẹp, không vượt nơi vạch liền.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật vượt xe: trên cầu hẹp có được vượt không? #Shorts
-Mô tả: Theo luật, không vượt trên cầu hẹp mỗi chiều một làn, không vượt nơi có vạch liền.
+Tiêu đề: Luật vượt xe: trên cầu hẹp có được vượt không? #Shorts  
+Mô tả: Theo luật, không vượt trên cầu hẹp mỗi chiều một làn, không vượt nơi có vạch liền.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
@@ -633,31 +633,31 @@ Gặp xe chậm gần cầu thì giữ khoảng cách, bám theo qua hết cầu
 
 ### Facebook
 
-LUẬT: kẹt xe ở lối ra, có được đi làn khẩn cấp?
-🚦 Hàng xe chờ ra khỏi cao tốc kéo dài, làn khẩn cấp bên phải lại trống trơn.
-Trường hợp 1 chạy làn khẩn cấp vượt cả hàng.
-Trường hợp 2 đứng ở làn giữa chờ chen, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: kẹt xe ở lối ra, có được đi làn khẩn cấp?  
+🚦 Hàng xe chờ ra khỏi cao tốc kéo dài, làn khẩn cấp bên phải lại trống trơn.  
+Trường hợp 1 chạy làn khẩn cấp vượt cả hàng.  
+Trường hợp 2 đứng ở làn giữa chờ chen, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn xe phía sau lúc bạn đứng yên ở làn giữa.
 
-✅ Theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, không dừng xe trên làn đường cao tốc.
-💡 Muốn ra thì chuyển sang làn phải từ sớm, nối vào cuối hàng.
+✅ Theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, không dừng xe trên làn đường cao tốc.  
+💡 Muốn ra thì chuyển sang làn phải từ sớm, nối vào cuối hàng.  
 Bạn từng gặp xe chen ở lối ra chưa? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### TikTok
 
-LUẬT làn khẩn cấp: kẹt lối ra thì đi đâu? 🚦
-Trường hợp 2 nhiều người làm lắm 👀
-Theo luật, làn khẩn cấp chỉ cho xe gặp sự cố.
-Bạn chọn trường hợp mấy? 👇
+LUẬT làn khẩn cấp: kẹt lối ra thì đi đâu? 🚦  
+Trường hợp 2 nhiều người làm lắm 👀  
+Theo luật, làn khẩn cấp chỉ cho xe gặp sự cố.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### YouTube
 
-Tiêu đề: Luật làn khẩn cấp: kẹt ở lối ra thì làm sao? #Shorts
-Mô tả: Theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, không dừng trên làn đường cao tốc.
+Tiêu đề: Luật làn khẩn cấp: kẹt ở lối ra thì làm sao? #Shorts  
+Mô tả: Theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, không dừng trên làn đường cao tốc.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### Bình luận ghim
@@ -670,31 +670,31 @@ Biển báo lối ra luôn có từ xa. Thấy biển là xi nhan, sang làn ph�
 
 ### Facebook
 
-LUẬT: biển 1 gạch và 2 gạch khác nhau thế nào?
-🚦 Ghé lấy cà phê, đầu phố có biển cấm dừng, đỗ, đoạn sau lại là biển 1 gạch.
-Trường hợp 1 dừng trong đoạn 2 gạch.
-Trường hợp 2 đúng đoạn 1 gạch nhưng bỏ xe vào quán, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: biển 1 gạch và 2 gạch khác nhau thế nào?  
+🚦 Ghé lấy cà phê, đầu phố có biển cấm dừng, đỗ, đoạn sau lại là biển 1 gạch.  
+Trường hợp 1 dừng trong đoạn 2 gạch.  
+Trường hợp 2 đúng đoạn 1 gạch nhưng bỏ xe vào quán, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn tài xế làm gì sau khi tắt máy.
 
-✅ Theo luật, biển 2 gạch (P.130) cấm dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.
-💡 Dừng là đứng yên tạm thời, không tắt máy. Chỉ rời ghế lái để mở cửa, xếp dỡ hàng, và phải kéo phanh tay.
+✅ Theo luật, biển 2 gạch (P.130) cấm dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.  
+💡 Dừng là đứng yên tạm thời, không tắt máy. Chỉ rời ghế lái để mở cửa, xếp dỡ hàng, và phải kéo phanh tay.  
 Bạn có hay nhầm hai biển này không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT dừng đỗ: 1 gạch hay 2 gạch? 🚦
-Trường hợp 2 rất nhiều người nhầm 👀
-Theo luật, 2 gạch cấm cả dừng lẫn đỗ, 1 gạch chỉ cấm đỗ.
-Bạn chọn trường hợp mấy? 👇
+LUẬT dừng đỗ: 1 gạch hay 2 gạch? 🚦  
+Trường hợp 2 rất nhiều người nhầm 👀  
+Theo luật, 2 gạch cấm cả dừng lẫn đỗ, 1 gạch chỉ cấm đỗ.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật dừng đỗ: biển 1 gạch và 2 gạch khác gì nhau? #Shorts
-Mô tả: Theo luật, biển 2 gạch (P.130) cấm dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.
+Tiêu đề: Luật dừng đỗ: biển 1 gạch và 2 gạch khác gì nhau? #Shorts  
+Mô tả: Theo luật, biển 2 gạch (P.130) cấm dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
@@ -707,31 +707,31 @@ Mẹo nhớ: 1 gạch là 1 điều cấm (đỗ), 2 gạch là 2 điều cấm 
 
 ### Facebook
 
-LUẬT: có được dừng xe ở trạm xe buýt không?
-🚦 Cần ghé đón người, ngay chỗ đó lại là trạm xe buýt còn trống.
-Trường hợp 1 dừng ngay trong vạch trạm.
-Trường hợp 2 dừng sát ngay sau trạm, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: có được dừng xe ở trạm xe buýt không?  
+🚦 Cần ghé đón người, ngay chỗ đó lại là trạm xe buýt còn trống.  
+Trường hợp 1 dừng ngay trong vạch trạm.  
+Trường hợp 2 dừng sát ngay sau trạm, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn xe buýt lúc muốn ra khỏi trạm.
 
-✅ Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào, ra trạm.
-💡 Qua hẳn trạm một đoạn, dừng sát lề phải, xi nhan, đón xong thì đi.
+✅ Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào, ra trạm.  
+💡 Qua hẳn trạm một đoạn, dừng sát lề phải, xi nhan, đón xong thì đi.  
 Chỗ bạn hay đón người có trạm xe buýt không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT trạm xe buýt: dừng đón người ở đâu? 🚦
-Trường hợp 2 tưởng khéo mà vẫn sai 👀
-Theo luật, không dừng trong trạm, không chắn lối xe buýt.
-Bạn chọn trường hợp mấy? 👇
+LUẬT trạm xe buýt: dừng đón người ở đâu? 🚦  
+Trường hợp 2 tưởng khéo mà vẫn sai 👀  
+Theo luật, không dừng trong trạm, không chắn lối xe buýt.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật dừng xe: ghé trạm xe buýt dừng ở đâu? #Shorts
-Mô tả: Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào, ra trạm.
+Tiêu đề: Luật dừng xe: ghé trạm xe buýt dừng ở đâu? #Shorts  
+Mô tả: Theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào, ra trạm.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
@@ -744,31 +744,31 @@ Hẹn người cần đón đứng qua trạm một đoạn, chỗ không có v�
 
 ### Facebook
 
-LUẬT: nhập làn từ làn tăng tốc thế nào cho đúng?
-🚦 Từ làn tăng tốc vào cao tốc, gương báo xe tải đang tới ở làn ngoài.
-Trường hợp 1 nhập sớm, cắt vạch liền.
-Trường hợp 2 nhập đúng chỗ nhưng chỉ 50 km/h, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: nhập làn từ làn tăng tốc thế nào cho đúng?  
+🚦 Từ làn tăng tốc vào cao tốc, gương báo xe tải đang tới ở làn ngoài.  
+Trường hợp 1 nhập sớm, cắt vạch liền.  
+Trường hợp 2 nhập đúng chỗ nhưng chỉ 50 km/h, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn tốc độ xe lúc nhập làn và xe tải phía sau.
 
-✅ Theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan, và nhường xe đang chạy trên cao tốc.
-💡 Làn tăng tốc là để lên gần bằng tốc độ dòng xe rồi mới nhập.
+✅ Theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan, và nhường xe đang chạy trên cao tốc.  
+💡 Làn tăng tốc là để lên gần bằng tốc độ dòng xe rồi mới nhập.  
 Bạn có hay ngại nhập làn khi có xe tải không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhập làn: xe tải tới sau thì sao? 🚦
-Trường hợp 2 nhiều người làm mỗi ngày 👀
-Theo luật, nhập ở vạch đứt và nhường xe trên cao tốc.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhập làn: xe tải tới sau thì sao? 🚦  
+Trường hợp 2 nhiều người làm mỗi ngày 👀  
+Theo luật, nhập ở vạch đứt và nhường xe trên cao tốc.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhập làn: xe tải phía sau thì nhập thế nào? #Shorts
-Mô tả: Theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan, nhường xe đang chạy trên cao tốc.
+Tiêu đề: Luật nhập làn: xe tải phía sau thì nhập thế nào? #Shorts  
+Mô tả: Theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan, nhường xe đang chạy trên cao tốc.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
@@ -781,31 +781,31 @@ Trên làn tăng tốc: xi nhan trái sớm, đạp ga lên gần tốc độ d�
 
 ### Facebook
 
-LUẬT: lỡ sót biển cấm rẽ trái thì đi sao?
-🚦 Tới ngã tư mới thấy biển cấm rẽ trái, mà nhà lại ở bên trái.
-Trường hợp 1 rẽ trái luôn.
-Trường hợp 2 biết cấm rẽ nên quay đầu, nhưng sai làn.
-Trường hợp 3 mới đúng luật.
+LUẬT: lỡ sót biển cấm rẽ trái thì đi sao?  
+🚦 Tới ngã tư mới thấy biển cấm rẽ trái, mà nhà lại ở bên trái.  
+Trường hợp 1 rẽ trái luôn.  
+Trường hợp 2 biết cấm rẽ nên quay đầu, nhưng sai làn.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn xe đang đứng ở làn nào lúc quay đầu.
 
-✅ Theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu.
-💡 Muốn quay đầu thì vào làn trong cùng từ sớm, xi nhan, nhường xe cùng chiều và ngược chiều.
+✅ Theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu.  
+💡 Muốn quay đầu thì vào làn trong cùng từ sớm, xi nhan, nhường xe cùng chiều và ngược chiều.  
 Bạn từng sót biển cấm rẽ chưa? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT cấm rẽ trái: lỡ sót biển thì sao? 🚦
-Trường hợp 2 tưởng đúng mà vẫn sai 👀
-Theo luật, cấm rẽ trái không cấm quay đầu.
-Bạn chọn trường hợp mấy? 👇
+LUẬT cấm rẽ trái: lỡ sót biển thì sao? 🚦  
+Trường hợp 2 tưởng đúng mà vẫn sai 👀  
+Theo luật, cấm rẽ trái không cấm quay đầu.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm rẽ trái: lỡ sót biển thì đi sao? #Shorts
-Mô tả: Theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu. Quay đầu phải từ làn trong cùng.
+Tiêu đề: Luật biển cấm rẽ trái: lỡ sót biển thì đi sao? #Shorts  
+Mô tả: Theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu. Quay đầu phải từ làn trong cùng.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
@@ -818,31 +818,31 @@ Mô tả: Theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu.
 
 ### Facebook
 
-LUẬT: muốn vượt xe tải thì cách bao xa?
-🚦 Xe tải bò chậm phía trước, sốt ruột muốn vượt.
-Trường hợp 1 bám đuôi 12 m chờ vượt.
-Trường hợp 2 lách trái mà không nhìn gương, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: muốn vượt xe tải thì cách bao xa?  
+🚦 Xe tải bò chậm phía trước, sốt ruột muốn vượt.  
+Trường hợp 1 bám đuôi 12 m chờ vượt.  
+Trường hợp 2 lách trái mà không nhìn gương, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn xe ở làn trái lúc bạn lách ra.
 
-✅ Theo luật, chạy 60 – 80 km/h phải cách xe trước tối thiểu 55 m.
-💡 Trước khi sang làn: nhìn gương, xi nhan, chờ đủ khe trống, vượt bên trái trong tốc độ cho phép.
+✅ Theo luật, chạy 60 – 80 km/h phải cách xe trước tối thiểu 55 m.  
+💡 Trước khi sang làn: nhìn gương, xi nhan, chờ đủ khe trống, vượt bên trái trong tốc độ cho phép.  
 Bạn hay giữ khoảng cách bao xa sau xe tải? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT vượt xe: xe tải bò chậm phía trước? 🚦
-Trường hợp 1 nhiều người làm lắm 👀
-Theo luật, 60 – 80 km/h phải cách xe trước ít nhất 55 m.
-Bạn chọn trường hợp mấy? 👇
+LUẬT vượt xe: xe tải bò chậm phía trước? 🚦  
+Trường hợp 1 nhiều người làm lắm 👀  
+Theo luật, 60 – 80 km/h phải cách xe trước ít nhất 55 m.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật khoảng cách: muốn vượt xe tải thì cách bao xa? #Shorts
-Mô tả: Theo luật, chạy 60 – 80 km/h phải cách xe trước tối thiểu 55 m.
+Tiêu đề: Luật khoảng cách: muốn vượt xe tải thì cách bao xa? #Shorts  
+Mô tả: Theo luật, chạy 60 – 80 km/h phải cách xe trước tối thiểu 55 m.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
@@ -855,31 +855,31 @@ Bám sát xe tải là tự che mất tầm nhìn của mình. Lùi ra xa thì t
 
 ### Facebook
 
-LUẬT: làn BRT trống, có được vào để quay đầu?
-🚦 Kẹt xe dài, làn BRT bên trái trống trơn, phía trước có chỗ quay đầu.
-Trường hợp 1 lách vào làn BRT cho nhanh.
-Trường hợp 2 bò theo hàng rồi cắt vạch liền, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: làn BRT trống, có được vào để quay đầu?  
+🚦 Kẹt xe dài, làn BRT bên trái trống trơn, phía trước có chỗ quay đầu.  
+Trường hợp 1 lách vào làn BRT cho nhanh.  
+Trường hợp 2 bò theo hàng rồi cắt vạch liền, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn vạch liền chỗ xe cắt sang.
 
-✅ Theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ cắt qua ở đoạn vạch đứt để rẽ hoặc quay đầu.
-💡 Trước khi cắt qua, nhìn gương và nhường xe buýt.
+✅ Theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ cắt qua ở đoạn vạch đứt để rẽ hoặc quay đầu.  
+💡 Trước khi cắt qua, nhìn gương và nhường xe buýt.  
 Đường bạn đi có làn dành riêng cho xe buýt không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT làn BRT: vào để quay đầu được không? 🚦
-Trường hợp 2 tưởng đúng mà vẫn sai 👀
-Theo luật, chỉ cắt qua làn BRT ở đoạn vạch đứt.
-Bạn chọn trường hợp mấy? 👇
+LUẬT làn BRT: vào để quay đầu được không? 🚦  
+Trường hợp 2 tưởng đúng mà vẫn sai 👀  
+Theo luật, chỉ cắt qua làn BRT ở đoạn vạch đứt.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật làn BRT: có được vào để quay đầu không? #Shorts
-Mô tả: Theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ cắt qua ở đoạn vạch đứt.
+Tiêu đề: Luật làn BRT: có được vào để quay đầu không? #Shorts  
+Mô tả: Theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ cắt qua ở đoạn vạch đứt.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
@@ -888,35 +888,35 @@ Làn trống không có nghĩa là được đi. Muốn quay đầu thì bò the
 
 ---
 
-## Video 40: xe tải chiếm làn trái, vượt bên phải? (nhóm C)
+## Video 40: xe tải đi chậm, vượt bên phải? (nhóm C)
 
 ### Facebook
 
-LUẬT: xe tải chiếm làn trái, có được vượt bên phải?
-🚦 Xe tải bò ở làn trái, bên phải lại có xe máy đang chạy.
-Trường hợp 1 vượt bên phải, lách sát xe máy.
-Trường hợp 2 đè vạch liền kép để vượt trái, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: xe tải đi chậm phía trước, có được vượt bên phải?  
+🚦 Xe tải đi chậm phía trước, sát lề phải lại có xe máy đang chạy.  
+Trường hợp 1 vượt bên phải, lách sát xe máy.  
+Trường hợp 2 đè vạch liền kép để vượt trái, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn vạch giữa đường lúc xe lấn sang.
 
-✅ Theo luật, vượt bên trái; không vượt bên phải khi xe trước không rẽ phải.
-💡 Xin vượt bằng đèn, chờ xe tải xi nhan nhường rồi mới vượt trong làn của mình.
-Bạn hay gặp xe tải chiếm làn trái không? 👇
+✅ Theo luật, vượt bên trái; chỉ vượt bên phải khi xe trước báo hoặc đang rẽ trái.  
+💡 Xin vượt bằng đèn, chờ xe tải xi nhan nhường rồi mới vượt trong làn của mình.  
+Bạn hay gặp xe tải đi chậm, khó vượt không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT vượt phải: xe tải chiếm làn trái thì sao? 🚦
-Trường hợp 1 nhiều người làm mỗi ngày 👀
-Theo luật, vượt bên trái, không vượt bên phải.
-Bạn chọn trường hợp mấy? 👇
+LUẬT vượt phải: xe tải đi chậm thì sao? 🚦  
+Trường hợp 1 nhiều người làm mỗi ngày 👀  
+Theo luật, vượt bên trái, trừ khi xe trước đang rẽ trái.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật vượt xe: có được vượt bên phải xe tải không? #Shorts
-Mô tả: Theo luật, vượt bên trái; không vượt bên phải khi xe trước không rẽ phải.
+Tiêu đề: Luật vượt xe: có được vượt bên phải xe tải không? #Shorts  
+Mô tả: Theo luật, vượt bên trái; chỉ vượt bên phải khi xe trước báo hoặc đang rẽ trái.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
@@ -929,31 +929,31 @@ Vượt bên phải nguy hiểm vì cả xe tải lẫn xe máy đều không ng
 
 ### Facebook
 
-LUẬT: bị tạt đầu thì giữ khoảng cách bao xa?
-🚦 Đang chạy 90 km/h thì một xe khác tạt ngang lên trước đầu.
-Trường hợp 1 tức quá, áp sát.
-Trường hợp 2 vượt lên tạt lại, phanh dằn mặt, càng sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: bị tạt đầu thì giữ khoảng cách bao xa?  
+🚦 Đang chạy 90 km/h thì một xe khác tạt ngang lên trước đầu.  
+Trường hợp 1 tức quá, áp sát.  
+Trường hợp 2 vượt lên tạt lại, phanh dằn mặt, càng sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn xe phía sau lúc bạn phanh.
 
-✅ Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.
-💡 Không phanh gấp, không đua. Nhả ga vài giây là khoảng cách an toàn trở lại.
+✅ Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
+💡 Không phanh gấp, không đua. Nhả ga vài giây là khoảng cách an toàn trở lại.  
 Bị tạt đầu thì bạn làm gì? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT khoảng cách: bị tạt đầu thì làm gì? 🚦
-Trường hợp 2 nguy hiểm nhất 👀
-Theo luật, trên 80 – 100 km/h phải cách xe trước ít nhất 70 m.
-Bạn chọn trường hợp mấy? 👇
+LUẬT khoảng cách: bị tạt đầu thì làm gì? 🚦  
+Trường hợp 2 nguy hiểm nhất 👀  
+Theo luật, trên 80 – 100 km/h phải cách xe trước ít nhất 70 m.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật khoảng cách: bị tạt đầu thì làm gì cho đúng? #Shorts
-Mô tả: Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.
+Tiêu đề: Luật khoảng cách: bị tạt đầu thì làm gì cho đúng? #Shorts  
+Mô tả: Theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
@@ -966,31 +966,31 @@ Người tạt đầu đã sai một lần. Mình đáp trả là thêm một c�
 
 ### Facebook
 
-LUẬT: buồn ngủ khi lái xe đường dài thì làm gì?
-🚦 Mắt díp lại giữa đoạn cao tốc dài, chưa tới trạm nghỉ.
-Trường hợp 1 chạy chậm 45 km/h cho đỡ.
-Trường hợp 2 tấp vào làn khẩn cấp để ngủ, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: buồn ngủ khi lái xe đường dài thì làm gì?  
+🚦 Mắt díp lại giữa đoạn cao tốc dài, chưa tới trạm nghỉ.  
+Trường hợp 1 chạy chậm 45 km/h cho đỡ.  
+Trường hợp 2 tấp vào làn khẩn cấp để ngủ, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn chiếc xe tải lướt qua sát bên.
 
-✅ Theo luật, không chạy dưới tốc độ tối thiểu ghi trên biển, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.
-💡 Mệt, buồn ngủ: vào trạm dừng nghỉ hoặc ra khỏi đường cao tốc rồi mới nghỉ.
+✅ Theo luật, không chạy dưới tốc độ tối thiểu ghi trên biển, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.  
+💡 Mệt, buồn ngủ: vào trạm dừng nghỉ hoặc ra khỏi đường cao tốc rồi mới nghỉ.  
 Bạn chống buồn ngủ khi lái bằng cách nào? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### TikTok
 
-LUẬT: buồn ngủ khi lái thì dừng ở đâu? 🚦
-Trường hợp 2 rất nhiều người làm 👀
-Theo luật, làn khẩn cấp chỉ cho xe gặp sự cố.
-Bạn chọn trường hợp mấy? 👇
+LUẬT: buồn ngủ khi lái thì dừng ở đâu? 🚦  
+Trường hợp 2 rất nhiều người làm 👀  
+Theo luật, làn khẩn cấp chỉ cho xe gặp sự cố.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### YouTube
 
-Tiêu đề: Luật lái xe an toàn: buồn ngủ thì dừng ở đâu? #Shorts
-Mô tả: Theo luật, không chạy dưới tốc độ tối thiểu, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.
+Tiêu đề: Luật lái xe an toàn: buồn ngủ thì dừng ở đâu? #Shorts  
+Mô tả: Theo luật, không chạy dưới tốc độ tối thiểu, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### Bình luận ghim
@@ -1003,31 +1003,31 @@ Trước chuyến đi dài hãy ngủ đủ, cứ khoảng 2 giờ lái thì ngh
 
 ### Facebook
 
-LUẬT: kẹt sau xe tải đường đèo, vượt ở đâu?
-🚦 Xe tải leo dốc chậm, khúc cua khuất sau vách núi.
-Trường hợp 1 vượt ngay trong cua.
-Trường hợp 2 qua cua rồi vượt, nhưng tim đường vẫn vạch liền.
-Trường hợp 3 mới đúng luật.
+LUẬT: kẹt sau xe tải đường đèo, vượt ở đâu?  
+🚦 Xe tải leo dốc chậm, khúc cua khuất sau vách núi.  
+Trường hợp 1 vượt ngay trong cua.  
+Trường hợp 2 qua cua rồi vượt, nhưng tim đường vẫn vạch liền.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn vạch tim đường lúc xe bắt đầu vượt.
 
-✅ Theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền hay biển cấm vượt.
-💡 Chờ tới vạch đứt, hết biển cấm vượt, nhìn rõ phía trước mới vượt.
+✅ Theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền hay biển cấm vượt.  
+💡 Chờ tới vạch đứt, hết biển cấm vượt, nhìn rõ phía trước mới vượt.  
 Bạn có hay sốt ruột sau xe tải không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT cấm vượt: kẹt sau xe tải thì vượt chỗ nào? 🚦
-Trường hợp 2 tưởng đúng mà vẫn sai 👀
-Theo luật, không vượt ở đường cong và nơi vạch liền.
-Bạn chọn trường hợp mấy? 👇
+LUẬT cấm vượt: kẹt sau xe tải thì vượt chỗ nào? 🚦  
+Trường hợp 2 tưởng đúng mà vẫn sai 👀  
+Theo luật, không vượt ở đường cong và nơi vạch liền.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật cấm vượt: kẹt sau xe tải thì vượt ở đâu? #Shorts
-Mô tả: Theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền.
+Tiêu đề: Luật cấm vượt: kẹt sau xe tải thì vượt ở đâu? #Shorts  
+Mô tả: Theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
@@ -1040,31 +1040,31 @@ Mô tả: Theo luật, không vượt ở đường cong, đầu dốc, nơi t�
 
 ### Facebook
 
-LUẬT: phố kín xe, đỗ chỗ nào mới đúng?
-🚦 Hai bên phố toàn nhà ống, lề đường gần như kín chỗ.
-Trường hợp 1 đỗ trước cửa nhà người ta.
-Trường hợp 2 sát lề rất đẹp nhưng trúng vạch vàng, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: phố kín xe, đỗ chỗ nào mới đúng?  
+🚦 Hai bên phố toàn nhà ống, lề đường gần như kín chỗ.  
+Trường hợp 1 đỗ trước cửa nhà người ta.  
+Trường hợp 2 sát lề rất đẹp nhưng trúng vạch vàng, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn mép vỉa ngay cạnh bánh xe.
 
-✅ Theo luật, không đỗ chắn lối ra vào nhà, cơ quan, không đỗ nơi có vạch vàng sát bó vỉa.
-💡 Đỗ sát lề phải, theo chiều đi, để lại số điện thoại để người khác gọi khi cần.
+✅ Theo luật, không đỗ chắn lối ra vào nhà, cơ quan, không đỗ nơi có vạch vàng sát bó vỉa.  
+💡 Đỗ sát lề phải, theo chiều đi, để lại số điện thoại để người khác gọi khi cần.  
 Phố bạn ở có hay bị đỗ chắn cửa không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT đỗ xe: phố kín xe thì đỗ đâu? 🚦
-Trường hợp 2 rất nhiều người không để ý 👀
-Theo luật, vạch vàng sát bó vỉa là cấm đỗ.
-Bạn chọn trường hợp mấy? 👇
+LUẬT đỗ xe: phố kín xe thì đỗ đâu? 🚦  
+Trường hợp 2 rất nhiều người không để ý 👀  
+Theo luật, vạch vàng sát bó vỉa là cấm đỗ.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật đỗ xe: phố kín xe thì đỗ ở đâu mới đúng? #Shorts
-Mô tả: Theo luật, không đỗ chắn lối ra vào nhà, không đỗ nơi có vạch vàng sát bó vỉa.
+Tiêu đề: Luật đỗ xe: phố kín xe thì đỗ ở đâu mới đúng? #Shorts  
+Mô tả: Theo luật, không đỗ chắn lối ra vào nhà, không đỗ nơi có vạch vàng sát bó vỉa.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
@@ -1077,31 +1077,31 @@ Trước khi tắt máy, nhìn xuống mép vỉa và nhìn sang hai bên cửa 
 
 ### Facebook
 
-LUẬT: xe hỏng trên cao tốc phải làm gì?
-🚦 Đang chạy thì BỤP, nổ lốp. Bên phải có làn dừng khẩn cấp, xe tải 80 km/h phía sau.
-Trường hợp 1 dừng ngay giữa làn, ngồi yên trong xe.
-Trường hợp 2 vào làn khẩn cấp chưa hết, đặt tam giác sát đuôi, vẫn sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: xe hỏng trên cao tốc phải làm gì?  
+🚦 Đang chạy thì BỤP, nổ lốp. Bên phải có làn dừng khẩn cấp, xe tải 80 km/h phía sau.  
+Trường hợp 1 dừng ngay giữa làn, ngồi yên trong xe.  
+Trường hợp 2 vào làn khẩn cấp chưa hết, đặt tam giác sát đuôi, vẫn sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 3, nhìn thước đo từ đuôi xe tới tấm biển.
 
-✅ Theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp và bật đèn khẩn cấp. Không vào được làn khẩn cấp thì đặt biển cảnh báo cách sau xe tối thiểu 150 m.
-💡 Mọi người ra ngoài hộ lan, người đi đặt biển cũng đi phía ngoài hộ lan.
+✅ Theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp và bật đèn khẩn cấp. Không vào được làn khẩn cấp thì đặt biển cảnh báo cách sau xe tối thiểu 150 m.  
+💡 Mọi người ra ngoài hộ lan, người đi đặt biển cũng đi phía ngoài hộ lan.  
 Trong cốp xe bạn có sẵn tam giác cảnh báo chưa? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### TikTok
 
-LUẬT xe hỏng: nổ lốp trên cao tốc thì làm gì? 🚦
-Trường hợp 2 tưởng đủ mà vẫn thiếu 👀
-Theo luật, vào làn dừng khẩn cấp, bật khẩn cấp.
-Bạn chọn trường hợp mấy? 👇
+LUẬT xe hỏng: nổ lốp trên cao tốc thì làm gì? 🚦  
+Trường hợp 2 tưởng đủ mà vẫn thiếu 👀  
+Theo luật, vào làn dừng khẩn cấp, bật khẩn cấp.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### YouTube
 
-Tiêu đề: Luật xe hỏng: nổ lốp trên cao tốc phải làm gì? #Shorts
-Mô tả: Theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp, bật đèn khẩn cấp; không vào được thì đặt biển cảnh báo cách sau xe tối thiểu 150 m.
+Tiêu đề: Luật xe hỏng: nổ lốp trên cao tốc phải làm gì? #Shorts  
+Mô tả: Theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp, bật đèn khẩn cấp; không vào được thì đặt biển cảnh báo cách sau xe tối thiểu 150 m.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong
 
 ### Bình luận ghim
@@ -1114,31 +1114,31 @@ Biển đặt 150 m là để xe chạy 80–100 km/h kịp nhìn thấy và chu
 
 ### Facebook
 
-LUẬT: xe phía sau xin vượt thì phải làm gì?
-🚦 Đường hai chiều vắng, xe phía sau nháy đèn xin vượt.
-Trường hợp 1 cứ chạy giữa đường, không nhường.
-Trường hợp 2 bị vượt thì đạp ga lên, càng sai.
-Trường hợp 3 mới đúng luật.
+LUẬT: xe phía sau xin vượt thì phải làm gì?  
+🚦 Đường hai chiều vắng, xe phía sau nháy đèn xin vượt.  
+Trường hợp 1 cứ chạy giữa đường, không nhường.  
+Trường hợp 2 bị vượt thì đạp ga lên, càng sai.  
+Trường hợp 3 mới đúng luật.  
 👀 Tua lại trường hợp 2, nhìn chiếc xe tải đang tới ở làn ngược chiều.
 
-✅ Theo luật, có xe xin vượt thì đi về bên phải phần đường xe chạy, giảm tốc, không tăng tốc khi đang bị vượt.
-💡 Xi nhan phải báo cho xe sau biết mình đã nhường.
+✅ Theo luật, có xe xin vượt thì đi về bên phải phần đường xe chạy, giảm tốc, không tăng tốc khi đang bị vượt.  
+💡 Xi nhan phải báo cho xe sau biết mình đã nhường.  
 Bạn có hay nhường khi có xe xin vượt không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT nhường đường: xe sau xin vượt thì sao? 🚦
-Trường hợp 2 nguy hiểm hơn bạn nghĩ 👀
-Theo luật, đi sát phải, không tăng tốc khi bị vượt.
-Bạn chọn trường hợp mấy? 👇
+LUẬT nhường đường: xe sau xin vượt thì sao? 🚦  
+Trường hợp 2 nguy hiểm hơn bạn nghĩ 👀  
+Theo luật, đi sát phải, không tăng tốc khi bị vượt.  
+Bạn chọn trường hợp mấy? 👇  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: xe sau xin vượt thì làm gì? #Shorts
-Mô tả: Theo luật, có xe xin vượt thì đi về bên phải, giảm tốc, không tăng tốc khi đang bị vượt.
+Tiêu đề: Luật nhường đường: xe sau xin vượt thì làm gì? #Shorts  
+Mô tả: Theo luật, có xe xin vượt thì đi về bên phải, giảm tốc, không tăng tốc khi đang bị vượt.  
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim

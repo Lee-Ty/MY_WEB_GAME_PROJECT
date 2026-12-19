@@ -74,7 +74,7 @@ POPS = [(P1, 'Vượt bên phải, lách sát xe máy', 'Xe tải và xe máy kh
         (P2, 'Đè vạch liền kép để vượt trái', 'Vạch liền kép giữa đường không được đè. Lấn sang chiều ngược lại là đối đầu.'),
         (P3, 'Xin vượt, chờ xe tải nhường', 'Nháy đèn, chờ xe tải xi nhan sang phải. Vượt bên trái trong làn của mình.')]
 LUAT = ('Vượt xe: bên trái, khi được nhường',
-        '• Vượt bên trái; không vượt bên phải khi xe trước không rẽ phải.\n• Không đè vạch liền, không lấn làn ngược chiều.\n• Xe chậm phải đi làn bên phải, nhường khi có xe xin vượt.',
-        'Luật TTATGTĐB 2024 (quy định vượt xe, sử dụng làn đường) · Điều 13')
+        '• Vượt bên trái; chỉ vượt bên phải khi xe trước báo hoặc đang rẽ trái.\n• Không đè vạch liền, không lấn làn ngược chiều.\n• Xe chậm phải đi làn bên phải, nhường khi có xe xin vượt.',
+        'Luật TTATGTĐB 2024 (quy định vượt xe, sử dụng làn đường) · Điều 13, 14')
 ket('XE TẢI BÒ LÀN TRÁI: VƯỢT SAO?', [], {}, OBJS, V, CUES, ZOOMS, T2, T3, T4, POPS, LUAT, 'v40.json',
     sua=lambda S: S['map'].update({'groundColor': '#8dbb7f', 'tiles': False}))

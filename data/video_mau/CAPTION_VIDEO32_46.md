@@ -282,32 +282,32 @@ Làn trống không có nghĩa là được đi. Muốn quay đầu thì bò the
 
 ---
 
-## Video 40: xe tải chiếm làn trái, vượt bên phải? (nhóm C)
+## Video 40: xe tải đi chậm, vượt bên phải? (nhóm C)
 
 ### Facebook
 
-LUẬT: xe tải chiếm làn trái, có được vượt bên phải? 🚦
-Xe tải bò ở làn trái, bên phải lại có xe máy đang chạy.
+LUẬT: xe tải đi chậm phía trước, có được vượt bên phải? 🚦
+Xe tải đi chậm phía trước, sát lề phải lại có xe máy đang chạy.
 Trường hợp 1 vượt bên phải, lách sát xe máy. Trường hợp 2 đè vạch liền kép để vượt trái, vẫn sai. Trường hợp 3 mới đúng luật.
 👀 Tua lại trường hợp 2, nhìn vạch giữa đường lúc xe lấn sang.
 
-✅ Theo luật, vượt bên trái; không vượt bên phải khi xe trước không rẽ phải.
+✅ Theo luật, vượt bên trái; chỉ vượt bên phải khi xe trước báo hoặc đang rẽ trái.
 💡 Xin vượt bằng đèn, chờ xe tải xi nhan nhường rồi mới vượt trong làn của mình.
-Bạn hay gặp xe tải chiếm làn trái không? 👇
+Bạn hay gặp xe tải đi chậm, khó vượt không? 👇
 
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT vượt phải: xe tải chiếm làn trái thì sao? 🚦
+LUẬT vượt phải: xe tải đi chậm thì sao? 🚦
 Trường hợp 1 nhiều người làm mỗi ngày 👀
-Theo luật, vượt bên trái, không vượt bên phải. Bạn chọn trường hợp mấy? 👇
+Theo luật, vượt bên trái, trừ khi xe trước đang rẽ trái. Bạn chọn trường hợp mấy? 👇
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
 Tiêu đề: Luật vượt xe: có được vượt bên phải xe tải không? #Shorts
-Mô tả: Theo luật, vượt bên trái; không vượt bên phải khi xe trước không rẽ phải.
+Mô tả: Theo luật, vượt bên trái; chỉ vượt bên phải khi xe trước báo hoặc đang rẽ trái.
 #LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim

@@ -1,5 +1,125 @@
 # CURRENT STATUS (17/12/2026)
 
+## Mới nhất (20/12/2026, lần 129): bài 30 dùng vệt bánh xe có sẵn, bỏ hiệu ứng Hành trình
+- Người dùng không thích dải xanh lần 128, muốn vệt bánh xe như bài 9. `video30_vong_xuyen_quay_ve_hem_4.json` (ghi đè bản lần 128): xe r3 có hiệu ứng `path` từ giây 26,1 tới 42,6, `len` 80, chỉ vệt bánh và mũi tên.
+- Đã gỡ `hanhtrinh.js` khỏi `src/` và `patch.py`. File cảnh còn hiệu ứng `tuyen` thì `migrate3` đổi sang `path`.
+- Kiểm tra: `kiem_tra.py` ĐẠT; vị trí xe giống bản `_3`; xem ảnh hai kênh; xuất thử 6 giây; `quick_check.js` 0 lỗi JS. So với `app_v145.html` chỉ khác một dòng trong `migrate3`.
+- Bản trước: `history/app_v146.html`. **Bản kế tiếp lưu thành `history/app_v147.html`.**
+
+## Trước đó (20/12/2026, lần 128, ĐÃ BỎ): hiệu ứng "🧭 Hành trình", bài 30 bản 4
+- Module mới `hanhtrinh.js`, hiệu ứng `tuyen` gắn vào xe: vẽ trọn tuyến xe sẽ đi trên mặt đường theo Lịch trình, tự vẽ ra trong `ve` giây, phần đã đi mờ lại. Ô chỉnh: từ điểm, tới điểm, dài thêm, bề rộng, màu.
+- `video30_vong_xuyen_quay_ve_hem_4.json`: trường hợp 3 có hành trình từ giây 26,2 tới 42,6. Dựng trên bản `_3` người dùng tự sửa (chữ thẻ mẹo). Xe chạy không đổi. Bản 1, 2 đã vào `old/`. Video dài 55,1 giây như bản trước.
+- Kiểm tra: `kiem_tra.py` ĐẠT; vị trí xe giống bản `_3` ở mọi giây; xuất thử 6 giây; kênh Chính giống bản app trước ở 12 khung; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v145.html`.
+
+## Trước đó (20/12/2026, lần 127): nhãn góc video Thầy Hiếu là mẫu 1 "Dải số đỏ"
+- Người dùng thấy nhãn lần 126 chật, xem 5 mẫu (`deliverables/mau_nhan_sdt/`) rồi chọn **mẫu 1**: nền đen đặc, logo tròn, tên và DẠY LÁI XE ở trên, số điện thoại trên dải đỏ ở dưới (`nhanTH`, `thayhieu.js`). Tựa đề mở đầu không đổi.
+- Kiểm tra: khung dọc và ngang, không chạm thẻ mẹo; kênh Chính giống bản trước ở 12 khung; hình 4 loại xe không đổi; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v144.html`.
+
+## Trước đó (20/12/2026, lần 126): số điện thoại cạnh logo Thầy Hiếu
+- Số 0945 614 614 (`SDT_TH`, `thayhieu.js`) hiện ở nhãn góc video (`nhanTH`) và đầu tựa đề mở đầu (`ky`, `style_ngoctrai.js`). Không ghi lên xe. Kênh Chính không có.
+- Kiểm tra: khung dọc và ngang; kênh Chính giống bản trước ở 12 khung; hình 4 loại xe không đổi; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v143.html`.
+
+## Trước đó (20/12/2026, lần 125): mở đầu cho 21 bài cũ; vệt gió Thầy Hiếu theo tốc độ
+- Bài 1 – 18, 24, 25, 26 có bản mới bật tựa đề mở đầu (`S.tuaDe`, 1 giây), nay đủ 46 bài. Bài 1 – 12, 15, 17, 24 có chữ riêng `tuaDe.chu`; tiêu đề trong video không đổi. Bài 9 bật lại "chạy lại từ đầu chu trình" (`rec.restart`), nếu tắt thì có lúc xuất ra không có mở đầu. Bản n-2 đã chuyển vào `old/`.
+- Từ 55 giây trở lên, chưa rút: bài 9 (67,8 giây), 18 (66,8), 10 (55,6; trước khi có mở đầu là 54,6).
+- Vệt gió kênh Thầy Hiếu (`windLevel`, `windGach`): độ đậm, độ dài, quãng trôi tăng dần; tới 10 km/h không có, 20 – 30 km/h gần như không thấy, từ 90 km/h rõ nhất. Kênh Chính không đổi.
+- `tuade.js`: cảnh không có xe chính (bài 5) thì tựa đề vẽ xe con đầu tiên.
+- Kiểm tra: 21 bài × 2 kênh, mở đầu đúng 1 giây, phần cảnh giống bản cũ (vị trí xe và điểm ảnh lấy mẫu, mỗi 5 giây); xuất MP4 thử 4 giây bài 9; kênh Chính giống bản trước ở 4 khung bài 40; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v142.html`.
+
+## Trước đó (20/12/2026, lần 124): sắp xếp lại thanh công cụ
+- Thứ tự nhóm: Kênh | 📂 Mở, 💾 Lưu | ↶ ↷ (chỉ còn icon) | Chạy, Về đầu, Tự lái, đồng hồ | Toàn map, Theo xe, Tốc độ, Thanh thời gian | Khung xuất, Quay video, **🎬 Export** | Caption | thông báo | Nâng cao, Phím tắt. HTML và CSS nằm trong `patch.py`.
+- `#bOpen`, `#bSave`, `#bExport` dùng chung hàm với nút trong tab Tệp: `chonFile`, `moFile`, `luuFile` (`events.js`), `exportNut` (`export.js`). Ô `#fin` chuyển từ bảng lên thanh công cụ. Khi đang xuất, Export thành "⏹ Hủy xuất" và nút Mở bị khoá; bấm đúp chỉ xuất một lượt.
+- Kiểm tra: mở cùng một file hai lần, lưu, hoàn tác, làm lại, xuất MP4 thật, hủy xuất; bề rộng 400 – 2300 px; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v141.html`.
+
+## Trước đó (20/12/2026, lần 123): vệt gió kênh Thầy Hiếu là mẫu 1 "Gạch gió rời"
+- Người dùng chê vệt thẳng lần 122 (đứng yên, dính đuôi, trông như vật gắn vào xe), xem 6 mẫu động (`deliverables/mau_vet_gio/`) rồi chọn **mẫu 1**. `windGach` (`wind.js`): 3 gạch (xe máy 2), bung ra cách đuôi 0,45 m, trôi về sau rồi tan trong 0,5 giây; có từ 5 km/h. `windThang` đã xoá. Kênh Chính không đổi.
+- Kiểm tra: khớp mẫu đã gửi (bài 12, 40); kênh Chính giống bản trước ở 18 khung; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v140.html`.
+
+## Trước đó (19/12/2026, lần 122): vệt gió kênh Thầy Hiếu
+- Người dùng muốn vệt gió "đủ nhìn thôi, không lố lăng". Kênh Thầy Hiếu dùng `windThang` (`wind.js`): 3 đường thẳng (xe máy 2) sát đuôi, dài khoảng 0,8 – 2 m theo tốc độ, có từ 5 km/h (kênh Chính từ 20 km/h). Các ô chỉnh vệt gió cũ vẫn dùng được. Kênh Chính không đổi.
+- Kiểm tra: kênh Chính giống bản trước ở 18 khung; xem ảnh ở 20, 60, 100 km/h (bài 12, 40, 19); `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v139.html`.
+
+## Trước đó (19/12/2026, lần 121): kênh Thầy Hiếu bỏ thẻ "TRƯỜNG HỢP n" lúc chuyển cảnh
+- Bọc `cutFade` trong `thayhieu.js`: thẻ có chữ bắt đầu bằng "TRƯỜNG HỢP" không hiện giữa màn tối. Giữ nguyên màn tối, nhãn nhỏ "TRƯỜNG HỢP 2/3" ở góc, và các thẻ khác ("LUẬT NÓI GÌ?", "GHI NHỚ", "TÌNH HUỐNG n", "LẦN n"...). Không sửa file cảnh, kênh Chính không đổi.
+- Kiểm tra: soát mọi mốc chuyển cảnh của các cảnh đang dùng trong `data/video_mau` ở hai kênh; kênh Chính giống bản trước ở 18 khung; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v138.html`.
+
+## Trước đó (19/12/2026, lần 120): thẻ tốc độ kênh Thầy Hiếu trong hơn
+- Nền và viền thẻ tốc độ trên đầu xe còn 50% (`theMo`, `thayhieu.js`), số và chữ KM/H giữ đậm. Áp cho mọi kiểu hình khi ở kênh Thầy Hiếu. Kênh Chính không đổi.
+- Kiểm tra: kênh Chính giống bản trước ở 18 khung (bài 1, 12, 40); xem ảnh ngày và đêm; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v137.html`.
+
+## Trước đó (19/12/2026, lần 119): kênh Thầy Hiếu không có quầng sáng xe chính
+- Người dùng xem bản quầng đỏ (lần 118) rồi chốt ẩn luôn. `drawQuang` không vẽ gì khi ở kênh Thầy Hiếu; bảng chỉnh quầng ở kênh này cũng ẩn. Kênh Chính và file cảnh không đổi.
+- Kiểm tra: kênh Chính giống bản trước ở 18 khung (bài 1, 12, 40); `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v136.html`.
+
+## Trước đó (19/12/2026, lần 117–118): nút chép caption; quầng đỏ kênh Thầy Hiếu
+- Cạnh nút kênh có ô chọn Facebook / TikTok / YouTube và nút **📋 Chép caption bài N**: chép caption của bài đang mở, đúng kênh đang bật. Nhãn nút đổi theo kênh và cảnh. `src/modules/caption.js`.
+- Caption nằm sẵn trong bản dựng, sinh từ `data/video_mau/CAPTION_TONG_HOP.md` (Chính, 31 bài) và `CAPTION_THAY_HIEU.md` (Thầy Hiếu, 46 bài). Dựng thì phải chép hai file này vào thư mục dựng (thiếu thì `patch.py` dừng và báo). Sửa caption xong phải dựng lại.
+- Kênh Chính **chưa có caption**: bài 1 – 11, 18, 24 – 26. App báo rõ, không lấy caption kênh kia.
+- Số bài lấy từ tên file lúc mở, nhớ ở `S.bai` (theo cảnh khi lưu, tải lại, hoàn tác). Cảnh mở từ trước bản này phải mở lại file một lần.
+- Nút chép nguyên văn mục của nền tảng (YouTube gồm cả chữ "Tiêu đề:", "Mô tả:"); không gồm bình luận ghim.
+- Quầng đỏ hẹp 50% ở kênh Thầy Hiếu (đã bỏ ở lần 119).
+- Kiểm tra: mở 145 file cảnh (cả `old/`) qua `file://`, hai kênh, ba nền tảng, so clipboard với file caption: khớp hết 231 caption. Kênh Chính giống bản trước ở 18 khung (bài 1, 12, 40). `quick_check.js` 0 lỗi JS. Chỉ thử trong Chromium chạy ngầm, chưa xuất MP4.
+- Bản trước: `history/app_v135.html`.
+
+## Trước đó (19/12/2026, lần 116): vạch vàng phân chiều
+- Người dùng chốt: **vạch trắng phân làn cùng chiều, vạch vàng phân hai chiều xe chạy**. `ramp` có thêm `edgeCol` ('' trắng | 'yellow' vàng; `ramp.js`, gương ở `guong.js`). Quy tắc đã ghi vào skill `dung-canh-sa-ban` (SKILL.md, engine.md) và `kiem_tra.py` báo LỖI khi sai.
+- Bài 40 bản 8 đã đổi tim đường kép sang vàng. Bài 32 (bản 7), 43 (bản 5), 46 (bản 5) cũng đã đổi, chỉ khác bản trước ở màu tim đường; các bản cũ hơn giữ nguyên. Bộ sinh trong `cong_cu_top6/` chưa thêm `edgeCol`.
+- Kiểm tra: kênh Chính giống bản trước ở 102 khung; `quick_check.js` 0 lỗi JS.
+- Bản trước: `history/app_v134.html`.
+
+## Trước đó (19/12/2026, lần 114): hai mẫu mở đầu kênh Thầy Hiếu
+- Người dùng chê bản vô lăng hoạt hình (lần 113), xem 10 mẫu (`deliverables/mau_hieu_phan/10_mau_mo_dau/`) rồi bảo làm thử **mẫu 1 "Vành logo"** và **mẫu 10 "Đèn tín hiệu"**. Cả hai đã vào app (`TDTH.vanh`, `TDTH.den` trong `style_ngoctrai.js`), có khung dọc và ngang; **người dùng đã chốt Đèn tín hiệu** (mặc định từ lần 115), Vành logo giữ lại để đổi khi cần.
+- Chọn ở tab Tệp & xuất > Tựa đề mở đầu clip (có ảnh xem trước). Mẫu là cài đặt của kênh (`localStorage sabanTuaTH2`, `setTuaTH`), không ghi vào file cảnh; màu nền của mẫu Vành logo ghi ở `S.tuaDe.mauTH`.
+- Kiểm tra: kênh Chính giống bản trước ở 102 khung; `quick_check.js` 0 lỗi JS; xuất hai MP4 8 giây từ bài 40 bản 8.
+- Bản trước: `history/app_v133.html`.
+- Bài 40 bản 8 (`video40_xe_tai_bo_lan_trai_8.json`): TH3 xe tải xi nhan phải liên tục từ 27,1 s tới khi xe chính vượt qua 10,5 m, rồi xi nhan trái và về lại làn; máy quay lùi nhẹ ở đoạn này; phần luật lùi 1,6 giây.
+
+## Trước đó (19/12/2026, lần 113): tựa đề Thầy Hiếu là vô lăng nhìn từ ghế lái
+- Người dùng yêu cầu bỏ chiếc xe chạy vào và thay hình tròn xoay bằng vô lăng đẹp. `tdVeTH` vẽ lại: kính lái có đường đang chạy tới, táp-lô, hai đồng hồ, vô lăng (`voLangTH`) mang logo HIEUPHAN ở giữa, đánh lái rồi trả thẳng; chữ nằm trên nền trời. Khung ngang: vô lăng bên trái, chữ bên phải.
+- Kiểm tra: kênh Chính giống bản trước ở 102 khung; `quick_check.js` 0 lỗi JS; xuất MP4 8 giây được. Ảnh: `deliverables/mau_hieu_phan/tua_de_vo_lang.jpg`.
+- Bản trước: `history/app_v131.html`.
+
+## Trước đó (19/12/2026, lần 112): chỉnh kênh Thầy Hiếu; bài 40 bản 7
+- Người dùng chốt cho kênh Thầy Hiếu: **không có camera phạt nguội** (khung quay, REC, khung bám, chấm đỏ, dòng ĐÃ GHI HÌNH, chớp, tiếng chụp; câu "camera ghi hình" trong thẻ cũng tự bỏ); **logo phải đủ chữ HIEUPHAN** (`logoTH` chữ đúng chỗ bản gốc, `logoDoc` chữ to ở dưới cho chỗ nhỏ; mũ bảo hiểm và nút bấm quá nhỏ nên chỉ có hình); **chân thẻ "Follow Thầy Hiếu để lái xe an toàn"** (`CHAN_TH`, không hashtag).
+- Tựa đề Thầy Hiếu: xe vào từ mép trái, ôm cua trái rồi thẳng lên, vô lăng đánh theo khúc cua (kênh Chính: xe chạy thẳng từ dưới lên).
+- Bài 40 bản 7 (`video40_xe_tai_bo_lan_trai_7.json`, sửa thẳng từ bản 6, chưa đưa vào `v40.py`): mỗi chiều 1 làn ô tô 3,5 m + lề xe máy 1,6 m. TH1 xe máy bị ép dạt ra mép; TH3 xe tải nép sát phải, xe chính vượt trong làn của mình. Tiêu đề mới: "XE TẢI ĐI CHẬM: VƯỢT SAO?"; lời thoại, thẻ cuối và caption bài 40 đã bỏ chữ "làn trái" (tên file giữ nguyên).
+- Kiểm tra: kênh Chính giống bản trước ở 102 khung; `quick_check.js` 0 lỗi JS; bài 40 chạy hết, 0 va chạm; xuất MP4 8 giây được.
+- Bản trước: `history/app_v130.html`.
+
+## Trước đó (19/12/2026, lần 111): bản đồ và cảnh riêng cho kênh Thầy Hiếu
+- `src/modules/style_ngoctrai.js` (mới): kiểu "Sa bàn ngọc trai". Nhà trắng ngọc viền vàng, cây khối bóng mềm (4 loại), ruộng, sông, vòng xuyến có đài phun, trạm buýt, đèn, giá long môn, lưới sa bàn trên nền; thẻ mẹo, tiêu đề, bong bóng, dấu ✓ ✗, bảng kết quả, khung gương; tựa đề mở đầu hình vô lăng (4 màu, `S.tuaDe.mauTH`).
+- Tự dùng khi ở kênh Thầy Hiếu. Kiểu hình của kênh này nhớ riêng theo máy (`localStorage sabanStyleTH`, `styleTH`), không đụng `S.view.style` của kênh Chính. Kiểu có trường `kenh` chỉ hiện ở kênh đó.
+- `style_dongho_chu.js`, `style_dongho_popup.js` thành hàm `CHU_KIEU(BO)`, `POP_KIEU(BO)`: kiểu khác dùng lại bố cục, chỉ đưa chất liệu riêng. `guong.js` lấy màu từ `styleOf().gk`.
+- Kiểm tra: kênh Chính giống từng điểm ảnh bản trước ở 102 khung (12 cảnh, 2 kiểu, có tựa đề và gương); `quick_check.js` 0 lỗi JS; xuất MP4 8 giây ở kênh Thầy Hiếu được. Chưa xuất trọn bài.
+- Bản trước: `history/app_v129.html`.
+
+## Trước đó (19/12/2026, lần 110): tách hai kênh Chính / Thầy Hiếu
+- Nút **Chính / Thầy Hiếu** ở đầu thanh công cụ (`#bKenh`), cũng có ở tab Map > "📺 Kênh" (thay mục "Kiểu xe" cũ; ô ở tab Xe đã bỏ).
+- Kênh là cài đặt của app (`localStorage sabanKieuXe`), **không lưu trong file cảnh**: hai kênh dùng chung file mẫu, chuyển kênh không sửa `S`. `S.view.kieuXe` cũ bị bỏ qua.
+- Đổi theo kênh: xe, dòng chân và chữ trong thẻ mẹo, tiêu đề, tựa đề mở đầu (logo, nhãn THẦY HIẾU DẠY LÁI XE), nhãn góc video, tên file xuất (`-thay-hieu`). Tên kênh đổi lúc vẽ bằng `kenhChu()`; dòng chân riêng cho Thầy Hiếu lưu ở `popup.footerTH`.
+- Đang xuất hoặc quay thì không cho đổi kênh.
+- Kiểm tra: kênh Chính giống từng điểm ảnh bản trước ở 72 khung; 139 file mẫu ở kênh Thầy Hiếu không còn chữ "Lái Cứng"; `quick_check.js` 0 lỗi JS; xuất thử MP4 8 giây được.
+- Bản trước: `history/app_v128.html`.
+
+## Trước đó (19/12/2026, lần 109): chọn Kiểu Chính / Kiểu Thầy Hiếu
+- `src/modules/thayhieu.js` (mới): 12 loại xe và người vẽ lại theo chất "Ngọc trai vàng". Chọn ở tab Map > "🚗 Kiểu xe" (có ảnh) hoặc tab Xe. Lưu `S.view.kieuXe`; file chưa chọn thì theo lựa chọn gần nhất trên máy (`localStorage sabanKieuXe`), mặc định Kiểu Chính. Độc lập với "Kiểu hình vẽ".
+- Người dùng chốt: **logo chỉ có trên xe chính**. Xe phụ giữ màu riêng, viền crôm; xe ưu tiên, xe quân sự giữ màu nhận diện.
+- Kèm Kiểu Thầy Hiếu: nhãn góc trái video (`S.view.nhanTH`, ẩn được), logo tựa đề mở đầu đổi sang Hiếu Phan (`logoTH`, gọi trong `tuade.js`).
+- Kiểm tra: Kiểu Chính giống từng điểm ảnh bản cũ ở 72 khung (12 cảnh, 2 kiểu hình); `quick_check.js` 0 lỗi JS; xuất thử MP4 8 giây và giải mã lại được.
+- Caption trang Thầy Hiếu cho bài 1–46: `data/video_mau/CAPTION_THAY_HIEU.md`. Ảnh mẫu: `deliverables/mau_hieu_phan/`.
+- Bài 40 (19/12/2026): đã sửa câu luật ở popup cuối thành "chỉ vượt bên phải khi xe trước báo hoặc đang rẽ trái" trong `video40_xe_tai_bo_lan_trai_6.json`, `v40.py` và hai file caption cũ. Các bản cảnh 1–5 giữ nguyên, còn câu sai: **chỉ dùng bản 6 trở lên (mới nhất: bản 7)**.
+- Bản trước: `history/app_v127.html`.
+
 ## Mới nhất (19/12/2026, lần 108): sửa app đơ khi có người, vật được viền sáng
 - Nguyên nhân: `hlDraw` (`extra3.js`) chép cả khung hình hơn 50 lần cho mỗi vật đang nháy viền (`hl`); app vẽ lại cả khi đang dừng nên kim đứng ở đoạn đó là đơ. Bài dính: 10, 12, 15, 34, 35, 44, 45.
 - Sửa: chỉ dựng viền trong ô nhỏ quanh vật (`hlBox`), cho xe, người, biển, nhà, vật vùng. Đèn, cây, cột đèn, giá long môn có `hl` vẫn vẽ cả khung như cũ.

@@ -3,6 +3,24 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (20/12/2026) Xác nhận lần 129: vệt bánh xe chỉ hướng ở trường hợp 3 bài 30 (bản `_4`).
+- [x] (20/12/2026) Nhãn góc video Thầy Hiếu có số điện thoại: người dùng chọn mẫu 1 "Dải số đỏ" (lần 127).
+- [ ] (20/12/2026) Xác nhận lần 125: mở đầu của 21 bài cũ (chữ, màu) và vệt gió Thầy Hiếu theo tốc độ.
+- [ ] (20/12/2026) Bài 9, 10, 18 từ 55 giây trở lên: người dùng quyết có rút ngắn không.
+- [ ] (20/12/2026) Xác nhận lần 124: thanh công cụ xếp lại, có 📂 💾 và nút Export.
+- [x] (20/12/2026) Vệt gió kênh Thầy Hiếu: người dùng chọn mẫu 1 "Gạch gió rời" (lần 123).
+- [ ] (19/12/2026) Xác nhận lần 121: kênh Thầy Hiếu không còn thẻ "TRƯỜNG HỢP n" lúc chuyển cảnh.
+- [ ] (19/12/2026) Xác nhận lần 120: nền thẻ tốc độ kênh Thầy Hiếu trong còn 50%.
+- [ ] (19/12/2026) Xác nhận lần 117–118: menu Facebook / TikTok / YouTube, nút chép caption.
+- [x] (19/12/2026) Quầng sáng xe chính ở kênh Thầy Hiếu: người dùng chốt ẩn (lần 119).
+- [ ] (19/12/2026) Kênh Chính chưa có caption bài 1 – 11, 18, 24 – 26: người dùng quyết có viết không.
+- [ ] (19/12/2026) Xác nhận lần 109–110: Kiểu Thầy Hiếu, nút chuyển kênh Chính / Thầy Hiếu và `CAPTION_THAY_HIEU.md`.
+- [ ] (19/12/2026) Xác nhận lần 111: bản đồ, cảnh vật, thẻ, tựa đề vô lăng của kênh Thầy Hiếu.
+- [ ] (19/12/2026) Xác nhận lần 112 và bài 40 bản 7.
+- [x] (19/12/2026) Chốt mẫu mở đầu kênh Thầy Hiếu: Đèn tín hiệu.
+- [ ] (19/12/2026) Xác nhận bài 40 bản 8 (xe tải xi nhan, nhường rồi về làn).
+- [x] (19/12/2026) Đổi tim đường sang vàng ở bài 32 (bản 7), 43 (bản 5), 46 (bản 5).
+- [x] (19/12/2026) Sửa câu luật vượt phải bài 40: dùng `video40_xe_tai_bo_lan_trai_6.json`.
 - [ ] (19/12/2026) Xác nhận lần 108: app hết đơ ở cảnh có người được viền sáng (bài 34, 35, 44, 45).
 - [ ] (18/12/2026) Xem bài 37 bản `_7` (vạch vàng đứt ở chỗ quay đầu).
 - [ ] (18/12/2026) Xem bài 31 bản `_7` (tiêu đề mới), bài 32 bản `_5` (đoàn xe, kẹt cầu) bài 33 bản `_5` (sửa map lối ra, thêm biển) bài 34 bản `_6` (đường đông, kẹt xe) bài 38 bản `_5` (TH3 chờ đủ 55 m mới sang làn) bài 39 bản `_6` (vạch đứt chỗ quay đầu, vạch làn xe buýt trắng) và các bài 35–46 còn lại đã bỏ dải LUẬT (`_4`, bài 37 `_7`). Bài 31 (hết biển 40, khu đông dân cư, tối đa 50, vượt qua vạch vàng nét đứt) và `CAPTION_VIDEO31.md`.

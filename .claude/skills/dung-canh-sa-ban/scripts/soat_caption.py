@@ -25,6 +25,8 @@ for b in bai[1:]:
         nen, than = m[1].split()[0], m[2].strip()
         dem += 1
         noi = f'{ten} / {nen}'
+        dinh = [x for x, y in zip(m[2].split('\n'), m[2].split('\n')[1:]) if x.strip() and y.strip() and not x.rstrip('\r').endswith('  ')]
+        if dinh: loi.append(f'{noi}: {len(dinh)} dòng thiếu hai dấu cách ở cuối, mở xem sẽ bị dính thành một đoạn')
         dau = next((l for l in than.splitlines() if l.strip() and not l.startswith(('-', '`'))), '')
         dau = re.sub(r'^(Tiêu đề|Mô tả)\s*:\s*', '', dau.strip(' *'))
         if not khong_dau(dau).startswith('luat'): loi.append(f'{noi}: dòng đầu không mở bằng "LUẬT": {dau[:60]}')
