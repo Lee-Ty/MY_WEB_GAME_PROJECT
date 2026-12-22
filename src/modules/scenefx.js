@@ -102,13 +102,20 @@ function futurePoses(o,len){const out=[],v=o.v,snap=q=>({x:q.x,y:q.y,h:q.h,th:q.
  while(q.s<end-.01){q.s=Math.min(end,q.s+.1);followPath(q);if(v.type=='container')trailStep(q);out.push(snap(q))}return out}
 const posePt=(p,fwd,side)=>[p.x+Math.cos(p.h)*fwd-Math.sin(p.h)*side,p.y+Math.sin(p.h)*fwd+Math.cos(p.h)*side];
 function strokeTrack(g,pts,width,color,dash){g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.setLineDash([])}
+// xe container: đầu kéo và rơ-moóc quét chung MỘT vùng (người dùng, 22/12/2026: tách hai dải khó nhìn). Vẽ mọi tư thế lên tấm riêng rồi mới phủ màu, nên không có chỗ đậm gấp đôi hay viền ở giữa
+let quetCv=null;
+function quetGop(g,R,A,mau,al){const cw=g.canvas.width,ch=g.canvas.height,p=new Path2D();if(!quetCv)quetCv=document.createElement('canvas');if(quetCv.width!=cw||quetCv.height!=ch){quetCv.width=cw;quetCv.height=ch}
+ R.forEach(q=>{for(const b of boxesOf(q)){const D=b.dim||A,l=D.l/2,w=D.w/2;[[l,-w],[l,w],[-l,w],[-l,-w]].forEach(([x,y],j)=>{const c=posePt(b,x,y);j?p.lineTo(...c):p.moveTo(...c)});p.closePath()}});
+ const t=quetCv.getContext('2d');t.save();t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-over';t.clearRect(0,0,cw,ch);t.setTransform(g.getTransform());t.lineJoin='round';t.strokeStyle=mau;t.lineWidth=.22;t.stroke(p);t.globalCompositeOperation='destination-out';t.fillStyle='#000';t.fill(p);t.globalCompositeOperation='source-over';t.globalAlpha=.32;t.fillStyle=mau;t.fill(p);t.restore();
+ g.save();g.globalAlpha=al;g.setTransform(1,0,0,1,0,0);g.drawImage(quetCv,0,0);g.restore()}
 // lớp mặt đất, nằm dưới xe; đang ở toạ độ map
 function drawPathGuides(g){for(const {o,f,age,left} of activeFx()){if(f.type!='path')continue;pathDef(f);const t=o.v.type;if(t=='ped')continue;const P=futurePoses(o,clamp(+f.len||16,3,80));if(P.length<2)continue;
   const A=TYPES[t],slim=t=='moto'||t=='bike',al=clamp(Math.min(age/.3,left/.3),0,1),front=AXLE[t].f*A.l,rear=-AXLE[t].r*A.l;
   const R=P.slice(0,Math.max(2,Math.ceil(P.length*clamp(age/.6,0,1))));
   g.save();g.lineCap='round';g.lineJoin='round';
   // vùng phủ: dải nằm giữa hai mép thân xe, tô một màu rồi viền mảnh ở hai mép
-  if(f.area){for(let c=0;c<boxesOf(R[0]).length;c++){const L=[],Rt=[];for(const p of R){const b=boxesOf(p)[c],hw=(b.dim||A).w/2;L.push(posePt(b,0,-hw));Rt.push(posePt(b,0,hw))}
+  if(f.area&&t=='container')quetGop(g,R,A,f.color,al);
+  else if(f.area){for(let c=0;c<boxesOf(R[0]).length;c++){const L=[],Rt=[];for(const p of R){const b=boxesOf(p)[c],hw=(b.dim||A).w/2;L.push(posePt(b,0,-hw));Rt.push(posePt(b,0,hw))}
    const path=()=>{g.beginPath();L.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));for(let i=Rt.length-1;i>=0;i--)g.lineTo(...Rt[i]);g.closePath()};
    g.globalAlpha=al*.26;g.fillStyle=f.color;path();g.fill();
    g.globalAlpha=al*.8;g.strokeStyle=f.color;g.lineWidth=.07;path();g.stroke()}}

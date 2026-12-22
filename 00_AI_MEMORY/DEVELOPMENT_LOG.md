@@ -15,7 +15,138 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 22/12/2026: bài 47 bản 3, soát xe cán lề, dấu ✓ ✗ lệch (không sửa app)
+- Bẫy: `kiem_tra.py` chỉ bắt va chạm, không bắt xe cán góc lề ngã tư. Thêm `soat_le.py` (bốn góc thân xe so với mặt đường thật).
+- Bẫy: `drawMarks` né cụm đèn bằng `dodgeLamps`, nên dấu ✓ ✗ rời khỏi xe khi xe ở gần đèn. Thêm `soat_dau.py` để đo.
+- Bài học: người dùng gửi ảnh mẫu thì tách hình từ chính ảnh đó (dò chấm sáng) rồi vẽ lại, đừng vẽ phỏng.
+
+## 22/12/2026 (lần 139): đèn trong gương, bài 45, bài 47 – 52 (bản trước lưu `history/app_v156.html`)
+- `guong.js`: `denXe` vẽ đèn đè lên xe trong khung, lấy trạng thái từ `activeFx`, `sigOf`, `blinkLit` nên luôn khớp xe trên đường; quầng có cỡ tối thiểu theo bề rộng khung để xe còn xa vẫn thấy.
+- Bẫy: thước dài đừng lấy hướng theo đầu xe đang đứng; xe chếch 1 – 2 độ thì 150 m lệch mấy mét. Lấy hướng đường.
+- Bộ sinh: `cong_cu_top6/v47.py` … `v52.py`, hàm chung `chung_xe_may.py` (dòng xe đều `dong`, xe chờ `dung`, người đi bộ `bo`, popup `the`, lưu `luu`). Bài 47 có ảnh đèn hình xe 2 bánh tự vẽ, đổi đỏ/xanh bằng `tOn`, `tOff`.
+- Bẫy: cây sinh tự động che người đi bộ và xe trên vỉa hè. `chup_bo_cay.py` đọc `bocay.json` để bỏ cây trong ô đã khai (ô của từng bài ghi ở cuối bộ sinh).
+- Bẫy: `xuat_thu.py` treo 580 giây vì nút xuất mở hộp chọn thư mục (`thumuc.js`) khi chạy ẩn. Đã xoá `showSaveFilePicker` trước khi mở app để về cách tải file thường.
+- Cảnh 509 xe vẽ 12,8 ms mỗi khung, bài 44 là 22,1 ms (Chromium ẩn): đông xe không làm chậm vì xe ngoài khung được bỏ qua.
+
+## 22/12/2026 (lần 138): mở sẵn thư mục, xuất nhanh hơn (bản trước lưu `history/app_v155.html`)
+- `thumuc.js` mới; `export.js` tách `expLam`, nhận file đã chọn; `render.js` cắt vật ngoài khung; hộ lan chỉ vẽ cột trong khung (ba kiểu hình).
+- Bẫy: ảnh biển (`userImg`) chỉ tải ở lần vẽ đầu, nên không cắt biển báo; so ảnh hai bản phải chờ ảnh biển nạp xong. MP4 xuất hai lần từ cùng một bản cũng lệch vài byte (bộ mã hóa của card), muốn so thì so điểm ảnh trước khi mã hóa. Chrome không cho chọn thư mục trong AppData.
+
+## 21/12/2026 (lần 137): xuất khi tab ẩn, thêm xe bài 42, 43, nối vạch bài 43 (bản trước lưu `history/app_v154.html`)
+- Bài học: vòng lặp dài trong trang không được nhường máy bằng `setTimeout` (tab ẩn bị hãm 1 lần/giây, lâu thì 1 lần/phút). Dùng MessageChannel và Web Lock.
+- Bài học: ghép vạch bằng `ramp` mảnh thì vạch nằm cách tim ramp 0,32 m về phía mép đã chọn; đoạn xoay 180° lệch ngược lại. Đoạn cong muốn vạch trùng tim đường thì đổi bán kính (len) cùng tâm cua, không dời ngang.
+- Bài học: chép xe mẫu thì bỏ `brakeAt`, `brakeTo`, `skidFrom`, `skidTo` (giờ phanh tính từ lúc xe xuất phát), không thì xe mới phanh dừng giữa đường.
+
+## 20/12/2026 (lần 136): caption Thầy Hiếu theo khuôn riêng (bản trước lưu `history/app_v153.html`)
+- Bài học: hai kênh dùng chung khuôn câu thì nền tảng dễ coi là nội dung lặp, và kênh mất chất riêng. Mỗi kênh một khuôn.
+
+## 20/12/2026 (lần 135): "THẦY DẶN" cho cả bài 3, 5, 6 (bản trước lưu `history/app_v152.html`)
+
+## 20/12/2026 (lần 134): "THẦY DẶN", ẩn bảng KẾT QUẢ ở kênh Thầy Hiếu (bản trước lưu `history/app_v151.html`)
+- Ẩn bảng thì phải tắt cả tiếng `chipok`/`chipsai` (`nhip.js`) và bỏ chỗ chừa trong `dtDay`.
+
+## 20/12/2026 (lần 133): vẽ lại mặt nước, nước va trụ cầu trong `song.js` (bản trước lưu `history/app_v150.html`)
+- Bài học: hình trôi lặp theo nhịp phải lấy số thứ tự tuyệt đối làm hạt giống (`Math.floor`), không lấy số đếm của vòng lặp. Bản cũ làm mọi nét sóng đổi hình mỗi lần trôi hết một nhịp. Đừng tô dải mờ bằng đa giác, sẽ lộ mép; dùng các mảng loang gối nhau.
+
+## 20/12/2026 (lần 132): 5 dòng thông tin mới trên bảng đào tạo (bản trước lưu `history/app_v149.html`)
+
+## 20/12/2026 (lần 131): hạng A1 – A – B – C trên bảng đào tạo, bảng KẾT QUẢ bài 5, 24, 25, 26 xuống dưới (bản trước lưu `history/app_v148.html`)
+
+## 20/12/2026 (lần 130): bảng đào tạo mẫu 2 ở màn tổng kết Thầy Hiếu (bản trước lưu `history/app_v147.html`)
+- `dtDay` tính lại mép trên bảng KẾT QUẢ theo công thức của `drawScore` (`style_dongho_chu.js`): sửa cỡ hay chỗ đặt bảng KẾT QUẢ thì sửa cả hai nơi.
+
+## 20/12/2026 (lần 129): bài 30 dùng vệt bánh xe `path`, gỡ `hanhtrinh.js` (bản trước lưu `history/app_v146.html`)
+- Bài học: cần chỉ đường đi thì dùng hiệu ứng `path` sẵn có theo kiểu bài 9, đừng vẽ kiểu mới khi chưa hỏi.
+
+## 20/12/2026 (lần 128): hiệu ứng Hành trình `hanhtrinh.js`, bài 30 bản 4 (bản trước lưu `history/app_v145.html`)
+- Người dùng tự lưu bản sửa vào `data/video_mau` với số bản kế tiếp: trước khi tạo bản mới phải xem lại thư mục và dựng trên bản mới nhất.
+
+## 20/12/2026 (lần 127): nhãn góc video Thầy Hiếu mẫu 1 "Dải số đỏ" (bản trước lưu `history/app_v144.html`)
+
+## 20/12/2026 (lần 126): số điện thoại cạnh logo Thầy Hiếu (bản trước lưu `history/app_v143.html`)
+
+## 20/12/2026 (lần 125): mở đầu cho 21 bài cũ, vệt gió Thầy Hiếu theo tốc độ (bản trước lưu `history/app_v142.html`)
+- Vệt gió lần 123 đậm hết mức từ khoảng 17 km/h (`k*8`), nên xe chạy chậm vẫn thấy rõ. Nay độ đậm đi theo đường cong tốc độ.
+
+## 20/12/2026 (lần 124): sắp xếp lại thanh công cụ, thêm Mở, Lưu, Export (bản trước lưu `history/app_v141.html`)
+- `exportVideo` chờ bất đồng bộ trước khi đặt `exporting`, nên nhãn "Hủy xuất" trước đây không hiện ngay. Nay gọi `ui()` sau khi đặt, và `expCho` chặn bấm đúp.
+
+## 20/12/2026 (lần 123): vệt gió "Gạch gió rời" ở kênh Thầy Hiếu (bản trước lưu `history/app_v140.html`)
+- Bài học: hiệu ứng chuyển động phải tự chuyển động và tách khỏi xe; vệt đứng yên so với xe trông như vật gắn vào xe. Xem bằng ảnh động, đừng chỉ duyệt ảnh tĩnh. Việc thẩm mỹ thì gửi mẫu trước.
+
+## 19/12/2026 (lần 122): vệt gió thẳng, ngắn, sát đuôi ở kênh Thầy Hiếu (bản trước lưu `history/app_v139.html`)
+
+## 19/12/2026 (lần 121): bỏ thẻ "TRƯỜNG HỢP n" lúc chuyển cảnh ở kênh Thầy Hiếu (bản trước lưu `history/app_v138.html`)
+
+## 19/12/2026 (lần 120): nền thẻ tốc độ 50% ở kênh Thầy Hiếu (bản trước lưu `history/app_v137.html`)
+
+## 19/12/2026 (lần 119): ẩn quầng sáng xe chính ở kênh Thầy Hiếu (bản trước lưu `history/app_v136.html`)
+- Bản quầng đỏ chỉ tồn tại ở v136. `QUANG_TH` đã xoá.
+
+## 19/12/2026 (lần 117–118): nút chép caption `caption.js`, quầng đỏ kênh Thầy Hiếu (bản trước lưu `history/app_v135.html`)
+- `patch.py` đọc hai file caption và nhúng vào app; mục lạ, trùng bài, thiếu file thì dừng dựng. Các file `CAPTION_VIDEO*.md` không được app dùng.
+- Bài học: app trước đây không nhớ tên file đang mở, nên phải ghi số bài vào cảnh (`S.bai`). Số bài là số ngay sau `video`, không phải số cuối tên (`video31_khu_dong_dan_40_8` là bài 31).
+
+## 19/12/2026 (lần 116): màu vạch `edgeCol` cho `ramp` (bản trước lưu `history/app_v134.html`)
+- Bài học: tim đường ghép bằng `ramp` mảnh trước đây luôn trắng, sai quy ước vạch. Nay có màu riêng và có phép kiểm tra tự động.
+
+## 19/12/2026 (lần 115): chốt mở đầu kênh Thầy Hiếu là "Đèn tín hiệu" (bản trước lưu `history/app_v133.html`)
+
+## 19/12/2026 (lần 114): mở đầu kênh Thầy Hiếu theo kiểu nhận diện thương hiệu (bản trước lưu `history/app_v132.html`)
+- Bài học: việc thẩm mỹ thì cho xem nhiều mẫu khác hẳn nhau trước, đừng đưa thẳng một bản vào app. "Chuyên nghiệp" với người dùng là ít màu, chữ lớn, một hình chủ đạo; tránh viền vàng, viền chữ, nhiều chi tiết.
+
+## 19/12/2026 (lần 113): tựa đề vô lăng, góc nhìn ghế lái (bản trước lưu `history/app_v131.html`)
+- Người dùng không hợp kiểu vòng tròn gợi ý vô lăng và xe nhìn từ trên xuống chạy vào: hình tượng phải rõ là vật thật.
+
+## 19/12/2026 (lần 112): bỏ camera, logo đủ chữ, chân thẻ, xe ôm cua ở tựa đề Thầy Hiếu; bài 40 lề hẹp (bản trước lưu `history/app_v130.html`)
+- Bài học: thu hẹp làn phải thì phải tính lại khoảng hở giữa các xe (bề ngang xe tải 2,4 m, ô tô 1,9 m, xe máy 0,8 m) ở mọi trường hợp, không chỉ đổi mặt đường.
+
+## 19/12/2026 (lần 111): kiểu "Sa bàn ngọc trai" `style_ngoctrai.js` (bản trước lưu `history/app_v129.html`)
+- Bài học: khi cho một phần đọc tuỳ chọn từ bộ đồ nghề có sẵn (`GK=DH`), tên trường mới phải không trùng tên có trong bộ đó: `net` trùng hàm `DH.net` làm khung gương kênh Chính lệch, phép so điểm ảnh bắt được. Phép so phải có cả khung gương và tựa đề, và phải chọn bản cảnh mới nhất theo số đuôi.
+
+## 19/12/2026 (lần 110): hai kênh Chính / Thầy Hiếu (bản trước lưu `history/app_v128.html`)
+- Người dùng muốn hai kênh tách biệt, chỉ dùng chung file video mẫu. Vì vậy kênh là trạng thái của app, không phải của file; chữ mang tên kênh đổi lúc vẽ (bọc `popCard`, `drawTitle`, `tdChu`) chứ không ghi đè vào cảnh.
+
+## 19/12/2026 (lần 109): Kiểu Thầy Hiếu `thayhieu.js` (bản trước lưu `history/app_v127.html`)
+- Bài học: thay hình xe thì phải đổi luôn vị trí mắt đèn xi nhan (`THXE.XN`), cửa, xe ngã; khoá ảnh lưu sẵn `sp()` phải có tiền tố riêng (`th-`) để không lẫn với kiểu hình đang chọn. Chữ luật lặp lại từ caption cũ vẫn phải tra lại: bài 40 đã sai từ cảnh.
+
+## 19/12/2026 (lần 108): sửa app đơ do viền sáng (bản trước lưu `history/app_v126.html`)
+- Bài học: vật nhỏ mà dựng trên canvas cỡ cả khung là rất chậm; luôn cắt theo ô quanh vật. Khi đo chậm, đo từ bên trong trang, đừng tin thời gian bấm của Playwright.
+
+## 18/12/2026 (lần 107): Space luôn là chạy/dừng, hết timeline về đầu và dừng (bản trước lưu `history/app_v125.html`)
+- Bài học: `tlLen()` tính cả `T` nên kim không bao giờ tới cuối; điểm hết phải tính riêng (`tlCuoi`). Cảnh dựng sẵn có hiệu ứng để dư (`domet` dài 99 giây) nên phải ưu tiên mốc `S.rec.to`.
+
+## 18/12/2026 (lần 106): dải LUẬT `luatdai.js`, nổ lốp và thước đặt biển `nolop.js` (bản trước lưu `history/app_v123.html`, `app_v124.html`)
+- Bài học: người đi bộ đi xa với `end='stop'` bị app phanh đều từ đầu quãng; dùng chặng cuối 0 km/h + `end='hide'`. Vật trên đường (`sign` có `tOn`) không tự mất khi chuyển cảnh, phải có `tOff`. Đoạn tua nhanh phải có nhãn để không đánh lừa người xem.
+- `rut_ngan.py` chỉ bớt được 1–6 giây mỗi bài: phần dài nằm giữa trường hợp.
+
+## 18/12/2026: bài 32–46 bản `_2` theo cách luật lên hình, caption `CAPTION_VIDEO32_46.md`
+
+## 18/12/2026: skill thêm vai xây kênh (`references/kenh.md`, `soat_caption.py`), không sửa app
+- Theo góp ý của trợ lý Trang Facebook: chữ LUẬT lên hình 3 giây đầu và dòng đầu caption, hashtag học luật thay tag địa danh, video 30–45 giây, xoay 3 nhóm người xem.
+
 ## 14/12/2026: gom đợt tiếng máy, tựa đề vào `history/dot_tieng_may_tua_de_2026-12-14/`, cập nhật skill `dung-canh-sa-ban`
+
+## 15/12/2026 (lần 101): cảnh 23, lựa chọn nhả ga `v.nhaGa` (bản trước lưu `history/app_v118.html`)
+
+## 15/12/2026 (lần 100): xe trong gương hiện liền mạch, đúng thứ tự (bản trước lưu `history/app_v117.html`)
+- Bài học: đừng giới hạn số vật theo khoảng cách từng khung hình, vật sẽ chớp tắt; muốn gọn thì cho mờ dần.
+
+## 15/12/2026 (lần 99): gương đứng yên, lật ngang ảnh gương và camera (bản trước lưu `history/app_v116.html`)
+
+## 15/12/2026 (lần 98): vệt bánh đậm dần, chùm nhìn từ gương (bản trước lưu `history/app_v115.html`)
+- Góp ý của người dùng: gương bên nào thì chùm nhìn ở gương đó, nhìn gương không quét, gương không tắt trước khi xe qua.
+
+## 14/12/2026 (lần 97): gương chiếu hậu và camera lùi, module `guong.js` (bản trước lưu `history/app_v114.html`)
+- Ba loại theo ngữ cảnh. Lỗi gặp: gương xe máy nhìn hẹp làm mất ô tô khi xe máy bắt đầu chuyển hướng (mở rộng góc nhìn, chếch ra ngoài); người đứng yên bị vẽ quay lưng.
+
+## 14/12/2026 (lần 96): tựa đề mở đầu 8 bộ màu ngẫu nhiên (bản trước lưu `history/app_v113.html`)
+- Chọn theo hàm băm tiêu đề thì cảnh 20 và 21 trùng màu, nên bộ sinh tự tránh màu của 3 clip gần nhất.
+
+## 14/12/2026 (lần 95): quầng sáng xe chính, module `quang.js` (bản trước lưu `history/app_v112.html`)
+- Thử quầng vàng, trắng, xanh lam: chọn xanh lam vì không lẫn với đèn phanh đỏ, vạch vàng, đèn pha trắng.
+- Xe máy chính mặc Sóng chàm; cửa xe có nấc mở hé (`he`, `heGiu`); độ to bíp lùi `revVol`.
+- Cảnh 20, 21, 22. Lỗi gặp và đã sửa: bảng tốc độ ô tô che xe máy chính lúc tạt đầu; bíp lùi to gấp 3 tiếng khác; xe nhích lùi trước khi đứng hẳn (dùng `brakeAt` thay `wait`).
 
 ## 14/12/2026 (lần 94): tựa đề mở đầu clip, module `tuade.js` (bản trước lưu `history/app_v111.html`)
 - Quyết định: tựa đề chạy trên đồng hồ riêng, `T` đứng yên, thay vì dời mọi mốc giờ của cảnh đi 1 giây. Cảnh cũ mặc định tắt để video đã làm không đổi.
@@ -468,3 +599,54 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 # Lần 82: mẫu chính Sóng chàm
 - Nhiều video cũ có xe trắng khác đi cùng; mẫu 6 chỉ khác ở đuôi và gương nên ở cỡ nhỏ kém nổi hơn mẫu 11. Đã báo người dùng.
 
+
+# Lần 102 (16/12/2026): bánh trước thẳng khi xe lùi
+- Người dùng thấy bài 21 lùi mà bánh trước bẻ lái sang một bên. `followPath` lấy góc bánh = hướng từ cầu trước tới điểm kế tiếp trừ hướng xe; lùi thì điểm đó ở sau đuôi nên góc ≈ 180°, `drawVehicle` kẹp còn 0,75 rad (43°). `wind.js` cũng đọc góc này.
+- `patch.py`: góc lệch quá 90° thì cộng 180°. Chỉ đổi xe đang lùi; xe chạy tới không thể lệch quá 90°, nên cảnh cũ không đổi (đã so ảnh bài 16, 23, 27).
+- Skill: `kiem_tra.py` đo góc bánh trong lúc lùi (> 8° là LỖI); quy tắc mới về bánh lùi và xe cứu hỏa (`fire`). Bản trước: `history/app_v119.html`.
+
+# Lần 103 (17/12/2026): sông và cầu
+- Người dùng chê bài 32 "cầu và sông không giống gì": app chưa có mặt nước, trước đó ghép bằng khối nhà. Thêm `song.js`: `AREA.river` (w dọc dòng, len bề rộng sông, bank bờ kè, flow tốc độ gợn sóng; gợn sóng tính từ `T` và hàm băm), `AREA.bridge` (w, len, shadow).
+- `render.js`: sông rồi cầu vẽ trước `drawRoads`, loại khỏi lớp mặt đất chung, nên đường thật và dải `ramp` đều nằm trên mặt cầu.
+- Kiểm tra: 0 lỗi JS; bài 21, 23, 27_3 ảnh giống hệt bản v120. Bản trước: `history/app_v120.html`.
+
+# Lần 104 (17/12/2026): vẽ lại cầu, sông; đường thu hẹp trước cầu (bài 32)
+- Người dùng: "bài 32 cầu vẽ vẫn chưa đẹp"; muốn đường hẹp lại trước cầu, có biển cầu hẹp, xe TH1 xuất phát trước biển cấm vượt, cầu và sông nước chảy đẹp, dễ hiểu hơn.
+- `ramp.js`: trường `w1` (bề rộng ở đầu dưới, 0 = như `w`) để dải đường thu hẹp hoặc nở dần; hàm mới `rampHalf`, `rampAdd`, `rampMul`. `rampOff` nhận khoảng lệch là hàm theo chỉ số điểm.
+- `song.js` vẽ lại: sông có bờ đất dốc, mép nước lượn, cỏ lau, đá; dòng chảy giữa nhanh sát bờ chậm, lấp lánh theo `T`. Cầu: trụ giữa sông (`piers`), nước dồn ở mũi trụ và gợn hình cung trôi về hạ lưu (lấy `flow` của sông dưới cầu, `songDuoi`), bóng cầu thu dần về hai đầu, lề bộ hành có khe, lan can có cột và ống thép, trụ đầu cầu bốn góc, hộ lan tôn sóng dẫn vào cầu (`apron`, `flare`), bia tên cầu (`name`). Bỏ tường cánh dạng que.
+- Bài 32: đường 10,4 m thu còn 6,6 m trong 30 m trước cầu (nở lại sau cầu); biển W.212 cầu hẹp (y=44) rồi P.125 (y=22); TH1 xuất phát y=62, trước cả hai biển, hai khung phóng to lần lượt hai biển; TH2, TH3 dời cho khớp vạch liền mới. Dài 51,1 giây.
+- Kiểm tra: `node --check`, `quick_check.js` 0 lỗi JS; bài 23, 30 ảnh giống hệt bản trước; `kiem_tra.py` ĐẠT; xem cả kiểu Gốc và Đông Hồ; xuất thử 4 giây MP4. Bản trước: `history/app_v121.html`.
+
+# Lần 105 (17/12/2026): nước quanh trụ cầu trông thật hơn; đổi tên cầu bài 32
+- Người dùng khoanh vùng mũi trụ, vệt sau trụ và bia tên: đổi thành "CẦU PHÚ THỨ" (viết hoa), sóng và hiệu ứng nước đẹp, thật hơn.
+- `song.js`: bỏ chấm xanh trước mũi trụ, thay bằng hai vòng sóng ôm mũi trụ đập nhịp nhẹ; bọt chảy sát hai bên thân trụ; vệt nước xáo sau trụ là 9 vệt elip tô nhạt dần ra mép (không cạnh cứng); 22 nét bọt cong trôi theo dòng, toả rộng, nhạt dần; xoáy nhỏ so le, mờ. Gợn sông có thêm nét tối ngay dưới (mặt khuất), nên mặt nước có khối.
+- Kiểm tra: 0 lỗi JS, `kiem_tra.py` ĐẠT, xuất thử 3 giây MP4. Bản trước: `history/app_v122.html`.
+
+
+# 18/12/2026 (tiếp lần 106): ngưỡng độ dài 55 giây; rút bài 37
+- Người dùng: "khoảng dưới 55s thì khỏi cần sửa". Trong 15 bài 32–46, chỉ bài 37 (56,4) vượt.
+- `rut_ngan.py` không cắt thêm được (sự kiện ngay sau mốc trường hợp). Viết `cong_cu_top6/rut37.py`: TH3 xe ngược chiều xuất phát xa hơn 1,8 giây đường, xe chính quay đầu sớm 1,8 giây, nhìn trước sớm theo, khung "CHỖ ĐƯỢC QUAY ĐẦU" sớm 0,6 giây và dài 2,0 giây; mọi mốc sau lùi lên (`doi_gio`). Ra `video37_sot_bien_cam_re_trai_4.json`, 54,6 giây; `kiem_tra.py` ĐẠT, không va chạm, ảnh lưới TH3: xe dừng khoảng 1 giây cho xe ngược chiều qua rồi quay đầu.
+- Skill: `kiem_tra.py` chỉ nhắc khi video từ 55 giây; `SKILL.md`, `kenh.md`, `noi-dung.md`, `bien-tap.md`, khung mẫu ghi "nhắm 30–45, dưới 55 thì không cần sửa".
+
+# 18/12/2026: bài 37 bản `_7`, vạch đứt ở chỗ quay đầu
+- Người dùng: đoạn quay đầu phải có vạch đứt. Vá JSON bằng `cong_cu_top6/va37.py` (8 miếng nhựa phủ lên hai vạch vàng liền trong chỗ mở 9 m, còn 3 nét 1,5 m mỗi bên). Không sửa app.
+
+# Lần 140 (22/12/2026): góc nhìn từ ghế tài xế, bóng x-ray (bài 48)
+- Người dùng muốn trường hợp 2 có góc nhìn trong xe như thật, xe máy khuất dưới mũi xe nhưng người xem thấy bóng x-ray.
+- `ghelai.js`: mặt đường vẽ từ trên xuống lên tấm ảnh riêng rồi trải phối cảnh từng hàng nên vạch khớp map; xe máy, người là bao lồi của các quả cầu đã chiếu, nhìn hướng nào cũng đúng, dùng lại cho x-ray. Điểm mù không vẽ giả: capô vẽ đè lên cảnh.
+- `hash()` là số không dấu: dùng `>>>`, `>>` ra số âm làm chỉ số mảng hỏng.
+
+# Lần 141 (22/12/2026): bàn tay, vùng quét gộp, container giữ làn (bài 48)
+- Người dùng chê bàn tay xấu, ngược ngón; vệt container tách hai dải khó nhìn; container đè vạch liền trước khi rẽ.
+- Nhìn từ ghế lái phải thấy mu tay và ngón cái phía trong vành; bản đầu vẽ bốn ngón đè lên mặt vành là sai.
+- Soi xe lên lề phải xét dọc hông thùng, không chỉ bốn góc: thùng 40 feet quẹt góc lề bằng hông.
+
+# Lần 142 (23/12/2026): bàn tay dựng khối 3D
+- Hai lần vẽ tay bằng nét vector đều bị chê xấu. Chuyển sang dựng khối (SDF, raymarching) bằng Node, ra ảnh trong suốt nhúng vào app: (người dùng không chọn hướng này, xem lần 143).
+
+# Lần 143 (23/12/2026): bàn tay tài xế 2D
+- Người dùng gửi ảnh mẫu rồi nói "vẽ 2d thôi, đưa tôi vài mẫu duyệt". Vẽ theo đúng tỉ lệ đo trên ảnh mẫu thì dáng tay mới đạt; các bản tự nghĩ dáng trước đó đều bị chê. Hình khó (tay, người): xin ảnh mẫu và đưa vài mẫu trước khi gắn vào app.
+
+# Lần 144 (23/12/2026): góc nhìn xe máy (bài 49)
+- Muốn người đi bộ khuất thật thì canh theo hình học: từ mắt người lái qua góc trước bên trái xe buýt. Người bước ra khỏi vùng khuất khoảng 0,5 giây trước lúc phanh.
+- Cảnh nhìn từ xe đang chạy vẽ lại mặt đường mỗi khung, nên chậm hơn khung đứng yên.

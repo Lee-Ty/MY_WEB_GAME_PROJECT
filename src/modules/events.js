@@ -19,8 +19,6 @@ $('#panel').addEventListener('change',e=>{const t=e.target;
  if(t.id=='svar'){signUI.variant=t.value;ui();return}
  if(['simg','simgs','snew'].includes(t.id)){const f=[...t.files];t.value='';signFiles(t.id,f);return}
  if(t.id=='vsel'){sel.veh=t.value;tool='';ui();return}
- if(t.id=='fin'){const f=t.files[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!Array.isArray(d.roads)||!Array.isArray(d.vehicles)||!Array.isArray(d.objs)||!d.lights)throw 0;
-   const old=S;S=d;thumbCache.clear();signUI.pick=null;try{migrate();loadAudio();stop();changed();render();say('Đã mở file')}catch(err){console.error(err);S=old;changed();throw err}}catch(err){say('File không hợp lệ')}});return}
  const b=binds[t.dataset.b];if(!b)return;const [o,k,ty,after]=b;
  let v=ty=='check'?t.checked:t.value;if(ty=='number'||k=='lanes'||(k=='r'&&ty=='select')){v=parseFloat(v);if(!isFinite(v))v=0;if(NONNEG.includes(k)&&!(k=='y'&&'x' in o))v=Math.max(0,v); // 'y' là giây đèn vàng; đối tượng có cả x thì y là tọa độ, được âm
   if(k=='gv'||k=='gh')v=Math.max(1,v)}
@@ -35,8 +33,8 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if(a=='img1'||a=='imgmany'||a=='newsign'){$({img1:'#simg',imgmany:'#simgs',newsign:'#snew'}[a]).click();return}
  if(a=='noimg'){delete S.signImg[signKey(signDef({sid:signUI.pick}),signUI.variant)];thumbCache.clear();save();ui();return}
  if(fxClick(a,val))return;
- if(a=='export'){download(new Blob([JSON.stringify(S)],{type:'application/json'}),'sa-ban.json');return}
- if(a=='import'){$('#fin').click();return}
+ if(a=='export'){luuFile();return}
+ if(a=='import'){chonFile();return}
  if(a=='tool'){tool=tool==val?'':val;sel.obj=null;if(tool)say('Bấm lên map để đặt. Bấm lại nút đó để thôi.');ui();return}
  if(a=='sell'){sel.light=val;ui();return}
  if(!a)return;
@@ -59,7 +57,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  changed()});
 $('#tabs').onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;tool='';ui()}};
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('#bPlay').onclick=()=>{audioInit();if(playing){if(recording)endRec();playing=false}else{playing=true;tool=''}ui()};
+$('#bPlay').onclick=()=>{audioInit();if(playing){if(recording)endRec();playing=false}else{if(tlHet())reset();playing=true;tool=''}ui()};
 $('#bReset').onclick=()=>{stop();reset();ui()};
 $('#bDrive').onclick=()=>{if(mode=='drive'){stop();say(lastTrace?'Vào File/Video để dùng lại lượt lái':'')}else{stop();if(!mainSim()){say('Hãy thêm xe chính');return}mode='drive';follow=true;cam.z=Math.max(cam.z,9);tool='';reset();playing=true;say('Q/E: xi nhan · X: đèn khẩn cấp · H: còi · mũi tên: lái')}$('#bDrive').blur();ui()};
 $('#bCam').onclick=()=>{if(frameViewOn()){frameFree=false;$('#bCam').blur();ui();return}if(recording){camLive=camLive?null:'hold';say(camLive?'Camera trong video đang đứng yên':'Camera theo tiếp')}else{follow=!follow;if(follow&&!playing)camSnap()}$('#bCam').blur();ui()};
@@ -91,7 +89,7 @@ $('#bRec').onclick=async()=>{if(exporting){say('Đang xuất video từng khung'
  const type=types.find(t=>MediaRecorder.isTypeSupported(t));
  try{frameLock=frameDim();const W_=frameLock.w,H_=frameLock.h;syncOut();const stream=out.captureStream(60);if(hasAudio)for(const t of recDest.stream.getAudioTracks())stream.addTrack(t.clone());
   const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:2e7,audioBitsPerSecond:160000}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());download(new Blob(chunks,{type}),`video-giao-thong-${W_>H_?'ngang':'doc'}.`+(type.includes('mp4')?'mp4':'webm'));say('Đã xuất video')};
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());download(new Blob(chunks,{type}),`video-giao-thong${kenhDuoi()}-${W_>H_?'ngang':'doc'}.`+(type.includes('mp4')?'mp4':'webm'));say('Đã xuất video')};
   recording=rec;render();rec.start(500);playing=true;say('Đang quay…')}catch(e){recording=null;frameLock=null;say('Không quay được video trên trình duyệt này')}ui()};
 
 /* ---------- chuột, cảm ứng, bàn phím ---------- */
@@ -186,10 +184,20 @@ for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;
  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(k)keys[k]=true;else if(b.dataset.h)honk();else toggleSig(b.dataset.s)});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{if(k)keys[k]=false})}
 let seen=0;setInterval(()=>{if(events.length!=seen){seen=events.length;if(tab=='file'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))ui()}},500);
+// Mở, lưu file cảnh: nút 📂 💾 trên thanh công cụ và nút trong tab Tệp dùng chung. Ô chọn file #fin nằm trên thanh công cụ.
+function luuFile(){download(new Blob([JSON.stringify(S)],{type:'application/json'}),'sa-ban.json')}
+function chonFile(){if(exporting||recording){say('Đang xuất hoặc quay video, xong rồi hãy mở file');return}tmMo().then(f=>f?moFile(f):f===null&&$('#fin').click())}
+function moFile(f){return f.text().then(x=>{try{const d=JSON.parse(x);if(!Array.isArray(d.roads)||!Array.isArray(d.vehicles)||!Array.isArray(d.objs)||!d.lights)throw 0;
+  const old=S,bai=soBai(f.name);S=d;if(bai)S.bai=bai;thumbCache.clear();signUI.pick=null;try{migrate();loadAudio();stop();changed();render();say('Đã mở file'+(baiNay()?', bài '+baiNay():''))}catch(err){console.error(err);S=old;changed();throw err}}catch(err){say('File không hợp lệ')}})}
+$('#fin').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)moFile(f)}; // xoá value để mở lại được đúng file vừa mở
+$('#bOpen').onclick=()=>{$('#bOpen').blur();chonFile()};$('#bSave').onclick=()=>{$('#bSave').blur();luuFile()};$('#bExport').onclick=()=>{$('#bExport').blur();exportNut()};
 $('#bUndo').onclick=()=>{undo();$('#bUndo').blur()};$('#bRedo').onclick=()=>{redo_();$('#bRedo').blur()};
+// Space luôn là chạy/dừng, chỉ trừ lúc đang gõ chữ
+const dangGoChu=el=>!!el&&(el.isContentEditable||el.tagName=='TEXTAREA'||el.tagName=='INPUT'&&/^(text|search|url|email|password|tel)$/.test(el.type));
+addEventListener('keydown',e=>{if(e.code!='Space'||e.ctrlKey||e.metaKey||e.altKey||exporting||mode=='drive'||dangGoChu(e.target))return;
+ e.preventDefault();if(e.repeat)return;const a=document.activeElement;if(a&&a!=document.body)a.blur();$('#bPlay').click()});
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||exporting)return;const ctl=e.ctrlKey||e.metaKey;
- if(ctl&&e.code=='KeyZ'){e.preventDefault();e.shiftKey?redo_():undo();return}if(ctl&&e.code=='KeyY'){e.preventDefault();redo_();return}
- if(e.code=='Space'&&!ctl&&mode!='drive'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement.tagName=='BUTTON')document.activeElement.blur();$('#bPlay').click()}});
+ if(ctl&&e.code=='KeyZ'){e.preventDefault();e.shiftKey?redo_():undo();return}if(ctl&&e.code=='KeyY'){e.preventDefault();redo_()}});
 // chế độ Đơn giản/Nâng cao (nhớ trong trình duyệt) và bảng phím tắt
 try{if(localStorage.getItem('sabanAdv')=='1')document.body.classList.add('adv')}catch(e){}
 $('#bMode').onclick=()=>{document.body.classList.toggle('adv');try{localStorage.setItem('sabanAdv',document.body.classList.contains('adv')?'1':'0')}catch(e){}ui()};

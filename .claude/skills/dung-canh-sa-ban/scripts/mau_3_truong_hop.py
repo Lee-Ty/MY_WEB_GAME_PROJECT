@@ -1,4 +1,5 @@
 """KHUNG MẪU chạy được ngay: 3 trường hợp + LUẬT NÓI GÌ. Chép ra thư mục nháp, đổi tên, sửa nội dung.
+Khung này dài 47,3 giây (xuất ra 48,3), dưới 55 nên dùng được, nhưng dài hơn mức nhắm 30–45: khi dựng bài thật phải bớt đoạn chạy tới, popup 3,3 s, bảng luật 2–3 dòng (references/kenh.md mục 5).
 Ví dụ: đang chạy thì có điện thoại, dừng xe ở đâu? (đường 2 làn mỗi chiều có lề cứng)"""
 from gen_common import *
 from ky_thuat import *
@@ -48,17 +49,17 @@ P3 = T3 + 12.0
 T4 = P3 + 3.9
 END = round(T4 + 6.4, 1)
 
-POPS = [pop('p1', P1, 3.3, 'chSai', '✗ TRƯỜNG HỢP 1 SAI', 'Dừng ngay giữa làn', 'Xe sau không ngờ bạn dừng đột ngột nên không kịp tránh.'),
-        pop('p2', P2, 3.3, 'chSai', '✗ TRƯỜNG HỢP 2 SAI', 'Đã tấp lề, vẫn sai chỗ', 'Đoạn này có biển cấm dừng, cấm đỗ. Bật đèn khẩn cấp không làm việc dừng thành đúng.'),
-        pop('p3', P3, 3.6, 'chDung', '✓ TRƯỜNG HỢP 3 ĐÚNG', 'Đi tiếp, hết đoạn cấm mới dừng', 'Quan sát, xi nhan phải, tấp sát lề rồi mới nghe máy.'),
-        pop('p4', T4 + .4, 5.6, 'dark', 'LUẬT NÓI GÌ?', 'Dừng xe đúng chỗ', '• Báo tín hiệu trước khi dừng.\n• Dừng sát lề phải theo chiều đi.\n• Không dừng nơi có biển cấm.',
+POPS = [pop('p1', P1, 3.3, 'chSai', '✗ TRƯỜNG HỢP 1 · SAI LUẬT', 'Dừng ngay giữa làn', 'Xe sau không ngờ bạn dừng đột ngột nên không kịp tránh.'),
+        pop('p2', P2, 3.3, 'chSai', '✗ TRƯỜNG HỢP 2 · SAI LUẬT', 'Đã tấp lề, vẫn sai chỗ', 'Đoạn này có biển cấm dừng, cấm đỗ. Bật đèn khẩn cấp không làm việc dừng thành đúng.'),
+        pop('p3', P3, 3.6, 'chDung', '✓ TRƯỜNG HỢP 3 · ĐÚNG LUẬT', 'Đi tiếp, hết đoạn cấm mới dừng', 'Quan sát, xi nhan phải, tấp sát lề rồi mới nghe máy.'),
+        pop('p4', T4 + .4, 5.6, 'dark', 'LUẬT NÓI GÌ?', 'Dừng xe đúng chỗ', '• Theo luật, không dừng xe nơi có biển cấm dừng.\n• Báo tín hiệu trước khi dừng.\n• Dừng sát lề phải theo chiều đi.',
             law='Luật TTATGTĐB 2024 · Điều 18' + LAWNOTE)]
 CUTS = [cut('c1', .35, 'TRƯỜNG HỢP 1', clear=False), cut('c2', T2, 'TRƯỜNG HỢP 2'), cut('c3', T3, 'TRƯỜNG HỢP 3'), cut('c4', T4, 'LUẬT NÓI GÌ?', clear=False)]
 CUES = [cue(0, 0, 0, 44, mode='follow', vid='r1'), cue(T2, 0, 0, 44, mode='follow', vid='r2'), cue(T3, 0, 0, 44, mode='follow', vid='r3')]
 ZOOMS = [zoom('z1', .9, 1.8, 12.6, 40, mag=2, caption='CẤM DỪNG, CẤM ĐỖ', color='#ffd21f', px=25, py=30, size=36),
          zoom('z2', T2 + 2.0, 2.2, 12.6, 40, mag=2, caption='VẪN TRONG ĐOẠN CẤM', color='#ff4d4f', px=25, py=30, size=36),
          zoom('z3', T3 + 3.2, 2.0, 12.6, -78, mag=2, caption='HẾT ĐOẠN CẤM', color='#2fd17a', px=25, py=30, size=36)]
-S = scene('CÓ ĐIỆN THOẠI, DỪNG XE Ở ĐÂU?', 'r1', ROADS, {}, OBJS, V, POPS, CUTS,
+S = scene('CÓ ĐIỆN THOẠI: DỪNG XE Ở ĐÂU?', 'r1', ROADS, {}, OBJS, V, POPS, CUTS,
           (T4 + .6, [('TH 1', False), ('TH 2', False), ('TH 3', True)]), CUES, ZOOMS, END)
 S['camera']['offY'] = 3
 S['caseBar'] = {'on': True}

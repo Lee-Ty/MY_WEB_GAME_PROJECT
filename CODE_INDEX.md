@@ -112,3 +112,9 @@ Hàm/biến cấp cao nhất trong bản nền: `LW`, `$`, `uid`, `clamp`, `esc`
 - `src/modules/decor.js` (sau ramp.js): `AREA.rail`, `AREA.field`, `drawRail`, `drawField`, `treeK`; `AREA.lamp.d.arms`. Bọc `drawArea`, `hitArea`, `footprint`, `drawLampPost`, `drawLampShadow`, `drawObj`, `drawTreeShade`, `objPanel`.
 - `src/modules/merge.js` (sau decor.js): `AREA.merge`, `mNum`, `mergeGeo`, `mergeOff`, `mLine`, `mRail`, `drawMerge`, `mergeBox`. Bọc `drawArea`, `hitArea`, `footprint`.
 - `src/modules/roundabout.js` (sau casebar.js): `AREA.roundabout`, `rbR`, `drawRoundabout`. Bọc `drawArea`, `hitArea`, `footprint`.
+
+## Bổ sung 19/12/2026 (lần 117–118, viết tay)
+- `src/modules/caption.js` (sau thayhieu.js, trước ui.js): `CAPTIONS`, `CAPNT`, `capNT`, `soBai`, `baiNay`, `capLay`, `chepTay`, `capChep`, `capNut`. Dữ liệu do `captions()` trong `patch.py` sinh.
+- `quang.js`: `drawQuang`, `quangPanel`, `quangUI` bỏ qua khi ở kênh Thầy Hiếu (`thOn()`), lần 119.
+- `thayhieu.js`: `theMo` (độ đậm nền thẻ tốc độ, lần 120), dùng trong `style_dongho_chu.js` và `speedTags` gốc (`patch.py`). Bọc `cutFade` để ẩn thẻ "TRƯỜNG HỢP n" lúc chuyển cảnh (lần 121).
+- `wind.js`: `windGach` (vệt gió "Gạch gió rời" của kênh Thầy Hiếu, lần 123); `windLines`, `windLevel` rẽ theo `thOn()`.

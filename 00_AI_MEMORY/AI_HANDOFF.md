@@ -11,7 +11,7 @@
 ## 2. Quy trình sửa (bắt buộc)
 1. Dựng trong thư mục tạm, **không** dựng trong repo:
    ```bash
-   B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
+   B=$(mktemp -d) && cp src/base/app_v5.html src/build/patch.py src/modules/*.js data/video_mau/CAPTION_T{ONG_HOP,HAY_HIEU}.md "$B"/ && (cd "$B" && python3 patch.py && node --check combined.js)
    ```
    Trước khi sửa, kiểm tra `cmp "$B/app.html" app/sa-ban-giao-thong.html` (phải giống hệt) để chắc `src/` khớp bản đang chạy.
 2. Sửa ở đúng chỗ:
@@ -69,14 +69,22 @@ Nhiều hàm trong bản nền bị `patch.py` thay hoặc định nghĩa lại 
 | 18k | merge.js | Nút nhập cao tốc `AREA.merge`: `mergeGeo`, `mergeOff`, `mLine`, `mRail`, `drawMerge`, `mergeBox`. **Bọc** `drawArea`, `hitArea`, `footprint` (sau decor.js) |
 | 18f2 | lookdrag.js | Nút kéo dải quét quan sát: `lookHandles`, `drawLookHandles`, `lookHit`. **Bọc** `drawSelRing`; nghe chuột trên `cv` (phải trước events.js) |
 | 18k2 | wind.js | Vệt gió sau xe chạy: `windOn`, `windLevel`, `windLines`, `drawWinds` (drawScene gọi, trên mặt đường, dưới xe), `windPanel`, `windUI` |
+| 18k3 | quang.js | Quầng sáng xe chính `S.view.quang`: `quangOn`, `drawQuang` (drawScene gọi, dưới mọi xe), `quangPanel`, `quangUI` |
 | 18l | skin.js | Trang trí xe `v.skin`, `v.skinText`: `SKINS`, `skinOf`, `xeChinh`, `skinGoc`, `skinUI`. **Bọc** `MODEL.car`, ghép trước styles.js; bản Đông Hồ nằm trong `oto()` |
 | 18m | styles.js | Khung KIỂU HÌNH VẼ: `addStyle`, `styleOf`, `styleSync`, `styleC`, `styleSide`, `STYLE_HOOKS`, `STYLE_GOC`, `STK` (đồ nghề + lưu sẵn hình `sp`), `stylePanel`. **Bọc** mọi hàm trong `STYLE_HOOKS` và `MODEL`: ghép sau merge.js, trước ui.js. Hàm vẽ mới muốn đổi được theo kiểu thì thêm tên vào `STYLE_HOOKS` |
 | 18n | style_dongho*.js | Kiểu Tranh Đông Hồ (4 file), đồ nghề riêng `DH` |
+| 18n2 | guong.js | Khung nhìn ra sau `z.nhin`: `GUONG` (khung, thay, loai), `NHINK`, `nhinThay`, `nhinGoi`, `nhinUI` (zoomPanel gọi). **Bọc** `drawZooms` (sau style_*, trước gap.js) |
+| 18n3a | taylai.js | Vô lăng và hai bàn tay vẽ 2D: `TAYLAI.ve()` trả về tấm vẽ lưu sẵn |
+| 18n3 | ghelai.js | Góc nhìn từ ghế tài xế `z.nhin='ghe'`: `GHE` (khung, khuat, gheMat), `gheCo`, `gheUI` (nhinUI gọi). **Bọc** `drawZooms` (sau guong.js) |
 | 18o | gap.js | Hiệu ứng thước đo `gap`: `gapDef`, `gapOf`, `drawGaps`; nhãn phanh gấp `phanh`: `phanhDef`, `drawPhanh`. **Bọc** `drawMarks`, `speedTags`, `playFx`, `fxExtraUI` (sau style_*, trước ui.js) |
 | 18p | squeal.js | Tiếng phanh gấp `S.squeal`, `v.squeal`: `squealCfg`, `squealBuf`, `squealStep`, `squealPanel`, `squealUI`. **Bọc** `step`, `migrate` (sau gap.js, trước ui.js) |
 | 18q | nhip.js | Tiếng nhịp `S.nhip`: `nhipCfg`, `nhipBuf`, `nhipStep`, `nhipPanel`, `nhipRieng`. **Bọc** `step`, `migrate`, `playFx` (sau squeal.js, trước ui.js) |
 | 18r | tiengmay.js | Tiếng máy xe chính `S.may`: `mayCfg`, `mayBuoc` (hộp số), `mayTron`, `mayVong`, `mayStep`, `mayHet`, `mayPanel`. **Bọc** `step`, `migrate` (sau nhip.js, trước ui.js) |
 | 18s | tuade.js | Tựa đề mở đầu clip `S.tuaDe`, logo `LOGO_LC`: `tuaDeCfg`, `tdCho`, `tdHien`, `tdVe`, `tuaDePanel`. **Bọc** `reset`, `step`, `renderVideo`, `render`, `drawSelRing`, `cutFade`, `renderAudio`, `migrate` (sau tiengmay.js, trước ui.js) |
+| 18t | thayhieu.js | Hai kênh Chính / Thầy Hiếu (cài đặt của app, không nằm trong file cảnh): `kenhNay`, `thOn`, `setKieuXe`, `kenhChu` (đổi tên kênh trong chữ), `kenhThe`, `kenhDuoi`, `kenhNut` (nút trên thanh công cụ), `THXE` (hình 12 loại xe), `logoTH`, `nhanTH`, `kieuPanel`. **Bọc** `MODEL`, `drawBlinkLamp`, `drawDoors`, `drawFallen`, `drawHud`, `popCard`, `drawTitle`. Thêm chỗ nào hiện tên kênh thì cho chữ đi qua `kenhChu()`. |
+| 18u | style_ngoctrai.js | Kiểu cảnh "Sa bàn ngọc trai" của kênh Thầy Hiếu: `NT` (đồ nghề), `ve.*`, `gk` (màu khung gương), `THMAU`, `tdVeTH` (tựa đề vô lăng). Nạp sau style_dongho_canh.js. Không dùng nét mực; không đặt logo lên cảnh vật. |
+| 18v | caption.js | Chép caption theo nền tảng và kênh: `CAPTIONS` (do `captions()` trong patch.py sinh từ hai file `CAPTION_TONG_HOP.md`, `CAPTION_THAY_HIEU.md`), `CAPNT`, `capNT`, `soBai` (số bài từ tên file), `baiNay` (`S.bai`), `capLay`, `capChep`, `chepTay`, `capNut` (ui() gọi). events.js ghi `S.bai` lúc mở file. Sau thayhieu.js, trước ui.js. |
+| 18w | thumuc.js | Thư mục mở sẵn khi Export và Mở file: `THUMUC`, `tmLuu`, `tmGhi`, `tmDon`, `tmMo`, `tmHoi`, `tmNut`. Sau caption.js, trước ui.js. `exportVideo()` không tham số vẫn tải về như cũ (dùng cho script kiểm tra). |
 | 18h | roundabout.js | Vòng xuyến `AREA.roundabout`: `rbR`, `drawRoundabout`. **Bọc** `drawArea`, `hitArea`, `footprint` |
 | 19 | events.js | `migrate`, `keepLib`, `changed`, `stop`, chuột/phím/cảm ứng, quay trực tiếp, **khởi động** (dòng cuối: `migrate(); reset(); ui(); requestAnimationFrame(loop)`) |
 | — | render.js | Chèn bằng `cut()`: `drawScene`, `drawTop`, `renderVideo`, `render`, canvas `out` 1080×1920 |

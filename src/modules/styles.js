@@ -12,7 +12,7 @@
  2. Thêm tên file vào danh sách mods trong patch.py, SAU styles.js và trước ui.js.
  3. Vật vẽ nhiều nét thì bọc bằng STK.sp(...) để lưu sẵn thành ảnh. Không dùng Math.random() (dùng STK.ban). */
 const STYLES={},STYLE_DEF='dongho',STYLE_GOC={},STYLE_MODEL={};
-const STYLE_HOOKS=['drawObj','drawArea','drawBuilding','drawLampPost','drawLampShadow','drawRail','drawField','drawMedian','drawIsland','drawRoundabout','drawParking','drawTreeShade','drawShadow',
+const STYLE_HOOKS=['drawRoads','drawRiver','drawObj','drawArea','drawBuilding','drawLampPost','drawLampShadow','drawRail','drawField','drawMedian','drawIsland','drawRoundabout','drawParking','drawTreeShade','drawShadow',
  'roadText','roadMoto','drawArc','drawRamp','drawMerge','mRail','drawSkids','drawYellowZones','windLines','drawPathGuides','drawMotionArrows',
  'housing','bulb','countBox','arrowIcon','pedIcon','drawGantry','drawPanelBoard','drawDoors','drawFallen','drawRevLamps','drawBeaconGlow','drawBlinkLamp','tailGlow',
  // lớp thông tin trên video (toạ độ màn hình)
@@ -23,14 +23,16 @@ const STYLE_MAUXE=[['Đỏ','#de3730'],['Trắng','#eef0f4'],['Bạc','#b4bbc4']
 function addStyle(id,d){STYLES[id]=Object.assign({id,n:id,mo:'',model:{},ve:{},mauXe:STYLE_MAUXE,hienMau:c=>c},d,{mau:Object.assign({},STYLE_MAU,d.mau)})}
 addStyle('goc',{n:'Gốc',mo:'Hình phẳng, gọn như từ trước tới nay'});
 const stylePref=()=>{try{return localStorage.getItem('sabanStyle')}catch(e){return null}};
-const styleOf=()=>STYLES[styleForce||(S.view&&S.view.style)]||STYLES[STYLE_DEF]||STYLES.goc;
+/* Kênh Thầy Hiếu có kiểu cảnh riêng: nhớ theo máy (localStorage 'sabanStyleTH'), không đụng S.view.style của kênh Chính. Kiểu có trường kenh chỉ hiện ở kênh đó. */
+let styleTH='ngoctrai';try{styleTH=localStorage.getItem('sabanStyleTH')||styleTH}catch(e){}
+const styleOf=()=>STYLES[styleForce||(thOn()?styleTH:S.view&&S.view.style)]||STYLES[thOn()?'ngoctrai':STYLE_DEF]||STYLES.goc;
 // gọi ở đầu mỗi lần vẽ cảnh: đổi màu vạch và mặt đường theo kiểu đang chọn
 function styleSync(){const s=styleOf();if(s.id==styleNow)return;styleNow=s.id;ASPHALT=s.mau.asphalt;YELLOW=s.mau.yellow;WH=s.mau.white}
 const styleC=k=>styleOf().mau[k];
 // vỉa hè, nền: người dùng để màu mặc định thì theo kiểu, đã chọn màu riêng thì giữ màu đó
 const styleSide=()=>{const c=S.map&&S.map.sideColor;return !c||c.toLowerCase()==STYLE_MAU.side?styleC('side'):c};
 function styleCfg(){const V=VIEW();if(!V.style)V.style=STYLES[stylePref()]?stylePref():STYLE_DEF}
-function setStyle(id){if(!STYLES[id])return;VIEW().style=id;try{localStorage.setItem('sabanStyle',id)}catch(e){}save();ui();say('Kiểu hình: '+STYLES[id].n)}
+function setStyle(id){if(!STYLES[id])return;if(thOn()){styleTH=id;try{localStorage.setItem('sabanStyleTH',id)}catch(e){}ui();say('Kiểu hình kênh Thầy Hiếu: '+STYLES[id].n);return}VIEW().style=id;try{localStorage.setItem('sabanStyle',id)}catch(e){}save();ui();say('Kiểu hình: '+STYLES[id].n)}
 // ngữ cảnh vẽ giả (công cụ xuất SVG) luôn dùng hình gốc
 const styleCtx=g=>g instanceof CanvasRenderingContext2D;
 for(const k of STYLE_HOOKS){const f=window[k];if(typeof f!='function'){console.error('Kiểu hình: không có hàm '+k);continue}STYLE_GOC[k]=f;window[k]=function(g,...a){const v=styleCtx(g)&&styleOf().ve[k];return v?v(g,...a):f(g,...a)}}
@@ -78,4 +80,4 @@ function styleThumb(id){if(styleThumbs[id])return styleThumbs[id];const c=docume
   const ve=(t,x,y,r,col,o)=>{g.save();g.translate(x,y);g.rotate(r);MODEL[t](g,TYPES[t].w,TYPES[t].l,col,0,o);g.restore()};
   ve('car',12.1,4.4,0,'#de3730');ve('car',8.6,3,Math.PI,'#3770d4');ve('moto',14.6,5.6,0,'#1f9d62');drawObj(g,{id:'d',k:'house',x:2.2,y:3.4,r:0});g.save();g.translate(4.6,7.6);g.scale(.7,.7);drawObj(g,{id:'t',k:'tree',x:0,y:0,r:0});g.restore()}
  finally{styleForce=null;lampBrake=keep;styleSync()}return styleThumbs[id]=c.toDataURL()}
-function stylePanel(){const cur=styleOf().id;return`<div class="styles">${Object.values(STYLES).map(s=>btn(`<img src="${styleThumb(s.id)}" alt=""><b>${s.n}</b><span>${s.mo}</span>`,()=>setStyle(s.id),s.id==cur?'on':'')).join('')}</div><small>Chỉ đổi hình vẽ. Xe chạy, luật và biển báo giữ nguyên. Mỗi file dự án nhớ kiểu riêng.</small>`}
+function stylePanel(){const cur=styleOf().id;return`<div class="styles">${Object.values(STYLES).filter(s=>!s.kenh||s.kenh==kieuXe()).sort((a,b)=>!!b.kenh-!!a.kenh).map(s=>btn(`<img src="${styleThumb(s.id)}" alt=""><b>${s.n}</b><span>${s.mo}</span>`,()=>setStyle(s.id),s.id==cur?'on':'')).join('')}</div><small>Chỉ đổi hình vẽ. Xe chạy, luật và biển báo giữ nguyên. ${thOn()?'Kiểu chọn ở đây chỉ dùng cho kênh Thầy Hiếu.':'Mỗi file dự án nhớ kiểu riêng.'}</small>`}

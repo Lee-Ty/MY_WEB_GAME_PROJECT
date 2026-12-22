@@ -1,5 +1,5 @@
 # Hàm dùng chung để sinh cảnh JSON cho Sa Bàn Giao Thông
-import json, math, copy, os, pathlib
+import json, math, copy, os, pathlib, random, re
 
 ROOT = os.environ.get('SABAN_ROOT') or str(pathlib.Path(__file__).resolve().parents[4]).replace('\\', '/')
 BASE = json.load(open(ROOT + '/data/video_mau/video6_mo_cua_xe_mat_an_toan_2.json', encoding='utf8'))
@@ -103,14 +103,35 @@ def sign(sid, variant, x, y, size=2.6, **kw):
     return obj('sign', x, y, sid=sid, variant=variant, value='', plate='', size=size, **kw)
 
 
+MAU_TUA = ['son', 'cham', 'la', 'tim', 'ngoc', 'hoe', 'hong', 'dem']      # bộ màu tựa đề, khớp TDMAU trong src/modules/tuade.js
+
+
+def mau_tua_de(title):
+    """Màu tựa đề ngẫu nhiên cho clip mới, tránh màu của 3 clip gần nhất trong data/video_mau.
+    Cảnh cùng tiêu đề đã giao rồi thì giữ đúng màu cũ; chạy lại bộ sinh không bị đổi màu."""
+    ds = []
+    for f in pathlib.Path(ROOT, 'data/video_mau').glob('video*.json'):
+        m = re.match(r'video(\d+)_.*?(?:_(\d+))?\.json$', f.name)
+        c = json.load(open(f, encoding='utf8')) if m else {}
+        td = c.get('tuaDe') or {}
+        if td.get('on'):
+            ds.append((int(m[1]), int(m[2] or 1), c.get('title'), td.get('mau') or 'son'))
+    ds.sort()
+    cu = [m for _, _, t, m in ds if t == title]
+    if cu:
+        return cu[-1]
+    gan = list({n: m for n, _, _, m in ds}.items())[-3:]              # mỗi số video lấy bản mới nhất
+    return random.Random(title).choice([m for m in MAU_TUA if m not in [q for _, q in gan]])
+
+
 def scene(title, mainId, roads, lights, objs, vehicles, popups, cuts, score, cues, zooms, end,
           camzoom=36, env=None, view=None, mapo=None):
     S = {k: copy.deepcopy(BASE[k]) for k in ['horns', 'siren', 'blink', 'crash', 'env', 'view', 'map',
                                                'titleStyle', 'popPresets', 'review', 'popupsOn']}
-    S.update({"tuaDe": {"on": True, "dai": 1, "logo": True}, "title": title, "titleDur": 3, "tip": "", "mainId": mainId, "roads": roads,
+    S.update({"tuaDe": {"on": True, "dai": 1, "logo": True, "mau": mau_tua_de(title)}, "title": title, "titleDur": 3, "tip": "", "mainId": mainId, "roads": roads,
               "lights": lights, "objs": objs, "vehicles": vehicles, "popups": popups, "cuts": cuts,
               "zooms": zooms,
-              "score": {"on": True, "t": score[0], "title": "KẾT QUẢ", "pos": "top", "size": 1, "dy": 0,
+              "score": {"on": True, "t": score[0], "title": "KẾT QUẢ", "pos": "bottom", "size": 1, "dy": 0,
                         "items": [{"label": l, "ok": ok} for l, ok in score[1]]},
               "camera": {"zoom": camzoom, "offY": 0, "vid": "main", "cues": cues},
               "rec": {"from": 0, "to": end, "restart": True, "fps": 60, "rate": 20, "frame": "doc"}})
