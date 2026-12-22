@@ -100,6 +100,14 @@ Theo luật, <câu chốt>. Bạn chọn trường hợp nào? 👇
 ### Bình luận ghim
 Một mẹo lái xe an toàn cho đúng tình huống, có từ khoá luật. Không link, không mức phạt.
 
+## 6b. Caption kênh Thầy Hiếu: khuôn riêng (20/12/2026)
+Người dùng yêu cầu kênh Thầy Hiếu có phong cách riêng, đúng hướng **dạy lái xe, học luật**, để nền tảng không xếp nhầm sang nội dung khác. Không dùng khuôn mục 6 (không mở bằng "LUẬT:", không kể "Trường hợp 1, 2, 3"). Ghi vào `CAPTION_THAY_HIEU.md`:
+- **Facebook**: `📘 Học luật lái xe: <chủ đề luật>` / `"Thầy ơi, <học viên hỏi>?"` · `👨‍🏫 Thầy trả lời: theo luật, ...` / `⚠️ Lỗi hay gặp: ...` · `✍️ THẦY DẶN:` + 3 việc làm được ngay · câu hỏi ôn bài `👇` · dòng giới thiệu, số điện thoại 0945 614 614, hashtag.
+- **TikTok**: cùng hai dòng đầu, `Thầy trả lời: <1 câu ngắn>`, `✍️ Thầy dặn: <1 việc>`, câu hỏi, hashtag. Không ghi số điện thoại.
+- **YouTube**: tiêu đề `Học luật lái xe: <chủ đề> #Shorts` (≤ 60 ký tự), mô tả gồm câu hỏi, câu trả lời, lời dặn.
+- **Hashtag cố định**: `#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong` + 1 tag chủ đề. Các cấm kỵ ở mục 3 và 6 vẫn giữ (địa danh, đường xá, du lịch, mức phạt).
+- Chủ đề ở dòng đầu là đồ vật của luật (biển, vạch, đèn, làn, khoảng cách, dừng đỗ), không mở bằng địa điểm. `soat_caption.py` tự soát theo khuôn này khi tên file có `THAY_HIEU`.
+
 ## 7. Bốn vai tự chấm trước khi giao
 | Vai | Câu hỏi phải trả lời "có" |
 |---|---|

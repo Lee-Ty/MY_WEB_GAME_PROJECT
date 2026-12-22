@@ -15,6 +15,39 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 22/12/2026: bài 47 bản 3, soát xe cán lề, dấu ✓ ✗ lệch (không sửa app)
+- Bẫy: `kiem_tra.py` chỉ bắt va chạm, không bắt xe cán góc lề ngã tư. Thêm `soat_le.py` (bốn góc thân xe so với mặt đường thật).
+- Bẫy: `drawMarks` né cụm đèn bằng `dodgeLamps`, nên dấu ✓ ✗ rời khỏi xe khi xe ở gần đèn. Thêm `soat_dau.py` để đo.
+- Bài học: người dùng gửi ảnh mẫu thì tách hình từ chính ảnh đó (dò chấm sáng) rồi vẽ lại, đừng vẽ phỏng.
+
+## 22/12/2026 (lần 139): đèn trong gương, bài 45, bài 47 – 52 (bản trước lưu `history/app_v156.html`)
+- `guong.js`: `denXe` vẽ đèn đè lên xe trong khung, lấy trạng thái từ `activeFx`, `sigOf`, `blinkLit` nên luôn khớp xe trên đường; quầng có cỡ tối thiểu theo bề rộng khung để xe còn xa vẫn thấy.
+- Bẫy: thước dài đừng lấy hướng theo đầu xe đang đứng; xe chếch 1 – 2 độ thì 150 m lệch mấy mét. Lấy hướng đường.
+- Bộ sinh: `cong_cu_top6/v47.py` … `v52.py`, hàm chung `chung_xe_may.py` (dòng xe đều `dong`, xe chờ `dung`, người đi bộ `bo`, popup `the`, lưu `luu`). Bài 47 có ảnh đèn hình xe 2 bánh tự vẽ, đổi đỏ/xanh bằng `tOn`, `tOff`.
+- Bẫy: cây sinh tự động che người đi bộ và xe trên vỉa hè. `chup_bo_cay.py` đọc `bocay.json` để bỏ cây trong ô đã khai (ô của từng bài ghi ở cuối bộ sinh).
+- Bẫy: `xuat_thu.py` treo 580 giây vì nút xuất mở hộp chọn thư mục (`thumuc.js`) khi chạy ẩn. Đã xoá `showSaveFilePicker` trước khi mở app để về cách tải file thường.
+- Cảnh 509 xe vẽ 12,8 ms mỗi khung, bài 44 là 22,1 ms (Chromium ẩn): đông xe không làm chậm vì xe ngoài khung được bỏ qua.
+
+## 22/12/2026 (lần 138): mở sẵn thư mục, xuất nhanh hơn (bản trước lưu `history/app_v155.html`)
+- `thumuc.js` mới; `export.js` tách `expLam`, nhận file đã chọn; `render.js` cắt vật ngoài khung; hộ lan chỉ vẽ cột trong khung (ba kiểu hình).
+- Bẫy: ảnh biển (`userImg`) chỉ tải ở lần vẽ đầu, nên không cắt biển báo; so ảnh hai bản phải chờ ảnh biển nạp xong. MP4 xuất hai lần từ cùng một bản cũng lệch vài byte (bộ mã hóa của card), muốn so thì so điểm ảnh trước khi mã hóa. Chrome không cho chọn thư mục trong AppData.
+
+## 21/12/2026 (lần 137): xuất khi tab ẩn, thêm xe bài 42, 43, nối vạch bài 43 (bản trước lưu `history/app_v154.html`)
+- Bài học: vòng lặp dài trong trang không được nhường máy bằng `setTimeout` (tab ẩn bị hãm 1 lần/giây, lâu thì 1 lần/phút). Dùng MessageChannel và Web Lock.
+- Bài học: ghép vạch bằng `ramp` mảnh thì vạch nằm cách tim ramp 0,32 m về phía mép đã chọn; đoạn xoay 180° lệch ngược lại. Đoạn cong muốn vạch trùng tim đường thì đổi bán kính (len) cùng tâm cua, không dời ngang.
+- Bài học: chép xe mẫu thì bỏ `brakeAt`, `brakeTo`, `skidFrom`, `skidTo` (giờ phanh tính từ lúc xe xuất phát), không thì xe mới phanh dừng giữa đường.
+
+## 20/12/2026 (lần 136): caption Thầy Hiếu theo khuôn riêng (bản trước lưu `history/app_v153.html`)
+- Bài học: hai kênh dùng chung khuôn câu thì nền tảng dễ coi là nội dung lặp, và kênh mất chất riêng. Mỗi kênh một khuôn.
+
+## 20/12/2026 (lần 135): "THẦY DẶN" cho cả bài 3, 5, 6 (bản trước lưu `history/app_v152.html`)
+
+## 20/12/2026 (lần 134): "THẦY DẶN", ẩn bảng KẾT QUẢ ở kênh Thầy Hiếu (bản trước lưu `history/app_v151.html`)
+- Ẩn bảng thì phải tắt cả tiếng `chipok`/`chipsai` (`nhip.js`) và bỏ chỗ chừa trong `dtDay`.
+
+## 20/12/2026 (lần 133): vẽ lại mặt nước, nước va trụ cầu trong `song.js` (bản trước lưu `history/app_v150.html`)
+- Bài học: hình trôi lặp theo nhịp phải lấy số thứ tự tuyệt đối làm hạt giống (`Math.floor`), không lấy số đếm của vòng lặp. Bản cũ làm mọi nét sóng đổi hình mỗi lần trôi hết một nhịp. Đừng tô dải mờ bằng đa giác, sẽ lộ mép; dùng các mảng loang gối nhau.
+
 ## 20/12/2026 (lần 132): 5 dòng thông tin mới trên bảng đào tạo (bản trước lưu `history/app_v149.html`)
 
 ## 20/12/2026 (lần 131): hạng A1 – A – B – C trên bảng đào tạo, bảng KẾT QUẢ bài 5, 24, 25, 26 xuống dưới (bản trước lưu `history/app_v148.html`)
@@ -597,3 +630,23 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 
 # 18/12/2026: bài 37 bản `_7`, vạch đứt ở chỗ quay đầu
 - Người dùng: đoạn quay đầu phải có vạch đứt. Vá JSON bằng `cong_cu_top6/va37.py` (8 miếng nhựa phủ lên hai vạch vàng liền trong chỗ mở 9 m, còn 3 nét 1,5 m mỗi bên). Không sửa app.
+
+# Lần 140 (22/12/2026): góc nhìn từ ghế tài xế, bóng x-ray (bài 48)
+- Người dùng muốn trường hợp 2 có góc nhìn trong xe như thật, xe máy khuất dưới mũi xe nhưng người xem thấy bóng x-ray.
+- `ghelai.js`: mặt đường vẽ từ trên xuống lên tấm ảnh riêng rồi trải phối cảnh từng hàng nên vạch khớp map; xe máy, người là bao lồi của các quả cầu đã chiếu, nhìn hướng nào cũng đúng, dùng lại cho x-ray. Điểm mù không vẽ giả: capô vẽ đè lên cảnh.
+- `hash()` là số không dấu: dùng `>>>`, `>>` ra số âm làm chỉ số mảng hỏng.
+
+# Lần 141 (22/12/2026): bàn tay, vùng quét gộp, container giữ làn (bài 48)
+- Người dùng chê bàn tay xấu, ngược ngón; vệt container tách hai dải khó nhìn; container đè vạch liền trước khi rẽ.
+- Nhìn từ ghế lái phải thấy mu tay và ngón cái phía trong vành; bản đầu vẽ bốn ngón đè lên mặt vành là sai.
+- Soi xe lên lề phải xét dọc hông thùng, không chỉ bốn góc: thùng 40 feet quẹt góc lề bằng hông.
+
+# Lần 142 (23/12/2026): bàn tay dựng khối 3D
+- Hai lần vẽ tay bằng nét vector đều bị chê xấu. Chuyển sang dựng khối (SDF, raymarching) bằng Node, ra ảnh trong suốt nhúng vào app: (người dùng không chọn hướng này, xem lần 143).
+
+# Lần 143 (23/12/2026): bàn tay tài xế 2D
+- Người dùng gửi ảnh mẫu rồi nói "vẽ 2d thôi, đưa tôi vài mẫu duyệt". Vẽ theo đúng tỉ lệ đo trên ảnh mẫu thì dáng tay mới đạt; các bản tự nghĩ dáng trước đó đều bị chê. Hình khó (tay, người): xin ảnh mẫu và đưa vài mẫu trước khi gắn vào app.
+
+# Lần 144 (23/12/2026): góc nhìn xe máy (bài 49)
+- Muốn người đi bộ khuất thật thì canh theo hình học: từ mắt người lái qua góc trước bên trái xe buýt. Người bước ra khỏi vùng khuất khoảng 0,5 giây trước lúc phanh.
+- Cảnh nhìn từ xe đang chạy vẽ lại mặt đường mỗi khung, nên chậm hơn khung đứng yên.

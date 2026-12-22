@@ -60,6 +60,8 @@ export PYTHONUTF8=1 SABAN_ROOT=E:/duong/dan/toi/du_an
 python tim_bien.py "giảm tốc"                  # tìm mã biển có sẵn
 python do_xe.py canh.json 5 12 0.25 r1,l1_tk   # vị trí, tốc độ, va chạm
 python kiem_tra.py canh.json --va "r1|l1_tk" --toc 80
+python soat_le.py canh.json [--le "r2"]        # xe cán lề, leo vỉa hè; --le: xe lên lề cố ý
+python soat_dau.py canh.json                    # dấu ✓ ✗ bị app đẩy khỏi xe vì gần đèn tín hiệu (in ra {giây: số điểm ảnh lệch}; không in gì là tốt)
 TW=270 python chup_luoi.py canh.json anh.png 1.5,4,7.2,9 4 [canh_co_nha.json]
 python nghe_canh.py canh.json                   # liệt kê mọi tiếng, bắt tiếng vọt lên, sát nhau, quãng im
 python xuat_thu.py canh.json thu.mp4 5 10
@@ -94,18 +96,27 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 | Đang trên cao tốc, xe khác nhập làn, 4 trường hợp, nhả ga từ từ, xe khách vượt thấy trong gương | `cong_cu_top6/v23.py` (đường: `nen23.py`) |
 | Cầu hẹp, đoàn xe hai chiều (container, xe tải, xe con), kẹt cứng; hàm `hang()` cho hàng xe nối nhau dừng lại không chồng lên nhau | `cong_cu_top6/v32b.py` |
 | Phố thật đông xe, hàng xe kẹt sau xe dừng sai, xe sau nhập làn xen kẽ đi qua; đổi xe nền của cảnh có sẵn mà giữ xe chính | `cong_cu_top6/va34.py` |
+| Ngã tư đèn đỏ rất đông xe máy, biển phụ rẽ phải, đèn hình xe 2 bánh tự vẽ | `cong_cu_top6/v47c.py` |
+| Xe máy là xe chính trong phố đông (container rẽ, vạch đi bộ, ra khỏi hẻm, ngược chiều, mưa); hàm chung `chung_xe_may.py` | `cong_cu_top6/v48.py` … `v52.py` |
 | Hẻm hẹp, lùi xe có người xi nhan, xe máy ngã | `cong_cu_top6/v21.py` |
 | Mở cửa xe, cửa dừng ở nấc hé, tài xế xuống xe | `cong_cu_top6/v22.py` |
 
 ## Hàm có sẵn, đừng viết lại
-- Hiệu ứng app lần 106: `fx('nolop', t, 1.6, banh='sp')` nổ lốp (chớp, sao BỤP!, mảnh cao su, khói, tiếng nổ); `fx('domet', t, dai, to='<id xe hỏng>', need=150, cap='CÁCH ĐUÔI XE')` gắn vào NGƯỜI đi đặt biển: thước từ đuôi xe tới người, đỏ tới khi đủ `need` mét thì xanh ✓. Tấm biển (`sign` có `tOn`) phải hiện đúng lúc người tới nơi (đo bằng `dung.py`), và tắt (`tOff`) ở mốc trường hợp sau. Mẫu: `cong_cu_top6/v45b.py`.
+- Hiệu ứng app lần 106: `fx('nolop', t, 1.6, banh='sp')` nổ lốp (chớp, mảnh cao su, khói, tiếng nổ; người dùng đã bỏ sao BỤP!, nhớ bật `skid` từ lúc nổ để có vệt phanh); `fx('domet', t, dai, to='<id xe hỏng>', need=150, cap='CÁCH ĐUÔI XE')` gắn vào NGƯỜI đi đặt biển: thước từ đuôi xe tới người, đỏ tới khi đủ `need` mét thì xanh ✓. Tấm biển (`sign` có `tOn`) phải hiện đúng lúc người tới nơi (đo bằng `dung.py`), và tắt (`tOff`) ở mốc trường hợp sau. Mẫu: `cong_cu_top6/v45b.py`.
 - Người đi bộ đi xa mà muốn đi nhanh rồi đứng lại: chặng cuối 0 km/h và `end='hide'` (với `end='stop'` app phanh đều 4 m/s² từ đầu quãng, người bò rất chậm).
+- Điểm mù của xe lớn: `ghe_lai(...)` trong `ky_thuat.py`, góc nhìn từ ghế tài xế, xe chính khuất dưới capô rồi hiện bóng x-ray (app lần 140). Dời camera để xe lớn nằm nửa dưới khung hình. Mẫu: `cong_cu_top6/v48d.py`. Container đầu Mỹ: `cab='us'`, `cont='40'`.
+- Xe lớn che người đi bộ, nhìn từ người lái xe máy: `ghe_xe_may(...)` trong `ky_thuat.py` (app lần 144). Mẫu: `cong_cu_top6/v49b.py`.
 - `ky_thuat.py`: `dam_duoi`, `suyt_dam`, `phanh_roi_lui`, `phanh`, `thuoc`, `thuoc_chuan`, `nhan_phanh`, `hang_roi`, `vach_v`, `khung_nguy`, `nhin`, `nhin_sau`, `bam`, `tron_am`.
 - `bien.py`: `bang`, `bang_loi_ra`, `bien_cu_ly` (50 m, 100 m…), `bien_cao_toc`, `bien_toc_do` (tối đa + tối thiểu một bảng), `bien_vang`, `bang_ghep` + `gia_long_mon`.
 - Cách ghép tất cả trong một cảnh: `data/video_mau/cong_cu_top6/v19.py` (file này viết trước khi tách hàm nên còn bản riêng của chúng).
 
 ## Những điều người dùng đã chốt
 
+- **Xe không được cán lề, leo vỉa hè ở mọi bài**, trừ khi kịch bản yêu cầu (người dùng, 22/12/2026, bài 47). Chạy `soat_le.py` trước khi giao. Ngã tư 2 làn: góc bo tâm (9,6; 9,6), bán kính 2,2 m, đường rẽ phải cách góc hơn 1 m (mẫu `DUONG_RE` trong `v47c.py`). Script báo nhầm ở làn rẽ riêng, nhánh nhập làn, lối vào, đầu mút đường: xem ảnh rồi mới kết luận.
+- **Người đi bộ qua đường phải đi trong vạch kẻ** (người dùng, 22/12/2026): ngã tư 2 làn, vạch phía nam ở y khoảng 7,3 đến 11.
+- **Dấu ✓ ✗ phải nằm trên xe** (người dùng, 22/12/2026): gần cụm đèn thì app đẩy dấu sang bên (`dodgeLamps`). Chạy `soat_dau.py`; lệch thì cho dấu hiện muộn hơn hoặc dời đèn.
+- **Đèn cho xe 2 bánh rẽ phải là MỘT mặt đèn** đổi màu đỏ/xanh, vẽ đúng ảnh người dùng gửi (`den_xe_may` trong `v47c.py`), đặt sát bên phải đèn chính; biển phụ xe 02 bánh đặt ngay dưới đèn chính (22/12/2026).
+- Người dùng gửi ảnh mẫu thì lấy hình, vị trí ngay từ ảnh, đừng tự nghĩ ra hình khác.
 - Màu vạch đường (19/12/2026): **trắng phân làn cùng chiều, vàng phân hai chiều xe chạy**. Tim đường ghép bằng `ramp` phải có `edgeCol='yellow'` (engine.md mục toạ độ, vật). Lời trong cảnh, caption nếu nhắc màu vạch thì nói đúng như vậy.
 - **Mọi xe đi bằng Lịch trình (`pts`)**, kể cả lùi và quay đầu, không dùng bản ghi lái tay `rec`. Nhờ vậy họ kéo từng điểm trong app được.
 - **Biển R.420 / R.421 (khu đông dân cư) tự vẽ nền xanh lam chuẩn** bằng `bien_khu_dan_cu(het)` trong `bien.py`, không dùng biểu tượng nhỏ của app (người dùng, 17/12/2026).
@@ -135,6 +146,7 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 - **Cảnh có lối ra cao tốc phải đủ bộ biển** như bài 18: bảng LỐI RA + địa danh, cự ly, GIẢM TỐC ĐỘ (IE.473), tối đa 60 rồi 40 kèm biển phụ LỐI RA, biển LỐI RA ở mũi (người dùng nhắc lại ở bài 33, 18/12/2026).
 - **Chuyển làn đúng cách phải đủ khoảng cách với xe ở làn sắp sang** (người dùng, 19/12/2026, bài 38 TH3): xe bên đó qua rồi vẫn chờ tới khi cách đủ mức theo tốc độ (60–80 km/h: 55 m), có thước đỏ tăng dần rồi chuyển xanh, sau đó mới lấn sang. Mẫu: `cong_cu_top6/va38.py`.
 - Không vẽ gì che phần đường giữa hai xe và đèn phanh của xe trước. Thước đo đặt cạnh xe (mẫu A), mũi tên không đè vạch gióng.
+- **Xe lớn rẽ: giữ trọn trong làn, không đè vạch liền, tới khi cả thùng qua hết vạch**; vào ngã tư mới ôm cua. Xe máy đi sát bên phải lúc đó mới bị ép (người dùng, 22/12/2026, bài 48; thùng 40 feet: `RE` trong `v48d.py`).
 - Xe trước phanh gấp phải có lý do nhìn thấy được: xe hỏng bật đèn khẩn cấp, hoặc có vật chắn.
 - Nút nhập cao tốc có đủ bộ biển như bài 13 bản `_2` người dùng chỉnh: bảng xanh NHẬP LÀN / MERGE LANE trên đảo, cùng bảng có "200 m" đặt đúng 200 m trước chỗ nhập (`bien_nhap_lan('200 m')` trong `bien.py`), bảng LỐI VÀO, giá long môn tối đa + tối thiểu, biển đường hẹp W.203c trước khi hết làn. Không dùng IE.467 hình vàng của app. Cách đặt: `v23.py`.
 - Người dùng bảo "giống bài N" thì lấy theo bản họ tự chỉnh (`_2`, `_3`), không theo bộ sinh cũ.

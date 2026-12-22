@@ -1,4 +1,4 @@
-# Caption tổng hợp video 12 – 46 (một file duy nhất, 19/12/2026)
+# Caption tổng hợp video 12 – 52 (một file duy nhất, 19/12/2026, thêm bài 47 – 52 ngày 22/12/2026)
 
 Mọi caption đã đưa về **đúng mẫu người dùng gửi 19/12/2026**:
 - Facebook: dòng 1 `LUẬT: câu hỏi?` (không emoji), dòng 2 `🚦 bối cảnh`, mỗi trường hợp một dòng, `👀 Tua lại ...`, cách một dòng, `✅ Theo luật, ...`, `💡 ...`, câu hỏi mời bình luận kèm `👇`, cách một dòng, hashtag.
@@ -1144,3 +1144,225 @@ Mô tả: Theo luật, có xe xin vượt thì đi về bên phải, giảm tố
 ### Bình luận ghim
 
 Nhường xe xin vượt không làm mình chậm hơn bao nhiêu, mà giúp xe kia không phải nằm lâu ở làn ngược chiều.
+
+---
+
+## Video 47: đèn đỏ, xe máy có được rẽ phải không (nhóm A)
+
+### Facebook
+
+LUẬT: đèn đỏ, xe máy có được rẽ phải không?  
+🚦 Ngã tư đông xe máy, đèn đang đỏ, xe phía sau giục rẽ đi.  
+Trường hợp 1 chỉ có đèn đỏ, không biển, không đèn riêng mà vẫn rẽ: sai.  
+Trường hợp 2 có biển phụ cho xe 02 bánh rẽ phải khi đèn đỏ.  
+Trường hợp 3 có đèn hình xe 2 bánh, phải chờ nó chuyển xanh.  
+👀 Tua lại trường hợp 3, nhìn hai cột đèn: đèn nào dành cho xe máy?
+
+✅ Theo luật, đèn đỏ là cấm đi, trừ khi có biển hoặc đèn riêng cho phép xe của bạn.  
+💡 Được rẽ vẫn phải nhường người đi bộ và xe đang có đèn xanh.  
+Ngã tư gần nhà bạn có biển cho xe máy rẽ phải không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+
+### TikTok
+
+LUẬT đèn đỏ: xe máy được rẽ phải không? 🚦  
+Trường hợp 3 nhiều người chưa để ý 👀  
+Theo luật, có biển hoặc đèn riêng mới được rẽ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+
+### YouTube
+
+Tiêu đề: Luật đèn đỏ: xe máy có được rẽ phải không? #Shorts  
+Mô tả: Theo luật, đèn đỏ là cấm đi, trừ khi có biển hoặc đèn riêng cho phép xe của bạn.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+
+### Bình luận ghim
+
+Xe sau bấm còi giục không phải là tín hiệu cho đi. Chỉ nhìn đèn và biển.
+
+---
+
+## Video 48: xe tải rẽ phải, xe máy đứng ở đâu (nhóm B)
+
+### Facebook
+
+LUẬT: xe tải rẽ phải, xe máy đứng ở đâu mới an toàn?  
+🚦 Tới ngã tư, bên cạnh là xe container đang xi nhan phải.  
+Trường hợp 1 chui vào khoảng trống bên phải, thùng xe quét tới.  
+Trường hợp 2 lên đứng sát mũi xe, tài xế không nhìn thấy.  
+Trường hợp 3 chờ phía sau, xe rẽ xong mới đi.  
+👀 Tua lại trường hợp 1, nhìn đuôi thùng xe cắt góc cua sát lề thế nào.
+
+✅ Theo luật, phải giữ khoảng cách an toàn với xe chạy trước.  
+💡 Không nhìn thấy gương của xe lớn thì tài xế cũng không nhìn thấy bạn.  
+Bạn hay dừng ở đâu khi có xe lớn bên cạnh? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT khoảng cách: xe tải rẽ phải, đứng ở đâu? 🚦  
+Trường hợp 2 rất nhiều người đang đứng 👀  
+Theo luật, giữ khoảng cách an toàn với xe trước.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật khoảng cách: xe tải rẽ phải, đứng ở đâu? #Shorts  
+Mô tả: Theo luật, phải giữ khoảng cách an toàn với xe chạy trước.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Khoảng trống bên phải xe container đang rẽ không phải là lối đi. Vài giây sau, thùng xe sẽ quét đúng chỗ đó.
+
+---
+
+## Video 49: xe trước dừng, có vượt lên không (nhóm B)
+
+### Facebook
+
+LUẬT: xe trước dừng ở vạch đi bộ, có được vượt lên không?  
+🚦 Xe buýt phía trước dừng lại, làn bên cạnh đang trống.  
+Trường hợp 1 phóng lên, người đi bộ từ sau xe buýt bước ra.  
+Trường hợp 2 bóp còi, đi chậm qua trước mặt người ta, vẫn sai.  
+Trường hợp 3 dừng cùng xe trước, chờ người qua.  
+👀 Tua lại trường hợp 1, đếm xem từ lúc thấy người tới lúc phanh có kịp không.
+
+✅ Theo luật, phải quan sát, giảm tốc hoặc dừng lại nhường người đi bộ ở vạch; không vượt khi có người đang qua đường.  
+💡 Xe trước dừng mà không rõ lý do thì coi như có người đang qua.  
+Bạn có hay gặp xe bóp còi người đang qua đường không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+LUẬT nhường đường: xe trước dừng, vượt lên luôn? 🚦  
+Trường hợp 1 không ai kịp phanh 👀  
+Theo luật, có người qua đường thì không được vượt.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Luật nhường đường: xe trước dừng, vượt lên luôn? #Shorts  
+Mô tả: Theo luật, phải quan sát, giảm tốc hoặc dừng lại nhường người đi bộ ở vạch; không vượt khi có người đang qua đường.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Xe trước dừng không phải để nhường đường cho bạn. Có thể họ đang nhường một người mà bạn chưa nhìn thấy.
+
+---
+
+## Video 50: từ hẻm ra đường lớn (nhóm B)
+
+### Facebook
+
+LUẬT: từ hẻm ra đường lớn, ai phải nhường ai?  
+🚦 Xe máy từ trong hẻm chạy ra, hai dòng xe đường lớn đang đông.  
+Trường hợp 1 phóng thẳng ra, ô tô phải phanh gấp.  
+Trường hợp 2 chỉ nhìn một bên rồi băng qua vạch liền kép.  
+Trường hợp 3 dừng, nhìn hai bên, rẽ phải khi đường trống.  
+👀 Tua lại trường hợp 2, tìm chiếc xe mà người lái đã không nhìn.
+
+✅ Theo luật, xe từ đường nhánh phải nhường xe trên đường chính, từ mọi hướng.  
+💡 Tới miệng hẻm: dừng hẳn, nhìn trái, phải, rồi trái lần nữa.  
+Hẻm nhà bạn ra đường lớn có bị che khuất không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+LUẬT nhường đường: ra khỏi hẻm, ai nhường ai? 🚦  
+Trường hợp 2 chỉ nhìn một bên 👀  
+Theo luật, xe từ đường nhánh phải nhường.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Luật nhường đường: ra khỏi hẻm, ai nhường ai? #Shorts  
+Mô tả: Theo luật, xe từ đường nhánh phải nhường xe trên đường chính, từ mọi hướng.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Đi quen con hẻm đó mười năm thì xe ngoài đường lớn vẫn không biết bạn sắp ra.
+
+---
+
+## Video 51: đi ngược chiều một đoạn ngắn (nhóm B)
+
+### Facebook
+
+LUẬT: chỉ đi ngược chiều 50 mét thì có sao không?  
+🚦 Ra khỏi hẻm, chỗ cần tới nằm ngay phía ngược chiều.  
+Trường hợp 1 đi ngược chiều sát lề, gặp ngay xe đang tới.  
+Trường hợp 2 né lên vỉa hè, vẫn sai.  
+Trường hợp 3 đi đúng chiều rồi quay đầu ở chỗ mở.  
+👀 Tua lại trường hợp 1, nhìn chiếc ô tô đỗ: nó che mất ai?
+
+✅ Theo luật, phải đi bên phải theo chiều đi của mình; vỉa hè là chỗ của người đi bộ.  
+💡 Vòng thêm trong clip này mất khoảng 10 giây.  
+Đoạn đường nào gần bạn hay có xe đi ngược chiều? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT đi bên phải: ngược chiều 50 mét có sao không? 🚦  
+Trường hợp 2 né lên vỉa hè vẫn sai 👀  
+Theo luật, đi bên phải theo chiều của mình.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật đi bên phải: ngược chiều 50 mét, có sao? #Shorts  
+Mô tả: Theo luật, phải đi bên phải theo chiều đi của mình; vỉa hè là chỗ của người đi bộ.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Người đi đúng chiều không hề chờ một chiếc xe lao tới trước mặt. Vì vậy 50 mét hay 5 mét đều nguy hiểm như nhau.
+
+---
+
+## Video 52: trời mưa, cách xe trước bao xa (nhóm B)
+
+### Facebook
+
+LUẬT: trời mưa, xe máy phải cách xe trước bao xa?  
+🚦 Mưa, đường ướt, ô tô phía trước phanh gấp nhường người qua đường.  
+Trường hợp 1 cách 5 mét, chưa kịp bóp phanh đã đụng.  
+Trường hợp 2 cách 12 mét, phanh cứng nên trượt ngã.  
+Trường hợp 3 chạy chậm lại, cách 24 mét, dừng êm.  
+👀 Tua lại trường hợp 2, vì sao cách xa hơn mà vẫn ngã?
+
+✅ Theo luật, trời mưa, đường trơn phải giảm tốc độ và giữ khoảng cách an toàn với xe trước.  
+💡 Chạy 40 km/h là mỗi giây đi 11 mét. Đường ướt thì phanh đều cả hai tay, đừng bóp cứng.  
+Trời mưa bạn thường chạy bao nhiêu km/h? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+LUẬT khoảng cách: trời mưa, cách xe trước bao xa? 🚦  
+Trường hợp 2 cách xa hơn mà vẫn ngã 👀  
+Theo luật, đường trơn phải giảm tốc độ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Luật khoảng cách: trời mưa, cách xe trước bao xa? #Shorts  
+Mô tả: Theo luật, trời mưa, đường trơn phải giảm tốc độ và giữ khoảng cách an toàn với xe trước.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Các con số 5, 12, 24 mét là ví dụ trong clip, luật không ghi sẵn số mét cho tốc độ này. Đường càng trơn thì càng phải cách xa hơn.

@@ -1,6 +1,6 @@
 /* ---------- nổ lốp và thước đặt biển cảnh báo (18/12/2026, bài 45) ----------
  Hiệu ứng 'nolop' gắn vào xe: lốp nổ ở một bánh (f.banh 'sp' sau phải | 'st' sau trái | 'tp' trước phải | 'tt' trước trái):
-  chớp sáng, ngôi sao "BỤP!", mảnh cao su văng ra, khói tan dần; tiếng nổ tổng hợp phát qua playBuf nên có trong video xuất. f.vol: độ to (mặc định 1).
+  chớp sáng, mảnh cao su văng ra, khói tan dần; tiếng nổ tổng hợp phát qua playBuf nên có trong video xuất. f.vol: độ to (mặc định 1). Ngôi sao "BỤP!" đã bỏ (người dùng chê xấu, 22/12/2026).
  Hiệu ứng 'domet' gắn vào NGƯỜI (hoặc xe) đang đi ra sau xe hỏng để đặt biển: thước dọc mép đường từ đuôi xe f.to tới người đó, số mét chạy theo vị trí thật;
   chưa tới f.need mét thì đỏ, tới thì xanh kèm ✓. f.cap: chữ nhỏ trên số (mặc định "CÁCH ĐUÔI XE"); f.off: thước lệch sang phải người (m, âm = trái).
  Hình dùng gapNen, gapFont, GAPC của gap.js (vẽ cùng lớp dấu ✓ ✗). Hình theo T và hash, không dùng Math.random(). Ghép sau gap.js. */
@@ -19,16 +19,14 @@ function drawNoLop(g,W,H,c,k){const A=activeFx().filter(e=>e.f.type=='nolop');if
   for(let i=0;i<10;i++){const an=Math.atan2(ny,nx)+(nlR(i,4)-.5)*2.4,sp=(2.5+4*nlR(i,5))*m,d=sp*(1-Math.exp(-age*3.2)),px=x+Math.cos(an)*d-ux*age*m*1.5,py=y+Math.sin(an)*d-uy*age*m*1.5,rot=age*(6+8*nlR(i,6))+i,s=(.18+.22*nlR(i,7))*m;
    g.globalAlpha=clamp(1-age/1.3,0,1)*fade;g.save();g.translate(px,py);g.rotate(rot);g.fillStyle='#1b1714';g.fillRect(-s,-s*.35,2*s,s*.7);g.restore()}
   // chớp sáng
-  if(age<.35){const r=(.6+2.4*age/.35)*m,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'#fffbe8');q.addColorStop(.35,'#ffd84ad0');q.addColorStop(1,'#ff8a1f00');g.globalAlpha=1-age/.35;g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-  // ngôi sao "BỤP!"
-  const pop=backOut(clamp(age/.18,0,1))*clamp((1.1-age)/.3,0,1);if(pop>0){const R=95*k*pop,cx=x+nx*R*.9,cy=y+ny*R*.9;g.globalAlpha=1;g.beginPath();
-   for(let i=0;i<24;i++){const r=i%2?R*.62:R*(.92+.16*nlR(i,8)),a=i/24*Math.PI*2-Math.PI/2;g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8)}g.closePath();
-   g.lineWidth=9*k;g.strokeStyle='#1b120c';g.stroke();g.fillStyle='#ffd21f';g.fill();g.lineWidth=3.5*k;g.strokeStyle='#fff6dc';g.stroke();
-   g.fillStyle='#cf2a1c';g.textAlign='center';g.textBaseline='middle';gapFont(g,46*k*pop);g.fillText('BỤP!',cx,cy+3*k)}}
+  if(age<.35){const r=(.6+2.4*age/.35)*m,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'#fffbe8');q.addColorStop(.35,'#ffd84ad0');q.addColorStop(1,'#ff8a1f00');g.globalAlpha=1-age/.35;g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
  g.restore()}
 // bảng số đặt cách đầu thước 110 px để không bị vòng khung phóng to quanh tấm biển che
-// số mét dọc theo chiều xe f.to, từ đuôi xe ra sau tới người đang đi
-function dometOf(o,f){const q=sim.find(q=>q.v.id==f.to&&q.visible);if(!q)return null;const t=q.v.type=='container'?tailPt(q):posePt(q,-TYPES[q.v.type].l/2,0),ux=Math.cos(q.h),uy=Math.sin(q.h),d=(t[0]-o.x)*ux+(t[1]-o.y)*uy;
+// số mét dọc theo đường, từ đuôi xe f.to ra sau tới người đang đi. Xe hỏng dừng hơi chếch thì thước dài 150 m sẽ xéo hẳn,
+// nên xe lệch dưới 20° so với một đường thẳng (S.roads) ở chỗ nó đứng thì thước theo hướng đường, không theo đầu xe
+function dometHuong(q){for(const r of S.roads||[]){const doc=r.dir=='v',a=doc?q.y:q.x;if(a<Math.min(r.a,r.b)||a>Math.max(r.a,r.b)||Math.abs((doc?q.x:q.y)-r.c)>25)continue;
+  const h=doc?(Math.sin(q.h)<0?-Math.PI/2:Math.PI/2):(Math.cos(q.h)<0?Math.PI:0);if(Math.cos(q.h-h)>Math.cos(Math.PI/9))return h}return q.h}
+function dometOf(o,f){const q=sim.find(q=>q.v.id==f.to&&q.visible);if(!q)return null;const t=q.v.type=='container'?tailPt(q):posePt(q,-TYPES[q.v.type].l/2,0),h=dometHuong(q),ux=Math.cos(h),uy=Math.sin(h),d=(t[0]-o.x)*ux+(t[1]-o.y)*uy;
  return{t,ux,uy,d:Math.max(0,d)}}
 function drawDomet(g,W,H,c,k){const A=activeFx().filter(e=>e.f.type=='domet');if(!A.length)return;g.save();g.setTransform(1,0,0,1,0,0);g.lineJoin=g.lineCap='round';
  for(const {o,f,age,left} of A){dometDef(f);const M=dometOf(o,f);if(!M)continue;const z=c.z,u=k,ok=M.d>=+f.need-.5,[col,ink]=GAPC[ok?'xanh':'do'],al=clamp(Math.min(age/.2,left/.3),0,1),

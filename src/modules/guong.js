@@ -7,7 +7,7 @@
  S.view.guongLat: 'on' (mặc định, người dùng yêu cầu 15/12/2026) = lật ngang ảnh trong gương và camera; 'off' = bên trái xe nằm bên trái khung.
  Góc nhìn trong khung phải CỐ ĐỊNH, không tự phóng hay trôi (người dùng góp ý). Toạ độ trong canh() tính theo kiểu chưa lật; việc lật làm ở khung(). Hình chỉ phụ thuộc T và vị trí xe. Cảnh không có z.nhin giữ nguyên hình cũ.
  Bọc drawZooms: ghép sau các file style_*, trước ui.js. */
-const NHINK={'':'Phóng to từ trên xuống (như cũ)',trai:'Gương cửa trái',phai:'Gương cửa phải',trong:'Gương trong xe',cam:'Màn hình camera lùi'};
+const NHINK={'':'Phóng to từ trên xuống (như cũ)',trai:'Gương cửa trái',phai:'Gương cửa phải',trong:'Gương trong xe',cam:'Màn hình camera lùi',ghe:'Từ ghế tài xế (điểm mù, bóng x-ray)'};
 const GUONG=(()=>{const {box,ell,shape,moved,fill,ln,put,ban,sh}=STK,N=1.1,SON='#c8452e';
 // gk: bộ màu của kiểu hình đang dùng (styles.js: gk); kiểu không có thì theo Đông Hồ. nap() gọi đầu mỗi lần vẽ khung
 let GK=DH,{I,KEM,TR,KINH,SKIN,LOP,tone,K,nho,may}=DH;const nap=()=>{GK=styleOf().gk||DH;({I,KEM,TR,KINH,SKIN,LOP,tone,K,nho,may}=GK)},edge=(g,p,c,w)=>STK.edge(g,p,c,c==I&&GK.manh?w*GK.manh:w);
@@ -56,6 +56,15 @@ const ngang=(g,c,q,A)=>{const t=q.v.type,L=A.l/2;bong(g,L);if(t=='ped'){nguoi(g,
 function veXe(g,q,kieu,s){const c=q.v.skin?'#fffdf6':tone(q.v.color),t=q.v.type,d=kieu=='sau';nho(g=>{if(kieu=='ngang'){if(s<0)g.scale(-1,1);ngang(g,c,q,q.dim||TYPES[t])}else if(q.fallT!=null){g.translate(.75,-.22);g.rotate(-1.45);haiBanh(g,c,q,d)}else if(t=='moto'||t=='bike')haiBanh(g,c,q,d,t=='bike');else if(t=='ped')nguoi(g,c,q,d);else if(t=='car'||t=='police')con(g,c,q,d);else if(t=='pickup')con(g,c,q,d,.25);else thung(g,c,q,d)})(g)}
 const kieuXe=(q,o)=>{if(q.v.type=='ped'&&!(q.sp>.2))return'truoc'; // người đứng yên: quay mặt về xe
  const c=Math.cos(q.h-o.h);return Math.abs(c)<.6&&q.fallT==null?'ngang':c<0?'sau':'truoc'};
+/* ---- đèn đang sáng của xe trong khung (22/12/2026): nháy pha (fx 'flash', flash.js) và xi nhan, khẩn cấp (sigOf, blinkLit), cùng nhịp với xe trên đường ----
+ Vẽ đè lên xe, gốc như veXe: x, y mặt đất giữa xe, s điểm ảnh mỗi mét. Quầng có cỡ tối thiểu theo bề rộng khung w để xe còn xa vẫn thấy. ki: 'truoc' thấy đầu xe | 'sau' thấy đuôi xe. */
+const mucPha=q=>activeFx().reduce((m,e)=>e.o===q&&e.f.type=='flash'?Math.max(m,flashLevel(e.f,e.age,e.left)*flashGain(e.f).a):m,0);
+function denXe(g,q,ki,x,y,s,w){const t=q.v.type;if(ki=='ngang'||t=='ped'||q.fallT!=null)return;const hai=twoWheel(q.v),lon=!hai&&!['car','police','pickup'].includes(t),cao=t=='pickup'?.25:0,rg=t=='ambulance'?.98:1.18,vt=(kx,ky)=>[x+kx*s,y-ky*s];
+ const sg=sigOf(q);if(sg&&blinkLit(q.v,T)){const ph=ki=='truoc'?1:-1,kx=hai?.2:lon?rg*.93:.86,ky=hai?.84:lon?.82:.62+cao;for(const [b,k] of [['L',-1],['R',1]])if(sg==b||sg=='H'){const [X,Y]=vt(k*ph*kx,ky),R=Math.max(s*.75,w*.034);
+   tia(g,X,Y,R,1,'255,150,20');fill(g,ell(X,Y,Math.max(s*.13,w*.009)),'#ffb52e');fill(g,ell(X,Y,Math.max(s*.06,w*.004)),'#fff2c8')}}
+ const a=ki=='truoc'?Math.min(1,mucPha(q)):0;if(a>.01)for(const k of hai?[0]:[-1,1]){const [X,Y]=vt(k*(lon?rg*.72:.7),hai?.88:lon?.82:.68+cao),R=Math.max(s*1.9,w*.15);
+   tia(g,X,Y,R,.95*a,'255,250,225');tia(g,X,Y,R*.45,a,'255,255,255');
+   g.save();g.globalAlpha*=.75*a;g.fillStyle='#fffdf0';for(const [dx,dy] of [[1,0],[0,.6]]){const l=R*1.25,e=R*.05;g.beginPath();g.moveTo(X-dx*l,Y-dy*l);g.lineTo(X+dy*e,Y+dx*e);g.lineTo(X+dx*l,Y+dy*l);g.lineTo(X-dy*e,Y-dx*e);g.fill()}g.restore()}}
 /* ---- cảnh phía sau trong khung (cx, cy, rộng w, cao h) ---- */
 function canh(g,cx,cy,w,h,o,E,nham){const F=w*E.f,hor=cy-h/2+h*E.hor,vx=cx+E.lech*w,TD=(x,y)=>tuongDoi(o,x,y,E),P=(l,d,z)=>[vx+F*l/d,hor+F*(E.cao-z)/d];
  const ve=(A,c,v,lw)=>{const p=new Path2D();A.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));p.closePath();if(c)fill(g,p,c);if(v)edge(g,p,v,lw);return p};
@@ -76,7 +85,7 @@ function canh(g,cx,cy,w,h,o,E,nham){const F=w*E.f,hor=cy-h/2+h*E.hor,vx=cx+E.lec
   for(let i=1;i<r.lanes;i++)for(const s of [-1,1])doc(s*(m+i*LW),WH,true);if(r.lanes>=1)for(const s of [-1,1])doc(s*(W-.35),WH,false)}
  for(const b of OB)if(b.k=='ramp'&&!+b.ang&&!+b.ang0){const a=(b.r||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),q=(x,y)=>[b.x+x*c-y*s,b.y+x*s+y*c],W=b.w/2,L=b.len/2;dat([q(-W,-L),q(W,-L),q(W,L),q(-W,L)],ASPHALT);for(const [k,e] of [[-1,b.edgeL],[1,b.edgeR]])if(e&&e!='none')dat([q(k*W-.08,-L),q(k*W+.08,-L),q(k*W+.08,L),q(k*W-.08,L)],b.edgeCol=='yellow'?YELLOW:WH)}
  // gom vật đứng và xe, vẽ từ xa tới gần
- const V=[],SANG=[];for(const b of OB){const nha=b.k=='building'||b.k=='house';if(!nha&&b.k!='tree'&&b.k!='lamp'&&b.k!='rail')continue;const [l,d]=TD(b.x,b.y);
+ const V=[],SANG=[],DEN=[];for(const b of OB){const nha=b.k=='building'||b.k=='house';if(!nha&&b.k!='tree'&&b.k!='lamp'&&b.k!='rail')continue;const [l,d]=TD(b.x,b.y);
   if(b.k=='rail'){const a=(b.r||0)*Math.PI/180,L=(+b.len||10)/2,p=[b.x+Math.sin(a)*L,b.y-Math.cos(a)*L],q=[b.x-Math.sin(a)*L,b.y+Math.cos(a)*L];V.push([400,()=>dung(p,q,.4,.8,'#cfd3d2',I,w*.003)]);continue}
   if(d<-14||d>110||Math.abs(l)>60)continue;
   if(b.k=='tree'||b.k=='lamp'){if(d<.6||Math.abs(E.lech+E.f*l/d)>.5+E.f*2.2/d)continue;V.push([d,()=>{const [x,y]=P(l,d,0),t=b.k=='tree'?treeK(b)||1:1;put(g,x,y,0,g=>{if(b.k=='lamp'){que(g,[[0,0],[0,-6.5],[l>0?-1.4:1.4,-6.9]],.14,'#8c8f8c');return}fill(g,ell(0,0,1,.16),'#1b120c44');K(g,box(-.13,-2,.26,2,.05),'#8a5f3c',1.2);K(g,shape([...Array(14)].map((_,i)=>{const a=i*Math.PI/7,q=1.5*(i%2?.9:1.08);return[Math.cos(a)*q,-3+Math.sin(a)*q]})),GK.tan||'#6f8a3c',1.4)},F/d*t)}]);continue}
@@ -85,10 +94,11 @@ function canh(g,cx,cy,w,h,o,E,nham){const F=w*E.f,hor=cy-h/2+h*E.hor,vx=cx+E.lec
    const gan=Math.max(N,Math.min(A[1],B[1])),lw=clamp(F/gan*.05,w*.003,w*.02),f=dung(p,q,0,H,i%2?c:sh(c,-.18),I,lw);if(!f||thap)return;const dai=Math.hypot(p[0]-q[0],p[1]-q[1]),n=Math.max(1,Math.round(dai/3.2));if(gan>60)return;
    for(let j=0;j<n;j++){const u=(j+.2)/n,v=(j+.8)/n;if(u<f.u0||v>f.u1)continue;const o4=(z0,z1,c)=>ve([f.at(u,z0),f.at(u,z1),f.at(v,z1),f.at(v,z0)],c,I,lw*.6);o4(0,2.3,j%2?'#6b4a38':KINH);o4(2.45,2.85,j%2?SON:'#e9d9ae');if(H>5)o4(3.3,4.4,'#3d5f70')}})])}
  for(const {q,ki,l,dd,al:ro} of xeThay(o,E))
-  V.push([dd,()=>{const [x,y]=P(l,dd,0),s=F/dd;g.save();g.globalAlpha*=ro;if(q.v.id==nham){const al=clamp(1.25-s/(w*.22),0,1);tia(g,x,y-s,s*1.6,.6*al,'255,230,105')}put(g,x,y,0,g=>veXe(g,q,ki,-Math.sin(q.h-o.h)),s*(twoWheel(q.v)?1.12:1));g.restore();if(ki=='truoc')SANG.push([x,y,s,q.v.type,ro])}]);
+  V.push([dd,()=>{const [x,y]=P(l,dd,0),s=F/dd;g.save();g.globalAlpha*=ro;if(q.v.id==nham){const al=clamp(1.25-s/(w*.22),0,1);tia(g,x,y-s,s*1.6,.6*al,'255,230,105')}put(g,x,y,0,g=>veXe(g,q,ki,-Math.sin(q.h-o.h)),s*(twoWheel(q.v)?1.12:1));denXe(g,q,ki,x,y,s,w);g.restore();DEN.push([q,ki,x,y,s,ro]);if(ki=='truoc')SANG.push([x,y,s,q.v.type,ro])}]);
  V.sort((a,b)=>b[0]-a[0]).forEach(q=>q[1]());
  // đêm, mưa
- const toi=envDark(),mua=envCfg().rain;if(toi>0){g.fillStyle=`rgba(14,16,36,${(toi*.85).toFixed(3)})`;g.fillRect(cx-w,cy-h,2*w,2*h);for(const [x,y,s,t,ro] of SANG){if(t=='ped'||t=='bike')continue;for(const k of t=='moto'?[0]:[-.7,.7])tia(g,x+k*s,y-(t=='moto'?.98:.72)*s,s*.9,.95*ro)}}
+ const toi=envDark(),mua=envCfg().rain;if(toi>0){g.fillStyle=`rgba(14,16,36,${(toi*.85).toFixed(3)})`;g.fillRect(cx-w,cy-h,2*w,2*h);for(const [x,y,s,t,ro] of SANG){if(t=='ped'||t=='bike')continue;for(const k of t=='moto'?[0]:[-.7,.7])tia(g,x+k*s,y-(t=='moto'?.98:.72)*s,s*.9,.95*ro)}
+  for(const [q,ki,x,y,s,ro] of DEN){g.save();g.globalAlpha*=ro;denXe(g,q,ki,x,y,s,w);g.restore()}} // đêm: vẽ lại đèn trên lớp tối
  if(mua&&mua!='none'){g.save();g.globalAlpha*=.35;for(let i=0;i<(mua=='heavy'?46:26);i++){const x=cx-w/2+w*ban(i,1),y=cy-h/2+((ban(i,2)+T*(2.2+ban(i,3)))%1)*h;ln(g,x,y,x-w*.008,y+h*.07,w*.003,'#e8f1f4')}g.restore()}
  return{P,F,TD,ve,hor,vx}}
 // mặt kính: vệt sáng chéo, tối nhẹ ở mép
@@ -127,7 +137,7 @@ function thay(z,o){const L=loai(z,o),E=mat(L,o),R=xeThay(o,E),b=L=='trong'?.4:.5
 const hien=(z,o)=>xeThay(o,mat(loai(z,o),o)).map(r=>({id:r.q.v.id,u:r.u,v:r.v,dd:r.dd,al:r.al}));
 return{khung,thay,loai,hien}})();
 const nhinXe=()=>sim.find(o=>o.visible&&!o.gone&&laXeChinh(o.v));
-const nhinCo=z=>!!(z.nhin&&NHINK[z.nhin]&&z.target&&z.target!='point');
+const nhinCo=z=>!!(z.nhin&&z.nhin!='ghe'&&NHINK[z.nhin]&&z.target&&z.target!='point');
 function nhinThay(z){const o=nhinXe();return!!o&&nhinCo(z)&&GUONG.thay(z,o)}
 // đoán loại khung hợp cảnh tại giây đang xem: lùi → camera; xe lệch hẳn sang một bên, hoặc cửa xe sắp mở → gương cửa bên đó; còn lại → gương trong xe
 function nhinGoi(z){const o=nhinXe(),q=sim.find(q=>q.v.id==z.target);if(!o||!q)return'trong';if(revOn(o)||o.revT!=null&&T-o.revT<5)return'cam'; // kể cả lúc đang lùi thì dừng lại nhường
@@ -136,4 +146,4 @@ function nhinGoi(z){const o=nhinXe(),q=sim.find(q=>q.v.id==z.target);if(!o||!q)r
 {const f0=drawZooms;drawZooms=function(g,W,H,c,k,preview){const Z=S.zooms||[],o=Z.some(nhinCo)&&nhinXe();if(!o)return f0(g,W,H,c,k,preview);S.zooms=Z.filter(z=>!nhinCo(z));try{f0(g,W,H,c,k,preview)}finally{S.zooms=Z}
  for(const z of Z){if(!nhinCo(z)||!z.on)continue;let age=T-z.t,dur=+z.dur||3;const chon=preview&&sel.zoom==z.id,trong=age>=0&&age<=dur;if(!trong&&!chon)continue;if(!trong){age=9;dur=99}const a=clamp(Math.min(age/.3,(dur-age)/.3),0,1);GUONG.khung(g,W,H,c,k,z,o,1-Math.pow(1-a,3))}}}
 function nhinUI(z){if(!z.target||z.target=='point')return'<small>Chọn "Bám theo" một chiếc xe ở trên thì có thêm kiểu nhìn qua gương chiếu hậu, camera lùi.</small>';if(z.nhin===undefined)z.nhin='';if(VIEW().guongLat!='off')VIEW().guongLat='on';
- return select('Kiểu khung',z,'nhin',NHINK,()=>{save();ui()})+row(btn('✨ Tự chọn theo tình huống',()=>{if(!(T>=+z.t&&T<=+z.t+ +z.dur))seek(+z.t+(+z.dur||3)/2);z.nhin=nhinGoi(z);save();ui();say('Kiểu khung: '+NHINK[z.nhin])}))+(z.nhin?'<small>Cảnh trong khung nhìn từ xe chính ra phía sau. Mở cửa, chuyển làn, rẽ: gương cửa. Xe bám sau: gương trong xe. Lùi: camera lùi.</small>'+select('Chiều ảnh trong gương, camera (mọi khung)',VIEW(),'guongLat',{on:'Lật ngang',off:'Không lật'},soft):'')}
+ return select('Kiểu khung',z,'nhin',NHINK,()=>{save();ui()})+row(btn('✨ Tự chọn theo tình huống',()=>{if(!(T>=+z.t&&T<=+z.t+ +z.dur))seek(+z.t+(+z.dur||3)/2);z.nhin=nhinGoi(z);save();ui();say('Kiểu khung: '+NHINK[z.nhin])}))+(z.nhin=='ghe'?gheUI(z):z.nhin?'<small>Cảnh trong khung nhìn từ xe chính ra phía sau. Mở cửa, chuyển làn, rẽ: gương cửa. Xe bám sau: gương trong xe. Lùi: camera lùi.</small>'+select('Chiều ảnh trong gương, camera (mọi khung)',VIEW(),'guongLat',{on:'Lật ngang',off:'Không lật'},soft):'')}

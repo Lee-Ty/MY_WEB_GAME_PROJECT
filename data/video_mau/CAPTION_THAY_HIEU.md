@@ -1,11 +1,12 @@
-# Caption Thầy Hiếu, bài 1 – 46
+# Caption Thầy Hiếu, bài 1 – 52
 
-Bản riêng cho trang **Thầy Hiếu Đào Tạo Lái Xe**, dùng với Kiểu Thầy Hiếu trong app. Không thay caption của kênh Lái Cứng (`CAPTION_TONG_HOP.md`).
+Bản riêng cho trang **Thầy Hiếu Đào Tạo Lái Xe** (viết lại 20/12/2026). App đọc file này cho nút chép caption khi ở kênh Thầy Hiếu. Không dùng chung khuôn với kênh Lái Cứng (`CAPTION_TONG_HOP.md`).
 
-- **Giọng văn**: thầy dạy lái nói với người học: đặt tình huống, đố xem lại, "Thầy chốt" đúng một điều luật, "Thầy dặn" một việc làm được ngay.
-- **Hashtag**: 4 tag cố định + 1 tag chủ đề. `#ThayHieuDayLaiXe` là tag trang đang dùng.
-- Câu "xe có logo" là xe chính trắng ngọc. Nếu xuất bằng Kiểu Chính thì sửa lại câu đó (bài 12 – 17, 23).
-- Không ghi mức phạt. Nội dung luật là tóm tắt, nên đối chiếu văn bản hiện hành trước khi đăng.
+- **Giọng riêng**: học viên hỏi "Thầy ơi, ...?", thầy trả lời thẳng bằng luật, chỉ một lỗi hay gặp, rồi **THẦY DẶN** 3 việc làm được ngay (trùng nhãn "THẦY DẶN" trên thẻ cuối video). Không viết kiểu "LUẬT: ...", "Trường hợp 1, 2, 3" của kênh Chính.
+- **Tín hiệu cho nền tảng**: dòng đầu luôn là "Học luật lái xe: <chủ đề luật>"; từ lặp lại là học lái xe, thầy, học viên, luật, biển, vạch, nhường đường. Địa điểm (cao tốc, phố, cầu, đèo, vòng xuyến) chỉ làm bối cảnh, không đứng đầu dòng và không làm hashtag.
+- **Hashtag**: `#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong` + 1 tag chủ đề.
+- Không ghi mức phạt. Nội dung luật là tóm tắt theo thẻ trong video, nên đối chiếu văn bản hiện hành trước khi đăng.
+- Soát: `python .claude/skills/dung-canh-sa-ban/scripts/soat_caption.py data/video_mau/CAPTION_THAY_HIEU.md`.
 
 Nhóm người xem: **A** mới học lái, sắp thi · **B** chạy hằng ngày trong phố · **C** đường dài, cao tốc.
 
@@ -15,33 +16,38 @@ Nhóm người xem: **A** mới học lái, sắp thi · **B** chạy hằng ng�
 
 ### Facebook
 
-LUẬT: đèn đỏ, có biển cho rẽ phải thì ô tô rẽ được không?  
-🚦 Đèn đỏ, xe máy bên cạnh rẽ phải hết. Bạn lái ô tô, có rẽ theo không?  
-Trường hợp 1 thấy xe máy rẽ là rẽ theo.  
-Trường hợp 2 có dừng ở vạch, chờ một chút rồi vẫn rẽ, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: tấm biển phụ vẽ những loại xe nào?
+📘 Học luật lái xe: biển phụ cho rẽ phải khi đèn đỏ  
+"Thầy ơi, đèn đỏ mà xe máy rẽ phải hết, ô tô mình rẽ theo được không?"
 
-✅ Thầy chốt: theo luật, biển này chỉ cho xe máy, xe đạp rẽ phải khi đèn đỏ. Ô tô chờ đèn xanh rồi mới rẽ.  
-💡 Thầy dặn: Thấy biển phụ thì nhìn hình xe vẽ trên biển trước, rồi mới quyết định đi hay chờ.  
-Bạn từng rẽ theo xe máy ở chỗ này chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, biển phụ vẽ xe nào thì chỉ xe đó được rẽ phải khi đèn đỏ. Ở đây là xe máy, xe đạp, còn ô tô phải chờ đèn xanh.  
+⚠️ Lỗi hay gặp: dừng lại ngó một chút rồi vẫn rẽ. Đã dừng cũng không thành đúng.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Thấy biển phụ, nhìn hình xe vẽ trên biển trước tiên.  
+2. Không có hình ô tô thì đứng sau vạch, chờ đèn xanh.  
+3. Xe sau bấm còi giục cũng không đi theo.
+
+Chỗ bạn hay đi, biển phụ vẽ những xe nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: đèn đỏ, biển cho rẽ phải: ô tô rẽ được không? 🚦  
-Trường hợp 2 có dừng ở vạch rồi mà vẫn sai 👀  
-Thầy chốt: theo luật, biển này chỉ cho xe máy, xe đạp. Ô tô chờ đèn xanh.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: biển phụ cho rẽ phải khi đèn đỏ  
+"Thầy ơi, đèn đỏ mà xe máy rẽ phải hết, ô tô mình rẽ theo được không?"  
+Thầy trả lời: biển vẽ xe nào thì xe đó được đi. Ô tô chờ đèn xanh.  
+✍️ Thầy dặn: Thấy biển phụ, nhìn hình xe vẽ trên biển trước tiên.  
+Chỗ bạn hay đi, biển phụ vẽ những xe nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật rẽ phải khi đèn đỏ: ô tô có được rẽ không? #Shorts  
-Mô tả: Thầy chốt: theo luật, biển này chỉ cho xe máy, xe đạp rẽ phải khi đèn đỏ. Ô tô chờ đèn xanh rồi mới rẽ.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: biển phụ cho rẽ phải khi đèn đỏ #Shorts  
+Mô tả: "Thầy ơi, đèn đỏ mà xe máy rẽ phải hết, ô tô mình rẽ theo được không?" Thầy trả lời: theo luật, biển phụ vẽ xe nào thì chỉ xe đó được rẽ phải khi đèn đỏ. Ở đây là xe máy, xe đạp, còn ô tô phải chờ đèn xanh.  
+Thầy dặn: Thấy biển phụ, nhìn hình xe vẽ trên biển trước tiên.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -53,33 +59,38 @@ Biển phụ vẽ hình xe nào thì chỉ xe đó được đi. Xe phía sau c�
 
 ### Facebook
 
-LUẬT: vạch mắt võng ở làn rẽ phải, đèn đỏ đứng chờ ở đâu?  
-🚦 Bạn muốn đi thẳng, đèn đang đỏ, mà làn bên phải kẻ vạch mắt võng.  
-Trường hợp 1 chạy lên rồi đứng luôn trong mắt võng.  
-Trường hợp 2 dừng trước mắt võng nhưng vẫn ở làn rẽ phải, vẫn sai.  
-Trường hợp 3 và 4 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: chiếc xe xanh phía sau muốn đi đâu?
+📘 Học luật lái xe: vạch mắt võng ở làn rẽ phải  
+"Thầy ơi, em muốn đi thẳng mà làn bên phải kẻ mắt võng, đèn đỏ thì đứng chờ ở đâu?"
 
-✅ Thầy chốt: theo luật, không dừng xe trong phạm vi vạch mắt võng. Đèn đỏ mà muốn đi thẳng thì sang làn đi thẳng để chờ.  
-💡 Thầy dặn: Vạch mắt võng là để xe rẽ phải đi liên tục. Đèn xanh thì đi qua bình thường, đèn đỏ thì đừng đứng chắn.  
-Chỗ bạn hay đi có làn kẻ mắt võng không? 👇
+👨‍🏫 Thầy trả lời: theo luật, không dừng xe trong phạm vi vạch mắt võng. Đi thẳng mà gặp đèn đỏ thì sang làn đi thẳng để chờ.  
+⚠️ Lỗi hay gặp: dừng trước mắt võng nhưng vẫn nằm ở làn rẽ phải, chắn hết xe rẽ phía sau.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Thấy mắt võng từ xa thì chọn làn luôn.  
+2. Đi thẳng: sang làn đi thẳng khi vạch còn đứt.  
+3. Rẽ phải: đi liên tục qua vạch, đừng dừng lại giữa chừng.
+
+Bạn đã từng bị xe phía sau bấm còi vì đứng ở làn này chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: vạch mắt võng, đèn đỏ chờ ở đâu? 🚦  
-Trường hợp 2 đã dừng trước vạch mà vẫn sai 👀  
-Thầy chốt: theo luật, không dừng trong vạch mắt võng. Đi thẳng thì sang làn đi thẳng để chờ.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: vạch mắt võng ở làn rẽ phải  
+"Thầy ơi, em muốn đi thẳng mà làn bên phải kẻ mắt võng, đèn đỏ thì đứng chờ ở đâu?"  
+Thầy trả lời: không đứng trong mắt võng. Đi thẳng thì sang làn đi thẳng mà chờ.  
+✍️ Thầy dặn: Thấy mắt võng từ xa thì chọn làn luôn.  
+Bạn đã từng bị xe phía sau bấm còi vì đứng ở làn này chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật vạch mắt võng: đèn đỏ đứng chờ ở đâu? #Shorts  
-Mô tả: Thầy chốt: theo luật, không dừng xe trong phạm vi vạch mắt võng. Đèn đỏ mà muốn đi thẳng thì sang làn đi thẳng để chờ.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: vạch mắt võng ở làn rẽ phải #Shorts  
+Mô tả: "Thầy ơi, em muốn đi thẳng mà làn bên phải kẻ mắt võng, đèn đỏ thì đứng chờ ở đâu?" Thầy trả lời: theo luật, không dừng xe trong phạm vi vạch mắt võng. Đi thẳng mà gặp đèn đỏ thì sang làn đi thẳng để chờ.  
+Thầy dặn: Thấy mắt võng từ xa thì chọn làn luôn.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -91,33 +102,38 @@ Thấy mắt võng từ xa thì chọn làn luôn: rẽ phải thì giữ làn p
 
 ### Facebook
 
-LUẬT: đèn đỏ mà mũi tên phải xanh, rẽ ở đâu mới đúng?  
-🚦 Đèn chính đang đỏ, mũi tên phải lại xanh, phía trước có biển cấm rẽ.  
-Trường hợp 1 chạy lên nút chính rồi mới rẽ phải.  
-Trường hợp 2 vào đúng nhánh nhưng dừng trên mắt võng, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe máy phía sau bị kẹt vì điều gì?
+📘 Học luật lái xe: rẽ phải khi mũi tên xanh, đèn chính đỏ  
+"Thầy ơi, đèn chính đỏ, mũi tên phải xanh, lại có biển cấm rẽ phía trước, vậy em rẽ ở đâu?"
 
-✅ Thầy chốt: theo luật, mũi tên xanh cho rẽ phải thì đi theo nhánh rẽ trước biển cấm, không dừng trên vạch mắt võng và nhường xe ở đường ngang.  
-💡 Thầy dặn: Nhìn biển trước, nhìn đèn sau. Biển cho biết rẽ ở đâu, đèn cho biết lúc nào được đi.  
-Gặp nút giao này lần đầu, bạn có bị rối không? 👇
+👨‍🏫 Thầy trả lời: theo luật, mũi tên phải xanh thì được rẽ phải, nhưng phải đi theo nhánh rẽ nằm trước biển cấm, không dừng trên mắt võng và nhường xe ở đường ngang.  
+⚠️ Lỗi hay gặp: vào đúng nhánh rồi lại dừng ngay trên mắt võng, xe sau kẹt theo.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Nhìn biển trước: biển cho biết rẽ ở đâu.  
+2. Nhìn đèn sau: đèn cho biết lúc nào được đi.  
+3. Vào nhánh thì giảm tốc, nhìn sang trái, nhường xe đường ngang.
+
+Gặp nút giao này lần đầu, bạn có rối không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: đèn đỏ, mũi tên phải xanh: rẽ ở đâu? 🚦  
-Trường hợp 2 vào đúng nhánh mà vẫn sai 👀  
-Thầy chốt: theo luật, rẽ theo nhánh trước biển cấm, không dừng trên mắt võng.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: rẽ phải khi mũi tên xanh, đèn chính đỏ  
+"Thầy ơi, đèn chính đỏ, mũi tên phải xanh, lại có biển cấm rẽ phía trước, vậy em rẽ ở đâu?"  
+Thầy trả lời: rẽ theo nhánh trước biển cấm, không dừng trên mắt võng.  
+✍️ Thầy dặn: Nhìn biển trước: biển cho biết rẽ ở đâu.  
+Gặp nút giao này lần đầu, bạn có rối không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật rẽ phải: đèn đỏ, mũi tên xanh thì rẽ ở đâu? #Shorts  
-Mô tả: Thầy chốt: theo luật, mũi tên xanh cho rẽ phải thì đi theo nhánh rẽ trước biển cấm, không dừng trên vạch mắt võng và nhường xe ở đường ngang.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: rẽ phải khi mũi tên xanh, đèn chính đỏ #Shorts  
+Mô tả: "Thầy ơi, đèn chính đỏ, mũi tên phải xanh, lại có biển cấm rẽ phía trước, vậy em rẽ ở đâu?" Thầy trả lời: theo luật, mũi tên phải xanh thì được rẽ phải, nhưng phải đi theo nhánh rẽ nằm trước biển cấm, không dừng trên mắt võng và nhường xe ở đường ngang.  
+Thầy dặn: Nhìn biển trước: biển cho biết rẽ ở đâu.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -129,33 +145,38 @@ Vào nhánh rẽ rồi vẫn phải giảm tốc, nhìn sang trái. Mũi tên xa
 
 ### Facebook
 
-LUẬT: đèn xanh tròn, mũi tên trái đỏ thì quay đầu được không?  
-🚦 Đèn tròn đã xanh, đường trống, chỉ có mũi tên rẽ trái còn đỏ.  
-Trường hợp 1 quay đầu luôn.  
-Trường hợp 2 chờ đường trống hẳn mới quay, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: lúc xe bắt đầu quay, mũi tên đang màu gì?
+📘 Học luật lái xe: quay đầu khi mũi tên trái còn đỏ  
+"Thầy ơi, đèn tròn xanh rồi, đường trống trơn, em quay đầu được chưa?"
 
-✅ Thầy chốt: theo luật, mũi tên trái còn đỏ thì chưa được rẽ trái và chưa được quay đầu, kể cả khi đường đã trống.  
-💡 Thầy dặn: Có đèn mũi tên cho hướng nào thì hướng đó nghe theo mũi tên, đừng nhìn đèn tròn.  
-Đường trống mà mũi tên còn đỏ, bạn có kiên nhẫn chờ không? 👇
+👨‍🏫 Thầy trả lời: theo luật, mũi tên trái còn đỏ thì chưa được rẽ trái và chưa được quay đầu, kể cả khi đường đã trống.  
+⚠️ Lỗi hay gặp: chờ đường vắng hẳn rồi quay, mà quên nhìn lại mũi tên.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Có đèn mũi tên cho hướng nào thì hướng đó nghe theo mũi tên.  
+2. Trong lúc chờ: bật xi nhan trái, giữ xe ở làn trong cùng.  
+3. Mũi tên xanh vẫn nhìn người đi bộ rồi mới quay.
+
+Học tới đèn mũi tên, bạn hay nhầm chỗ nào nhất? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT: mũi tên trái đỏ, đường trống: quay đầu được không? 🚦  
-Trường hợp 2 chờ đường trống rồi mà vẫn sai 👀  
-Thầy chốt: theo luật, mũi tên trái còn đỏ thì chưa được quay đầu.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: quay đầu khi mũi tên trái còn đỏ  
+"Thầy ơi, đèn tròn xanh rồi, đường trống trơn, em quay đầu được chưa?"  
+Thầy trả lời: mũi tên trái còn đỏ là chưa được quay đầu, đường trống cũng vậy.  
+✍️ Thầy dặn: Có đèn mũi tên cho hướng nào thì hướng đó nghe theo mũi tên.  
+Học tới đèn mũi tên, bạn hay nhầm chỗ nào nhất? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật quay đầu: mũi tên trái đỏ có được quay không? #Shorts  
-Mô tả: Thầy chốt: theo luật, mũi tên trái còn đỏ thì chưa được rẽ trái và chưa được quay đầu, kể cả khi đường đã trống.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: quay đầu khi mũi tên trái còn đỏ #Shorts  
+Mô tả: "Thầy ơi, đèn tròn xanh rồi, đường trống trơn, em quay đầu được chưa?" Thầy trả lời: theo luật, mũi tên trái còn đỏ thì chưa được rẽ trái và chưa được quay đầu, kể cả khi đường đã trống.  
+Thầy dặn: Có đèn mũi tên cho hướng nào thì hướng đó nghe theo mũi tên.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
 
@@ -167,33 +188,38 @@ Trong lúc chờ, bạn bật xi nhan trái, giữ xe trong làn trong cùng. M�
 
 ### Facebook
 
-LUẬT: đèn vàng thì vượt hay dừng?  
-🚦 Đèn vừa chuyển vàng, bạn có vài phần giây để quyết định.  
-Tình huống 1 còn xa vạch mà đạp ga cho qua.  
-Tình huống 2 đã qua vạch lại phanh đứng giữa ngã tư, vẫn sai.  
-Tình huống 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại tình huống 2: bánh xe đã qua vạch dừng chưa lúc đèn chuyển vàng?
+📘 Học luật lái xe: đèn vàng phải dừng hay được đi?  
+"Thầy ơi, đèn vừa chuyển vàng thì em nên đi luôn hay phanh lại?"
 
-✅ Thầy chốt: theo luật, đèn vàng phải dừng trước vạch dừng. Đã đi quá vạch dừng thì được đi tiếp.  
-💡 Thầy dặn: Gần tới ngã tư thì nhả ga sớm, chân để sẵn trên phanh. Làm vậy thì đèn vàng không làm bạn giật mình.  
-Thấy đèn vàng, phản xạ đầu tiên của bạn là ga hay phanh? 👇
+👨‍🏫 Thầy trả lời: theo luật, đèn vàng phải dừng trước vạch dừng. Nếu đã đi quá vạch dừng rồi thì được đi tiếp.  
+⚠️ Lỗi hay gặp: đã qua vạch lại hoảng, phanh đứng giữa ngã tư.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Gần tới ngã tư thì nhả ga sớm, chân để sẵn trên phanh.  
+2. Còn trước vạch: dừng.  
+3. Đã qua vạch: đi cho gọn, không đứng lại giữa nút.
+
+Thấy đèn vàng, chân bạn tìm ga hay tìm phanh trước? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT: đèn vàng: vượt hay dừng? 🚦  
-Tình huống 2 nhiều người tưởng là cẩn thận 👀  
-Thầy chốt: theo luật, đèn vàng phải dừng trước vạch. Đã qua vạch thì đi tiếp.  
-Bạn chọn tình huống mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: đèn vàng phải dừng hay được đi?  
+"Thầy ơi, đèn vừa chuyển vàng thì em nên đi luôn hay phanh lại?"  
+Thầy trả lời: đèn vàng là dừng trước vạch. Lỡ qua vạch rồi thì đi tiếp.  
+✍️ Thầy dặn: Gần tới ngã tư thì nhả ga sớm, chân để sẵn trên phanh.  
+Thấy đèn vàng, chân bạn tìm ga hay tìm phanh trước? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật đèn vàng: vượt hay dừng mới đúng? #Shorts  
-Mô tả: Thầy chốt: theo luật, đèn vàng phải dừng trước vạch dừng. Đã đi quá vạch dừng thì được đi tiếp.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: đèn vàng phải dừng hay được đi? #Shorts  
+Mô tả: "Thầy ơi, đèn vừa chuyển vàng thì em nên đi luôn hay phanh lại?" Thầy trả lời: theo luật, đèn vàng phải dừng trước vạch dừng. Nếu đã đi quá vạch dừng rồi thì được đi tiếp.  
+Thầy dặn: Gần tới ngã tư thì nhả ga sớm, chân để sẵn trên phanh.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
 
@@ -205,32 +231,38 @@ Phanh gấp giữa ngã tư nguy hiểm không kém vượt đèn: xe sau không
 
 ### Facebook
 
-LUẬT: mở cửa ô tô thế nào để không gây tai nạn?  
-🚦 Xe vừa dừng sát lề, mở cửa một cái, người đi xe máy ngã ra giữa đường.  
-Phần đầu: mở cửa mà không nhìn phía sau, chỉ 1 giây là có tai nạn.  
-Phần sau: cách mở cửa đúng, làm được ngay hôm nay.  
-👀 Thầy đố bạn: tài xế làm mấy việc trước khi mở hẳn cửa?
+📘 Học luật lái xe: 4 bước mở cửa ô tô an toàn  
+"Thầy ơi, dừng sát lề rồi, em mở cửa xuống luôn được không?"
 
-✅ Thầy chốt: theo luật, chỉ được mở cửa xe khi đã quan sát và thấy an toàn.  
-💡 Thầy dặn: Bốn bước: nhìn gương, quay đầu nhìn điểm mù, mở hé bằng tay xa cửa, ưu tiên xuống xe phía vỉa hè.  
-Nhà bạn có ai hay mở cửa xe mà không nhìn không? Gửi bài này cho họ. 👇
+👨‍🏫 Thầy trả lời: theo luật, chỉ được mở cửa xe khi đã quan sát và thấy an toàn. Một giây không nhìn là người đi xe máy phía sau không kịp tránh.  
+⚠️ Lỗi hay gặp: xe vừa dừng là đẩy cửa ra luôn, không nhìn gương.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Nhìn gương chiếu hậu, rồi quay đầu nhìn điểm mù.  
+2. Mở hé bằng tay xa cửa, thấy trống mới mở hẳn.  
+3. Ưu tiên xuống xe phía vỉa hè, nhắc cả người ngồi ghế sau.
+
+Trong nhà bạn, ai cần xem bài này nhất? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: mở cửa ô tô, bạn có nhìn phía sau không? 🚦  
-Chỉ 1 giây bất cẩn, người đi xe máy ngã ra đường 👀  
-Thầy chốt: theo luật, chỉ mở cửa xe khi đã quan sát thấy an toàn.  
-Gửi cho người hay chở bạn nhé 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: 4 bước mở cửa ô tô an toàn  
+"Thầy ơi, dừng sát lề rồi, em mở cửa xuống luôn được không?"  
+Thầy trả lời: chỉ mở cửa khi đã nhìn phía sau và thấy an toàn.  
+✍️ Thầy dặn: Nhìn gương chiếu hậu, rồi quay đầu nhìn điểm mù.  
+Trong nhà bạn, ai cần xem bài này nhất? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật mở cửa xe: 1 giây bất cẩn, một tai nạn #Shorts  
-Mô tả: Thầy chốt: theo luật, chỉ được mở cửa xe khi đã quan sát và thấy an toàn.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: 4 bước mở cửa ô tô an toàn #Shorts  
+Mô tả: "Thầy ơi, dừng sát lề rồi, em mở cửa xuống luôn được không?" Thầy trả lời: theo luật, chỉ được mở cửa xe khi đã quan sát và thấy an toàn. Một giây không nhìn là người đi xe máy phía sau không kịp tránh.  
+Thầy dặn: Nhìn gương chiếu hậu, rồi quay đầu nhìn điểm mù.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -242,33 +274,38 @@ Nhớ nhắc cả người ngồi ghế sau, nhất là trẻ nhỏ. Tài xế n
 
 ### Facebook
 
-LUẬT: đang ở làn rẽ phải mà muốn đi thẳng thì làm sao?  
-🚦 Tới ngã tư mới thấy mũi tên dưới đường chỉ rẽ phải, mà bạn lại cần đi thẳng.  
-Trường hợp 1 cứ đi thẳng từ làn rẽ phải.  
-Trường hợp 2 có xi nhan rồi sang làn, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch chia làn lúc đó là nét đứt hay nét liền?
+📘 Học luật lái xe: mũi tên chỉ làn, lỡ vào làn rẽ phải  
+"Thầy ơi, em lỡ vào làn rẽ phải mà muốn đi thẳng thì làm sao?"
 
-✅ Thầy chốt: theo luật, làn có mũi tên rẽ phải thì chỉ được rẽ phải, và chỉ chuyển làn ở đoạn vạch đứt.  
-💡 Thầy dặn: Nhìn mũi tên dưới đường từ xa. Lỡ vào làn rẽ phải rồi thì rẽ phải luôn, đi vòng lại.  
-Lỡ vào sai làn, bạn thường rẽ luôn hay cố đi thẳng? 👇
+👨‍🏫 Thầy trả lời: theo luật, làn có mũi tên rẽ phải thì chỉ được rẽ phải, và chỉ được chuyển làn ở đoạn vạch đứt.  
+⚠️ Lỗi hay gặp: có bật xi nhan nhưng sang làn lúc vạch đã liền. Xi nhan không cho phép đè vạch.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Nhìn mũi tên dưới mặt đường từ xa.  
+2. Cần đổi làn thì đổi sớm, lúc vạch còn đứt.  
+3. Lỡ rồi thì rẽ phải luôn, đi vòng lại.
+
+Lỡ vào sai làn, bạn rẽ luôn hay cố đi thẳng? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: ở làn rẽ phải mà muốn đi thẳng? 🚦  
-Trường hợp 2 có xi nhan mà vẫn sai 👀  
-Thầy chốt: theo luật, đi đúng mũi tên của làn, chỉ chuyển làn ở vạch đứt.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: mũi tên chỉ làn, lỡ vào làn rẽ phải  
+"Thầy ơi, em lỡ vào làn rẽ phải mà muốn đi thẳng thì làm sao?"  
+Thầy trả lời: làn rẽ phải thì chỉ rẽ phải. Chuyển làn khi vạch còn đứt.  
+✍️ Thầy dặn: Nhìn mũi tên dưới mặt đường từ xa.  
+Lỡ vào sai làn, bạn rẽ luôn hay cố đi thẳng? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật đi đúng làn: làn rẽ phải có được đi thẳng? #Shorts  
-Mô tả: Thầy chốt: theo luật, làn có mũi tên rẽ phải thì chỉ được rẽ phải, và chỉ chuyển làn ở đoạn vạch đứt.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: mũi tên chỉ làn, lỡ vào làn rẽ phải #Shorts  
+Mô tả: "Thầy ơi, em lỡ vào làn rẽ phải mà muốn đi thẳng thì làm sao?" Thầy trả lời: theo luật, làn có mũi tên rẽ phải thì chỉ được rẽ phải, và chỉ được chuyển làn ở đoạn vạch đứt.  
+Thầy dặn: Nhìn mũi tên dưới mặt đường từ xa.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -280,33 +317,38 @@ Xi nhan là báo trước, không phải giấy phép đè vạch liền. Thấy
 
 ### Facebook
 
-LUẬT: xe cấp cứu hú còi sau lưng, đang đèn đỏ thì làm sao?  
-🚦 Bạn đứng đầu hàng chờ đèn đỏ, xe cấp cứu tới sát phía sau, hai bên kín xe.  
-Trường hợp 1 đứng im vì sợ vượt đèn.  
-Trường hợp 2 lao qua đèn đỏ để nhường, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe đi ngang đang có đèn màu gì?
+📘 Học luật lái xe: nhường xe cấp cứu khi đèn đỏ  
+"Thầy ơi, em đang đứng đèn đỏ, xe cấp cứu hú còi ngay sau lưng thì nhường kiểu gì?"
 
-✅ Thầy chốt: theo luật, có xe ưu tiên phát tín hiệu thì phải giảm tốc, tránh hoặc dừng sát lề phải để nhường đường, không gây cản trở.  
-💡 Thầy dặn: Hết chỗ tấp thì nhích lên vừa đủ, chếch sang một bên, bật đèn khẩn cấp. Nhường đường, nhưng không lao qua ngã tư.  
-Gặp cảnh này bạn sẽ đứng im hay nhích lên? 👇
+👨‍🏫 Thầy trả lời: theo luật, có xe ưu tiên phát tín hiệu thì phải giảm tốc, tránh hoặc dừng sát lề phải để nhường đường, không được gây cản trở.  
+⚠️ Lỗi hay gặp: thương xe cấp cứu nên lao luôn qua đèn đỏ, trong khi xe đi ngang đang có đèn xanh.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Nghe còi thì nhìn gương, xem xe ưu tiên đang ở phía nào.  
+2. Hết chỗ tấp thì nhích lên vừa đủ, chếch sang một bên, bật đèn khẩn cấp.  
+3. Xe ưu tiên qua rồi thì đứng lại chờ đèn như bình thường.
+
+Lần gần nhất nghe còi cấp cứu, bạn xử lý thế nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: xe cấp cứu hú còi, đang đèn đỏ: làm sao? 🚦  
-Trường hợp 2 có lòng nhường mà vẫn sai 👀  
-Thầy chốt: theo luật, nghe còi xe ưu tiên thì giảm tốc, tránh sang phải để nhường.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: nhường xe cấp cứu khi đèn đỏ  
+"Thầy ơi, em đang đứng đèn đỏ, xe cấp cứu hú còi ngay sau lưng thì nhường kiểu gì?"  
+Thầy trả lời: tránh sang bên, chừa lối, nhưng không lao qua ngã tư.  
+✍️ Thầy dặn: Nghe còi thì nhìn gương, xem xe ưu tiên đang ở phía nào.  
+Lần gần nhất nghe còi cấp cứu, bạn xử lý thế nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường xe cấp cứu: đang đèn đỏ thì làm sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, có xe ưu tiên phát tín hiệu thì phải giảm tốc, tránh hoặc dừng sát lề phải để nhường đường, không gây cản trở.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: nhường xe cấp cứu khi đèn đỏ #Shorts  
+Mô tả: "Thầy ơi, em đang đứng đèn đỏ, xe cấp cứu hú còi ngay sau lưng thì nhường kiểu gì?" Thầy trả lời: theo luật, có xe ưu tiên phát tín hiệu thì phải giảm tốc, tránh hoặc dừng sát lề phải để nhường đường, không được gây cản trở.  
+Thầy dặn: Nghe còi thì nhìn gương, xem xe ưu tiên đang ở phía nào.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -318,33 +360,38 @@ Nghe còi từ xa thì nhìn gương, đoán xem xe cấp cứu đang ở làn n
 
 ### Facebook
 
-LUẬT: phố một chiều, lỡ qua ngõ nhà thì lùi lại được không?  
-🚦 Vừa chạy quá ngõ nhà có vài mét, mà đây là phố một chiều.  
-Trường hợp 1 dừng giữa phố rồi lùi nhanh về.  
-Trường hợp 2 tấp lề, bật khẩn cấp, lùi chậm, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe máy phía sau phản ứng thế nào khi ô tô lùi?
+📘 Học luật lái xe: đường một chiều, lỡ ngõ có được lùi?  
+"Thầy ơi, em vừa chạy quá ngõ nhà vài mét, đường một chiều thì lùi lại được không?"
 
-✅ Thầy chốt: theo luật, đường một chiều chỉ được đi theo chiều mũi tên, không lùi xe, không quay đầu ngược chiều.  
-💡 Thầy dặn: Lỡ ngõ thì đi tiếp, vòng qua khối nhà rồi quay lại. Chậm hơn chừng một phút nhưng an toàn.  
-Lỡ ngõ vài mét, bạn có từng lùi lại chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, đường một chiều chỉ được đi theo chiều mũi tên, không lùi xe, không quay đầu ngược chiều.  
+⚠️ Lỗi hay gặp: bật đèn khẩn cấp rồi lùi chậm. Đèn khẩn cấp không biến việc lùi thành đúng.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Gần tới ngõ thì giảm tốc, xi nhan sớm.  
+2. Lỡ rồi thì đi tiếp, đừng phanh gấp giữa phố.  
+3. Vòng qua khối nhà rồi quay lại, chậm chừng một phút mà an toàn.
+
+Lỡ ngõ vài mét, bạn đi vòng hay từng lùi lại? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: phố một chiều, lỡ ngõ thì lùi được không? 🚦  
-Trường hợp 2 bật khẩn cấp, lùi chậm mà vẫn sai 👀  
-Thầy chốt: theo luật, đường một chiều thì không lùi, không quay đầu ngược chiều.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: đường một chiều, lỡ ngõ có được lùi?  
+"Thầy ơi, em vừa chạy quá ngõ nhà vài mét, đường một chiều thì lùi lại được không?"  
+Thầy trả lời: đường một chiều thì không lùi, không quay đầu. Lỡ ngõ thì đi vòng.  
+✍️ Thầy dặn: Gần tới ngõ thì giảm tốc, xi nhan sớm.  
+Lỡ ngõ vài mét, bạn đi vòng hay từng lùi lại? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật đường một chiều: lỡ ngõ có được lùi xe? #Shorts  
-Mô tả: Thầy chốt: theo luật, đường một chiều chỉ được đi theo chiều mũi tên, không lùi xe, không quay đầu ngược chiều.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: đường một chiều, lỡ ngõ có được lùi? #Shorts  
+Mô tả: "Thầy ơi, em vừa chạy quá ngõ nhà vài mét, đường một chiều thì lùi lại được không?" Thầy trả lời: theo luật, đường một chiều chỉ được đi theo chiều mũi tên, không lùi xe, không quay đầu ngược chiều.  
+Thầy dặn: Gần tới ngõ thì giảm tốc, xi nhan sớm.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -356,33 +403,38 @@ Mô tả: Thầy chốt: theo luật, đường một chiều chỉ được đi
 
 ### Facebook
 
-LUẬT: đèn xanh tròn, rẽ trái thì phải nhường ai?  
-🚦 Đèn đã xanh, bạn cần rẽ trái, đối diện có xe đi thẳng tới.  
-Trường hợp 1 rẽ luôn vì đèn xanh.  
-Trường hợp 2 đã nhường xe ngược chiều, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: ai đang đi trên vạch ở đường sắp rẽ vào?
+📘 Học luật lái xe: rẽ trái đèn xanh phải nhường ai?  
+"Thầy ơi, đèn xanh tròn rồi thì em rẽ trái luôn được không?"
 
-✅ Thầy chốt: theo luật, đèn xanh tròn được rẽ trái nhưng phải nhường xe đi thẳng ngược chiều và nhường người đi bộ trên vạch.  
-💡 Thầy dặn: Tiến vào giữa nút, chờ xe ngược chiều qua hết, nhìn vạch đi bộ rồi mới rẽ.  
-Rẽ trái ở đèn tròn, bạn hay quên nhường ai nhất? 👇
+👨‍🏫 Thầy trả lời: theo luật, đèn xanh tròn được rẽ trái, nhưng phải nhường xe đi thẳng ngược chiều và nhường người đi bộ trên vạch.  
+⚠️ Lỗi hay gặp: nhường xe ngược chiều xong thì vội rẽ, quên người đi bộ ở đường sắp vào.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Tiến vào giữa nút, giữ bánh lái thẳng trong lúc chờ.  
+2. Chờ xe đi thẳng ngược chiều qua hết.  
+3. Nhìn vạch đi bộ bên đường sắp rẽ, trống mới đi.
+
+Khi tập rẽ trái, bạn hay quên nhường ai? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: đèn xanh tròn, rẽ trái phải nhường ai? 🚦  
-Trường hợp 2 đã nhường xe mà vẫn sai 👀  
-Thầy chốt: theo luật, rẽ trái phải nhường xe ngược chiều và người đi bộ.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: rẽ trái đèn xanh phải nhường ai?  
+"Thầy ơi, đèn xanh tròn rồi thì em rẽ trái luôn được không?"  
+Thầy trả lời: được rẽ, nhưng nhường xe ngược chiều rồi nhường người đi bộ.  
+✍️ Thầy dặn: Tiến vào giữa nút, giữ bánh lái thẳng trong lúc chờ.  
+Khi tập rẽ trái, bạn hay quên nhường ai? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật rẽ trái: đèn xanh tròn phải nhường ai? #Shorts  
-Mô tả: Thầy chốt: theo luật, đèn xanh tròn được rẽ trái nhưng phải nhường xe đi thẳng ngược chiều và nhường người đi bộ trên vạch.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: rẽ trái đèn xanh phải nhường ai? #Shorts  
+Mô tả: "Thầy ơi, đèn xanh tròn rồi thì em rẽ trái luôn được không?" Thầy trả lời: theo luật, đèn xanh tròn được rẽ trái, nhưng phải nhường xe đi thẳng ngược chiều và nhường người đi bộ trên vạch.  
+Thầy dặn: Tiến vào giữa nút, giữ bánh lái thẳng trong lúc chờ.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -394,33 +446,38 @@ Chờ rẽ trái thì giữ bánh lái thẳng. Lỡ bị xe sau đụng, xe b�
 
 ### Facebook
 
-LUẬT: xe đỗ ven đường, ra thế nào cho an toàn?  
-🚦 Xe đang đỗ sát lề, xe máy phía sau chạy kín làn.  
-Trường hợp 1 tạt ra luôn.  
-Trường hợp 2 xi nhan rồi ra ngay, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: dòng xe máy phía sau đã có khoảng trống chưa?
+📘 Học luật lái xe: cho xe ra khỏi chỗ đỗ ven đường  
+"Thầy ơi, xe đỗ ven đường, em xi nhan rồi ra luôn được không?"
 
-✅ Thầy chốt: theo luật, trước khi cho xe lăn bánh phải có tín hiệu báo trước, quan sát và nhường xe đang chạy trên đường.  
-💡 Thầy dặn: Xi nhan, nhìn gương, quay đầu nhìn điểm mù, chờ khoảng trống. Đủ bốn việc mới ra.  
-Bạn có hay gặp ô tô tạt ra bất ngờ không? 👇
+👨‍🏫 Thầy trả lời: theo luật, trước khi cho xe lăn bánh phải có tín hiệu báo trước, quan sát an toàn và nhường xe đang chạy trên đường.  
+⚠️ Lỗi hay gặp: vừa bật xi nhan đã đánh lái ra, trong khi xe máy phía sau còn kín làn.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Xi nhan sớm, xe vẫn đứng yên.  
+2. Nhìn gương, rồi quay đầu nhìn điểm mù.  
+3. Hết cụm xe, có khoảng trống mới ra.
+
+Khi ra khỏi chỗ đỗ, bạn có quay đầu nhìn điểm mù không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: xe đỗ ven đường, ra sao cho đúng? 🚦  
-Trường hợp 2 đã xi nhan mà vẫn sai 👀  
-Thầy chốt: theo luật, xi nhan, quan sát, nhường xe đang chạy rồi mới ra.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: cho xe ra khỏi chỗ đỗ ven đường  
+"Thầy ơi, xe đỗ ven đường, em xi nhan rồi ra luôn được không?"  
+Thầy trả lời: xi nhan thôi chưa đủ. Phải nhìn và chờ khoảng trống.  
+✍️ Thầy dặn: Xi nhan sớm, xe vẫn đứng yên.  
+Khi ra khỏi chỗ đỗ, bạn có quay đầu nhìn điểm mù không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật ra khỏi chỗ đỗ: xi nhan thôi đã đủ chưa? #Shorts  
-Mô tả: Thầy chốt: theo luật, trước khi cho xe lăn bánh phải có tín hiệu báo trước, quan sát và nhường xe đang chạy trên đường.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: cho xe ra khỏi chỗ đỗ ven đường #Shorts  
+Mô tả: "Thầy ơi, xe đỗ ven đường, em xi nhan rồi ra luôn được không?" Thầy trả lời: theo luật, trước khi cho xe lăn bánh phải có tín hiệu báo trước, quan sát an toàn và nhường xe đang chạy trên đường.  
+Thầy dặn: Xi nhan sớm, xe vẫn đứng yên.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -432,33 +489,38 @@ Gương không thấy hết đâu. Xe máy chạy sát hông nằm đúng điể
 
 ### Facebook
 
-LUẬT: biển cấm rẽ trái, cần quay lại thì làm sao?  
-🚦 Bạn cần quay lại hướng cũ, mà trước mặt là biển cấm rẽ trái.  
-Trường hợp 1 rẽ trái luôn dưới biển cấm.  
-Trường hợp 2 đã quay đầu, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: bánh xe có logo đang ở đâu lúc quay đầu?
+📘 Học luật lái xe: biển cấm rẽ trái có cấm quay đầu không?  
+"Thầy ơi, gặp biển cấm rẽ trái thì em có được quay đầu không?"
 
-✅ Thầy chốt: theo luật, biển cấm rẽ trái không cấm quay đầu.  
-💡 Thầy dặn: Quay gọn trong nút giao, trước vạch người đi bộ.  
-Bạn từng nghĩ cấm rẽ trái là cấm luôn quay đầu không? 👇
+👨‍🏫 Thầy trả lời: theo luật, biển P.123a cấm rẽ trái nhưng không cấm quay đầu xe. Chỉ là không được quay đầu trên phần đường dành cho người đi bộ.  
+⚠️ Lỗi hay gặp: biết là được quay đầu, nhưng đi quá sâu rồi quay ngay trên vạch người đi bộ.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Đọc đúng hình trên biển, xem có thêm biển cấm quay đầu không.  
+2. Xi nhan trái, chờ xe ngược chiều qua hết.  
+3. Quay gọn trong nút giao, trước vạch người đi bộ.
+
+Trước giờ bạn có nghĩ cấm rẽ trái là cấm luôn quay đầu? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: cấm rẽ trái, cần quay lại thì sao? 🚦  
-Trường hợp 2 đã quay đầu mà vẫn sai 👀  
-Thầy chốt: theo luật, cấm rẽ trái không cấm quay đầu.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: biển cấm rẽ trái có cấm quay đầu không?  
+"Thầy ơi, gặp biển cấm rẽ trái thì em có được quay đầu không?"  
+Thầy trả lời: cấm rẽ trái không cấm quay đầu.  
+✍️ Thầy dặn: Đọc đúng hình trên biển, xem có thêm biển cấm quay đầu không.  
+Trước giờ bạn có nghĩ cấm rẽ trái là cấm luôn quay đầu? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm rẽ trái: cần quay lại thì sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, biển cấm rẽ trái không cấm quay đầu.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: biển cấm rẽ trái có cấm quay đầu không? #Shorts  
+Mô tả: "Thầy ơi, gặp biển cấm rẽ trái thì em có được quay đầu không?" Thầy trả lời: theo luật, biển P.123a cấm rẽ trái nhưng không cấm quay đầu xe. Chỉ là không được quay đầu trên phần đường dành cho người đi bộ.  
+Thầy dặn: Đọc đúng hình trên biển, xem có thêm biển cấm quay đầu không.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -470,33 +532,38 @@ Mô tả: Thầy chốt: theo luật, biển cấm rẽ trái không cấm quay 
 
 ### Facebook
 
-LUẬT: nhập làn từ đường nhánh lên cao tốc thế nào cho đúng?  
-🚦 Xe trên cao tốc đang chạy 80 km/h, bạn từ đường nhánh đi lên.  
-Trường hợp 1 nhập ngay khi còn chậm, xe tải phải phanh gấp.  
-Trường hợp 2 đã tăng tốc, đã xi nhan, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch chia làn ở chỗ xe có logo nhập vào là nét gì?
+📘 Học luật lái xe: nhập làn khi vào đường cao tốc  
+"Thầy ơi, từ đường nhánh vào cao tốc thì em nhập làn lúc nào là đúng?"
 
-✅ Thầy chốt: theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường xe đang chạy trên cao tốc.  
-💡 Thầy dặn: Vạch liền là chưa được nhập. Dùng hết làn tăng tốc rồi hãy nhập.  
-Lên cao tốc bạn có hay nhập làn sớm không? 👇
+👨‍🏫 Thầy trả lời: theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan và nhường xe đang chạy trên cao tốc.  
+⚠️ Lỗi hay gặp: đã tăng tốc, đã xi nhan, nhưng nhập khi vạch còn liền.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Xi nhan, tăng tốc trong làn tăng tốc cho gần bằng dòng xe.  
+2. Nhìn gương, để xe lớn bên cạnh qua trước.  
+3. Tới vạch đứt, có khoảng trống mới nhập.
+
+Lần đầu nhập làn cao tốc, bạn sợ nhất điều gì? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: lên cao tốc thì nhập làn chỗ nào? 🚦  
-Trường hợp 2 đã xi nhan mà vẫn sai 👀  
-Thầy chốt: theo luật, nhập ở vạch đứt và nhường xe trên cao tốc.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: nhập làn khi vào đường cao tốc  
+"Thầy ơi, từ đường nhánh vào cao tốc thì em nhập làn lúc nào là đúng?"  
+Thầy trả lời: hết vạch liền, tới vạch đứt mới nhập, và nhường xe trên cao tốc.  
+✍️ Thầy dặn: Xi nhan, tăng tốc trong làn tăng tốc cho gần bằng dòng xe.  
+Lần đầu nhập làn cao tốc, bạn sợ nhất điều gì? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhập làn: từ đường nhánh lên cao tốc #Shorts  
-Mô tả: Thầy chốt: theo luật, chỉ nhập làn ở đoạn vạch đứt và nhường xe đang chạy trên cao tốc.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: nhập làn khi vào đường cao tốc #Shorts  
+Mô tả: "Thầy ơi, từ đường nhánh vào cao tốc thì em nhập làn lúc nào là đúng?" Thầy trả lời: theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan và nhường xe đang chạy trên cao tốc.  
+Thầy dặn: Xi nhan, tăng tốc trong làn tăng tốc cho gần bằng dòng xe.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -508,33 +575,38 @@ Người mới lái hay sợ tăng tốc trên làn nhập. Thật ra nhập lú
 
 ### Facebook
 
-LUẬT: phố hẹp có xe đỗ chắn, ai phải nhường ai?  
-🚦 Làn của bạn có xe đỗ chắn, xe ngược chiều đang tới.  
-Trường hợp 1 cố lách, hai xe đối đầu.  
-Trường hợp 2 đã dừng nhường, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: đầu xe có logo lúc dừng đang nằm ở làn nào?
+📘 Học luật lái xe: đường hẹp, hai xe gặp nhau ai nhường?  
+"Thầy ơi, đường hẹp, hai xe gặp nhau thì ai phải nhường ai?"
 
-✅ Thầy chốt: theo luật, bên nào có xe đỗ chắn thì bên đó nhường.  
-💡 Thầy dặn: Dừng gọn trong làn mình, đường trống mới đi.  
-Gặp cảnh này bạn thường nhường hay cố đi trước? 👇
+👨‍🏫 Thầy trả lời: theo luật, bên nào có xe đỗ hay vật cản chắn làn thì bên đó nhường cho xe ngược chiều đi trước.  
+⚠️ Lỗi hay gặp: có dừng nhường, nhưng đầu xe đã thò sang làn bên kia nên xe kia vẫn kẹt.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Dừng trước chỗ hẹp, nằm gọn trong làn của mình.  
+2. Cách vật cản một khoảng để lúc đi chỉ cần đánh lái nhẹ.  
+3. Đường trống mới đi, đi chậm và quan sát.
+
+Gặp cảnh này bạn thường nhường hay đi trước? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: phố hẹp có xe đỗ chắn, ai nhường ai? 🚦  
-Trường hợp 2 đã dừng nhường mà vẫn sai 👀  
-Thầy chốt: theo luật, bên có xe đỗ chắn thì bên đó nhường.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: đường hẹp, hai xe gặp nhau ai nhường?  
+"Thầy ơi, đường hẹp, hai xe gặp nhau thì ai phải nhường ai?"  
+Thầy trả lời: làn ai bị chắn thì người đó nhường.  
+✍️ Thầy dặn: Dừng trước chỗ hẹp, nằm gọn trong làn của mình.  
+Gặp cảnh này bạn thường nhường hay đi trước? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: phố hẹp có xe đỗ chắn #Shorts  
-Mô tả: Thầy chốt: theo luật, bên nào có xe đỗ chắn thì bên đó nhường.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: đường hẹp, hai xe gặp nhau ai nhường? #Shorts  
+Mô tả: "Thầy ơi, đường hẹp, hai xe gặp nhau thì ai phải nhường ai?" Thầy trả lời: theo luật, bên nào có xe đỗ hay vật cản chắn làn thì bên đó nhường cho xe ngược chiều đi trước.  
+Thầy dặn: Dừng trước chỗ hẹp, nằm gọn trong làn của mình.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -546,33 +618,38 @@ Dừng cách vật cản một khoảng thì lúc đi chỉ cần đánh lái nh
 
 ### Facebook
 
-LUẬT: đón người ở trạm xe buýt thì dừng ở đâu?  
-🚦 Người nhà đang đứng chờ ngay trạm xe buýt, bạn tới đón.  
-Trường hợp 1 dừng ngay trong vùng vạch BUS.  
-Trường hợp 2 dừng đúng chỗ người vẫy, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: bánh xe có logo cách lề bao xa?
+📘 Học luật lái xe: dừng xe đón người gần trạm xe buýt  
+"Thầy ơi, người nhà đứng chờ ngay trạm xe buýt, em tấp vào đón được không?"
 
-✅ Thầy chốt: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.  
-💡 Thầy dặn: Dừng sau trạm, sát lề phải, bật đèn khẩn cấp.  
-Bạn có hay đón người ngay ở trạm xe buýt không? 👇
+👨‍🏫 Thầy trả lời: theo luật, không dừng, đỗ xe trong phạm vi điểm dừng xe buýt. Khi dừng phải sát lề phải, bánh xe cách lề không quá 0,25 m.  
+⚠️ Lỗi hay gặp: dừng đúng chỗ người vẫy nhưng xe đứng chéo, xa lề, người nhà phải bước xuống lòng đường.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+✍️ THẦY DẶN:  
+1. Gọi trước, hẹn đứng qua trạm một đoạn.  
+2. Xi nhan phải, dừng sát lề, bật đèn khẩn cấp.  
+3. Người lên xe từ phía vỉa hè, xong xi nhan rồi mới đi.
+
+Bạn canh bánh xe cách lề 25 cm bằng cách nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: đón người ở trạm xe buýt, dừng đâu? 🚦  
-Trường hợp 2 dừng đúng chỗ người vẫy mà vẫn sai 👀  
-Thầy chốt: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+📘 Học luật lái xe: dừng xe đón người gần trạm xe buýt  
+"Thầy ơi, người nhà đứng chờ ngay trạm xe buýt, em tấp vào đón được không?"  
+Thầy trả lời: không dừng ở trạm xe buýt. Qua khỏi trạm, dừng sát lề rồi đón.  
+✍️ Thầy dặn: Gọi trước, hẹn đứng qua trạm một đoạn.  
+Bạn canh bánh xe cách lề 25 cm bằng cách nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật dừng xe: đón người ở trạm xe buýt #Shorts  
-Mô tả: Thầy chốt: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+Tiêu đề: Học luật lái xe: dừng xe đón người gần trạm xe buýt #Shorts  
+Mô tả: "Thầy ơi, người nhà đứng chờ ngay trạm xe buýt, em tấp vào đón được không?" Thầy trả lời: theo luật, không dừng, đỗ xe trong phạm vi điểm dừng xe buýt. Khi dừng phải sát lề phải, bánh xe cách lề không quá 0,25 m.  
+Thầy dặn: Gọi trước, hẹn đứng qua trạm một đoạn.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -584,33 +661,38 @@ Gọi trước cho người cần đón, hẹn đứng qua trạm một đoạn.
 
 ### Facebook
 
-LUẬT: vào vòng xuyến, xe nào đi trước?  
-🚦 Một xe đang trên vòng, một xe sắp vào. Thầy hỏi: ai được đi trước?  
-Trường hợp 1 lao vào vòng, không nhường.  
-Trường hợp 2 đã nhường đúng, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe có logo ra khỏi vòng từ làn nào?
+📘 Học luật lái xe: nhường đường ở vòng xuyến  
+"Thầy ơi, tới vòng xuyến thì em đi trước hay chờ?"
 
-✅ Thầy chốt: theo luật, xe vào vòng xuyến nhường xe đang chạy trên vòng, tới từ bên trái.  
-💡 Thầy dặn: Sắp ra thì về làn ngoài sớm, xi nhan phải.  
-Bạn đã quen nhường bên trái ở vòng xuyến chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, xe vào vòng xuyến phải nhường xe đang chạy trên vòng, tức là xe tới từ bên trái.  
+⚠️ Lỗi hay gặp: vào thì nhường đúng, nhưng lúc ra lại cắt ngang từ làn trong, ép xe máy ở làn ngoài.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Vào: dừng ở vạch nhường đường, nhìn bên trái.  
+2. Đi: giữ làn, chạy theo chiều mũi tên.  
+3. Ra: về làn ngoài sớm, xi nhan phải, để ý xe máy bên phải.
+
+Vào, đi, ra: bước nào bạn thấy khó nhất? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: vào vòng xuyến, ai đi trước? 🚦  
-Trường hợp 2 đã nhường đúng mà vẫn sai 👀  
-Thầy chốt: theo luật, vào vòng xuyến thì nhường xe tới từ bên trái.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: nhường đường ở vòng xuyến  
+"Thầy ơi, tới vòng xuyến thì em đi trước hay chờ?"  
+Thầy trả lời: nhường xe bên trái, rồi mới vào vòng.  
+✍️ Thầy dặn: Vào: dừng ở vạch nhường đường, nhìn bên trái.  
+Vào, đi, ra: bước nào bạn thấy khó nhất? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: vào vòng xuyến ai đi trước? #Shorts  
-Mô tả: Thầy chốt: theo luật, xe vào vòng xuyến nhường xe đang chạy trên vòng, tới từ bên trái.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: nhường đường ở vòng xuyến #Shorts  
+Mô tả: "Thầy ơi, tới vòng xuyến thì em đi trước hay chờ?" Thầy trả lời: theo luật, xe vào vòng xuyến phải nhường xe đang chạy trên vòng, tức là xe tới từ bên trái.  
+Thầy dặn: Vào: dừng ở vạch nhường đường, nhìn bên trái.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -622,33 +704,38 @@ Nhớ theo thứ tự: nhường bên trái để vào, giữ làn khi chạy, x
 
 ### Facebook
 
-LUẬT: đèn xanh mà xe máy phía trước đứng yên, làm gì?  
-🚦 Đèn xanh rồi mà xe máy phía trước vẫn đứng yên.  
-Trường hợp 1 bấm còi giục liên tục.  
-Trường hợp 2 lách sang làn phải, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch chia làn ở chỗ xe có logo lách sang là nét gì?
+📘 Học luật lái xe: đèn xanh mà xe trước chưa đi  
+"Thầy ơi, đèn xanh rồi mà xe máy phía trước không đi, em bấm còi được không?"
 
-✅ Thầy chốt: theo luật, chỉ chuyển làn ở đoạn vạch đứt; xe máy đứng chờ rẽ trái là đúng luật.  
-💡 Thầy dặn: Muốn đi thẳng thì sang làn sớm, lúc vạch còn đứt.  
-Bạn sẽ bấm còi hay kiên nhẫn chờ? 👇
+👨‍🏫 Thầy trả lời: theo luật, xe máy đứng chờ mũi tên trái ở làn rẽ trái là đúng. Mình không bấm còi giục liên tục, và chỉ được chuyển làn ở đoạn vạch đứt.  
+⚠️ Lỗi hay gặp: sốt ruột lách sang làn bên khi vạch đã liền, xe bên đó phải phanh gấp.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Nhìn xem xe trước có bật xi nhan trái không.  
+2. Muốn đi thẳng thì sang làn đi thẳng từ xa, lúc vạch còn đứt.  
+3. Lỡ đứng sau rồi thì chờ, vài giây thôi.
+
+Bạn từng bị bấm còi giục khi đang đứng đúng luật chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: đèn xanh mà xe trước không đi, làm gì? 🚦  
-Trường hợp 2 lách sang làn bên mà vẫn sai 👀  
-Thầy chốt: theo luật, chỉ chuyển làn ở vạch đứt, xe chờ rẽ trái là đúng luật.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: đèn xanh mà xe trước chưa đi  
+"Thầy ơi, đèn xanh rồi mà xe máy phía trước không đi, em bấm còi được không?"  
+Thầy trả lời: xe chờ rẽ trái là đúng luật. Mình chờ, không còi giục, không đè vạch liền.  
+✍️ Thầy dặn: Nhìn xem xe trước có bật xi nhan trái không.  
+Bạn từng bị bấm còi giục khi đang đứng đúng luật chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật đèn xanh: xe máy trước đứng yên thì sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, chỉ chuyển làn ở đoạn vạch đứt; xe máy đứng chờ rẽ trái là đúng luật.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: đèn xanh mà xe trước chưa đi #Shorts  
+Mô tả: "Thầy ơi, đèn xanh rồi mà xe máy phía trước không đi, em bấm còi được không?" Thầy trả lời: theo luật, xe máy đứng chờ mũi tên trái ở làn rẽ trái là đúng. Mình không bấm còi giục liên tục, và chỉ được chuyển làn ở đoạn vạch đứt.  
+Thầy dặn: Nhìn xem xe trước có bật xi nhan trái không.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -660,33 +747,38 @@ Trước khi bấm còi, nhìn xem xe trước có bật xi nhan trái không. N
 
 ### Facebook
 
-LUẬT: lỡ lối ra cao tốc, lùi lại được không?  
-🚦 Vừa chạy quá lối ra vài chục mét, nhìn gương thấy vắng xe.  
-Trường hợp 1 phanh gấp rồi lùi lại.  
-Trường hợp 2 quay đầu chạy ngược về lối ra, càng sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe tải phía sau cần bao xa mới dừng được?
+📘 Học luật lái xe: lỡ lối ra cao tốc có được lùi không?  
+"Thầy ơi, em lỡ lối ra cao tốc vài chục mét, nhìn gương thấy vắng thì lùi lại được không?"
 
-✅ Thầy chốt: theo luật, không lùi xe, không quay đầu xe trên đường cao tốc.  
-💡 Thầy dặn: Lỡ rồi thì chạy tiếp, ra ở lối sau. Xi nhan phải, vào hẳn làn giảm tốc rồi mới giảm tốc theo biển.  
-Lỡ lối ra, bạn bình tĩnh đi tiếp được không? 👇
+👨‍🏫 Thầy trả lời: theo luật, không được lùi xe và không được quay đầu xe trên đường cao tốc.  
+⚠️ Lỗi hay gặp: nghĩ lùi không được thì quay đầu chạy ngược về, càng nguy hiểm hơn.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Lỡ rồi thì giữ tốc độ, chạy tiếp.  
+2. Nhìn biển báo lối ra sau, xi nhan phải sớm.  
+3. Vào hẳn làn giảm tốc rồi mới giảm tốc theo biển.
+
+Lỡ lối ra, bạn có đủ bình tĩnh đi tiếp không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT: lỡ lối ra cao tốc, lùi lại được không? 🚦  
-Trường hợp 2 còn nguy hiểm hơn trường hợp 1 👀  
-Thầy chốt: theo luật, không lùi, không quay đầu trên đường cao tốc.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: lỡ lối ra cao tốc có được lùi không?  
+"Thầy ơi, em lỡ lối ra cao tốc vài chục mét, nhìn gương thấy vắng thì lùi lại được không?"  
+Thầy trả lời: cao tốc không lùi, không quay đầu. Lỡ rồi thì ra ở lối sau.  
+✍️ Thầy dặn: Lỡ rồi thì giữ tốc độ, chạy tiếp.  
+Lỡ lối ra, bạn có đủ bình tĩnh đi tiếp không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật cao tốc: lỡ lối ra có được lùi xe? #Shorts  
-Mô tả: Thầy chốt: theo luật, không lùi xe, không quay đầu xe trên đường cao tốc.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: lỡ lối ra cao tốc có được lùi không? #Shorts  
+Mô tả: "Thầy ơi, em lỡ lối ra cao tốc vài chục mét, nhìn gương thấy vắng thì lùi lại được không?" Thầy trả lời: theo luật, không được lùi xe và không được quay đầu xe trên đường cao tốc.  
+Thầy dặn: Lỡ rồi thì giữ tốc độ, chạy tiếp.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
 
@@ -698,38 +790,38 @@ Xe tải chạy 80 km/h cần khoảng 60 m mới dừng được. Bạn lùi l�
 
 ### Facebook
 
-LUẬT: chạy 100 km/h thì phải cách xe trước bao xa?  
-🚦 Đang chạy 100 km/h, cách xe trước 35 m. Bạn thấy vậy đủ xa chưa?  
-Trường hợp 1 bám đuôi 15 m, phanh không kịp.  
-Trường hợp 2 đã cách 35 m, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: có xe nào vừa lách vào khoảng trống trước mặt không?
+📘 Học luật lái xe: khoảng cách an toàn theo tốc độ  
+"Thầy ơi, chạy 100 km/h thì em phải cách xe trước bao nhiêu mét?"
 
-✅ Thầy chốt: theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
-💡 Thầy dặn: Học thuộc giúp thầy, khi đường khô và tầm nhìn tốt:  
-• 60 km/h: 35 m  
-• Trên 60 đến 80 km/h: 55 m  
-• Trên 80 đến 100 km/h: 70 m  
-• Trên 100 đến 120 km/h: 100 m  
-Mưa, sương mù, đường trơn thì giữ xa hơn.  
-Giữ đủ 70 m mà bị xe khác chen vào, bạn làm gì? 👇
+👨‍🏫 Thầy trả lời: theo luật, chạy trên 80 đến 100 km/h phải cách xe trước tối thiểu 70 m, khi đường khô và tầm nhìn tốt.  
+⚠️ Lỗi hay gặp: giữ 35 m rồi yên tâm. 35 m chỉ đủ khi chạy 60 km/h.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+✍️ THẦY DẶN:  
+1. 60 km/h: 35 m. Trên 60 đến 80 km/h: 55 m.  
+2. Trên 80 đến 100 km/h: 70 m. Trên 100 đến 120 km/h: 100 m.  
+3. Mưa, sương mù, đường trơn: giữ xa hơn nữa.
+
+Đố bạn, đang chạy 80 km/h thì cách bao nhiêu mét? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT: chạy 100 km/h phải cách xe trước bao xa? 🚦  
-Trường hợp 2 cách 35 m mà vẫn sai 👀  
-Thầy chốt: theo luật, trên 80 – 100 km/h phải cách tối thiểu 70 m.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+📘 Học luật lái xe: khoảng cách an toàn theo tốc độ  
+"Thầy ơi, chạy 100 km/h thì em phải cách xe trước bao nhiêu mét?"  
+Thầy trả lời: chạy 100 km/h phải cách tối thiểu 70 m.  
+✍️ Thầy dặn: 60 km/h: 35 m. Trên 60 đến 80 km/h: 55 m.  
+Đố bạn, đang chạy 80 km/h thì cách bao nhiêu mét? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật khoảng cách: 100 km/h phải cách bao xa? #Shorts  
-Mô tả: Thầy chốt: theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+Tiêu đề: Học luật lái xe: khoảng cách an toàn theo tốc độ #Shorts  
+Mô tả: "Thầy ơi, chạy 100 km/h thì em phải cách xe trước bao nhiêu mét?" Thầy trả lời: theo luật, chạy trên 80 đến 100 km/h phải cách xe trước tối thiểu 70 m, khi đường khô và tầm nhìn tốt.  
+Thầy dặn: 60 km/h: 35 m. Trên 60 đến 80 km/h: 55 m.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
 
@@ -741,33 +833,38 @@ Không có biển cự ly thì đếm giây: chọn một mốc bên đường, 
 
 ### Facebook
 
-LUẬT: đèn xanh mà bị xe máy tạt đầu, phanh hay đánh lái?  
-🚦 Ô tô đang đi thẳng đúng đèn xanh, xe máy bên phải tạt ngang để rẽ trái.  
-Trường hợp 1 ô tô phanh dúi dụi.  
-Trường hợp 2 ô tô đánh lái né, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: né được xe máy rồi, ô tô đỏ quệt trúng ai?
+📘 Học luật lái xe: bị xe máy cắt ngang khi đèn xanh  
+"Thầy ơi, em đi thẳng đèn xanh, xe máy cắt ngang để rẽ trái thì phanh hay đánh lái?"
 
-✅ Thầy chốt: theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm và nhường xe ngược chiều.  
-💡 Thầy dặn: Ô tô tới giao lộ thì giữ làn, giảm tốc quan sát, nhường xe đã vào giao lộ trước.  
-Bạn gặp kiểu tạt đầu này chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, xe muốn rẽ trái phải xi nhan, vào làn bên trái từ sớm và nhường xe ngược chiều. Ô tô tới giao lộ cũng phải giảm tốc, giữ làn và quan sát.  
+⚠️ Lỗi hay gặp: đánh lái né theo phản xạ, tránh được xe máy lại quệt xe bên cạnh.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Tới giao lộ thì nhả ga, chân để sẵn trên phanh.  
+2. Bị cắt ngang: phanh thẳng, giữ nguyên làn.  
+3. Đi xe máy muốn rẽ trái: xi nhan, sang làn trái từ xa.
+
+Phản xạ của bạn lúc đó là phanh hay đánh lái? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
 
 ### TikTok
 
-LUẬT: bị xe máy tạt đầu, phanh hay đánh lái? 🚦  
-Trường hợp 2 né được một xe, trúng xe khác 👀  
-Thầy chốt: theo luật, muốn rẽ trái phải xi nhan và sang làn từ sớm.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: bị xe máy cắt ngang khi đèn xanh  
+"Thầy ơi, em đi thẳng đèn xanh, xe máy cắt ngang để rẽ trái thì phanh hay đánh lái?"  
+Thầy trả lời: phanh thẳng, giữ làn. Đừng đánh lái né sang làn bên.  
+✍️ Thầy dặn: Tới giao lộ thì nhả ga, chân để sẵn trên phanh.  
+Phản xạ của bạn lúc đó là phanh hay đánh lái? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: đèn xanh bị xe máy tạt đầu #Shorts  
-Mô tả: Thầy chốt: theo luật, xe muốn rẽ trái phải xi nhan, sang làn từ sớm và nhường xe ngược chiều.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: bị xe máy cắt ngang khi đèn xanh #Shorts  
+Mô tả: "Thầy ơi, em đi thẳng đèn xanh, xe máy cắt ngang để rẽ trái thì phanh hay đánh lái?" Thầy trả lời: theo luật, xe muốn rẽ trái phải xi nhan, vào làn bên trái từ sớm và nhường xe ngược chiều. Ô tô tới giao lộ cũng phải giảm tốc, giữ làn và quan sát.  
+Thầy dặn: Tới giao lộ thì nhả ga, chân để sẵn trên phanh.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
 
 ### Bình luận ghim
 
@@ -779,33 +876,38 @@ Bị tạt đầu thì phanh thẳng, giữ làn. Đánh lái theo phản xạ d
 
 ### Facebook
 
-LUẬT: lùi xe trong hẻm hẹp thì quan sát thế nào?  
-🚦 Hẻm hẹp, xe tải chặn phía trước, bạn phải lùi ra thì có xe máy lao tới.  
-Trường hợp 1 lùi nhanh, không quan sát.  
-Trường hợp 2 có người xi nhan mà vẫn lùi ẩu, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: người xi nhan đang đứng ở đâu, tài xế có thấy không?
+📘 Học luật lái xe: lùi xe an toàn ở chỗ hẹp  
+"Thầy ơi, chỗ hẹp phải lùi ra, có người xi nhan phía trước thì em cứ lùi được không?"
 
-✅ Thầy chốt: theo luật, khi lùi xe phải quan sát phía sau và bảo đảm an toàn.  
-💡 Thầy dặn: Nhìn gương và camera, lùi chậm từng chút. Có xe tới thì dừng, nhường xong rồi lùi tiếp.  
-Nhà bạn có hẻm hẹp kiểu này không? 👇
+👨‍🏫 Thầy trả lời: theo luật, khi lùi xe phải quan sát hai bên và phía sau, có tín hiệu lùi, chỉ lùi khi bảo đảm an toàn.  
+⚠️ Lỗi hay gặp: tin hẳn vào người xi nhan, mà người đó đứng trước đầu xe nên đâu thấy phía sau.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Nhìn gương và camera, lùi chậm từng chút.  
+2. Người xi nhan đứng chỗ thấy được phía sau xe và mình thấy được họ.  
+3. Không thấy người xi nhan nữa, hoặc có xe tới: dừng ngay.
+
+Lùi xe, bạn nhìn gương nhiều hay nhìn camera nhiều hơn? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT: lùi xe trong hẻm, quan sát thế nào? 🚦  
-Trường hợp 2 có người xi nhan mà vẫn sai 👀  
-Thầy chốt: theo luật, lùi xe phải quan sát phía sau, an toàn mới lùi.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: lùi xe an toàn ở chỗ hẹp  
+"Thầy ơi, chỗ hẹp phải lùi ra, có người xi nhan phía trước thì em cứ lùi được không?"  
+Thầy trả lời: tự mình phải quan sát phía sau, thấy an toàn mới lùi.  
+✍️ Thầy dặn: Nhìn gương và camera, lùi chậm từng chút.  
+Lùi xe, bạn nhìn gương nhiều hay nhìn camera nhiều hơn? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật lùi xe: trong hẻm hẹp quan sát thế nào? #Shorts  
-Mô tả: Thầy chốt: theo luật, khi lùi xe phải quan sát phía sau và bảo đảm an toàn.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: lùi xe an toàn ở chỗ hẹp #Shorts  
+Mô tả: "Thầy ơi, chỗ hẹp phải lùi ra, có người xi nhan phía trước thì em cứ lùi được không?" Thầy trả lời: theo luật, khi lùi xe phải quan sát hai bên và phía sau, có tín hiệu lùi, chỉ lùi khi bảo đảm an toàn.  
+Thầy dặn: Nhìn gương và camera, lùi chậm từng chút.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
 
@@ -817,33 +919,38 @@ Người xi nhan đứng chỗ vừa thấy được phía sau xe, vừa để t
 
 ### Facebook
 
-LUẬT: xe vừa đỗ sát lề, mở cửa thế nào cho an toàn?  
-🚦 Vừa đỗ xong, tay đã đặt lên cửa, phía sau có xe máy lao tới.  
-Trường hợp 1 mở hết cửa.  
-Trường hợp 2 chỉ mở hé nhưng không nhìn gương, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn: ở trường hợp 3, mấy xe máy đi qua rồi cửa mới mở?
+📘 Học luật lái xe: mở cửa xe kiểu Hà Lan  
+"Thầy ơi, thầy hay nhắc mở cửa kiểu Hà Lan, làm thế nào vậy thầy?"
 
-✅ Thầy chốt: theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.  
-💡 Thầy dặn: Mở cửa kiểu Hà Lan: dùng tay xa cửa, nhìn gương, ngoái lại, mở hé rồi mới mở hẳn.  
-Bạn hay mở cửa bằng tay nào? 👇
+👨‍🏫 Thầy trả lời: theo luật, chỉ mở cửa khi xe đã dừng hẳn, đã quan sát trước, sau, bên phía mở cửa và thấy an toàn.  
+⚠️ Lỗi hay gặp: chỉ mở hé nhưng không nhìn gương, xe máy giật mình lách ra giữa làn.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Ngồi ghế lái thì mở bằng tay phải, ngồi bên phải xe thì mở bằng tay trái.  
+2. Nhìn gương, ngoái lại nhìn phía sau.  
+3. Mở hé, chờ xe máy qua hết rồi mới mở hẳn.
+
+Trước giờ bạn mở cửa bằng tay nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: mở cửa xe thế nào cho an toàn? 🚦  
-Trường hợp 2 chỉ mở hé mà vẫn sai 👀  
-Thầy chốt: theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: mở cửa xe kiểu Hà Lan  
+"Thầy ơi, thầy hay nhắc mở cửa kiểu Hà Lan, làm thế nào vậy thầy?"  
+Thầy trả lời: dùng tay xa cửa để mở, người tự xoay lại và nhìn thấy phía sau.  
+✍️ Thầy dặn: Ngồi ghế lái thì mở bằng tay phải, ngồi bên phải xe thì mở bằng tay trái.  
+Trước giờ bạn mở cửa bằng tay nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật mở cửa xe: mở kiểu Hà Lan là sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, chỉ mở cửa xe khi đã bảo đảm an toàn.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: mở cửa xe kiểu Hà Lan #Shorts  
+Mô tả: "Thầy ơi, thầy hay nhắc mở cửa kiểu Hà Lan, làm thế nào vậy thầy?" Thầy trả lời: theo luật, chỉ mở cửa khi xe đã dừng hẳn, đã quan sát trước, sau, bên phía mở cửa và thấy an toàn.  
+Thầy dặn: Ngồi ghế lái thì mở bằng tay phải, ngồi bên phải xe thì mở bằng tay trái.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -855,33 +962,38 @@ Ngồi ghế lái thì mở bằng tay phải, ngồi bên phải xe thì mở b
 
 ### Facebook
 
-LUẬT: đang trên cao tốc, xe bên phải nhập làn thì nhường thế nào?  
-🚦 Đang chạy 80 km/h, bên phải có xe sắp nhập làn. Nhường tốc hay nhường làn?  
-Trường hợp 1 giữ ga vì "đường mình mà".  
-Trường hợp 2 có lòng nhường, vẫn sai.  
-Trường hợp 3 và 4 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: đèn xi nhan của xe có logo sáng lúc nào?
+📘 Học luật lái xe: gặp xe nhập làn trên cao tốc  
+"Thầy ơi, em đang chạy đúng làn, có xe nhập vào từ bên phải thì phải nhường không?"
 
-✅ Thầy chốt: theo luật, xe nhập làn phải nhường xe đang chạy trên cao tốc.  
-💡 Thầy dặn: Trái trống thì nhường làn, trái bận thì nhường tốc. Thấy biển nhập làn là quyết định luôn, đừng đợi hai xe ngang hông nhau.  
-Gặp xe nhập làn bạn hay làm gì? 👇
+👨‍🏫 Thầy trả lời: theo luật, xe nhập làn phải xi nhan và nhường xe đang chạy trên cao tốc. Còn mình chuyển làn thì phải báo trước và đủ khoảng cách an toàn.  
+⚠️ Lỗi hay gặp: muốn nhường nên lách vội sang trái, né một xe mà ép xe khác.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Thấy biển nhập làn là nhìn gương, quyết định sớm.  
+2. Làn trái trống: xi nhan, sang trái từ xa.  
+3. Làn trái bận: nhả ga sớm cho khoảng trống tự mở ra, không phanh gấp.
+
+Gặp xe nhập làn, bạn nhường tốc hay nhường làn? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: có xe nhập làn, nhường tốc hay nhường làn? 🚦  
-Trường hợp 2 có lòng nhường mà vẫn sai 👀  
-Thầy chốt: theo luật, xe nhập làn phải nhường xe trên cao tốc.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: gặp xe nhập làn trên cao tốc  
+"Thầy ơi, em đang chạy đúng làn, có xe nhập vào từ bên phải thì phải nhường không?"  
+Thầy trả lời: xe nhập phải nhường mình, nhưng mình mở sẵn khoảng trống thì an toàn cho cả hai.  
+✍️ Thầy dặn: Thấy biển nhập làn là nhìn gương, quyết định sớm.  
+Gặp xe nhập làn, bạn nhường tốc hay nhường làn? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: xe nhập làn bên hông #Shorts  
-Mô tả: Thầy chốt: theo luật, xe nhập làn phải nhường xe đang chạy trên cao tốc.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: gặp xe nhập làn trên cao tốc #Shorts  
+Mô tả: "Thầy ơi, em đang chạy đúng làn, có xe nhập vào từ bên phải thì phải nhường không?" Thầy trả lời: theo luật, xe nhập làn phải xi nhan và nhường xe đang chạy trên cao tốc. Còn mình chuyển làn thì phải báo trước và đủ khoảng cách an toàn.  
+Thầy dặn: Thấy biển nhập làn là nhìn gương, quyết định sớm.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -893,33 +1005,38 @@ Mô tả: Thầy chốt: theo luật, xe nhập làn phải nhường xe đang c
 
 ### Facebook
 
-LUẬT: buồn ngủ trên cao tốc thì dừng ở đâu?  
-🚦 Mắt bắt đầu díp, phía trước còn một đoạn dài.  
-Trường hợp 1 cố chạy tiếp, xe chao sang làn bên.  
-Trường hợp 2 tấp vào làn khẩn cấp để ngủ, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe phía sau lướt qua cách bao xa?
+📘 Học luật lái xe: buồn ngủ khi lái, dừng nghỉ ở đâu?  
+"Thầy ơi, em buồn ngủ quá, tấp vào làn khẩn cấp chợp mắt chút được không?"
 
-✅ Thầy chốt: theo luật, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố, muốn nghỉ thì vào nơi được phép dừng.  
-💡 Thầy dặn: Thấy biển trạm dừng thì quyết định sớm: xi nhan, giảm tốc, vào nghỉ trước khi quá mệt.  
+👨‍🏫 Thầy trả lời: theo luật, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố. Muốn nghỉ thì phải vào nơi được phép dừng.  
+⚠️ Lỗi hay gặp: cố chạy thêm một đoạn. Buồn ngủ là xe chao sang làn bên lúc nào không hay.
+
+✍️ THẦY DẶN:  
+1. Ngáp liên tục, mắt nặng là lúc phải nghỉ.  
+2. Thấy biển trạm dừng thì quyết định luôn: xi nhan, giảm tốc, vào nghỉ.  
+3. Mở nhạc to, mở cửa kính chỉ đỡ được vài phút, đừng dựa vào đó.
+
 Lái bao lâu thì bạn bắt đầu thấy mỏi? 👇
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT: buồn ngủ trên cao tốc, dừng ở đâu? 🚦  
-Trường hợp 2 tấp vào làn khẩn cấp mà vẫn sai 👀  
-Thầy chốt: theo luật, làn khẩn cấp không phải chỗ ngủ, nghỉ thì vào trạm dừng.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: buồn ngủ khi lái, dừng nghỉ ở đâu?  
+"Thầy ơi, em buồn ngủ quá, tấp vào làn khẩn cấp chợp mắt chút được không?"  
+Thầy trả lời: làn khẩn cấp không phải chỗ ngủ. Vào trạm dừng nghỉ.  
+✍️ Thầy dặn: Ngáp liên tục, mắt nặng là lúc phải nghỉ.  
+Lái bao lâu thì bạn bắt đầu thấy mỏi? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật lái xe an toàn: buồn ngủ thì dừng ở đâu? #Shorts  
-Mô tả: Thầy chốt: theo luật, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố, muốn nghỉ thì vào nơi được phép dừng.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: buồn ngủ khi lái, dừng nghỉ ở đâu? #Shorts  
+Mô tả: "Thầy ơi, em buồn ngủ quá, tấp vào làn khẩn cấp chợp mắt chút được không?" Thầy trả lời: theo luật, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố. Muốn nghỉ thì phải vào nơi được phép dừng.  
+Thầy dặn: Ngáp liên tục, mắt nặng là lúc phải nghỉ.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
 
@@ -931,33 +1048,38 @@ Mở nhạc to, mở cửa kính chỉ đỡ được vài phút. Ngáp liên t�
 
 ### Facebook
 
-LUẬT: làn sắp hết thì nhập sang làn bên thế nào?  
-🚦 Làn của bạn sắp hết, làn bên cạnh đang có xe chạy.  
-Trường hợp 1 cắt ngang khi làn sắp hết.  
-Trường hợp 2 có xi nhan rồi sang luôn, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe ở làn bên có kịp nhường không?
+📘 Học luật lái xe: chuyển làn khi làn đường sắp hết  
+"Thầy ơi, làn của em sắp hết, em xi nhan rồi sang luôn được không?"
 
-✅ Thầy chốt: theo luật, chuyển làn phải báo hiệu trước, chỉ sang từng làn liền kề và khi đã an toàn.  
-💡 Thầy dặn: Thấy biển hoặc vạch báo hết làn thì xi nhan sớm, giảm tốc, chờ khe trống.  
-Bạn hay nhập sớm hay chạy tới cuối làn? 👇
+👨‍🏫 Thầy trả lời: theo luật, chuyển làn phải báo hiệu trước, chỉ sang từng làn liền kề và chỉ khi đã an toàn.  
+⚠️ Lỗi hay gặp: bật xi nhan rồi sang ngay, xe làn bên không kịp nhường.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Thấy biển hoặc vạch báo hết làn thì xi nhan sớm.  
+2. Giảm tốc, nhìn gương, tìm khoảng trống.  
+3. Chưa có khoảng trống thì chậm lại chờ xe sau, đừng chèn đầu vào.
+
+Bạn thường sang làn sớm hay chạy tới cuối làn? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: làn sắp hết, nhập sao cho đúng? 🚦  
-Trường hợp 2 có xi nhan mà vẫn sai 👀  
-Thầy chốt: theo luật, báo hiệu trước, sang từng làn một, an toàn mới sang.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: chuyển làn khi làn đường sắp hết  
+"Thầy ơi, làn của em sắp hết, em xi nhan rồi sang luôn được không?"  
+Thầy trả lời: xi nhan là báo trước, không phải quyền ép xe khác. Chờ khoảng trống mới sang.  
+✍️ Thầy dặn: Thấy biển hoặc vạch báo hết làn thì xi nhan sớm.  
+Bạn thường sang làn sớm hay chạy tới cuối làn? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật chuyển làn: làn sắp hết thì nhập thế nào? #Shorts  
-Mô tả: Thầy chốt: theo luật, chuyển làn phải báo hiệu trước, chỉ sang từng làn liền kề và khi đã an toàn.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: chuyển làn khi làn đường sắp hết #Shorts  
+Mô tả: "Thầy ơi, làn của em sắp hết, em xi nhan rồi sang luôn được không?" Thầy trả lời: theo luật, chuyển làn phải báo hiệu trước, chỉ sang từng làn liền kề và chỉ khi đã an toàn.  
+Thầy dặn: Thấy biển hoặc vạch báo hết làn thì xi nhan sớm.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -969,33 +1091,38 @@ Xi nhan là xin, không phải ép. Người ta chưa mở khoảng trống thì
 
 ### Facebook
 
-LUẬT: đèn xanh mà phía trước đang kẹt, có đi không?  
-🚦 Đèn xanh rồi, nhưng hàng xe bên kia nút giao vẫn đứng im.  
-Trường hợp 1 thấy xanh là đi, kẹt giữa nút.  
-Trường hợp 2 bám theo đuôi xe trước, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: bên kia nút giao còn chỗ cho mấy xe?
+📘 Học luật lái xe: đèn xanh mà bên kia ngã tư đang kẹt  
+"Thầy ơi, đèn xanh rồi mà bên kia đang kẹt thì em có đi không?"
 
-✅ Thầy chốt: theo luật, tới nơi giao nhau phải giảm tốc, quan sát, không đi vào khi phía trước không còn chỗ thoát.  
-💡 Thầy dặn: Dừng trước vạch, chờ tới khi thấy bên kia đủ chỗ cho cả chiếc xe mình rồi mới đi.  
+👨‍🏫 Thầy trả lời: theo luật, tới nơi giao nhau phải giảm tốc, quan sát. Đèn xanh cho phép đi, nhưng không nên tiến vào khi phía trước không còn chỗ thoát.  
+⚠️ Lỗi hay gặp: thấy xe trước qua được nên bám theo, rồi kẹt lại giữa nút.
+
+✍️ THẦY DẶN:  
+1. Nhìn xa hơn đuôi xe trước, xem bên kia còn chỗ không.  
+2. Chưa đủ chỗ cho cả xe mình thì dừng trước vạch.  
+3. Xe sau giục cũng chờ. Kẹt giữa nút là khóa luôn hướng đang đèn xanh.
+
 Xe sau bấm còi giục, bạn có đi không? 👇
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### TikTok
 
-LUẬT: đèn xanh mà phía trước kẹt, đi không? 🚦  
-Trường hợp 2 bám xe trước mà vẫn kẹt giữa nút 👀  
-Thầy chốt: theo luật, không vào nút giao khi phía trước hết chỗ thoát.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: đèn xanh mà bên kia ngã tư đang kẹt  
+"Thầy ơi, đèn xanh rồi mà bên kia đang kẹt thì em có đi không?"  
+Thầy trả lời: bên kia chưa có chỗ cho cả chiếc xe mình thì chờ sau vạch.  
+✍️ Thầy dặn: Nhìn xa hơn đuôi xe trước, xem bên kia còn chỗ không.  
+Xe sau bấm còi giục, bạn có đi không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### YouTube
 
-Tiêu đề: Luật qua ngã tư: đèn xanh, phía trước kẹt thì sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, tới nơi giao nhau phải giảm tốc, quan sát, không đi vào khi phía trước không còn chỗ thoát.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: đèn xanh mà bên kia ngã tư đang kẹt #Shorts  
+Mô tả: "Thầy ơi, đèn xanh rồi mà bên kia đang kẹt thì em có đi không?" Thầy trả lời: theo luật, tới nơi giao nhau phải giảm tốc, quan sát. Đèn xanh cho phép đi, nhưng không nên tiến vào khi phía trước không còn chỗ thoát.  
+Thầy dặn: Nhìn xa hơn đuôi xe trước, xem bên kia còn chỗ không.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
 
 ### Bình luận ghim
 
@@ -1007,33 +1134,38 @@ Xe trước đi được không có nghĩa là còn chỗ cho mình. Kẹt giữ
 
 ### Facebook
 
-LUẬT: ô vàng kẻ lưới, đèn đỏ thì đứng chờ ở đâu?  
-🚦 Hàng xe đứng im, ngay trước mặt là ô vàng kẻ lưới chắn cổng đội cứu hỏa.  
-Trường hợp 1 nối đuôi rồi đứng luôn trên ô vàng.  
-Trường hợp 2 sợ đứng ô vàng nên vọt qua, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: đèn màu gì đúng lúc bánh xe qua vạch dừng?
+📘 Học luật lái xe: ô vàng kẻ lưới có được dừng không?  
+"Thầy ơi, đèn đỏ mà ngay trước mặt là ô vàng kẻ lưới, em đứng ở đâu?"
 
-✅ Thầy chốt: theo luật, ô vàng kẻ lưới là chỗ cấm dừng.  
-💡 Thầy dặn: Thấy phía trước kẹt thì dừng NGOÀI ô, chừa lối cho xe cứu hỏa. Đèn vàng là đèn dừng, không phải đèn tăng tốc.  
-Chỗ bạn hay đi có ô vàng kiểu này không? 👇
+👨‍🏫 Thầy trả lời: theo luật, ô vàng kẻ lưới (vạch mắt võng) là nơi không được dừng, đỗ xe. Phía trước kẹt thì chờ ngoài ô.  
+⚠️ Lỗi hay gặp: sợ đứng trong ô vàng nên vọt qua luôn, thành ra vượt đèn đỏ.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Tới gần ô vàng, nhìn xem phía trước đủ chỗ chưa.  
+2. Chưa đủ thì dừng ngoài ô, chừa lối ra vào.  
+3. Đèn vàng là đèn dừng, không phải đèn tăng tốc.
+
+Đường bạn hay đi có ô vàng kiểu này không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: ô vàng kẻ lưới, đèn đỏ đứng ở đâu? 🚦  
-Trường hợp 2 tránh được ô vàng mà vẫn sai 👀  
-Thầy chốt: theo luật, ô vàng kẻ lưới là chỗ cấm dừng.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: ô vàng kẻ lưới có được dừng không?  
+"Thầy ơi, đèn đỏ mà ngay trước mặt là ô vàng kẻ lưới, em đứng ở đâu?"  
+Thầy trả lời: không đứng trong ô vàng. Phía trước kẹt thì chờ ngoài ô.  
+✍️ Thầy dặn: Tới gần ô vàng, nhìn xem phía trước đủ chỗ chưa.  
+Đường bạn hay đi có ô vàng kiểu này không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật ô vàng kẻ lưới: đèn đỏ đứng ở đâu? #Shorts  
-Mô tả: Thầy chốt: theo luật, ô vàng kẻ lưới là chỗ cấm dừng.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: ô vàng kẻ lưới có được dừng không? #Shorts  
+Mô tả: "Thầy ơi, đèn đỏ mà ngay trước mặt là ô vàng kẻ lưới, em đứng ở đâu?" Thầy trả lời: theo luật, ô vàng kẻ lưới (vạch mắt võng) là nơi không được dừng, đỗ xe. Phía trước kẹt thì chờ ngoài ô.  
+Thầy dặn: Tới gần ô vàng, nhìn xem phía trước đủ chỗ chưa.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -1045,33 +1177,38 @@ Tới gần ô vàng thì nhìn xa hơn đuôi xe trước, chỉ vào khi chắ
 
 ### Facebook
 
-LUẬT: biển cấm quay đầu mà cần quay lại thì làm sao?  
-🚦 Đi quá nhà, muốn quay lại, ngay ngã tư có biển cấm quay đầu.  
-Trường hợp 1 quay đầu luôn dưới biển.  
-Trường hợp 2 qua ngã tư rồi quay giữa đường, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch kẻ giữa đường chỗ xe quay đầu là vạch gì?
+📘 Học luật lái xe: biển cấm quay đầu thì quay lại ở đâu?  
+"Thầy ơi, em đi quá rồi, muốn quay lại mà gặp biển cấm quay đầu thì làm sao?"
 
-✅ Thầy chốt: theo luật, biển cấm quay đầu không cấm rẽ phải; vạch vàng liền đôi giữa đường thì không đè, không cắt qua để quay đầu.  
-💡 Thầy dặn: Rẽ phải vào đường ngang, tới đoạn vạch đứt thì quay đầu, ra ngã tư rẽ trái là về hướng cũ.  
-Bạn hay quay đầu kiểu nào? 👇
+👨‍🏫 Thầy trả lời: theo luật, biển P.124a cấm quay đầu ở nơi đặt biển. Cũng không được đè hay cắt qua vạch liền giữa đường để quay đầu.  
+⚠️ Lỗi hay gặp: qua khỏi ngã tư là quay luôn, mà giữa đường đang là vạch vàng liền đôi.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Rẽ phải vào đường ngang, đi qua hết đoạn vạch liền.  
+2. Tới đoạn vạch đứt: xi nhan trái, nhìn gương, chờ vắng rồi quay.  
+3. Đường hẹp quá thì đi tiếp tìm chỗ rộng hơn.
+
+Cần quay lại, bạn nhìn biển trước hay nhìn vạch trước? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: biển cấm quay đầu, cần quay lại thì sao? 🚦  
-Trường hợp 2 qua khỏi biển rồi mà vẫn sai 👀  
-Thầy chốt: theo luật, cấm quay đầu không cấm rẽ phải; vạch liền đôi thì không cắt qua.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: biển cấm quay đầu thì quay lại ở đâu?  
+"Thầy ơi, em đi quá rồi, muốn quay lại mà gặp biển cấm quay đầu thì làm sao?"  
+Thầy trả lời: cấm quay đầu thì rẽ phải, tìm đoạn vạch đứt mà quay.  
+✍️ Thầy dặn: Rẽ phải vào đường ngang, đi qua hết đoạn vạch liền.  
+Cần quay lại, bạn nhìn biển trước hay nhìn vạch trước? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm quay đầu: cần quay lại thì sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, biển cấm quay đầu không cấm rẽ phải; vạch vàng liền đôi giữa đường thì không đè, không cắt qua để quay đầu.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: biển cấm quay đầu thì quay lại ở đâu? #Shorts  
+Mô tả: "Thầy ơi, em đi quá rồi, muốn quay lại mà gặp biển cấm quay đầu thì làm sao?" Thầy trả lời: theo luật, biển P.124a cấm quay đầu ở nơi đặt biển. Cũng không được đè hay cắt qua vạch liền giữa đường để quay đầu.  
+Thầy dặn: Rẽ phải vào đường ngang, đi qua hết đoạn vạch liền.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1083,33 +1220,38 @@ Quay đầu thì chọn đoạn đã hết vạch liền, xi nhan trái, nhìn g
 
 ### Facebook
 
-LUẬT: biển cấm ô tô, chỉ vào thả người thì có được không?  
-🚦 Nhà người thân ở trong phố, đầu phố cắm biển cấm ô tô.  
-Trường hợp 1 chạy vào thả người rồi ra ngay.  
-Trường hợp 2 dừng sát đầu phố, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: bánh xe đang đứng trên phần đường nào?
+📘 Học luật lái xe: biển cấm ô tô, vào thả người được không?  
+"Thầy ơi, đầu phố có biển cấm ô tô, em chỉ vào thả người rồi ra ngay được không?"
 
-✅ Thầy chốt: theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.  
-💡 Thầy dặn: Không dừng trên vạch đi bộ, ở nơi giao nhau và trong 5 m quanh đó. Đi qua hẳn ngã ba, dừng sát lề phải rồi cho người xuống phía vỉa hè.  
+👨‍🏫 Thầy trả lời: theo luật, biển P.103a cấm ô tô đi vào, kể cả khi chỉ vào thả người.  
+⚠️ Lỗi hay gặp: không vào phố, nhưng dừng ngay góc ngã ba, đè lên vạch người đi bộ.
+
+✍️ THẦY DẶN:  
+1. Đi qua hẳn ngã ba, không dừng ở nơi giao nhau và trong 5 m quanh đó.  
+2. Dừng sát lề phải, bánh xe cách lề không quá 25 cm.  
+3. Cho người xuống phía vỉa hè, xi nhan rồi đi tiếp.
+
 Bạn từng nghĩ "chỉ thả người thôi mà" chưa? 👇
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: biển cấm ô tô, vào thả người được không? 🚦  
-Trường hợp 2 không vào phố mà vẫn sai 👀  
-Thầy chốt: theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: biển cấm ô tô, vào thả người được không?  
+"Thầy ơi, đầu phố có biển cấm ô tô, em chỉ vào thả người rồi ra ngay được không?"  
+Thầy trả lời: biển cấm ô tô là không vào, thả người cũng không.  
+✍️ Thầy dặn: Đi qua hẳn ngã ba, không dừng ở nơi giao nhau và trong 5 m quanh đó.  
+Bạn từng nghĩ "chỉ thả người thôi mà" chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm ô tô: vào thả người được không? #Shorts  
-Mô tả: Thầy chốt: theo luật, biển cấm ô tô áp dụng cả khi chỉ vào thả người.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: biển cấm ô tô, vào thả người được không? #Shorts  
+Mô tả: "Thầy ơi, đầu phố có biển cấm ô tô, em chỉ vào thả người rồi ra ngay được không?" Thầy trả lời: theo luật, biển P.103a cấm ô tô đi vào, kể cả khi chỉ vào thả người.  
+Thầy dặn: Đi qua hẳn ngã ba, không dừng ở nơi giao nhau và trong 5 m quanh đó.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1121,33 +1263,38 @@ Dừng sát góc ngã ba vừa chắn xe rẽ, vừa che tầm nhìn người qu
 
 ### Facebook
 
-LUẬT: hẻm sát vòng xuyến, quay đầu luôn hay đi hết vòng?  
-🚦 Con hẻm cần vào nằm ngay bên kia đường, sát vòng xuyến.  
-Trường hợp 1 quay đầu ngay trước vòng xuyến.  
-Trường hợp 2 vào vòng rồi rẽ trái tắt, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: mũi tên trên vòng xuyến chỉ chiều nào?
+📘 Học luật lái xe: đi vòng xuyến để quay lại cho đúng  
+"Thầy ơi, chỗ cần vào nằm sát vòng xuyến bên kia đường, em quay đầu luôn cho nhanh được không?"
 
-✅ Thầy chốt: theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ; đoạn sát vòng là vạch liền đôi, không cắt qua để quay đầu.  
-💡 Thầy dặn: Đi thêm 3/4 vòng chỉ mất vài giây, ra đúng lối rồi xi nhan phải vào hẻm.  
-Gần nhà bạn có vòng xuyến kiểu này không? 👇
+👨‍🏫 Thầy trả lời: theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ. Đoạn sát vòng có vạch liền thì không được cắt qua để quay đầu.  
+⚠️ Lỗi hay gặp: đã vào vòng rồi lại rẽ trái tắt cho gần, đi ngược chiều xe đang chạy vòng.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Nhường xe bên trái rồi mới vào vòng.  
+2. Đi đúng chiều mũi tên, vòng cho đủ.  
+3. Gần lối ra thì xi nhan phải, rồi rẽ vào chỗ cần tới.
+
+Bạn có thấy ai rẽ tắt ở vòng xuyến chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: hẻm sát vòng xuyến, đi thế nào? 🚦  
-Trường hợp 2 đã vào vòng mà vẫn sai 👀  
-Thầy chốt: theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: đi vòng xuyến để quay lại cho đúng  
+"Thầy ơi, chỗ cần vào nằm sát vòng xuyến bên kia đường, em quay đầu luôn cho nhanh được không?"  
+Thầy trả lời: cứ đi đúng chiều, ra đúng lối, đừng quay tắt.  
+✍️ Thầy dặn: Nhường xe bên trái rồi mới vào vòng.  
+Bạn có thấy ai rẽ tắt ở vòng xuyến chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật vòng xuyến: hẻm sát lối ra đi thế nào? #Shorts  
-Mô tả: Thầy chốt: theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ; đoạn sát vòng là vạch liền đôi, không cắt qua để quay đầu.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: đi vòng xuyến để quay lại cho đúng #Shorts  
+Mô tả: "Thầy ơi, chỗ cần vào nằm sát vòng xuyến bên kia đường, em quay đầu luôn cho nhanh được không?" Thầy trả lời: theo luật, vòng xuyến chỉ đi một chiều, ngược chiều kim đồng hồ. Đoạn sát vòng có vạch liền thì không được cắt qua để quay đầu.  
+Thầy dặn: Nhường xe bên trái rồi mới vào vòng.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1159,33 +1306,38 @@ Muốn quay lại hướng cũ thì cứ đi đúng chiều, ra ở lối mình 
 
 ### Facebook
 
-LUẬT: hết giới hạn tốc độ, vẫn trong khu đông dân cư thì chạy bao nhiêu?  
-🚦 Vừa qua biển hết giới hạn tốc độ, hai bên vẫn là khu đông dân cư.  
-Trường hợp 1 tưởng hết giới hạn nên vượt rồi phóng luôn.  
-Trường hợp 2 chạy 60, tưởng đúng mà vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: giữa đường có dải phân cách hay chỉ có vạch sơn?
+📘 Học luật lái xe: hết giới hạn tốc độ, khu đông dân cư  
+"Thầy ơi, qua biển hết giới hạn tốc độ rồi thì em chạy nhanh lên được chưa?"
 
-✅ Thầy chốt: theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h.  
-💡 Thầy dặn: Muốn vượt thì chờ phía trước trống, xi nhan, xe trước nhường rồi mới vượt. Lúc vượt cũng không được quá 50.  
-Qua biển này trong khu dân cư, bạn thường giữ bao nhiêu? 👇
+👨‍🏫 Thầy trả lời: theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h. Có dải phân cách giữa thì tối đa 60 km/h.  
+⚠️ Lỗi hay gặp: nhớ nhầm là khu dân cư nào cũng được chạy 60.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Nhìn giữa đường: có dải phân cách hay chỉ có vạch sơn.  
+2. Lúc vượt xe cũng không được quá tốc độ tối đa.  
+3. Gặp biển hết khu đông dân cư mới tăng tốc theo đoạn đường mới.
+
+Đố bạn, đường có dải phân cách giữa thì được chạy tối đa bao nhiêu? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: hết giới hạn tốc độ, trong khu dân cư chạy mấy? 🚦  
-Trường hợp 2 chạy 60 mà vẫn sai 👀  
-Thầy chốt: theo luật, khu đông dân cư, không có dải phân cách giữa thì tối đa 50 km/h.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: hết giới hạn tốc độ, khu đông dân cư  
+"Thầy ơi, qua biển hết giới hạn tốc độ rồi thì em chạy nhanh lên được chưa?"  
+Thầy trả lời: còn trong khu đông dân cư, giữa đường chỉ có vạch sơn thì tối đa 50.  
+✍️ Thầy dặn: Nhìn giữa đường: có dải phân cách hay chỉ có vạch sơn.  
+Đố bạn, đường có dải phân cách giữa thì được chạy tối đa bao nhiêu? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật tốc độ: hết giới hạn trong khu dân cư chạy mấy? #Shorts  
-Mô tả: Thầy chốt: theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: hết giới hạn tốc độ, khu đông dân cư #Shorts  
+Mô tả: "Thầy ơi, qua biển hết giới hạn tốc độ rồi thì em chạy nhanh lên được chưa?" Thầy trả lời: theo luật, trong khu đông dân cư, đường hai chiều không có dải phân cách giữa thì tối đa 50 km/h. Có dải phân cách giữa thì tối đa 60 km/h.  
+Thầy dặn: Nhìn giữa đường: có dải phân cách hay chỉ có vạch sơn.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1197,33 +1349,38 @@ Nhớ nhanh trong khu đông dân cư: giữa đường có dải phân cách th
 
 ### Facebook
 
-LUẬT: trên cầu hẹp có được vượt xe không?  
-🚦 Cầu hẹp mỗi chiều một làn, phía trước là xe tải chạy chậm.  
-Trường hợp 1 vượt ngay trên cầu, tiến không được lùi không xong.  
-Trường hợp 2 bắt đầu vượt ở vạch đứt, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch giữa đường đổi thế nào trước khi xe lên cầu?
+📘 Học luật lái xe: có được vượt xe trên cầu hẹp không?  
+"Thầy ơi, xe tải chạy chậm trên cầu, em vượt được không?"
 
-✅ Thầy chốt: theo luật, không vượt trên cầu hẹp có một làn xe mỗi chiều, không vượt nơi có vạch liền, biển cấm vượt.  
-💡 Thầy dặn: Cả quãng vượt phải nằm trọn trong đoạn được vượt, không chỉ lúc bắt đầu.  
-Gặp xe tải chậm bạn hay vượt ở đâu? 👇
+👨‍🏫 Thầy trả lời: theo luật, không vượt trên cầu hẹp có một làn xe mỗi chiều, không vượt nơi có vạch liền hay biển cấm vượt P.125.  
+⚠️ Lỗi hay gặp: bắt đầu vượt lúc vạch còn đứt, nhưng chưa vượt xong đã lên tới cầu.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Cả quãng vượt phải nằm trọn trong đoạn được vượt, không chỉ lúc bắt đầu.  
+2. Gần cầu thì giữ khoảng cách, đi theo hàng.  
+3. Hết cấm vượt, vạch đứt, phía trước trống mới xi nhan vượt.
+
+Gặp xe tải chậm, bạn chờ được bao lâu? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: trên cầu hẹp có được vượt không? 🚦  
-Trường hợp 2 vượt từ vạch đứt mà vẫn sai 👀  
-Thầy chốt: theo luật, không vượt trên cầu hẹp một làn mỗi chiều.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: có được vượt xe trên cầu hẹp không?  
+"Thầy ơi, xe tải chạy chậm trên cầu, em vượt được không?"  
+Thầy trả lời: cầu hẹp, vạch liền, biển cấm vượt: không vượt.  
+✍️ Thầy dặn: Cả quãng vượt phải nằm trọn trong đoạn được vượt, không chỉ lúc bắt đầu.  
+Gặp xe tải chậm, bạn chờ được bao lâu? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật vượt xe: trên cầu hẹp có được vượt không? #Shorts  
-Mô tả: Thầy chốt: theo luật, không vượt trên cầu hẹp có một làn xe mỗi chiều, không vượt nơi có vạch liền, biển cấm vượt.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: có được vượt xe trên cầu hẹp không? #Shorts  
+Mô tả: "Thầy ơi, xe tải chạy chậm trên cầu, em vượt được không?" Thầy trả lời: theo luật, không vượt trên cầu hẹp có một làn xe mỗi chiều, không vượt nơi có vạch liền hay biển cấm vượt P.125.  
+Thầy dặn: Cả quãng vượt phải nằm trọn trong đoạn được vượt, không chỉ lúc bắt đầu.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -1235,33 +1392,38 @@ Gặp xe chậm gần cầu thì giữ khoảng cách, theo qua hết cầu. H�
 
 ### Facebook
 
-LUẬT: kẹt xe ở lối ra, có được đi làn khẩn cấp?  
-🚦 Hàng xe chờ ra kéo dài, làn khẩn cấp bên phải lại trống trơn.  
-Trường hợp 1 chạy làn khẩn cấp vượt cả hàng.  
-Trường hợp 2 đứng ở làn giữa chờ chen, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe phía sau ra sao khi bạn đứng yên ở làn giữa?
+📘 Học luật lái xe: làn khẩn cấp, kẹt xe có được chạy vào?  
+"Thầy ơi, kẹt ở lối ra, làn khẩn cấp trống trơn thì em đi vào được không?"
 
-✅ Thầy chốt: theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, không dừng xe trên làn đường cao tốc.  
-💡 Thầy dặn: Muốn ra thì sang làn phải từ sớm, nối vào cuối hàng.  
-Bạn từng gặp xe chen ở lối ra chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, và không dừng xe trên làn đường cao tốc.  
+⚠️ Lỗi hay gặp: đứng lại ở làn giữa chờ chen vào, xe phía sau phải phanh gấp.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Thấy biển lối ra từ xa thì xi nhan, sang phải ngay.  
+2. Nối vào cuối hàng, nhích theo.  
+3. Lỡ qua chỗ xếp hàng thì đi tiếp, ra ở lối sau.
+
+Bạn từng gặp xe chạy làn khẩn cấp để vượt hàng chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: kẹt ở lối ra, đi làn khẩn cấp được không? 🚦  
-Trường hợp 2 không đi làn khẩn cấp mà vẫn sai 👀  
-Thầy chốt: theo luật, xe không sự cố thì không vào làn dừng khẩn cấp.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: làn khẩn cấp, kẹt xe có được chạy vào?  
+"Thầy ơi, kẹt ở lối ra, làn khẩn cấp trống trơn thì em đi vào được không?"  
+Thầy trả lời: làn khẩn cấp để cho xe gặp sự cố, xe cứu thương, cứu hộ. Mình xếp hàng.  
+✍️ Thầy dặn: Thấy biển lối ra từ xa thì xi nhan, sang phải ngay.  
+Bạn từng gặp xe chạy làn khẩn cấp để vượt hàng chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật làn khẩn cấp: kẹt ở lối ra thì làm sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, không dừng xe trên làn đường cao tốc.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: làn khẩn cấp, kẹt xe có được chạy vào? #Shorts  
+Mô tả: "Thầy ơi, kẹt ở lối ra, làn khẩn cấp trống trơn thì em đi vào được không?" Thầy trả lời: theo luật, không chạy vào làn dừng khẩn cấp khi xe không gặp sự cố, và không dừng xe trên làn đường cao tốc.  
+Thầy dặn: Thấy biển lối ra từ xa thì xi nhan, sang phải ngay.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -1273,33 +1435,38 @@ Làn khẩn cấp để trống là để xe cứu thương, cứu hộ chạy. 
 
 ### Facebook
 
-LUẬT: biển 1 gạch và 2 gạch khác nhau thế nào?  
-🚦 Ghé lấy ly cà phê, đầu phố biển 2 gạch, đoạn sau biển 1 gạch.  
-Trường hợp 1 dừng trong đoạn 2 gạch.  
-Trường hợp 2 đúng đoạn 1 gạch nhưng bỏ xe vào quán, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: tài xế làm gì sau khi tắt máy?
+📘 Học luật lái xe: biển cấm đỗ và biển cấm dừng  
+"Thầy ơi, biển 1 gạch với biển 2 gạch khác nhau chỗ nào?"
 
-✅ Thầy chốt: theo luật, biển 2 gạch (P.130) cấm dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.  
-💡 Thầy dặn: Dừng là đứng yên tạm thời, không tắt máy. Chỉ rời ghế lái để mở cửa, xếp dỡ hàng, và phải kéo phanh tay.  
-Bạn có hay nhầm hai biển này không? 👇
+👨‍🏫 Thầy trả lời: theo luật, biển 2 gạch (P.130) cấm cả dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.  
+⚠️ Lỗi hay gặp: ở đoạn 1 gạch mà tắt máy, khóa xe, vào quán ngồi. Vậy là đỗ xe rồi.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+✍️ THẦY DẶN:  
+1. Dừng là đứng yên tạm thời, máy vẫn nổ.  
+2. Chỉ rời ghế lái để mở cửa, xếp dỡ hàng, và phải kéo phanh tay.  
+3. Xong việc là đi ngay.
+
+Không nhìn lại bài, bạn nhớ 2 gạch là cấm gì không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: biển 1 gạch và 2 gạch khác gì nhau? 🚦  
-Trường hợp 2 đúng biển 1 gạch mà vẫn sai 👀  
-Thầy chốt: theo luật, 2 gạch cấm dừng và đỗ, 1 gạch chỉ cấm đỗ.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+📘 Học luật lái xe: biển cấm đỗ và biển cấm dừng  
+"Thầy ơi, biển 1 gạch với biển 2 gạch khác nhau chỗ nào?"  
+Thầy trả lời: 1 gạch cấm đỗ. 2 gạch cấm cả dừng lẫn đỗ.  
+✍️ Thầy dặn: Dừng là đứng yên tạm thời, máy vẫn nổ.  
+Không nhìn lại bài, bạn nhớ 2 gạch là cấm gì không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật dừng đỗ: biển 1 gạch và 2 gạch khác gì? #Shorts  
-Mô tả: Thầy chốt: theo luật, biển 2 gạch (P.130) cấm dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+Tiêu đề: Học luật lái xe: biển cấm đỗ và biển cấm dừng #Shorts  
+Mô tả: "Thầy ơi, biển 1 gạch với biển 2 gạch khác nhau chỗ nào?" Thầy trả lời: theo luật, biển 2 gạch (P.130) cấm cả dừng và đỗ, biển 1 gạch (P.131a) chỉ cấm đỗ.  
+Thầy dặn: Dừng là đứng yên tạm thời, máy vẫn nổ.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1311,33 +1478,38 @@ Mẹo thầy hay chỉ: 1 gạch là 1 điều cấm (đỗ), 2 gạch là 2 đi
 
 ### Facebook
 
-LUẬT: có được dừng xe ở trạm xe buýt không?  
-🚦 Cần ghé đón người, chỗ đó lại là trạm xe buýt đang trống.  
-Trường hợp 1 dừng ngay trong vạch trạm.  
-Trường hợp 2 dừng sát ngay sau trạm, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe buýt muốn ra khỏi trạm thì vướng gì?
+📘 Học luật lái xe: dừng xe gần trạm xe buýt  
+"Thầy ơi, trạm xe buýt đang trống, em ghé một chút được không?"
 
-✅ Thầy chốt: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào, ra trạm.  
-💡 Thầy dặn: Qua hẳn trạm một đoạn, dừng sát lề phải, xi nhan, đón xong thì đi.  
-Chỗ bạn hay đón người có trạm xe buýt không? 👇
+👨‍🏫 Thầy trả lời: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào và ra trạm.  
+⚠️ Lỗi hay gặp: né trạm nhưng dừng sát ngay phía sau, xe buýt vào được mà không ra được.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+✍️ THẦY DẶN:  
+1. Nhìn vạch trạm dưới đường để biết trạm kết thúc ở đâu.  
+2. Đi thêm một đoạn, chừa lối cho xe buýt lách ra.  
+3. Dừng sát lề phải, xong việc thì xi nhan rồi đi.
+
+Theo bạn, xe buýt cần chừa bao xa mới ra được? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: có được dừng ở trạm xe buýt không? 🚦  
-Trường hợp 2 ngoài vạch trạm mà vẫn sai 👀  
-Thầy chốt: theo luật, không dừng ở điểm dừng xe buýt, không chắn lối ra vào trạm.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+📘 Học luật lái xe: dừng xe gần trạm xe buýt  
+"Thầy ơi, trạm xe buýt đang trống, em ghé một chút được không?"  
+Thầy trả lời: trạm trống cũng không dừng. Qua hẳn trạm một đoạn rồi ghé.  
+✍️ Thầy dặn: Nhìn vạch trạm dưới đường để biết trạm kết thúc ở đâu.  
+Theo bạn, xe buýt cần chừa bao xa mới ra được? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật dừng xe: ghé trạm xe buýt dừng ở đâu? #Shorts  
-Mô tả: Thầy chốt: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào, ra trạm.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+Tiêu đề: Học luật lái xe: dừng xe gần trạm xe buýt #Shorts  
+Mô tả: "Thầy ơi, trạm xe buýt đang trống, em ghé một chút được không?" Thầy trả lời: theo luật, không dừng, đỗ trong phạm vi điểm dừng xe buýt, không chắn lối xe buýt vào và ra trạm.  
+Thầy dặn: Nhìn vạch trạm dưới đường để biết trạm kết thúc ở đâu.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -1349,33 +1521,38 @@ Xe buýt dài, cần khoảng trống phía trước mới lách ra được. B�
 
 ### Facebook
 
-LUẬT: nhập làn từ làn tăng tốc thế nào cho đúng?  
-🚦 Đang ở làn tăng tốc, nhìn gương thấy xe tải đang tới.  
-Trường hợp 1 nhập sớm, cắt vạch liền.  
-Trường hợp 2 nhập đúng chỗ nhưng chỉ 50 km/h, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: đồng hồ tốc độ lúc nhập làn là bao nhiêu?
+📘 Học luật lái xe: làn tăng tốc, nhập làn trước xe tải  
+"Thầy ơi, em sắp nhập làn mà nhìn gương thấy xe tải đang tới, sợ quá thì chạy chậm lại hả thầy?"
 
-✅ Thầy chốt: theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan, và nhường xe đang chạy trên cao tốc.  
-💡 Thầy dặn: Làn tăng tốc là để lên gần bằng tốc độ dòng xe rồi mới nhập.  
-Bạn có ngại nhập làn khi có xe tải không? 👇
+👨‍🏫 Thầy trả lời: theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan và nhường xe đang chạy trên cao tốc.  
+⚠️ Lỗi hay gặp: nhập đúng chỗ vạch đứt, nhưng xe mới 50 km/h, xe tải 80 km/h phải phanh gấp.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Vào làn tăng tốc là xi nhan trái, lên gần tốc độ dòng xe.  
+2. Liếc gương, quay đầu nhìn điểm mù.  
+3. Khoảng cách đủ xa mới nhập, chưa đủ thì để xe tải qua trước.
+
+Bạn có ngại nhập làn khi phía sau là xe tải không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT: nhập làn, xe tải phía sau thì sao? 🚦  
-Trường hợp 2 nhập đúng chỗ mà vẫn sai 👀  
-Thầy chốt: theo luật, nhập ở vạch đứt, có xi nhan và nhường xe trên cao tốc.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: làn tăng tốc, nhập làn trước xe tải  
+"Thầy ơi, em sắp nhập làn mà nhìn gương thấy xe tải đang tới, sợ quá thì chạy chậm lại hả thầy?"  
+Thầy trả lời: đừng nhập lúc còn chậm. Dùng làn tăng tốc cho gần bằng dòng xe rồi nhập ở vạch đứt.  
+✍️ Thầy dặn: Vào làn tăng tốc là xi nhan trái, lên gần tốc độ dòng xe.  
+Bạn có ngại nhập làn khi phía sau là xe tải không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật nhập làn: xe tải phía sau thì nhập thế nào? #Shorts  
-Mô tả: Thầy chốt: theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan, và nhường xe đang chạy trên cao tốc.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: làn tăng tốc, nhập làn trước xe tải #Shorts  
+Mô tả: "Thầy ơi, em sắp nhập làn mà nhìn gương thấy xe tải đang tới, sợ quá thì chạy chậm lại hả thầy?" Thầy trả lời: theo luật, chỉ nhập làn ở đoạn vạch đứt, có xi nhan và nhường xe đang chạy trên cao tốc.  
+Thầy dặn: Vào làn tăng tốc là xi nhan trái, lên gần tốc độ dòng xe.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
 
@@ -1387,33 +1564,38 @@ Trên làn tăng tốc: xi nhan trái sớm, đạp ga lên gần tốc độ d�
 
 ### Facebook
 
-LUẬT: lỡ sót biển cấm rẽ trái thì đi sao?  
-🚦 Tới ngã tư mới thấy biển cấm rẽ trái, mà nhà lại ở bên trái.  
-Trường hợp 1 rẽ trái luôn.  
-Trường hợp 2 biết cấm rẽ nên quay đầu, nhưng sai làn.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe đang đứng ở làn nào lúc quay đầu?
+📘 Học luật lái xe: lỡ sót biển cấm rẽ trái  
+"Thầy ơi, tới ngã tư em mới thấy biển cấm rẽ trái mà nhà lại ở bên trái, giờ làm sao?"
 
-✅ Thầy chốt: theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu.  
-💡 Thầy dặn: Muốn quay đầu thì vào làn trong cùng từ sớm, xi nhan, nhường xe cùng chiều và ngược chiều.  
-Bạn từng sót biển cấm rẽ chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu. Muốn quay đầu thì phải vào làn trong cùng từ sớm và nhường xe cả hai chiều.  
+⚠️ Lỗi hay gặp: nhớ là được quay đầu, nhưng quay ngay từ làn phải, cắt ngang xe làn trái.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Cách ngã tư chừng 100 m thì nhìn lên cột biển.  
+2. Xi nhan, vào làn trong cùng từ sớm.  
+3. Quay đầu ở chỗ mở dải phân cách, nhường xe rồi mới quay.
+
+Đi đường lạ, bạn có hay sót biển không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: lỡ sót biển cấm rẽ trái, đi sao? 🚦  
-Trường hợp 2 biết quay đầu mà vẫn sai 👀  
-Thầy chốt: theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: lỡ sót biển cấm rẽ trái  
+"Thầy ơi, tới ngã tư em mới thấy biển cấm rẽ trái mà nhà lại ở bên trái, giờ làm sao?"  
+Thầy trả lời: không rẽ trái. Đi thẳng, quay đầu ở chỗ cho phép rồi rẽ phải.  
+✍️ Thầy dặn: Cách ngã tư chừng 100 m thì nhìn lên cột biển.  
+Đi đường lạ, bạn có hay sót biển không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật biển cấm rẽ trái: lỡ sót biển thì đi sao? #Shorts  
-Mô tả: Thầy chốt: theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: lỡ sót biển cấm rẽ trái #Shorts  
+Mô tả: "Thầy ơi, tới ngã tư em mới thấy biển cấm rẽ trái mà nhà lại ở bên trái, giờ làm sao?" Thầy trả lời: theo luật, biển P.123a cấm rẽ trái, không cấm quay đầu. Muốn quay đầu thì phải vào làn trong cùng từ sớm và nhường xe cả hai chiều.  
+Thầy dặn: Cách ngã tư chừng 100 m thì nhìn lên cột biển.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1425,33 +1607,38 @@ Mô tả: Thầy chốt: theo luật, biển P.123a cấm rẽ trái, không c�
 
 ### Facebook
 
-LUẬT: muốn vượt xe tải thì cách bao xa?  
-🚦 Xe tải bò chậm phía trước, bạn bắt đầu sốt ruột.  
-Trường hợp 1 bám đuôi 12 m chờ vượt.  
-Trường hợp 2 lách trái mà không nhìn gương, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: làn trái có xe nào đang tới lúc bạn lách ra?
+📘 Học luật lái xe: giữ khoảng cách trước khi vượt xe tải  
+"Thầy ơi, xe tải chạy chậm phía trước, em bám sát để chờ vượt được không?"
 
-✅ Thầy chốt: theo luật, chạy 60 – 80 km/h phải cách xe trước tối thiểu 55 m.  
-💡 Thầy dặn: Trước khi sang làn: nhìn gương, xi nhan, chờ đủ khe trống, vượt bên trái trong tốc độ cho phép.  
-Bạn hay giữ bao xa sau xe tải? 👇
+👨‍🏫 Thầy trả lời: theo luật, chạy trên 60 đến 80 km/h phải cách xe trước tối thiểu 55 m, kể cả lúc đang chờ vượt.  
+⚠️ Lỗi hay gặp: nôn nóng lách sang trái mà không nhìn gương, cắt đầu xe đang chạy nhanh hơn.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+✍️ THẦY DẶN:  
+1. Lùi ra xa, mình sẽ thấy rõ đường phía trước hơn.  
+2. Nhìn gương, xi nhan, chờ xe làn trái qua và đủ khoảng cách.  
+3. Vượt bên trái, không quá tốc độ tối đa.
+
+Đi sau xe tải, bạn thường cách bao xa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT: muốn vượt xe tải thì cách bao xa? 🚦  
-Trường hợp 2 lách ra mà quên một việc 👀  
-Thầy chốt: theo luật, 60 – 80 km/h phải cách tối thiểu 55 m.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+📘 Học luật lái xe: giữ khoảng cách trước khi vượt xe tải  
+"Thầy ơi, xe tải chạy chậm phía trước, em bám sát để chờ vượt được không?"  
+Thầy trả lời: đừng bám đuôi. Chạy 60 đến 80 km/h phải cách tối thiểu 55 m.  
+✍️ Thầy dặn: Lùi ra xa, mình sẽ thấy rõ đường phía trước hơn.  
+Đi sau xe tải, bạn thường cách bao xa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật khoảng cách: muốn vượt xe tải thì cách bao xa? #Shorts  
-Mô tả: Thầy chốt: theo luật, chạy 60 – 80 km/h phải cách xe trước tối thiểu 55 m.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+Tiêu đề: Học luật lái xe: giữ khoảng cách trước khi vượt xe tải #Shorts  
+Mô tả: "Thầy ơi, xe tải chạy chậm phía trước, em bám sát để chờ vượt được không?" Thầy trả lời: theo luật, chạy trên 60 đến 80 km/h phải cách xe trước tối thiểu 55 m, kể cả lúc đang chờ vượt.  
+Thầy dặn: Lùi ra xa, mình sẽ thấy rõ đường phía trước hơn.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
 
@@ -1463,33 +1650,38 @@ Bám sát xe tải là tự che mất tầm nhìn của mình. Lùi ra xa thì t
 
 ### Facebook
 
-LUẬT: làn BRT trống, có được vào để quay đầu?  
-🚦 Kẹt xe dài, làn BRT bên trái trống trơn, phía trước có chỗ quay đầu.  
-Trường hợp 1 lách vào làn BRT cho nhanh.  
-Trường hợp 2 bò theo hàng rồi cắt vạch liền, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch ở chỗ xe cắt sang là nét liền hay nét đứt?
+📘 Học luật lái xe: làn dành riêng cho xe buýt (BRT)  
+"Thầy ơi, làn xe buýt nhanh trống trơn, em vào đó để quay đầu được không?"
 
-✅ Thầy chốt: theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ cắt qua ở đoạn vạch đứt để rẽ hoặc quay đầu.  
-💡 Thầy dặn: Trước khi cắt qua, nhìn gương và nhường xe buýt.  
-Đường bạn đi có làn riêng cho xe buýt không? 👇
+👨‍🏫 Thầy trả lời: theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ được cắt qua ở đoạn vạch đứt để rẽ hoặc quay đầu.  
+⚠️ Lỗi hay gặp: bò theo hàng rất ngoan, rồi lại cắt sang ngay chỗ vạch liền.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+✍️ THẦY DẶN:  
+1. Nhìn vạch: liền thì chưa được cắt, đứt mới được.  
+2. Trước khi cắt qua, nhìn gương, nhường xe buýt.  
+3. Làn trống không có nghĩa là làn của mình.
+
+Đường bạn đi học, đi làm có làn riêng cho xe buýt không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: làn BRT trống, vào quay đầu được không? 🚦  
-Trường hợp 2 chịu bò theo hàng mà vẫn sai 👀  
-Thầy chốt: theo luật, không đi vào làn xe buýt, chỉ cắt qua ở đoạn vạch đứt.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+📘 Học luật lái xe: làn dành riêng cho xe buýt (BRT)  
+"Thầy ơi, làn xe buýt nhanh trống trơn, em vào đó để quay đầu được không?"  
+Thầy trả lời: không chạy trong làn xe buýt. Chỉ cắt qua ở đoạn vạch đứt.  
+✍️ Thầy dặn: Nhìn vạch: liền thì chưa được cắt, đứt mới được.  
+Đường bạn đi học, đi làm có làn riêng cho xe buýt không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật làn BRT: có được vào để quay đầu không? #Shorts  
-Mô tả: Thầy chốt: theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ cắt qua ở đoạn vạch đứt để rẽ hoặc quay đầu.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+Tiêu đề: Học luật lái xe: làn dành riêng cho xe buýt (BRT) #Shorts  
+Mô tả: "Thầy ơi, làn xe buýt nhanh trống trơn, em vào đó để quay đầu được không?" Thầy trả lời: theo luật, xe khác không đi vào làn dành riêng cho xe buýt, chỉ được cắt qua ở đoạn vạch đứt để rẽ hoặc quay đầu.  
+Thầy dặn: Nhìn vạch: liền thì chưa được cắt, đứt mới được.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -1501,33 +1693,38 @@ Làn trống không có nghĩa là được đi. Bò theo hàng tới đoạn v�
 
 ### Facebook
 
-LUẬT: xe tải đi chậm phía trước, có được vượt bên phải?  
-🚦 Xe tải đi chậm phía trước, sát lề phải lại có xe máy đang chạy.  
-Trường hợp 1 vượt bên phải, lách sát xe máy.  
-Trường hợp 2 đè vạch liền kép để vượt trái, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe lấn qua loại vạch nào ở giữa đường?
+📘 Học luật lái xe: xin vượt xe bên trái hay bên phải  
+"Thầy ơi, xe tải đi chậm, bên phải còn trống thì em vượt bên phải được không?"
 
-✅ Thầy chốt: theo luật, phải vượt bên trái; chỉ vượt bên phải khi xe trước báo rẽ trái hoặc đang rẽ trái.  
-💡 Thầy dặn: Xin vượt bằng đèn, chờ xe tải xi nhan nhường rồi mới vượt trong làn của mình.  
-Bạn hay gặp xe tải đi chậm, khó vượt không? 👇
+👨‍🏫 Thầy trả lời: theo luật, phải vượt bên trái. Chỉ được vượt bên phải khi xe trước đã báo rẽ trái hoặc đang rẽ trái.  
+⚠️ Lỗi hay gặp: vượt bên trái nhưng đè vạch liền kép, lấn sang chiều ngược lại.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Giữ khoảng cách, nháy đèn xin vượt.  
+2. Chờ xe tải xi nhan, dạt sang phải.  
+3. Vượt bên trái trong phần đường của mình, rồi về làn.
+
+Khi xin vượt, bạn dùng đèn hay dùng còi? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: xe tải đi chậm phía trước, vượt phải được không? 🚦  
-Trường hợp 2 vượt bên trái mà vẫn sai 👀  
-Thầy chốt: theo luật, phải vượt bên trái, trừ khi xe trước đang rẽ trái.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: xin vượt xe bên trái hay bên phải  
+"Thầy ơi, xe tải đi chậm, bên phải còn trống thì em vượt bên phải được không?"  
+Thầy trả lời: vượt bên trái, và chờ xe trước nhường.  
+✍️ Thầy dặn: Giữ khoảng cách, nháy đèn xin vượt.  
+Khi xin vượt, bạn dùng đèn hay dùng còi? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật vượt xe: có được vượt bên phải xe tải không? #Shorts  
-Mô tả: Thầy chốt: theo luật, phải vượt bên trái; chỉ vượt bên phải khi xe trước báo rẽ trái hoặc đang rẽ trái.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: xin vượt xe bên trái hay bên phải #Shorts  
+Mô tả: "Thầy ơi, xe tải đi chậm, bên phải còn trống thì em vượt bên phải được không?" Thầy trả lời: theo luật, phải vượt bên trái. Chỉ được vượt bên phải khi xe trước đã báo rẽ trái hoặc đang rẽ trái.  
+Thầy dặn: Giữ khoảng cách, nháy đèn xin vượt.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
@@ -1539,33 +1736,38 @@ Vượt bên phải nguy hiểm vì cả xe tải lẫn xe máy đều không ng
 
 ### Facebook
 
-LUẬT: bị tạt đầu thì giữ khoảng cách bao xa?  
-🚦 Đang chạy 90 km/h thì một xe khác tạt ngang lên trước đầu.  
-Trường hợp 1 tức quá, áp sát.  
-Trường hợp 2 vượt lên tạt lại, phanh dằn mặt, càng sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: xe phía sau thế nào lúc bạn phanh?
+📘 Học luật lái xe: bị tạt đầu, giữ lại khoảng cách  
+"Thầy ơi, bị xe khác tạt đầu thì em phải làm gì?"
 
-✅ Thầy chốt: theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
-💡 Thầy dặn: Không phanh gấp, không đua. Nhả ga vài giây là khoảng cách an toàn trở lại.  
-Bị tạt đầu thì bạn làm gì? 👇
+👨‍🏫 Thầy trả lời: theo luật, chạy trên 80 đến 100 km/h phải cách xe trước tối thiểu 70 m. Bị chen vào thì mình tự giãn ra cho đủ.  
+⚠️ Lỗi hay gặp: tức quá nên áp sát, hoặc vượt lên phanh lại. Vậy là thêm một cái sai.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+✍️ THẦY DẶN:  
+1. Nhả ga vài giây, đừng phanh gấp.  
+2. Nhìn gương, để ý xe phía sau mình.  
+3. Đủ khoảng cách rồi thì lái tiếp như bình thường.
+
+Bị tạt đầu, bạn giữ bình tĩnh bằng cách nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### TikTok
 
-LUẬT: bị tạt đầu, làm gì cho đúng? 🚦  
-Trường hợp 2 là lỗi nhiều người mắc khi nóng 👀  
-Thầy chốt: theo luật, trên 80 – 100 km/h phải cách tối thiểu 70 m.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+📘 Học luật lái xe: bị tạt đầu, giữ lại khoảng cách  
+"Thầy ơi, bị xe khác tạt đầu thì em phải làm gì?"  
+Thầy trả lời: nhả ga, giãn lại khoảng cách. Không đua, không phanh dằn mặt.  
+✍️ Thầy dặn: Nhả ga vài giây, đừng phanh gấp.  
+Bị tạt đầu, bạn giữ bình tĩnh bằng cách nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### YouTube
 
-Tiêu đề: Luật khoảng cách: bị tạt đầu thì làm gì cho đúng? #Shorts  
-Mô tả: Thầy chốt: theo luật, chạy trên 80 – 100 km/h phải cách xe trước tối thiểu 70 m.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+Tiêu đề: Học luật lái xe: bị tạt đầu, giữ lại khoảng cách #Shorts  
+Mô tả: "Thầy ơi, bị xe khác tạt đầu thì em phải làm gì?" Thầy trả lời: theo luật, chạy trên 80 đến 100 km/h phải cách xe trước tối thiểu 70 m. Bị chen vào thì mình tự giãn ra cho đủ.  
+Thầy dặn: Nhả ga vài giây, đừng phanh gấp.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
 
 ### Bình luận ghim
 
@@ -1577,33 +1779,38 @@ Người tạt đầu đã sai một lần. Mình đáp trả là thêm một c�
 
 ### Facebook
 
-LUẬT: buồn ngủ khi lái xe đường dài thì làm gì?  
-🚦 Mắt díp lại giữa đoạn đường dài, chưa tới trạm nghỉ.  
-Trường hợp 1 chạy chậm 45 km/h cho đỡ.  
-Trường hợp 2 tấp vào làn khẩn cấp để ngủ, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: chiếc xe tải lướt qua cách xe bạn bao xa?
+📘 Học luật lái xe: tốc độ tối thiểu và lúc buồn ngủ  
+"Thầy ơi, em buồn ngủ nên chạy chậm 45 km/h cho chắc, vậy có đúng không?"
 
-✅ Thầy chốt: theo luật, không chạy dưới tốc độ tối thiểu ghi trên biển, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.  
-💡 Thầy dặn: Mệt, buồn ngủ thì vào trạm dừng nghỉ, hoặc ra khỏi cao tốc rồi mới nghỉ.  
-Bạn chống buồn ngủ khi lái bằng cách nào? 👇
+👨‍🏫 Thầy trả lời: theo luật, không được chạy dưới tốc độ tối thiểu ghi trên biển. Làn dừng khẩn cấp cũng chỉ dùng khi xe gặp sự cố.  
+⚠️ Lỗi hay gặp: thấy chạy chậm không ổn thì tấp vào làn khẩn cấp để ngủ, xe tải lướt sát bên.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Ngủ đủ trước chuyến đi, lái khoảng 2 giờ thì nghỉ một lần.  
+2. Thấy biển trạm nghỉ: xi nhan, giảm tốc trong làn vào trạm.  
+3. Chưa tới trạm thì ra khỏi cao tốc rồi tìm chỗ nghỉ.
+
+Trước chuyến đi dài, bạn chuẩn bị thế nào cho tỉnh táo? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### TikTok
 
-LUẬT: buồn ngủ khi lái đường dài, làm gì? 🚦  
-Trường hợp 2 đã dừng lại mà vẫn sai 👀  
-Thầy chốt: theo luật, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: tốc độ tối thiểu và lúc buồn ngủ  
+"Thầy ơi, em buồn ngủ nên chạy chậm 45 km/h cho chắc, vậy có đúng không?"  
+Thầy trả lời: chạy chậm không an toàn hơn. Mệt thì vào trạm dừng nghỉ.  
+✍️ Thầy dặn: Ngủ đủ trước chuyến đi, lái khoảng 2 giờ thì nghỉ một lần.  
+Trước chuyến đi dài, bạn chuẩn bị thế nào cho tỉnh táo? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### YouTube
 
-Tiêu đề: Luật lái xe an toàn: buồn ngủ đường dài làm gì? #Shorts  
-Mô tả: Thầy chốt: theo luật, không chạy dưới tốc độ tối thiểu ghi trên biển, làn dừng khẩn cấp chỉ dùng khi xe gặp sự cố.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: tốc độ tối thiểu và lúc buồn ngủ #Shorts  
+Mô tả: "Thầy ơi, em buồn ngủ nên chạy chậm 45 km/h cho chắc, vậy có đúng không?" Thầy trả lời: theo luật, không được chạy dưới tốc độ tối thiểu ghi trên biển. Làn dừng khẩn cấp cũng chỉ dùng khi xe gặp sự cố.  
+Thầy dặn: Ngủ đủ trước chuyến đi, lái khoảng 2 giờ thì nghỉ một lần.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
 
 ### Bình luận ghim
 
@@ -1615,33 +1822,38 @@ Trước chuyến đi dài hãy ngủ đủ, cứ khoảng 2 giờ lái thì ngh
 
 ### Facebook
 
-LUẬT: kẹt sau xe tải đường đèo, vượt ở đâu?  
-🚦 Xe tải leo dốc chậm, khúc cua khuất sau vách núi.  
-Trường hợp 1 vượt ngay trong cua.  
-Trường hợp 2 qua cua rồi mới vượt, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: vạch tim đường lúc xe bắt đầu vượt là nét gì?
+📘 Học luật lái xe: chỗ nào không được vượt xe?  
+"Thầy ơi, kẹt sau xe tải leo dốc, qua khúc cua là em vượt được chưa?"
 
-✅ Thầy chốt: theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền hay biển cấm vượt.  
-💡 Thầy dặn: Chờ tới vạch đứt, hết biển cấm vượt, nhìn rõ phía trước mới vượt.  
-Bạn có hay sốt ruột sau xe tải không? 👇
+👨‍🏫 Thầy trả lời: theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền hay biển cấm vượt P.125.  
+⚠️ Lỗi hay gặp: qua cua thấy đường thẳng là vượt, mà tim đường vẫn là vạch liền.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+✍️ THẦY DẶN:  
+1. Nhìn vạch giữa đường: đứt mới tính chuyện vượt.  
+2. Nhìn biển: đã hết cấm vượt chưa.  
+3. Thấy rõ phía trước thông thoáng thì xi nhan, vượt gọn rồi về làn.
+
+Đi sau xe tải leo dốc, điều gì làm bạn sốt ruột nhất? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### TikTok
 
-LUẬT: kẹt sau xe tải đường đèo, vượt ở đâu? 🚦  
-Trường hợp 2 đã qua cua mà vẫn sai 👀  
-Thầy chốt: theo luật, không vượt ở đường cong, đầu dốc, nơi có vạch liền.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+📘 Học luật lái xe: chỗ nào không được vượt xe?  
+"Thầy ơi, kẹt sau xe tải leo dốc, qua khúc cua là em vượt được chưa?"  
+Thầy trả lời: cua khuất không vượt. Đường thẳng mà vạch còn liền cũng không vượt.  
+✍️ Thầy dặn: Nhìn vạch giữa đường: đứt mới tính chuyện vượt.  
+Đi sau xe tải leo dốc, điều gì làm bạn sốt ruột nhất? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### YouTube
 
-Tiêu đề: Luật cấm vượt: kẹt sau xe tải thì vượt ở đâu? #Shorts  
-Mô tả: Thầy chốt: theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền hay biển cấm vượt.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #BienBao
+Tiêu đề: Học luật lái xe: chỗ nào không được vượt xe? #Shorts  
+Mô tả: "Thầy ơi, kẹt sau xe tải leo dốc, qua khúc cua là em vượt được chưa?" Thầy trả lời: theo luật, không vượt ở đường cong, đầu dốc, nơi tầm nhìn hạn chế, nơi có vạch liền hay biển cấm vượt P.125.  
+Thầy dặn: Nhìn vạch giữa đường: đứt mới tính chuyện vượt.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
 
 ### Bình luận ghim
 
@@ -1653,33 +1865,38 @@ Mô tả: Thầy chốt: theo luật, không vượt ở đường cong, đầu 
 
 ### Facebook
 
-LUẬT: phố kín xe, đỗ chỗ nào mới đúng?  
-🚦 Hai bên phố toàn nhà ống, lề đường gần như kín chỗ.  
-Trường hợp 1 đỗ trước cửa nhà người ta.  
-Trường hợp 2 sát lề rất đẹp nhưng trúng vạch vàng, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: mép vỉa ngay cạnh bánh xe sơn màu gì?
+📘 Học luật lái xe: đỗ xe trong phố, vạch vàng sát vỉa hè  
+"Thầy ơi, lề đường còn đúng một chỗ trống, em đỗ vào được không?"
 
-✅ Thầy chốt: theo luật, không đỗ chắn lối ra vào nhà, cơ quan, không đỗ nơi có vạch vàng sát bó vỉa.  
-💡 Thầy dặn: Đỗ sát lề phải, theo chiều đi, để lại số điện thoại để người khác gọi khi cần.  
-Phố bạn ở có hay bị đỗ chắn cửa không? 👇
+👨‍🏫 Thầy trả lời: theo luật, không đỗ chắn lối ra vào nhà, cơ quan, và không đỗ nơi có vạch vàng sát bó vỉa.  
+⚠️ Lỗi hay gặp: đỗ sát lề rất đẹp mà không để ý mép vỉa sơn vạch vàng.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+✍️ THẦY DẶN:  
+1. Trước khi tắt máy, nhìn xuống mép vỉa.  
+2. Nhìn hai bên xem có chắn cửa nhà ai không.  
+3. Đỗ sát lề phải, theo chiều đi, để lại số điện thoại.
+
+Bạn có để số điện thoại trên xe khi đỗ không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: phố kín xe, đỗ chỗ nào mới đúng? 🚦  
-Trường hợp 2 đỗ sát lề rất đẹp mà vẫn sai 👀  
-Thầy chốt: theo luật, không đỗ chắn lối ra vào, không đỗ nơi có vạch vàng sát vỉa.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+📘 Học luật lái xe: đỗ xe trong phố, vạch vàng sát vỉa hè  
+"Thầy ơi, lề đường còn đúng một chỗ trống, em đỗ vào được không?"  
+Thầy trả lời: không chắn cửa nhà ai, không có vạch vàng ở mép vỉa thì mới đỗ.  
+✍️ Thầy dặn: Trước khi tắt máy, nhìn xuống mép vỉa.  
+Bạn có để số điện thoại trên xe khi đỗ không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật đỗ xe: phố kín xe thì đỗ ở đâu mới đúng? #Shorts  
-Mô tả: Thầy chốt: theo luật, không đỗ chắn lối ra vào nhà, cơ quan, không đỗ nơi có vạch vàng sát bó vỉa.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+Tiêu đề: Học luật lái xe: đỗ xe trong phố, vạch vàng sát vỉa hè #Shorts  
+Mô tả: "Thầy ơi, lề đường còn đúng một chỗ trống, em đỗ vào được không?" Thầy trả lời: theo luật, không đỗ chắn lối ra vào nhà, cơ quan, và không đỗ nơi có vạch vàng sát bó vỉa.  
+Thầy dặn: Trước khi tắt máy, nhìn xuống mép vỉa.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -1691,33 +1908,38 @@ Trước khi tắt máy, nhìn xuống mép vỉa rồi nhìn sang hai bên cử
 
 ### Facebook
 
-LUẬT: xe hỏng trên cao tốc phải làm gì?  
-🚦 Đang chạy thì BỤP, nổ lốp. Phía sau là xe tải 80 km/h.  
-Trường hợp 1 dừng ngay giữa làn, ngồi yên trong xe.  
-Trường hợp 2 vào làn khẩn cấp chưa hết, đặt tam giác sát đuôi, vẫn sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn: ở trường hợp 3, tấm biển đặt cách đuôi xe bao nhiêu mét?
+📘 Học luật lái xe: xe hỏng giữa đường, đặt biển cảnh báo  
+"Thầy ơi, đang chạy trên cao tốc mà nổ lốp thì em làm gì trước?"
 
-✅ Thầy chốt: theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp và bật đèn khẩn cấp. Không vào được làn khẩn cấp thì đặt biển cảnh báo cách sau xe tối thiểu 150 m.  
-💡 Thầy dặn: Mọi người ra ngoài hộ lan, người đi đặt biển cũng đi phía ngoài hộ lan.  
-Trong cốp xe bạn có sẵn tam giác cảnh báo chưa? 👇
+👨‍🏫 Thầy trả lời: theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp và bật đèn khẩn cấp. Không vào được làn đó thì đặt biển cảnh báo cách phía sau xe tối thiểu 150 m.  
+⚠️ Lỗi hay gặp: xe còn lấn làn, tam giác cảnh báo đặt sát ngay đuôi xe.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+✍️ THẦY DẶN:  
+1. Giữ chắc vô lăng, nhả ga từ từ, không đạp phanh gấp.  
+2. Đưa xe vào hẳn làn khẩn cấp, bật đèn khẩn cấp.  
+3. Mọi người ra ngoài hộ lan rồi gọi cứu hộ.
+
+Mở cốp ra xem thử, xe bạn có tam giác cảnh báo chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### TikTok
 
-LUẬT: nổ lốp trên cao tốc, phải làm gì? 🚦  
-Trường hợp 2 có đặt tam giác mà vẫn sai 👀  
-Thầy chốt: theo luật, vào làn khẩn cấp, bật đèn khẩn cấp; không vào được thì đặt biển cách tối thiểu 150 m.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+📘 Học luật lái xe: xe hỏng giữa đường, đặt biển cảnh báo  
+"Thầy ơi, đang chạy trên cao tốc mà nổ lốp thì em làm gì trước?"  
+Thầy trả lời: vào làn khẩn cấp, bật đèn khẩn cấp, người ra ngoài hộ lan.  
+✍️ Thầy dặn: Giữ chắc vô lăng, nhả ga từ từ, không đạp phanh gấp.  
+Mở cốp ra xem thử, xe bạn có tam giác cảnh báo chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### YouTube
 
-Tiêu đề: Luật xe hỏng: nổ lốp trên cao tốc phải làm gì? #Shorts  
-Mô tả: Thầy chốt: theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp và bật đèn khẩn cấp. Không vào được làn khẩn cấp thì đặt biển cảnh báo cách sau xe tối thiểu 150 m.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+Tiêu đề: Học luật lái xe: xe hỏng giữa đường, đặt biển cảnh báo #Shorts  
+Mô tả: "Thầy ơi, đang chạy trên cao tốc mà nổ lốp thì em làm gì trước?" Thầy trả lời: theo luật, xe hỏng phải dừng ở làn dừng khẩn cấp và bật đèn khẩn cấp. Không vào được làn đó thì đặt biển cảnh báo cách phía sau xe tối thiểu 150 m.  
+Thầy dặn: Giữ chắc vô lăng, nhả ga từ từ, không đạp phanh gấp.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
 
 ### Bình luận ghim
 
@@ -1729,34 +1951,297 @@ Nổ lốp thì giữ chắc vô lăng, nhả ga từ từ, đừng đạp phanh
 
 ### Facebook
 
-LUẬT: xe phía sau xin vượt thì phải làm gì?  
-🚦 Đường hai chiều vắng, xe phía sau nháy đèn xin vượt.  
-Trường hợp 1 cứ chạy giữa đường, không nhường.  
-Trường hợp 2 bị vượt thì đạp ga lên, càng sai.  
-Trường hợp 3 mới đúng luật.  
-👀 Thầy đố bạn, tua lại trường hợp 2: có xe nào đang tới ở làn ngược chiều?
+📘 Học luật lái xe: xe sau xin vượt thì phải làm gì?  
+"Thầy ơi, xe sau nháy đèn xin vượt thì em có phải nhường không?"
 
-✅ Thầy chốt: theo luật, có xe xin vượt thì đi về bên phải phần đường xe chạy, giảm tốc, không tăng tốc khi đang bị vượt.  
-💡 Thầy dặn: Xi nhan phải báo cho xe sau biết mình đã nhường.  
-Bạn có hay nhường khi có xe xin vượt không? 👇
+👨‍🏫 Thầy trả lời: theo luật, có xe xin vượt thì giảm tốc, đi về bên phải phần đường xe chạy, không gây trở ngại và không tăng tốc khi đang bị vượt.  
+⚠️ Lỗi hay gặp: đang bị vượt thì đạp ga lên, xe kia kẹt lại ở làn ngược chiều.
 
-🚗 Thầy Hiếu Đào Tạo Lái Xe · học lái, bổ túc tay lái  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+✍️ THẦY DẶN:  
+1. Nhìn gương, thấy xe xin vượt thì xi nhan phải.  
+2. Giảm tốc, đi sát về bên phải.  
+3. Xe kia về làn xong mới chạy lại bình thường.
+
+Có xe xin vượt, bạn thường nhường ngay hay chờ thêm? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### TikTok
 
-LUẬT: xe sau xin vượt, phải làm gì? 🚦  
-Trường hợp 2 là phản xạ rất nguy hiểm 👀  
-Thầy chốt: theo luật, có xe xin vượt thì về bên phải, giảm tốc để nhường.  
-Bạn chọn trường hợp mấy? 👇  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+📘 Học luật lái xe: xe sau xin vượt thì phải làm gì?  
+"Thầy ơi, xe sau nháy đèn xin vượt thì em có phải nhường không?"  
+Thầy trả lời: nhường. Đi về bên phải, giảm tốc, đừng đạp ga theo.  
+✍️ Thầy dặn: Nhìn gương, thấy xe xin vượt thì xi nhan phải.  
+Có xe xin vượt, bạn thường nhường ngay hay chờ thêm? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### YouTube
 
-Tiêu đề: Luật nhường đường: xe sau xin vượt thì làm gì? #Shorts  
-Mô tả: Thầy chốt: theo luật, có xe xin vượt thì đi về bên phải phần đường xe chạy, giảm tốc, không tăng tốc khi đang bị vượt.  
-#ThayHieuDayLaiXe #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #NhuongDuong
+Tiêu đề: Học luật lái xe: xe sau xin vượt thì phải làm gì? #Shorts  
+Mô tả: "Thầy ơi, xe sau nháy đèn xin vượt thì em có phải nhường không?" Thầy trả lời: theo luật, có xe xin vượt thì giảm tốc, đi về bên phải phần đường xe chạy, không gây trở ngại và không tăng tốc khi đang bị vượt.  
+Thầy dặn: Nhìn gương, thấy xe xin vượt thì xi nhan phải.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
 
 ### Bình luận ghim
 
 Nhường xe xin vượt không làm mình chậm hơn bao nhiêu, mà giúp xe kia không phải nằm lâu ở làn ngược chiều.
+
+---
+
+## Video 47: đèn đỏ, xe máy có được rẽ phải không (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: đèn đỏ, khi nào xe máy được rẽ phải?  
+"Thầy ơi, đèn đỏ mà thấy ai cũng rẽ phải, em rẽ theo được không?"
+
+👨‍🏫 Thầy trả lời: theo luật, đèn đỏ là cấm đi. Xe máy chỉ được rẽ phải khi có biển phụ cho xe 02 bánh, hoặc đèn hình xe 2 bánh đang xanh.  
+⚠️ Lỗi hay gặp: thấy người khác rẽ hoặc bị bấm còi giục thì rẽ theo.
+
+✍️ THẦY DẶN:  
+1. Tìm biển phụ và đèn riêng trước, không có thì đứng sau vạch chờ.  
+2. Đèn hình xe 2 bánh đang đỏ thì xe máy cũng phải chờ.  
+3. Được rẽ thì đi chậm, nhường người đi bộ và xe đang có đèn xanh.
+
+Có ai từng bị bấm còi giục rẽ khi đèn đỏ chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
+
+### TikTok
+
+📘 Học luật lái xe: đèn đỏ, khi nào xe máy được rẽ phải?  
+"Thầy ơi, đèn đỏ mà thấy ai cũng rẽ phải, em rẽ theo được không?"  
+Thầy trả lời: chỉ rẽ khi có biển phụ hoặc đèn riêng cho xe 2 bánh.  
+✍️ Thầy dặn: Tìm biển phụ và đèn riêng trước, không có thì đứng sau vạch chờ.  
+Có ai từng bị bấm còi giục rẽ khi đèn đỏ chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đèn đỏ, khi nào xe máy được rẽ phải? #Shorts  
+Mô tả: "Thầy ơi, đèn đỏ mà thấy ai cũng rẽ phải, em rẽ theo được không?" Thầy trả lời: theo luật, đèn đỏ là cấm đi. Xe máy chỉ được rẽ phải khi có biển phụ cho xe 02 bánh, hoặc đèn hình xe 2 bánh đang xanh.  
+Thầy dặn: Tìm biển phụ và đèn riêng trước, không có thì đứng sau vạch chờ.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #BienBao
+
+### Bình luận ghim
+
+Xe sau bấm còi giục không phải là tín hiệu cho đi. Chỉ nhìn đèn và biển.
+
+---
+
+## Video 48: xe tải rẽ phải, xe máy đứng ở đâu (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: đi gần xe tải đang rẽ phải  
+"Thầy ơi, xe container xi nhan phải mà bên phải còn trống, em chạy lên được không?"
+
+👨‍🏫 Thầy trả lời: không. Theo luật, phải giữ khoảng cách an toàn với xe trước. Xe dài khi rẽ, thùng phía sau cắt góc cua sát lề, khoảng trống đó sẽ mất.  
+⚠️ Lỗi hay gặp: lách lên đứng ngay trước mũi xe lớn. Tài xế ngồi cao, không nhìn thấy bạn.
+
+✍️ THẦY DẶN:  
+1. Thấy xe lớn xi nhan phải thì ở lại phía sau.  
+2. Dừng cách xa đuôi xe, chỗ nhìn thấy được gương của tài xế.  
+3. Xe rẽ xong hẳn, đường trống mới đi.
+
+Bạn từng thấy ai chui vào bên phải xe container chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+📘 Học luật lái xe: đi gần xe tải đang rẽ phải  
+"Thầy ơi, xe container xi nhan phải mà bên phải còn trống, em chạy lên được không?"  
+Thầy trả lời: không. Thùng xe sẽ quét sát lề khi rẽ.  
+✍️ Thầy dặn: Thấy xe lớn xi nhan phải thì ở lại phía sau.  
+Bạn từng thấy ai chui vào bên phải xe container chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đi gần xe tải đang rẽ phải #Shorts  
+Mô tả: "Thầy ơi, xe container xi nhan phải mà bên phải còn trống, em chạy lên được không?" Thầy trả lời: không. Theo luật, phải giữ khoảng cách an toàn với xe trước. Xe dài khi rẽ, thùng phía sau cắt góc cua sát lề, khoảng trống đó sẽ mất.  
+Thầy dặn: Thấy xe lớn xi nhan phải thì ở lại phía sau.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Khoảng trống bên phải xe container đang rẽ không phải là lối đi. Vài giây sau, thùng xe sẽ quét đúng chỗ đó.
+
+---
+
+## Video 49: xe trước dừng, có vượt lên không (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: xe trước dừng ở vạch người đi bộ  
+"Thầy ơi, xe buýt dừng mà làn bên cạnh trống, em vượt lên được không?"
+
+👨‍🏫 Thầy trả lời: không. Theo luật, tới vạch người đi bộ phải quan sát, giảm tốc hoặc dừng lại nhường. Có người đang qua đường thì không được vượt.  
+⚠️ Lỗi hay gặp: bóp còi rồi đi chậm qua trước mặt người đi bộ, tưởng vậy là đã nhường.
+
+✍️ THẦY DẶN:  
+1. Xe trước dừng thì mình cũng giảm tốc, sẵn sàng dừng.  
+2. Dừng trước vạch, nhìn cả hai bên đầu xe lớn.  
+3. Người qua khỏi phần đường của mình rồi mới đi.
+
+Bạn từng giật mình vì có người bước ra từ sau xe buýt chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: xe trước dừng ở vạch người đi bộ  
+"Thầy ơi, xe buýt dừng mà làn bên cạnh trống, em vượt lên được không?"  
+Thầy trả lời: không. Xe buýt có thể đang che một người qua đường.  
+✍️ Thầy dặn: Xe trước dừng thì mình cũng giảm tốc, sẵn sàng dừng.  
+Bạn từng giật mình vì có người bước ra từ sau xe buýt chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: xe trước dừng ở vạch người đi bộ #Shorts  
+Mô tả: "Thầy ơi, xe buýt dừng mà làn bên cạnh trống, em vượt lên được không?" Thầy trả lời: không. Theo luật, tới vạch người đi bộ phải quan sát, giảm tốc hoặc dừng lại nhường. Có người đang qua đường thì không được vượt.  
+Thầy dặn: Xe trước dừng thì mình cũng giảm tốc, sẵn sàng dừng.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Xe trước dừng không phải để nhường đường cho bạn. Có thể họ đang nhường một người mà bạn chưa nhìn thấy.
+
+---
+
+## Video 50: từ hẻm ra đường lớn (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: từ hẻm ra đường lớn, ai nhường ai?  
+"Thầy ơi, từ hẻm chạy ra thì xe đường lớn có phải nhường em không?"
+
+👨‍🏫 Thầy trả lời: không. Theo luật, xe từ đường nhánh ra phải nhường xe trên đường chính, từ mọi hướng.  
+⚠️ Lỗi hay gặp: chỉ nhìn một bên rồi băng thẳng qua vạch vàng liền kép cho gần.
+
+✍️ THẦY DẶN:  
+1. Tới miệng hẻm thì dừng hẳn, đừng ló đầu xe ra.  
+2. Nhìn trái, phải, rồi trái lần nữa.  
+3. Rẽ phải theo chiều xe chạy, muốn qua bên kia thì quay đầu ở chỗ cho phép.
+
+Ra khỏi hẻm, bạn thường dừng hẳn hay chỉ chạy chậm lại? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: từ hẻm ra đường lớn, ai nhường ai?  
+"Thầy ơi, từ hẻm chạy ra thì xe đường lớn có phải nhường em không?"  
+Thầy trả lời: không. Xe từ hẻm ra phải nhường xe trên đường lớn.  
+✍️ Thầy dặn: Tới miệng hẻm thì dừng hẳn, đừng ló đầu xe ra.  
+Ra khỏi hẻm, bạn thường dừng hẳn hay chỉ chạy chậm lại? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: từ hẻm ra đường lớn, ai nhường ai? #Shorts  
+Mô tả: "Thầy ơi, từ hẻm chạy ra thì xe đường lớn có phải nhường em không?" Thầy trả lời: không. Theo luật, xe từ đường nhánh ra phải nhường xe trên đường chính, từ mọi hướng.  
+Thầy dặn: Tới miệng hẻm thì dừng hẳn, đừng ló đầu xe ra.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Đi quen con hẻm đó mười năm thì xe ngoài đường lớn vẫn không biết bạn sắp ra.
+
+---
+
+## Video 51: đi ngược chiều một đoạn ngắn (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: đi ngược chiều một đoạn ngắn  
+"Thầy ơi, em chỉ đi ngược chiều 50 mét, chạy sát lề thì có sao không?"
+
+👨‍🏫 Thầy trả lời: có. Theo luật, phải đi bên phải theo chiều đi của mình, ngắn hay dài đều là ngược chiều.  
+⚠️ Lỗi hay gặp: né lên vỉa hè cho khỏi ngược chiều. Vỉa hè là chỗ của người đi bộ.
+
+✍️ THẦY DẶN:  
+1. Ra khỏi hẻm thì rẽ phải, đi đúng chiều.  
+2. Quay đầu ở chỗ cho phép, xi nhan trái và nhường xe.  
+3. Đi đúng chiều mà gặp xe ngược chiều thì giảm tốc, đừng đối đầu.
+
+Gặp xe đi ngược chiều, bạn thường xử lý thế nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+📘 Học luật lái xe: đi ngược chiều một đoạn ngắn  
+"Thầy ơi, em chỉ đi ngược chiều 50 mét, chạy sát lề thì có sao không?"  
+Thầy trả lời: có sao. Ngắn hay dài đều là đi ngược chiều.  
+✍️ Thầy dặn: Ra khỏi hẻm thì rẽ phải, đi đúng chiều.  
+Gặp xe đi ngược chiều, bạn thường xử lý thế nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đi ngược chiều một đoạn ngắn #Shorts  
+Mô tả: "Thầy ơi, em chỉ đi ngược chiều 50 mét, chạy sát lề thì có sao không?" Thầy trả lời: có. Theo luật, phải đi bên phải theo chiều đi của mình, ngắn hay dài đều là ngược chiều.  
+Thầy dặn: Ra khỏi hẻm thì rẽ phải, đi đúng chiều.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Người đi đúng chiều không hề chờ một chiếc xe lao tới trước mặt. Vì vậy 50 mét hay 5 mét đều nguy hiểm như nhau.
+
+---
+
+## Video 52: trời mưa, cách xe trước bao xa (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: giữ khoảng cách khi trời mưa  
+"Thầy ơi, trời mưa thì em phải cách xe trước bao xa?"
+
+👨‍🏫 Thầy trả lời: theo luật, trời mưa, đường trơn phải giảm tốc độ và giữ khoảng cách an toàn. Chạy 40 km/h là mỗi giây đi 11 mét, nên phải cách xa hơn hẳn lúc đường khô.  
+⚠️ Lỗi hay gặp: giật mình rồi bóp cứng phanh. Bánh bị khóa trên đường ướt là trượt ngã.
+
+✍️ THẦY DẶN:  
+1. Mưa thì giảm tốc trước, rồi mới tính khoảng cách.  
+2. Thấy đèn phanh xe trước thì nhả ga ngay.  
+3. Phanh đều cả hai tay, bóp từ từ, và bật đèn chiếu sáng.
+
+Bạn từng bị trượt bánh khi phanh trời mưa chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: giữ khoảng cách khi trời mưa  
+"Thầy ơi, trời mưa thì em phải cách xe trước bao xa?"  
+Thầy trả lời: xa hơn hẳn lúc đường khô, và phải giảm tốc trước.  
+✍️ Thầy dặn: Mưa thì giảm tốc trước, rồi mới tính khoảng cách.  
+Bạn từng bị trượt bánh khi phanh trời mưa chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: giữ khoảng cách khi trời mưa #Shorts  
+Mô tả: "Thầy ơi, trời mưa thì em phải cách xe trước bao xa?" Thầy trả lời: theo luật, trời mưa, đường trơn phải giảm tốc độ và giữ khoảng cách an toàn. Chạy 40 km/h là mỗi giây đi 11 mét, nên phải cách xa hơn hẳn lúc đường khô.  
+Thầy dặn: Mưa thì giảm tốc trước, rồi mới tính khoảng cách.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Các con số 5, 12, 24 mét là ví dụ trong clip, luật không ghi sẵn số mét cho tốc độ này. Đường càng trơn thì càng phải cách xa hơn.

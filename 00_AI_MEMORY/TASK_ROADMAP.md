@@ -3,6 +3,16 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (23/12/2026) Duyệt lần 144: bài 49 bản `_2` (biển W.224, góc nhìn người lái xe máy).
+- [ ] (22/12/2026) Duyệt lần 140 – 143: bài 48 bản `_4` (đầu Mỹ 40 feet trắng, góc nhìn ghế tài xế, bóng x-ray).
+- [ ] (22/12/2026) Duyệt bài 47 bản 3 (đèn theo mẫu, dấu ✗); bài 7, 40, 50, 51 bản mới (xe không cán lề).
+- [ ] (22/12/2026) Duyệt lần 139: đèn pha, xi nhan trong gương (bài 46); bài 45 bản 5; bài 47 – 52 kèm caption hai kênh.
+- [ ] (22/12/2026) Bài 47: đối chiếu chữ gốc QCVN 41:2024 về biển phụ cho xe 02 bánh rẽ phải khi đèn đỏ trước khi đăng.
+- [ ] (22/12/2026) Xác nhận lần 138: Export, Mở file mở sẵn đúng thư mục; tốc độ xuất mới.
+- [ ] (21/12/2026) Xác nhận lần 137: xuất MP4 khi chuyển sang tab, cửa sổ khác; bài 42 bản 5, bài 43 bản 6 (thêm xe, vạch tim đường liền).
+- [ ] (20/12/2026) Duyệt lần 136: giọng caption kênh Thầy Hiếu ("Thầy ơi / Thầy trả lời / THẦY DẶN"). Số điện thoại ở caption Facebook: người dùng chốt giữ.
+- [ ] (20/12/2026) Xác nhận lần 134: "THẦY DẶN" và ẩn bảng KẾT QUẢ ở kênh Thầy Hiếu (bài 3, 5, 6 đã đổi theo, lần 135).
+- [ ] (20/12/2026) Xác nhận lần 133: sóng và nước va trụ cầu bài 32 (người dùng ghi "bài 37", bài đó không có sông).
 - [ ] (20/12/2026) Xác nhận lần 131: bài 5 (bản 4), 24, 25, 26 (bản 3) có bảng KẾT QUẢ ở dưới.
 - [ ] (20/12/2026) Xác nhận lần 130, 132: bảng đào tạo ở màn tổng kết kênh Thầy Hiếu, 5 dòng thông tin mới.
 - [x] (20/12/2026) Hạng bằng trên bảng đào tạo: người dùng chốt A1 – A – B – C (`DT_TH.hang`, lần 131).

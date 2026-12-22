@@ -48,39 +48,52 @@ function sceneQuiet(){if(popEnd==null&&mainSim())return false;if(!mainSim()&&sim
 function exportBusy(){if(exporting){exporting.cancel=true;say('Đang hủy…')}return!!exporting}
 // nút Export trên thanh công cụ và nút trong tab Tệp: xuất, hoặc hủy khi đang xuất. expCho: đã bấm, đang chuẩn bị (chặn bấm đúp chạy hai lượt)
 let expCho=false;
-async function exportNut(){if(exportBusy()||expCho)return;if(recording){say('Đang quay video, dừng quay rồi hãy xuất');return}expCho=true;try{await exportVideo()}finally{expCho=false}}
-async function exportVideo(){if(exportBusy())return;
+// Xuất khi rời màn hình (21/12/2026): tab bị ẩn thì Chrome hãm setTimeout (1 lần/giây, lâu hơn thì 1 lần/phút) làm xuất gần như đứng.
+// Khi ẩn, nhường máy bằng MessageChannel (không bị hãm); giữ Web Lock suốt lúc xuất để Chrome không đóng băng tab; tên tab hiện tiến độ.
+const expNhuong=()=>new Promise(r=>{if(!document.hidden)return setTimeout(r,0);const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)});
+async function expKhoa(fn){if(navigator.locks&&navigator.locks.request)return navigator.locks.request('sa-ban-xuat-video',fn);return fn()}
+async function exportNut(){if(exportBusy()||expCho)return;if(recording){say('Đang quay video, dừng quay rồi hãy xuất');return}expCho=true;const td=document.title;try{const noi=await tmLuu(expTen());if(noi===false){say('Đã hủy xuất video');return}await expKhoa(()=>exportVideo(noi))}finally{expCho=false;document.title=td}}
+// Chờ bộ mã hóa (22/12/2026): dậy ngay khi nó xong một khung (sự kiện dequeue) thay vì ngủ setTimeout, mỗi lần mất thêm vài ms. Hẹn giờ 250 ms chỉ để phòng hờ.
+let expNhac=null;const expCho1=()=>new Promise(r=>{const h=setTimeout(r,250);expNhac=()=>{clearTimeout(h);r()}});
+const expTen=()=>{const F_=frameDim();return`video-giao-thong${kenhDuoi()}-${F_.w>F_.h?'ngang':'doc'}-${+recCfg().fps==30?30:60}fps.mp4`};
+// noi: file đã chọn ở hộp thoại lưu (thumuc.js); không có thì tải về như trước
+async function exportVideo(noi){const xong=await expLam(noi);if(!xong&&noi)await tmDon(noi)}
+async function expLam(noi){if(exportBusy())return;
  if(!window.VideoEncoder||!window.VideoFrame){say('Trình duyệt này chưa hỗ trợ xuất từng khung. Hãy dùng Chrome hoặc Edge mới.');return}
  const R=recCfg(),fps=+R.fps==30?30:60,per=60/fps,F_=frameDim(),W_=F_.w,H_=F_.h;
  let vcfg=null;for(const codec of ['avc1.64002A','avc1.640028','avc1.4D402A','avc1.42E02A']){const c={codec,width:W_,height:H_,bitrate:(+R.rate||20)*1e6,framerate:fps,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
  if(!vcfg){say('Máy này không mã hóa được H.264. Hãy dùng nút Quay video.');return}
- audioInit();try{await AC.resume()}catch(e){}loadAudio();for(let i=0;i<50&&Object.keys(S.audio||{}).some(k=>!buffers[k]||!buffers[k].buf);i++)await new Promise(r=>setTimeout(r,100));
+ const ten=expTen();let luu=false;audioInit();try{await AC.resume()}catch(e){}loadAudio();for(let i=0;i<50&&Object.keys(S.audio||{}).some(k=>!buffers[k]||!buffers[k].buf);i++)await new Promise(r=>setTimeout(r,100));
+ for(const k in S.signImg||{})try{userImg(k);await imgCache[k].decode()}catch(e){} // ảnh biển nạp xong mới xuất, không để biển trống ở mấy khung đầu
  const job=exporting={cancel:false};stop();playing=false;frameLock=F_;ui();
  const startT=R.restart?Math.max(0,+R.from):T;reset();if(startT>0)seek(startT);
  const endT=+R.to>startT?+R.to:null,maxT=startT+(endT?1e9:150);
  const vs=[];let vdesc=null,err=null;
- const enc=new VideoEncoder({output:(ch,meta)=>{const d=new Uint8Array(ch.byteLength);ch.copyTo(d);vs.push({data:d,ts:ch.timestamp,key:ch.type=='key'});if(meta&&meta.decoderConfig&&meta.decoderConfig.description)vdesc=toU8(meta.decoderConfig.description)},error:e=>err=e});
- enc.configure(vcfg);
+ const enc=new VideoEncoder({output:(ch,meta)=>{const d=new Uint8Array(ch.byteLength);ch.copyTo(d);vs.push({data:d,ts:ch.timestamp,key:ch.type=='key'});if(meta&&meta.decoderConfig&&meta.decoderConfig.description)vdesc=toU8(meta.decoderConfig.description)},error:e=>{err=e;if(expNhac)expNhac()}});
+ enc.ondequeue=()=>{if(expNhac)expNhac()};enc.configure(vcfg);
  capture=[];capFrom=startT;seeking=false;stopAudio();startAudio();resumeLoops();audioOn=false;
- let n=0,quiet=null;const t0=performance.now();
+ let n=0,quiet=null,tBao=-1e9;const t0=performance.now();
  try{
   while(true){renderVideo(false);const fr=new VideoFrame(out,{timestamp:Math.round(n*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(fr,{keyFrame:n%(fps*2)==0});fr.close();n++;
    if(err)throw err;
-   while(enc.encodeQueueSize>6)await new Promise(r=>setTimeout(r,1));
-   if(n%12==0){const el=T-startT;say(`Đang xuất ${el.toFixed(1)}s${endT?' / '+(endT-startT).toFixed(1)+'s':''} · bấm "Hủy xuất" để dừng`);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const s=Math.min(cv.width/W_,cv.height/H_);ctx.drawImage(out,(cv.width-W_*s)/2,(cv.height-H_*s)/2,W_*s,H_*s);$('#clock').textContent=T.toFixed(1)+' giây';await new Promise(r=>setTimeout(r,0))}
+   while(enc.encodeQueueSize>6&&!err)await expCho1();
+   if(performance.now()-tBao>150){tBao=performance.now();const el=T-startT;say(`Đang xuất ${el.toFixed(1)}s${endT?' / '+(endT-startT).toFixed(1)+'s':''} · bấm "Hủy xuất" để dừng`);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const s=Math.min(cv.width/W_,cv.height/H_);ctx.drawImage(out,(cv.width-W_*s)/2,(cv.height-H_*s)/2,W_*s,H_*s);$('#clock').textContent=T.toFixed(1)+' giây';document.title=(endT?Math.min(99,Math.floor(el/(endT-startT)*100))+'% ':el.toFixed(0)+'s ')+'· Đang xuất video';await expNhuong()}
    if(job.cancel)throw'cancel';
    for(let s=0;s<per;s++)step();
    if(endT!=null){if(T>=endT-1e-6)break}else{if(sceneQuiet()){if(quiet==null)quiet=T;if(T-quiet>=1.2)break}else quiet=null;if(T>=maxT){say('Cảnh chưa tự kết thúc, đã dừng ở 150 giây. Có thể đặt giây kết thúc.');break}}}
   await enc.flush();enc.close();
-  const dur=n/fps;say('Đang tạo âm thanh…');await new Promise(r=>setTimeout(r,0));
+  const dur=n/fps;say('Đang tạo âm thanh…');document.title='Đang tạo âm thanh…';await expNhuong();
   const A=await renderAudio(capture,dur);
-  say('Đang ghép tệp MP4…');await new Promise(r=>setTimeout(r,0));
+  say('Đang ghép tệp MP4…');await expNhuong();
   const vdur=60000/fps;
   const V={width:W_,height:H_,desc:vdesc,samples:vs.map((x,i)=>({data:x.data,dur:vdur,key:x.key,cto:Math.round(x.ts*60000/1e6)-i*vdur}))};
-  const blob=mp4Mux(V,A);download(blob,`video-giao-thong${kenhDuoi()}-${W_>H_?'ngang':'doc'}-${fps}fps.mp4`);
-  say(`Đã xuất ${dur.toFixed(1)} giây, ${fps} hình/giây (${(blob.size/1048576).toFixed(1)} MB) trong ${((performance.now()-t0)/1000).toFixed(0)} giây`)}
+  const blob=mp4Mux(V,A);let vao='';
+  if(noi)try{say('Đang ghi tệp…');await tmGhi(noi,blob);vao=` vào ${noi.name}`}catch(e){console.warn(e);vao=', không ghi được vào chỗ đã chọn nên đã tải về thư mục Tải xuống'}
+  if(!vao||vao[0]==',')download(blob,ten);luu=true;
+  say(`Đã xuất${vao&&vao[0]!=','?vao+':':''} ${dur.toFixed(1)} giây, ${fps} hình/giây (${(blob.size/1048576).toFixed(1)} MB) trong ${((performance.now()-t0)/1000).toFixed(0)} giây${vao[0]==','?vao:''}`)}
  catch(e){if(e!='cancel'){console.error(e);say('Xuất video lỗi: '+(e&&e.message||e))}else say('Đã hủy xuất video');try{enc.close()}catch(_){}}
- finally{capture=null;exporting=null;frameLock=null;seeking=false;reset();if(startT>0)seek(startT);ui()}}
+ finally{capture=null;exporting=null;frameLock=null;seeking=false;reset();if(startT>0)seek(startT);ui()}
+ return luu}
 // dựng lại toàn bộ âm thanh theo thời gian rồi mã hóa
 async function renderAudio(events,dur){const sr=48000,len=Math.max(1,Math.ceil(dur*sr)),oac=new OfflineAudioContext(2,len,sr);
  for(const e of events){if(e.at>=dur)continue;const s=oac.createBufferSource(),gn=oac.createGain();s.buffer=e.buf;s.loop=!!e.loop;gn.gain.value=e.vol??1;s.connect(gn);gn.connect(oac.destination);
@@ -94,7 +107,7 @@ async function renderAudio(events,dur){const sr=48000,len=Math.max(1,Math.ceil(d
  enc.configure({codec,sampleRate:sr,numberOfChannels:2,bitrate:160000});
  const L=buf.getChannelData(0),Rr=buf.getChannelData(1),N=4800;
  for(let i=0;i<len;i+=N){const n=Math.min(N,len-i),data=new Float32Array(n*2);data.set(L.subarray(i,i+n),0);data.set(Rr.subarray(i,i+n),n);
-  const ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i*1e6/sr),data});enc.encode(ad);ad.close();if(enc.encodeQueueSize>20)await new Promise(r=>setTimeout(r,0))}
+  const ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i*1e6/sr),data});enc.encode(ad);ad.close();if(enc.encodeQueueSize>20)await expNhuong()}
  await enc.flush();enc.close();if(err)throw err;
  if(res.codec=='opus'&&res.desc&&res.desc.length>=12&&String.fromCharCode(...res.desc.slice(0,8))=='OpusHead')res.preskip=res.desc[10]|res.desc[11]<<8;
  if(res.codec=='aac'&&!res.desc)res.desc=new Uint8Array([0x11,0x90]);

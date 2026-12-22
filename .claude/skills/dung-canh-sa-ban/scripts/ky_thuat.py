@@ -121,6 +121,24 @@ def nhin_sau(id, t, dai, xe, canh, chu='CÓ XE MÁY', px=None, py=None, nguy=Fal
     return z
 
 
+def ghe_lai(id, t, dai, xe, chu, chu2='', nhan='', xr=1.5, px=50, py=28):
+    """Góc nhìn từ ghế tài xế của xe lớn `xe` (app từ lần 140, ghelai.js). Xe chính lọt dưới nắp capô thì tự khuất, sau `xr` giây hiện thành bóng x-ray.
+    chu: chữ lúc đầu; chu2: chữ khi bóng hiện; nhan: nhãn cạnh bóng. Khung rộng gần hết video, cao 820: dời camera để xe lớn nằm nửa dưới. Để từ 4 giây.
+    kiem_tra.py báo LỖI nếu xe chính vẫn lộ ra trong kính lái (chưa đứng đủ sát mũi xe)."""
+    z = zoom(id, round(t, 2), dai, 0, 0, caption=chu, color='#ffd21f', px=px, py=py, size=34, target=xe)
+    z.update(nhin='ghe', chu2=chu2, chuXe=nhan, xr=xr, tieng='canh')
+    return z
+
+
+def ghe_xe_may(id, t, dai, xe, che, chu, chu2='', chu3='', nhan='NGƯỜI ĐI BỘ', xr=1.0, px=50, py=28):
+    """Góc nhìn của người lái xe máy `xe` (app từ lần 144): chạy đúng tốc độ, phanh thì chúi, ngã thì đổ nghiêng. che: danh sách id người đi bộ bị xe lớn (buýt, tải) che,
+    hiện bóng x-ray sau `xr` giây, tan dần khi ló ra. chu: lúc đầu; chu2: khi hiện bóng; chu3: khi người ló ra. Nên mở khoảng 3 – 4 giây trước lúc phanh, giữ tới lúc ngã.
+    kiem_tra.py báo LỖI nếu lúc hiện bóng người chưa bị che, hoặc khung tắt trước khi họ ló ra."""
+    z = ghe_lai(id, t, dai, xe, chu, chu2, nhan, xr, px, py)
+    z.update(them=list(che), chu3=chu3)
+    return z
+
+
 def bam(t, z, vid, tr=0):
     """Camera bám xe. Khung thấy cao 1920/z mét, ngang 1080/z mét (z càng lớn càng gần)."""
     return cue(round(t, 2), 0, 0, z, tr, mode='follow', vid=vid)
