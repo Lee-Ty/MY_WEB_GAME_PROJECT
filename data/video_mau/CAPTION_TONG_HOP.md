@@ -1514,3 +1514,77 @@ Mô tả: Theo luật, xe phía trước báo xin đường thì xe phía sau ph
 ### Bình luận ghim
 
 Đường hẹp thì ô tô thường phải tiến, lùi vài nhịp mới quay xong. Thấy đuôi xe trống đừng vội luồn qua: nhìn đèn lùi trước đã.
+
+---
+
+## Video 58: tan trường đi xe hàng ba (nhóm B)
+
+### Facebook
+
+LUẬT: đi xe máy dàn hàng ngang có được không?  
+🚦 Giờ tan học, mấy bạn đi xe điện cạnh nhau, vừa chạy vừa nói chuyện.  
+Trường hợp 1 đi hàng ba, ô tô phía sau bấm còi, hai tay lái chạm nhau.  
+Trường hợp 2 còn hai xe đi ngang, bạn đi ngoài cùng sát tim đường gặp xe tải ngược chiều.  
+Trường hợp 3 đi hàng một, sát bên phải, cách nhau một quãng.  
+👀 Tua lại trường hợp 2, nhìn khoảng trống giữa xe tải và bạn đi ngoài cùng.
+
+✅ Theo luật, xe máy, xe gắn máy không được dàn hàng ngang. Xe đạp, xe đạp điện chỉ được đi hàng một.  
+💡 Đủ 16 tuổi mới được lái xe gắn máy, kể cả xe máy điện loại nhỏ. Ba mẹ mua xe cho con nhớ xem trước.  
+Con bạn đi học về hàng mấy? Gửi cho cháu xem thử 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT đi xe máy: hàng hai có bị coi là dàn hàng ngang không? 🚦  
+Trường hợp 2 nhiều bạn nghĩ là đúng 👀  
+Theo luật, xe máy không được dàn hàng ngang.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật giao thông: tan trường đi xe hàng ba được không? #Shorts  
+Mô tả: Theo luật, xe máy, xe gắn máy không được dàn hàng ngang. Xe đạp, xe đạp điện chỉ được đi hàng một.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Chuyện để tới nơi hãy nói. Đi hàng một, người đi trước phanh thì người đi sau còn chỗ dừng.
+
+---
+
+## Video 59: đỗ xe đón con ở cổng trường (nhóm B)
+
+### Facebook
+
+LUẬT: dừng xe, đỗ xe đón con ở đâu mới đúng?  
+🚦 Giờ tan học, lề đường đã kín xe chờ.  
+Trường hợp 1 dừng song song với xe đang đỗ, bật đèn khẩn cấp. Cả đường tắc theo.  
+Trường hợp 2 tấp ngay trước cổng, chắn xe đang ra và che mất một em nhỏ.  
+Trường hợp 3 đỗ xa cổng, dắt con đi bộ trên vỉa hè, cho con lên xe từ phía vỉa hè.  
+👀 Tua lại trường hợp 2, em nhỏ bị xe che kín cho tới lúc bước ra.
+
+✅ Theo luật, không được dừng xe song song với xe đang dừng, đỗ, và không dừng trước cổng có lối cho xe ra vào.  
+💡 Đi bộ thêm một đoạn, con lên xe từ phía vỉa hè, cả đường được thông.  
+Trường con bạn giờ tan học có tắc không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### TikTok
+
+LUẬT dừng đỗ xe: bật đèn khẩn cấp thì được đỗ hàng hai? 🚦  
+Trường hợp 2 em nhỏ bước ra từ chỗ bạn không ngờ 👀  
+Theo luật, không được dừng xe song song với xe đang đỗ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### YouTube
+
+Tiêu đề: Luật dừng đỗ xe: đón con ở cổng trường, dừng đâu? #Shorts  
+Mô tả: Theo luật, không được dừng xe song song với xe đang dừng, đỗ, và không dừng trước cổng có lối cho xe ra vào.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### Bình luận ghim
+
+Đèn khẩn cấp chỉ để báo xe đang gặp sự cố, không biến chỗ cấm thành chỗ được đỗ. Đỗ xa cổng một chút rồi đi bộ tới đón con.

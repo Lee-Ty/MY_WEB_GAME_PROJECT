@@ -15,6 +15,11 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 149): video 58, 59 và bài riêng 5 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v166.html`)
+- Vật `driveway`: `w` là chiều sâu vào trong (trục x), `len` là bề rộng cửa (trục y). Đặt nhầm thì xe đứng ra ngoài mặt nhựa.
+- Xe đang đỗ mà có lịch trình đi ra: chặng đầu phải đi thẳng khoảng 2,5 m rồi mới đánh lái, không thì app làm mượt đường và vẽ xe chéo ngay lúc còn đỗ.
+- Hai xe chính gần cụm đèn: dấu ✓ cho hiện muộn hơn, khi xe đã rẽ xong.
+
 ## 28/12/2026 (lần 148): video 56, bài riêng 4 (bản trước lưu `history/app_v165.html`)
 - Chỗ tách nhánh dùng lại nguyên phần dựng lối ra của `v33.py` (`exec` phần trước "đường đi của hàng chờ"), chỉ đổi chữ và biển. Bảng hướng đi tự vẽ: `bang_huong` trong `v56.py`, dùng `chu_vua` để chữ không sát mép.
 - Giá long môn đặt được biển có sẵn của app cạnh bảng tự vẽ: thêm một ô `sid='P.104'` vào danh sách `panels`.

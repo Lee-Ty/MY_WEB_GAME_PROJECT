@@ -1,6 +1,6 @@
 # Kịch bản riêng của kênh Thầy Hiếu, bài 1 – 10 (chỉ ô tô)
 
-Viết ngày 27/12/2026. Mười bài đều lấy ô tô làm xe chính, không trùng các bài đã có ở kênh Chính. Mỗi bài nhắm 38 – 45 giây. Đã dựng: **bài 1** (`thayhieu1_liec_dien_thoai_3_giay.json`), **bài 2** (`thayhieu2_mua_to_den_khan_cap.json`), **bài 3** (`thayhieu3_ket_xe_lan_khan_cap.json`), **bài 4** (`thayhieu4_nga_tu_khong_den.json`). Các bài còn lại là bản thảo.
+Viết ngày 27/12/2026. Mười bài đều lấy ô tô làm xe chính, không trùng các bài đã có ở kênh Chính. Mỗi bài nhắm 38 – 45 giây. Đã dựng: **bài 1** (`thayhieu1_liec_dien_thoai_3_giay.json`), **bài 2** (`thayhieu2_mua_to_den_khan_cap.json`), **bài 3** (`thayhieu3_ket_xe_lan_khan_cap.json`), **bài 4** (`thayhieu4_nga_tu_khong_den.json`), **bài 5** (`thayhieu5_re_phai_sot_xe_may.json`). Các bài còn lại là bản thảo.
 
 **Đánh số riêng:** bộ này có số thứ tự của riêng kênh Thầy Hiếu, bắt đầu từ 1, không nối vào số video của kênh Chính.
 - File cảnh: `data/video_mau/thay_hieu/thayhieuN_<ten>.json` (N là số bài ở đây).
@@ -14,7 +14,7 @@ Khuôn của kênh: mở bằng câu học viên hỏi, thầy trả lời một
 | 2 | MƯA TO: BẬT ĐÈN KHẨN CẤP À? | C | **Đã dựng** |
 | 3 | KẸT XE: ĐI LÀN KHẨN CẤP À? | C | **Đã dựng** |
 | 4 | NGÃ TƯ KHÔNG ĐÈN: AI ĐI TRƯỚC? | A | **Đã dựng** |
-| 5 | RẼ PHẢI: SÓT XE MÁY Ở ĐÂU? | B | Được ngay |
+| 5 | RẼ PHẢI: SÓT XE MÁY Ở ĐÂU? | B | **Đã dựng** |
 | 6 | CHUYỂN LÀN: HAI LÀN MỘT LÚC? | A | Được ngay |
 | 7 | BAN ĐÊM: KHI NÀO BẬT PHA? | A | Được ngay |
 | 8 | CHỞ CON NHỎ: NGỒI GHẾ NÀO? | B | Phải vẽ thêm khoang xe |

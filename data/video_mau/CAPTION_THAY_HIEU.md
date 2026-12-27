@@ -2419,3 +2419,46 @@ Thầy dặn: Nháy đèn pha không đổi được quyền đi trước.
 ### Bình luận ghim
 
 Đáp án câu đố: xe nào bên phải không có xe thì đi trước. Đi xong thì tới lượt xe đang chờ xe đó, cứ thế lần lượt.
+
+---
+
+## Bài riêng 5: rẽ phải, sót xe máy ở đâu (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: chuyển hướng, rẽ phải an toàn  
+"Thầy ơi, em xi nhan phải rồi mà xe máy vẫn chui lên bên hông?"
+
+👨‍🏫 Thầy trả lời: vì em chừa khe. Theo luật, muốn rẽ phải thì chuyển dần sang làn gần bên phải rồi mới rẽ, và phải nhường đường.  
+⚠️ Lỗi hay gặp: có xi nhan nhưng để hở lề một mét rưỡi. Khe đó vừa đủ cho một xe máy chui vào, tới lúc đánh lái thì hông xe ép người ta vào lề.
+
+✍️ THẦY DẶN:  
+1. Xi nhan sớm, rồi nép dần sát lề phải.  
+2. Nhìn gương phải, ngoái đầu nhìn nốt điểm mù.  
+3. Rẽ xong gặp vạch đi bộ có người thì dừng nhường.
+
+Ôn bài: trước khi rẽ phải, bạn nhìn những chỗ nào, theo thứ tự nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: chuyển hướng, rẽ phải an toàn  
+"Thầy ơi, em xi nhan phải rồi mà xe máy vẫn chui lên bên hông?"  
+Thầy trả lời: vì em chừa khe. Có khe là có xe máy.  
+✍️ Thầy dặn: Nép sát lề rồi mới rẽ, đừng rẽ từ làn trong.  
+Trước khi rẽ phải, bạn nhìn những chỗ nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: rẽ phải, sót xe máy ở đâu? #Shorts  
+Mô tả: "Thầy ơi, em xi nhan phải rồi mà xe máy vẫn chui lên bên hông?" Thầy trả lời: vì em chừa khe. Theo luật, muốn rẽ phải thì chuyển dần sang làn gần bên phải rồi mới rẽ, và phải nhường đường.  
+Thầy dặn: Nép sát lề rồi mới rẽ, đừng rẽ từ làn trong.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Thứ tự nhìn khi rẽ phải: phía trước, gương trong xe, gương phải, ngoái đầu qua vai phải, rồi nhìn vạch đi bộ ở đường sắp rẽ vào.

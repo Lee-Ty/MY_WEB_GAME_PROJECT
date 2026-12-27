@@ -1,10 +1,17 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (28/12/2026, lần 148): video 56 và bài riêng 4 của Thầy Hiếu
+## Mới nhất (28/12/2026, lần 149): video 58, 59 và bài riêng 5 của Thầy Hiếu (dựng online)
+- **Video 58** `video58_tan_truong_di_hang_ba.json` (`cong_cu_top6/v58.py`), màu ngoc: TH1 ba xe điện dàn ngang, ô tô bấm còi, một bạn ngã nhẹ (ô tô dừng từ xa, không chạm); TH2 đi hàng hai sát tim đường, xe tải phải đánh lái; TH3 hàng một, cách nhau 4 m. 38,6 giây kể cả tựa đề, 0 va chạm.
+- **Video 59** `video59_cong_truong_do_hang_hai.json` (`cong_cu_top6/v59.py`), màu hoe: TH1 dừng hàng hai, xe máy tràn sang bên kia; TH2 tấp trước cổng, che em nhỏ, xe máy phanh kịp; TH3 đỗ xa, dắt con đi vỉa hè, lên xe phía vỉa hè. 43,4 giây kể cả tựa đề, 0 va chạm.
+- **Bài riêng 5** `thay_hieu/thayhieu5_re_phai_sot_xe_may.json` (`thay_hieu/cong_cu/th5.py`), màu cham: TH1 rẽ từ làn trong, xe máy phanh ngã; TH2 hở lề 1,5 m, xe máy chui vào khe (va chạm cố ý `r2|l2_m`); TH3 gương phải, nép dần, nhường người đi bộ. 44 giây kể cả tựa đề.
+- App: chỉ thêm caption. `kiem_tra.py`, `soat_le.py`, `soat_dau.py`, `soat_caption.py` đạt; xem ảnh nhiều mốc. Đã xuất trọn MP4 cả ba bài trên máy online. Chưa có ai nghe bằng tai.
+- Bản trước: `history/app_v166.html`. **Bản kế tiếp lưu thành `history/app_v167.html`.**
+
+## Trước đó (28/12/2026, lần 148): video 56 và bài riêng 4 của Thầy Hiếu
 - **Video 56** `video56_lo_vao_cao_toc.json` (`cong_cu_top6/v56.py`), màu la: chỗ tách nhánh có giá long môn CAO TỐC / biển cấm xe máy P.104 / ĐƯỜNG GOM XE MÁY. TH1 nghe bản đồ đi thẳng, xe tải 80 km/h lướt sát; TH2 quay đầu chạy ngược ra, ô tô phanh gấp; TH3 đọc biển, vào đường gom. 45,2 giây kể cả tựa đề, 0 va chạm.
 - **Bài riêng 4** `thay_hieu/thayhieu4_nga_tu_khong_den.json` (`thay_hieu/cong_cu/th4.py`), màu hoe: ngã tư không đèn, nhường xe từ bên phải (Điều 22). TH1 đụng góc (va chạm cố ý `r1|l1_p`), TH2 hai xe cùng nháy pha rồi cùng đi, TH3 nhường bên phải, xe bên trái nhường lại. 41,1 giây kể cả tựa đề.
 - App: chỉ thêm caption hai bài. Kiểm tra `kiem_tra.py`, `soat_caption.py` đạt; ảnh nhiều mốc. Xuất trọn MP4 cả hai bài; bài riêng 4 sau đó hạ tiếng va chạm còn .45, chỉ xuất lại đoạn va chạm để kiểm. Chưa có ai nghe bằng tai.
-- Bản trước: `history/app_v165.html`. **Bản kế tiếp lưu thành `history/app_v166.html`.**
+- Bản trước: `history/app_v165.html`.
 
 ## Trước đó (28/12/2026, lần 147): video 57 và bài riêng 2 của Thầy Hiếu
 - **Video 57** `video57_lach_qua_o_to_quay_dau.json` (`cong_cu_top6/v57.py`), màu son: TH1 lách trước mũi ô tô, TH2 luồn sau đuôi đúng lúc ô tô lùi, TH3 dừng cách 5 m chờ. Ô tô quay đầu ba nhịp thật (ngang đường, lùi thẳng 5 m, vòng xuống). 44,8 giây kể cả tựa đề. Va chạm cố ý: `r1|l1_q`, `nga:r1|l1_q`, `r2|l2_q`.
