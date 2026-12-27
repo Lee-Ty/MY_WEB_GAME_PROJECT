@@ -1,6 +1,6 @@
 # Kịch bản video 53 – 62, kênh Chính (Lái Cứng)
 
-Viết ngày 27/12/2026. Đã dựng: **bài 53** (`video53_den_do_con_3_giay.json`), **bài 54** (`video54_xi_nhan_roi_re_luon.json`), **bài 56** (`video56_lo_vao_cao_toc.json`), **bài 57** (`video57_lach_qua_o_to_quay_dau.json`), **bài 58** (`video58_tan_truong_di_hang_ba.json`), **bài 59** (`video59_cong_truong_do_hang_hai.json`). Các bài còn lại là bản thảo. 6 bài xe máy, 4 bài ô tô. Mỗi bài nhắm 38 – 45 giây.
+Viết ngày 27/12/2026. Đã dựng: **bài 53** (`video53_den_do_con_3_giay.json`), **bài 54** (`video54_xi_nhan_roi_re_luon.json`), **bài 56** (`video56_lo_vao_cao_toc.json`), **bài 57** (`video57_lach_qua_o_to_quay_dau.json`), **bài 58** (`video58_tan_truong_di_hang_ba.json`), **bài 59** (`video59_cong_truong_do_hang_hai.json`), **bài 61** (`video61_hai_lon_bia_chay_cham.json`), **bài 62** (`video62_va_quet_nhe.json`). Các bài còn lại là bản thảo. 6 bài xe máy, 4 bài ô tô. Mỗi bài nhắm 38 – 45 giây.
 
 ## Vì sao chọn 10 chuyện này
 
@@ -16,8 +16,8 @@ Cục CSGT thống kê năm 2026 (tới 4/12): không chú ý quan sát gây 38,
 | 58 | TAN TRƯỜNG: ĐI HÀNG BA À? | Xe máy điện | B | **Đã dựng** |
 | 59 | CỔNG TRƯỜNG: ĐỖ HÀNG HAI? | Ô tô | B | **Đã dựng** |
 | 60 | XE ĐỖ KÍN LỀ: CHẠY BAO NHIÊU? | Ô tô | B | Phải vẽ thêm quả bóng |
-| 61 | HAI LON BIA: CHẠY CHẬM NHÉ? | Ô tô | B | Được ngay |
-| 62 | VA QUẸT NHẸ: XUỐNG XE LÀM GÌ? | Ô tô | B | Được ngay |
+| 61 | HAI LON BIA: CHẠY CHẬM NHÉ? | Ô tô | B | **Đã dựng** |
+| 62 | VA QUẸT NHẸ: XUỐNG XE LÀM GÌ? | Ô tô | B | **Đã dựng** |
 
 ---
 

@@ -1,11 +1,19 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (28/12/2026, lần 149): video 58, 59 và bài riêng 5 của Thầy Hiếu (dựng online)
+## Mới nhất (28/12/2026, lần 150): video 61, 62 và bài riêng 6, 7 của Thầy Hiếu (dựng online)
+- **Video 61** `video61_hai_lon_bia_chay_cham.json` (`v61.py`), màu tim, phố buổi tối: TH1 phản xạ trễ, đâm đuôi (va chạm cố ý `r1|l1_t`); TH2 nghỉ nửa tiếng, chạy 25 km/h, xe trôi qua tim đường; TH3 để xe lại, gọi xe về. 41,4 giây kể cả tựa đề.
+- **Video 62** `video62_va_quet_nhe.json` (`v62.py`), màu dem: TH1 đứng cãi giữa làn, xe sau đâm đuôi (cố ý `r1|l1_s`, không chạm người); TH2 bỏ đi, bị đuổi theo ép đầu; TH3 đèn khẩn cấp, biển W.233, chụp ảnh, vào lề, báo công an. 44,4 giây kể cả tựa đề. Viết theo Điều 80 hiện hành.
+- **Bài riêng 6** `thay_hieu/thayhieu6_chuyen_hai_lan_mot_luc.json` (`th6.py`), màu son: phố 3 làn mỗi chiều; TH1 cắt chéo hai làn; TH2 nhìn gương một lần, quệt xe trong điểm mù (cố ý `r2|l2_p`); TH3 từng làn một, gương phải, rồi rẽ phải ở ngã tư. 44,3 giây kể cả tựa đề.
+- **Bài riêng 7** `thay_hieu/thayhieu7_ban_dem_bat_pha.json` (`th7.py`), màu la, ban đêm: TH1 để pha trong phố; TH2 pha trả lại, suýt đối đầu; TH3 vắng thì pha, có xe thì hạ. 37,1 giây kể cả tựa đề, 0 va chạm.
+- App: chỉ thêm caption. Các phép kiểm của skill đạt, xem ảnh nhiều mốc, đã xuất trọn MP4 cả bốn bài trên máy online. Chưa có ai nghe bằng tai.
+- Bản trước: `history/app_v167.html`. **Bản kế tiếp lưu thành `history/app_v168.html`.**
+
+## Trước đó (28/12/2026, lần 149): video 58, 59 và bài riêng 5 của Thầy Hiếu (dựng online)
 - **Video 58** `video58_tan_truong_di_hang_ba.json` (`cong_cu_top6/v58.py`), màu ngoc: TH1 ba xe điện dàn ngang, ô tô bấm còi, một bạn ngã nhẹ (ô tô dừng từ xa, không chạm); TH2 đi hàng hai sát tim đường, xe tải phải đánh lái; TH3 hàng một, cách nhau 4 m. 38,6 giây kể cả tựa đề, 0 va chạm.
 - **Video 59** `video59_cong_truong_do_hang_hai.json` (`cong_cu_top6/v59.py`), màu hoe: TH1 dừng hàng hai, xe máy tràn sang bên kia; TH2 tấp trước cổng, che em nhỏ, xe máy phanh kịp; TH3 đỗ xa, dắt con đi vỉa hè, lên xe phía vỉa hè. 43,4 giây kể cả tựa đề, 0 va chạm.
 - **Bài riêng 5** `thay_hieu/thayhieu5_re_phai_sot_xe_may.json` (`thay_hieu/cong_cu/th5.py`), màu cham: TH1 rẽ từ làn trong, xe máy phanh ngã; TH2 hở lề 1,5 m, xe máy chui vào khe (va chạm cố ý `r2|l2_m`); TH3 gương phải, nép dần, nhường người đi bộ. 44 giây kể cả tựa đề.
 - App: chỉ thêm caption. `kiem_tra.py`, `soat_le.py`, `soat_dau.py`, `soat_caption.py` đạt; xem ảnh nhiều mốc. Đã xuất trọn MP4 cả ba bài trên máy online. Chưa có ai nghe bằng tai.
-- Bản trước: `history/app_v166.html`. **Bản kế tiếp lưu thành `history/app_v167.html`.**
+- Bản trước: `history/app_v166.html`.
 
 ## Trước đó (28/12/2026, lần 148): video 56 và bài riêng 4 của Thầy Hiếu
 - **Video 56** `video56_lo_vao_cao_toc.json` (`cong_cu_top6/v56.py`), màu la: chỗ tách nhánh có giá long môn CAO TỐC / biển cấm xe máy P.104 / ĐƯỜNG GOM XE MÁY. TH1 nghe bản đồ đi thẳng, xe tải 80 km/h lướt sát; TH2 quay đầu chạy ngược ra, ô tô phanh gấp; TH3 đọc biển, vào đường gom. 45,2 giây kể cả tựa đề, 0 va chạm.

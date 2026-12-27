@@ -3,8 +3,9 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (28/12/2026) Duyệt lần 150: video 61, 62, bài riêng 6, 7 của Thầy Hiếu.
 - [ ] (28/12/2026) Duyệt lần 149: video 58, 59, bài riêng 5 của Thầy Hiếu (dựng online, đã xuất thử MP4, chưa ai nghe).
-- [ ] (28/12/2026, người dùng giao, không cần hỏi lại) Dựng nốt: kênh Chính 55, 60 – 62; Thầy Hiếu 6 – 10; rồi thêm 10 tình huống mới (người dùng, đêm 28/12). Video 55, 60 và bài riêng 8, 9, 10 phải vẽ thêm hình trong app cho cả hai kênh.
+- [ ] (28/12/2026, người dùng giao, không cần hỏi lại) Dựng nốt: kênh Chính 55, 60; Thầy Hiếu 8 – 10; rồi thêm 10 tình huống mới (người dùng, đêm 28/12). Video 55, 60 và bài riêng 8, 9, 10 phải vẽ thêm hình trong app cho cả hai kênh.
 - [ ] (28/12/2026) Duyệt lần 148: video 56, bài riêng 4 của Thầy Hiếu.
 - [ ] (28/12/2026) Duyệt lần 147: video 57, bài riêng 2 của Thầy Hiếu.
 - [ ] (27/12/2026) Duyệt lần 146: video 54, bài riêng 1 của Thầy Hiếu.

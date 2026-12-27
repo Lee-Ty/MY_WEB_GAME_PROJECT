@@ -2462,3 +2462,89 @@ Thầy dặn: Nép sát lề rồi mới rẽ, đừng rẽ từ làn trong.
 ### Bình luận ghim
 
 Thứ tự nhìn khi rẽ phải: phía trước, gương trong xe, gương phải, ngoái đầu qua vai phải, rồi nhìn vạch đi bộ ở đường sắp rẽ vào.
+
+---
+
+## Bài riêng 6: chuyển hai làn một lúc (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: chuyển làn đường  
+"Thầy ơi, sắp tới chỗ rẽ rồi, em sang luôn hai làn được không?"
+
+👨‍🏫 Thầy trả lời: không. Theo luật, mỗi lần chuyển làn chỉ được sang một làn liền kề. Muốn sang hai làn thì làm hai lần.  
+⚠️ Lỗi hay gặp: nhìn gương một lần rồi sang liền hai làn. Sang tới làn giữa thì điểm mù đã là chỗ khác, xe ở làn phải nằm đúng chỗ em không thấy.
+
+✍️ THẦY DẶN:  
+1. Sang một làn, chạy thẳng cho ổn định.  
+2. Nhìn gương, xi nhan lại từ đầu rồi mới sang làn kế.  
+3. Không kịp chỗ rẽ thì đi tiếp, quay lại sau.
+
+Ôn bài: từ làn trái cùng sang làn phải cùng của đường 3 làn, bạn làm mấy bước? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
+
+### TikTok
+
+📘 Học luật lái xe: chuyển làn đường  
+"Thầy ơi, sắp tới chỗ rẽ rồi, em sang luôn hai làn được không?"  
+Thầy trả lời: không. Mỗi lần chỉ được sang một làn.  
+✍️ Thầy dặn: Mỗi làn nhìn gương lại từ đầu.  
+Từ làn trái cùng sang làn phải cùng, bạn làm mấy bước? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: sang hai làn một lúc được không? #Shorts  
+Mô tả: "Thầy ơi, sắp tới chỗ rẽ rồi, em sang luôn hai làn được không?" Thầy trả lời: không. Theo luật, mỗi lần chuyển làn chỉ được sang một làn liền kề. Muốn sang hai làn thì làm hai lần.  
+Thầy dặn: Mỗi làn nhìn gương lại từ đầu.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #VachKeDuong
+
+### Bình luận ghim
+
+Đáp án ôn bài: xi nhan, nhìn gương, ngoái đầu, sang một làn, chạy thẳng ổn định, rồi lặp lại đủ các bước đó cho làn tiếp theo.
+
+---
+
+## Bài riêng 7: ban đêm khi nào bật đèn pha (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: dùng đèn chiếu xa, chiếu gần ban đêm  
+"Thầy ơi, xe ngược chiều pha vào mặt, em pha lại cho họ biết được không?"
+
+👨‍🏫 Thầy trả lời: đừng. Theo luật, gặp xe đi ngược chiều thì phải dùng đèn chiếu gần. Pha trả lại là có tới hai người lái không nhìn thấy đường.  
+⚠️ Lỗi hay gặp: vào phố có đèn đường mà vẫn để pha. Người đi ngược chiều bị chói, mắt cần vài giây mới nhìn lại được.
+
+✍️ THẦY DẶN:  
+1. Phố có đèn đường: dùng đèn chiếu gần.  
+2. Đường tối, vắng thì bật pha; thấy xe ngược chiều là hạ từ xa.  
+3. Bị chói thì giảm tốc, nhìn theo mép đường bên phải.
+
+Ôn bài: phải bật đèn từ mấy giờ tới mấy giờ? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: dùng đèn chiếu xa, chiếu gần ban đêm  
+"Thầy ơi, xe ngược chiều pha vào mặt, em pha lại cho họ biết được không?"  
+Thầy trả lời: đừng. Hai xe cùng pha là hai người cùng không thấy đường.  
+✍️ Thầy dặn: Vắng thì pha, có người thì hạ.  
+Phải bật đèn từ mấy giờ tới mấy giờ? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: ban đêm khi nào bật đèn pha? #Shorts  
+Mô tả: "Thầy ơi, xe ngược chiều pha vào mặt, em pha lại cho họ biết được không?" Thầy trả lời: đừng. Theo luật, gặp xe đi ngược chiều thì phải dùng đèn chiếu gần. Pha trả lại là có tới hai người lái không nhìn thấy đường.  
+Thầy dặn: Vắng thì pha, có người thì hạ.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Đáp án ôn bài: bật đèn từ 18 giờ tới 6 giờ sáng hôm sau, và khi sương mù, khói, bụi, trời mưa làm hạn chế tầm nhìn.

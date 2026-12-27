@@ -1588,3 +1588,77 @@ Mô tả: Theo luật, không được dừng xe song song với xe đang dừng
 ### Bình luận ghim
 
 Đèn khẩn cấp chỉ để báo xe đang gặp sự cố, không biến chỗ cấm thành chỗ được đỗ. Đỗ xa cổng một chút rồi đi bộ tới đón con.
+
+---
+
+## Video 61: uống hai lon bia rồi lái xe (nhóm B)
+
+### Facebook
+
+LUẬT: nồng độ cồn: uống ít, chạy chậm thì lái được không?  
+🚦 Tan tiệc, "có hai lon thôi mà".  
+Trường hợp 1 lái về như thường, xe trước phanh thì phản xạ trễ, đâm đuôi.  
+Trường hợp 2 ngồi nghỉ nửa tiếng rồi chạy thật chậm, xe vẫn trôi sang bên kia đường.  
+Trường hợp 3 để xe lại quán, gọi xe về.  
+👀 Tua lại trường hợp 1, đèn phanh xe trước sáng bao lâu rồi xe chính mới phanh.
+
+✅ Theo luật, trong máu hoặc hơi thở có nồng độ cồn là không được lái xe. Không có mức "uống ít thì được".  
+💡 Chọn người lái trước khi nâng ly. Lỡ uống rồi thì để xe lại, mai quay lại lấy.  
+Nhà bạn ai là người "không uống để còn lái"? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+LUẬT nồng độ cồn: hai lon bia, chạy chậm có được không? 🚦  
+Trường hợp 2 nhiều người vẫn tin là an toàn 👀  
+Theo luật, có nồng độ cồn là không được lái xe.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Luật nồng độ cồn: uống hai lon, chạy chậm được không? #Shorts  
+Mô tả: Theo luật, trong máu hoặc hơi thở có nồng độ cồn là không được lái xe. Không có mức "uống ít thì được".  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Cà phê, nước chanh hay ngồi nghỉ nửa tiếng không làm hết cồn trong người. Cơ thể cần thời gian, đừng đem tay lái ra thử.
+
+---
+
+## Video 62: va quẹt nhẹ thì xuống xe làm gì (nhóm B)
+
+### Facebook
+
+LUẬT: va quẹt nhẹ, xuống xe phải làm gì trước?  
+🚦 Hai ô tô quẹt hông nhau giữa phố, không ai bị thương.  
+Trường hợp 1 đứng cãi nhau giữa làn, không bật đèn, không đặt biển. Xe sau tới đâm vào đuôi.  
+Trường hợp 2 "quẹt tí mà", bỏ đi luôn.  
+Trường hợp 3 bật đèn khẩn cấp, hỏi thăm, đặt biển phía sau, chụp ảnh, đứng vào lề, báo công an.  
+👀 Tua lại trường hợp 1, phía sau hai xe không có gì báo cho người đi tới.
+
+✅ Theo luật, xảy ra va chạm thì phải dừng xe ngay, cảnh báo nguy hiểm, giữ nguyên hiện trường và báo công an.  
+💡 Nhớ thứ tự: đèn, biển, ảnh, rồi mới nói chuyện. Người luôn đứng vào lề.  
+Quẹt nhẹ, bạn gọi công an hay tự thỏa thuận? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### TikTok
+
+LUẬT va chạm giao thông: quẹt nhẹ có được bỏ đi không? 🚦  
+Trường hợp 1 vụ sau còn nặng hơn vụ trước 👀  
+Theo luật, va chạm thì phải dừng xe ngay và cảnh báo nguy hiểm.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### YouTube
+
+Tiêu đề: Luật va chạm giao thông: quẹt nhẹ, xuống xe làm gì? #Shorts  
+Mô tả: Theo luật, xảy ra va chạm thì phải dừng xe ngay, cảnh báo nguy hiểm, giữ nguyên hiện trường và báo công an.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### Bình luận ghim
+
+Để sẵn biển tam giác trong cốp. Va chạm rồi thì bật đèn khẩn cấp trước, đặt biển phía sau, rồi mới chụp ảnh và nói chuyện.

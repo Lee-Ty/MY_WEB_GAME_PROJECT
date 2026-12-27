@@ -15,6 +15,12 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 150): video 61, 62 và bài riêng 6, 7 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v167.html`)
+- Cảnh đêm có một đoạn ngoài phố: sinh nhà cây xong thì bỏ vật `gen` ở đoạn đó (`loc()` trong `th7.py`), không thì đường tối vẫn có nhà và đèn đường.
+- Bật pha: `fx("flash", mode="on")`; `bright="high"` trong phố có đèn đường thì cháy trắng cả khung, dùng `mid`.
+- Gương nhìn sang làn cách hai làn (7 m) gần như không thấy xe: trường hợp đó dùng khung nhìn từ trên xuống.
+- Xe đỗ sát lề trong cảnh tối phải đặt `lights="off"`, không thì cả dãy xe đỗ cùng bật đèn.
+
 ## 28/12/2026 (lần 149): video 58, 59 và bài riêng 5 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v166.html`)
 - Vật `driveway`: `w` là chiều sâu vào trong (trục x), `len` là bề rộng cửa (trục y). Đặt nhầm thì xe đứng ra ngoài mặt nhựa.
 - Xe đang đỗ mà có lịch trình đi ra: chặng đầu phải đi thẳng khoảng 2,5 m rồi mới đánh lái, không thì app làm mượt đường và vẽ xe chéo ngay lúc còn đỗ.
