@@ -3,6 +3,7 @@
    z.be: 'me' mẹ bế bé ở ghế trước | 'dung' bé đứng sau khe hai ghế, không cài gì | 'ghe' bé ngồi ghế trẻ em ở hàng sau, có dây.
    z.ph: giây (giờ cảnh) xe bắt đầu phanh gấp. Người không cài dây trôi về phía trước, người cài dây chỉ chúi nhẹ. Bé dừng trước khi chạm vào đâu, không vẽ cảnh bị thương.
  z.nhin='bandap': chân phải và hai bàn đạp của xe số tự động, nhìn từ trên xuống.
+   z.chai: [[giây, x, y], ...] chai nước lăn trên sàn (toạ độ khung 900 × 900; dưới bàn phanh là 372, 400), z.ket: giây bàn phanh bị kẹt.
    z.moc: [[giây, dáng, mức đạp 0–1], ...]; dáng: 'phanh' (gót giữ, mũi trên phanh) | 'ga' (gót giữ nguyên chỗ, xoay mũi sang ga) | 'nhac' (nhấc cả bàn chân) | 'lech' (cả bàn chân lệch hẳn sang ga) | 'hai' (hai chân hai bàn đạp).
  z.chu2: chữ dưới khung đổi từ giây z.t2 (khoang: mặc định lúc phanh). Kiểu Đông Hồ có nét mực, kiểu ngọc trai không nét. Hình chỉ theo T.
  Bọc drawZooms và nhinUI, nạp sau ghelai.js, trước ui.js. */
@@ -65,6 +66,8 @@ function giay(g,x,y,goc,nhac,lat,c='#7a4a2c'){const k=1+.1*nhac;g.save();g.trans
  const q=shape([[-60,24],[60,24],[92,220],[-92,220]],20);to(g,q,'#2f4a6b',7);
  to(g,p,c,8);g.save();g.clip(p);fill(g,ell(0,-20,40,62),sh(c,-.42));fill(g,ell(0,-6,30,44),'#e9e2d2');fill(g,ell(-26,-300,20,60),sh(c,.28));g.restore();
  for(let i=0;i<4;i++){const Y=-118-i*36;ln(g,-24,Y,26,Y-10,muc?13:9,muc?I:'#3a2416');ln(g,-22,Y,24,Y-10,7,'#f3ead2')}g.restore()}
+// chai nước nằm ngang, lăn thì vân nước chạy theo quãng đường
+function chai(g,C){let i=0;while(i<C.length-1&&T>=+C[i+1][0])i++;const a=C[i],b=C[Math.min(i+1,C.length-1)],u=b===a?0:em((T-a[0])/(b[0]-a[0])),x=a[1]+(b[1]-a[1])*u,y=a[2]+(b[2]-a[2])*u,ph=(x+y)/34;put(g,x,y,.12,g=>{g.save();g.globalAlpha*=.35;fill(g,box(-96,-20,210,62,26),'#0a0d12');g.restore();const p=shape([[-104,-30],[60,-32],[86,-14],[112,-13],[112,13],[86,14],[60,32],[-104,30]],14);to(g,p,'#8fd0ea',7);g.save();g.clip(p);fill(g,box(-60,-40,74,80),'#2f7fc4');for(let k=0;k<3;k++)ln(g,-100,Math.sin(ph+k*2.1)*24,58,Math.sin(ph+k*2.1)*24,5,'#ffffff8c');g.restore();to(g,box(108,-17,24,34,6),'#1f62c4',6)})}
 function banDap(g,x,y,w,h,ap,ten,mau){const k=1-.07*ap,dy=-16*ap;g.save();for(const [W,c] of muc?[[46,I],[32,'#8d949c']]:[[34,'#8d949c']])ln(g,x,60,x,y+dy,W,c);g.translate(x,y+dy);g.scale(k,k);const p=box(-w/2,-h/2,w,h,22);bongMem(g,()=>fill(g,p,'#30353c'),22-14*ap,14-10*ap);to(g,p,ap>.02?mix('#30353c',mau,.55*ap):'#30353c',8);
  if(h>w)for(let i=0;i<7;i++)ln(g,-w*.3,-h/2+34+i*(h-68)/6,w*.3,-h/2+34+i*(h-68)/6,9,'#6d757f');else for(let i=0;i<5;i++)ln(g,-w/2+34+i*(w-68)/4,-h*.28,-w/2+34+i*(w-68)/4,h*.28,11,'#6d757f');
  if(ap>.05){g.globalAlpha*=ap;edge(g,box(-w/2-14,-h/2-14,w+28,h+28,30),mau,11)}g.restore();
@@ -72,7 +75,7 @@ function banDap(g,x,y,w,h,ap,ten,mau){const k=1-.07*ap,dy=-16*ap;g.save();for(co
 function bandap(g,z,o){const q=luc(z),[hx,hy,ang,nh]=q.d;fill(g,box(0,0,RW,RH),muc?'#3f3a34':'#2c3138');fill(g,box(0,0,RW,210),muc?'#2e2a26':'#20242a');
  const tham=box(70,430,RW-140,430,40);to(g,tham,muc?'#57504a':'#3b424b',6);for(let i=0;i<9;i++)ln(g,110+i*85,470,110+i*85,826,5,muc?'#4a443f':'#343a43');
  to(g,box(92,330,92,300,24),muc?'#6b645b':'#4a525c',6);for(let i=0;i<5;i++)ln(g,112,372+i*52,164,372+i*52,9,'#8d949c'); // chỗ để chân trái
- banDap(g,PX,PY,232,148,q.P,'PHANH','#2f8f5b');banDap(g,GX,GY,104,262,q.G,'GA','#d8342a');
+ if(z.chai&&z.chai.length)chai(g,z.chai);const kt=z.ket!=null&&T>=+z.ket;banDap(g,PX,PY,232,148,kt?Math.min(.12,q.P):q.P,kt?'KẸT':'PHANH',kt?'#d8342a':'#2f8f5b');if(kt)edge(g,box(PX-130,PY-88,260,176,30),'#d8342a',11);banDap(g,GX,GY,104,262,q.G,'GA','#d8342a');
  // dấu chỗ gót phải đặt
  const dung=q.ten=='phanh'||q.ten=='ga',on=dung&&nh<.2;
  // chân trái: nghỉ ở chỗ để chân, hoặc đặt lên phanh ở dáng 'hai'

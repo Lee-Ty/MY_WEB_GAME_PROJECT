@@ -1736,3 +1736,188 @@ Mô tả: Theo luật, chỗ tầm nhìn bị che, khu đông dân cư, gần tr
 ### Bình luận ghim
 
 Biển cho 50 là mức cao nhất, không phải mức nên chạy. Hai bên kín xe đỗ thì đi chậm lại, chân để sẵn trên phanh.
+
+---
+
+## Video 63: mưa to, trú dưới gầm cầu vượt (nhóm B)
+
+### Facebook
+
+LUẬT: mưa to, dừng xe dưới gầm cầu được không?  
+🚦 Đang chạy thì mưa ập xuống, cả đám xe máy dừng lại dưới gầm cầu vượt.  
+Trường hợp 1 dừng ngay giữa làn, ô tô từ ngoài mưa vào phanh sát đuôi.  
+Trường hợp 2 nép sát lề, vẫn chiếm làn, xe phía sau phải vòng ra và bị quệt.  
+Trường hợp 3 tấp vào chỗ được dừng, mặc áo mưa rồi đi tiếp.  
+👀 Tua lại trường hợp 2, xe máy phía sau phải vòng ra vì ai.
+
+✅ Theo luật, không được dừng xe, đỗ xe dưới gầm cầu vượt, trừ nơi được phép.  
+💡 Thấy mây đen thì tấp vào chỗ được dừng mặc áo mưa trước, đừng đợi mưa to.  
+Mưa ập xuống, bạn hay dừng ở đâu? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT dừng đỗ xe: mưa to, trú gầm cầu được không? 🚦  
+Trường hợp 2 nép sát lề mà vẫn sai 👀  
+Theo luật, không được dừng xe dưới gầm cầu vượt.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật dừng đỗ xe: mưa to trú gầm cầu được không? #Shorts  
+Mô tả: Theo luật, không được dừng xe, đỗ xe dưới gầm cầu vượt, trừ nơi được phép.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Từ ngoài mưa chạy vào gầm cầu, mắt chưa kịp quen chỗ tối. Người đứng trú ở đó rất khó được nhìn thấy.
+
+---
+
+## Video 64: xe máy đi vào làn ô tô (nhóm A)
+
+### Facebook
+
+LUẬT: làn ô tô đang trống, xe máy đi nhờ được không?  
+🚦 Làn xe máy đông, nhích từng chút, bên kia vạch thì trống trơn.  
+Trường hợp 1 lấn hẳn sang làn ô tô, xe phía sau phanh gấp.  
+Trường hợp 2 chạy ngay trên vạch liền giữa hai làn, bị quệt tay lái.  
+Trường hợp 3 giữ làn, đi chậm cùng dòng xe.  
+👀 Tua lại trường hợp 2, hai bánh xe đang nằm ở đâu.
+
+✅ Theo luật, xe phải đi đúng làn đường quy định, chỉ chuyển làn ở nơi cho phép và phải báo trước.  
+💡 Làn trống là làn xe chạy nhanh. Ô tô tới sau lưng bạn chỉ mất một, hai giây.  
+Kẹt xe, bạn có hay lấn sang làn ô tô không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+
+### TikTok
+
+LUẬT làn đường: làn ô tô trống, xe máy đi nhờ được không? 🚦  
+Trường hợp 2 đi trên vạch cũng sai 👀  
+Theo luật, xe phải đi đúng làn đường quy định.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+
+### YouTube
+
+Tiêu đề: Luật làn đường: xe máy đi nhờ làn ô tô được không? #Shorts  
+Mô tả: Theo luật, xe phải đi đúng làn đường quy định, chỉ chuyển làn ở nơi cho phép và phải báo trước.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #VachKeDuong
+
+### Bình luận ghim
+
+Vạch liền giữa hai làn nghĩa là không được lấn sang, cũng không được chạy đè lên vạch.
+
+---
+
+## Video 65: đỗ xe sát ngã tư (nhóm A)
+
+### Facebook
+
+LUẬT: đỗ xe gần ngã tư phải cách mấy mét?  
+🚦 Hết chỗ, thấy góc ngã tư còn trống là tấp vào.  
+Trường hợp 1 đỗ ngay góc, che khuất, hai xe máy không thấy nhau.  
+Trường hợp 2 lùi lại còn cách 3 mét, xe tải rẽ phải không lọt.  
+Trường hợp 3 đỗ cách hơn 5 mét, sát lề.  
+👀 Tua lại trường hợp 1, đứng ở vị trí hai xe máy thì thấy được gì.
+
+✅ Theo luật, không được dừng, đỗ xe nơi đường giao nhau và trong phạm vi 5 mét tính từ mép đường giao nhau.  
+💡 Đỗ xong, bước ra góc đường nhìn lại: xe bạn có che mất người đang tới không?  
+Gần nhà bạn có góc ngã tư nào hay bị xe đỗ chắn không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### TikTok
+
+LUẬT dừng đỗ xe: cách ngã tư mấy mét mới đúng? 🚦  
+Trường hợp 2 đã lùi lại mà vẫn sai 👀  
+Theo luật, phải cách mép đường giao nhau hơn 5 mét.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### YouTube
+
+Tiêu đề: Luật dừng đỗ xe: đỗ gần ngã tư, cách mấy mét? #Shorts  
+Mô tả: Theo luật, không được dừng, đỗ xe nơi đường giao nhau và trong phạm vi 5 mét tính từ mép đường giao nhau.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #DungDoXe
+
+### Bình luận ghim
+
+Năm mét dài hơn một chiếc ô tô con một chút. Ước chừng bằng mắt thì chừa hơn một thân xe.
+
+---
+
+## Video 66: xe buýt ghé trạm, xe máy lách phải (nhóm B)
+
+### Facebook
+
+LUẬT: xe buýt đang đón khách, xe máy vượt bên nào?  
+🚦 Xe buýt dừng ở trạm, giữa xe và lề còn một khe hẹp.  
+Trường hợp 1 lách vào khe bên phải, đúng lúc khách bước xuống.  
+Trường hợp 2 vọt sang trái mà không nhìn gương, ô tô làn trong quệt phải.  
+Trường hợp 3 chờ một nhịp, nhìn gương, xi nhan rồi vượt bên trái.  
+👀 Tua lại trường hợp 1, cửa xe buýt mở lúc nào.
+
+✅ Theo luật, vượt xe thì phải vượt về bên trái, có báo hiệu và đủ khoảng cách an toàn.  
+💡 Thấy xe buýt ở trạm thì nghĩ ngay: sắp có người bước xuống từ bên phải.  
+Gặp xe buýt ghé trạm, bạn lách phải, vượt trái hay chờ? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT vượt xe: xe buýt ghé trạm, lách bên phải được không? 🚦  
+Trường hợp 2 vượt đúng bên mà vẫn bị quệt 👀  
+Theo luật, vượt xe thì phải vượt về bên trái.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật vượt xe: xe buýt ghé trạm, vượt bên nào? #Shorts  
+Mô tả: Theo luật, vượt xe thì phải vượt về bên trái, có báo hiệu và đủ khoảng cách an toàn.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Khe giữa xe buýt và lề là lối đi của khách, không phải lối đi của xe máy.
+
+---
+
+## Video 67: ô tô vượt xe đạp (nhóm B)
+
+### Facebook
+
+LUẬT: vượt xe đạp thì phải cách bao xa?  
+🚦 Đường nhỏ, phía trước là bác đi xe đạp đội nón lá.  
+Trường hợp 1 vượt sát nửa mét, bác giật mình, xe đạp ngã.  
+Trường hợp 2 vượt đúng lúc có xe ngược chiều, hai ô tô phanh đối đầu.  
+Trường hợp 3 đi chậm phía sau, chờ trống rồi vượt cách khoảng 1,5 mét.  
+👀 Tua lại trường hợp 1, ô tô không hề chạm vào xe đạp.
+
+✅ Theo luật, chỉ được vượt khi phía trước không có xe đi ngược chiều, và phải giữ khoảng cách an toàn.  
+💡 Khoảng 1,5 mét là mức nên chừa khi vượt xe đạp, đây là lời khuyên chứ không phải số trong luật.  
+Gặp xe đạp phía trước, bạn bấm còi hay chờ? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+LUẬT vượt xe: vượt xe đạp phải cách bao xa? 🚦  
+Trường hợp 1 không chạm mà người ta vẫn ngã 👀  
+Theo luật, có xe đi ngược chiều thì không được vượt.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Luật vượt xe: vượt xe đạp phải cách bao xa? #Shorts  
+Mô tả: Theo luật, chỉ được vượt khi phía trước không có xe đi ngược chiều, và phải giữ khoảng cách an toàn.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Xe đạp nhẹ, người lớn tuổi phản ứng chậm. Chờ thêm vài giây thì cả hai cùng yên tâm.

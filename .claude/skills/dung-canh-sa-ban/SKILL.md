@@ -122,6 +122,15 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 | Khoang xe nhìn từ trên, bé ngồi ghế nào | `thay_hieu/cong_cu/th8.py` |
 | Đường ngập, sóng nước, quay đầu một nhịp | `thay_hieu/cong_cu/th9.py` |
 | Vào chỗ đỗ trước cửa hàng, bàn chân và bàn đạp | `thay_hieu/cong_cu/th10.py` |
+| Cầu vượt bắc ngang, trú mưa dưới gầm | `cong_cu_top6/v63.py` |
+| Làn xe máy đông kín, làn ô tô trống, vạch liền | `cong_cu_top6/v64.py` |
+| Đỗ gần ngã tư, thước 5 m, xe tải rẽ phải | `cong_cu_top6/v65.py` |
+| Xe buýt ở trạm, khách bước xuống, vượt bên trái | `cong_cu_top6/v66.py` |
+| Vượt xe đạp trên đường 1 làn mỗi chiều | `cong_cu_top6/v67.py` |
+| Xe đỗ trong sân lùi ra, trẻ ngồi sau xe | `thay_hieu/cong_cu/th11.py` |
+| Đường đèo thẳng có rừng, xuống dốc, bàn phanh theo nhịp | `thay_hieu/cong_cu/th13.py` |
+| Dừng đèn đỏ sát nhau, xe tụt dốc, lách ra sau xe hỏng | `thay_hieu/cong_cu/th14.py` |
+| Cao tốc, chạy cạnh xe container, điểm mù | `thay_hieu/cong_cu/th15.py` |
 | Hẻm hẹp, lùi xe có người xi nhan, xe máy ngã | `cong_cu_top6/v21.py` |
 | Mở cửa xe, cửa dừng ở nấc hé, tài xế xuống xe | `cong_cu_top6/v22.py` |
 

@@ -2,6 +2,8 @@
 
 Viết ngày 27/12/2026. Mười bài đều lấy ô tô làm xe chính, không trùng các bài đã có ở kênh Chính. Mỗi bài nhắm 38 – 45 giây. Đã dựng: **bài 1** (`thayhieu1_liec_dien_thoai_3_giay.json`), **bài 2** (`thayhieu2_mua_to_den_khan_cap.json`), **bài 3** (`thayhieu3_ket_xe_lan_khan_cap.json`), **bài 4** (`thayhieu4_nga_tu_khong_den.json`), **bài 5** (`thayhieu5_re_phai_sot_xe_may.json`), **bài 6** (`thayhieu6_chuyen_hai_lan_mot_luc.json`), **bài 7** (`thayhieu7_ban_dem_bat_pha.json`), **bài 8** (`thayhieu8_cho_con_nho_ngoi_ghe_nao.json`), **bài 9** (`thayhieu9_duong_ngap.json`), **bài 10** (`thayhieu10_dap_nham_chan_ga.json`). Đã dựng đủ 10 bài.
 
+Bài 11 – 15 (viết và dựng đêm 28/12/2026): xem `../KICH_BAN_BO_SUNG_28_12.md`.
+
 **Đánh số riêng:** bộ này có số thứ tự của riêng kênh Thầy Hiếu, bắt đầu từ 1, không nối vào số video của kênh Chính.
 - File cảnh: `data/video_mau/thay_hieu/thayhieuN_<ten>.json` (N là số bài ở đây).
 - Caption: `data/video_mau/CAPTION_THAY_HIEU.md`, mục `## Bài riêng N: ...`.

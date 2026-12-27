@@ -2677,3 +2677,218 @@ Thầy dặn: Gót ở phanh, mũi xoay sang ga.
 ### Bình luận ghim
 
 Tập lúc xe tắt máy: gót giữ yên, xoay mũi chân qua lại giữa phanh và ga hai mươi lần. Quen chân rồi thì lúc hoảng vẫn đúng chỗ.
+
+---
+
+## Bài riêng 11: trước khi lùi xe nhìn những đâu (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: lùi xe an toàn  
+"Thầy ơi, xe em có camera lùi rồi, cần gì xuống nhìn nữa?"
+
+👨‍🏫 Thầy trả lời: vẫn cần. Theo luật, khi lùi xe phải quan sát phía sau, có tín hiệu lùi và chỉ lùi khi thấy an toàn. Camera chỉ thấy một phần phía sau xe.  
+⚠️ Lỗi hay gặp: lên xe là lùi luôn. Trẻ nhỏ ngồi thấp hơn kính sau, trên ghế lái không có cách nào thấy được.
+
+✍️ THẦY DẶN:  
+1. Đi một vòng quanh xe trước khi lên lái.  
+2. Nhà có trẻ nhỏ thì biết chắc con đang đứng ở đâu.  
+3. Lùi thật chậm, nhìn cả hai gương và camera.
+
+Lần gần nhất lùi xe ra khỏi nhà, bạn có đi vòng ra sau nhìn không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: lùi xe an toàn  
+"Thầy ơi, xe em có camera lùi rồi, cần gì xuống nhìn nữa?"  
+Thầy trả lời: vẫn cần. Camera chỉ thấy một phần.  
+✍️ Thầy dặn: Đi một vòng quanh xe rồi mới lùi.  
+Trước khi lùi xe, bạn nhìn những đâu? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: trước khi lùi, nhìn những đâu? #Shorts  
+Mô tả: "Thầy ơi, xe em có camera lùi rồi, cần gì xuống nhìn nữa?" Thầy trả lời: vẫn cần. Theo luật, khi lùi xe phải quan sát phía sau, có tín hiệu lùi và chỉ lùi khi thấy an toàn. Camera chỉ thấy một phần phía sau xe.  
+Thầy dặn: Đi một vòng quanh xe rồi mới lùi.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Một vòng quanh xe mất chừng mười giây. Tiện thể nhìn luôn bốn bánh xe và vật nằm dưới gầm.
+
+---
+
+## Bài riêng 12: chai nước lăn vào chân phanh (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: kỹ năng an toàn trong khoang lái  
+"Thầy ơi, chai nước để dưới sàn có sao đâu?"
+
+👨‍🏫 Thầy trả lời: có. Chai lăn vào gầm bàn phanh thì em đạp mạnh mấy cũng không xuống.  
+⚠️ Lỗi hay gặp: vừa chạy vừa cúi xuống nhặt. Mắt rời khỏi đường một giây là xe đã lệch làn.
+
+✍️ THẦY DẶN:  
+1. Dọn sàn bên người lái trước khi lăn bánh.  
+2. Chai nước để hộc cửa hoặc hộc giữa.  
+3. Có đồ lăn thì tấp vào, dừng hẳn rồi mới nhặt.
+
+Ngay lúc này, dưới chân ghế lái xe bạn đang có gì? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: kỹ năng an toàn trong khoang lái  
+"Thầy ơi, chai nước để dưới sàn có sao đâu?"  
+Thầy trả lời: có. Nó lăn vào gầm bàn phanh là hết phanh.  
+✍️ Thầy dặn: Dọn sàn trước khi lăn bánh.  
+Dưới chân ghế lái xe bạn đang có gì? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: chai nước lăn, kẹt chân phanh? #Shorts  
+Mô tả: "Thầy ơi, chai nước để dưới sàn có sao đâu?" Thầy trả lời: có. Chai lăn vào gầm bàn phanh thì em đạp mạnh mấy cũng không xuống.  
+Thầy dặn: Dọn sàn trước khi lăn bánh.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Thảm lót sàn không có móc giữ cũng trượt lên chèn bàn đạp được. Kiểm tra luôn thảm khi dọn xe.
+
+---
+
+## Bài riêng 13: đổ đèo dài, dùng phanh thế nào (nhóm C)
+
+### Facebook
+
+📘 Học luật lái xe: kỹ năng phanh khi xuống dốc dài  
+"Thầy ơi, đổ đèo em cứ rà phanh suốt cho chắc được không?"
+
+👨‍🏫 Thầy trả lời: đừng. Rà phanh suốt thì má phanh nóng, tới lúc cần lại không ăn.  
+⚠️ Lỗi hay gặp: về N cho xe trôi đỡ xăng. Máy không ghì xe nữa, xe trôi mỗi lúc một nhanh.
+
+✍️ THẦY DẶN:  
+1. Về số thấp ngay từ đỉnh dốc cho máy ghì xe.  
+2. Phanh một nhịp cho chậm lại, rồi nhả hẳn.  
+3. Có mùi khét thì dừng chỗ an toàn, chờ phanh nguội.
+
+Xe bạn đổ đèo hay để số mấy? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: kỹ năng phanh khi xuống dốc dài  
+"Thầy ơi, đổ đèo em cứ rà phanh suốt cho chắc được không?"  
+Thầy trả lời: đừng. Phanh nóng là hết ăn.  
+✍️ Thầy dặn: Số thấp ghì xe, phanh từng nhịp.  
+Đổ đèo bạn hay để số mấy? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đổ đèo dài, rà phanh suốt được không? #Shorts  
+Mô tả: "Thầy ơi, đổ đèo em cứ rà phanh suốt cho chắc được không?" Thầy trả lời: đừng. Rà phanh suốt thì má phanh nóng, tới lúc cần lại không ăn.  
+Thầy dặn: Số thấp ghì xe, phanh từng nhịp.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Xe số tự động cũng có số thấp: L, 2, hoặc chế độ sang số tay. Xem sách hướng dẫn của xe trước khi đi đèo.
+
+---
+
+## Bài riêng 14: dừng đèn đỏ cách xe trước bao xa (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: khoảng cách khi dừng chờ đèn  
+"Thầy ơi, dừng đèn đỏ thì đứng cách xe trước bao nhiêu là vừa?"
+
+👨‍🏫 Thầy trả lời: đứng sao cho em còn thấy bánh sau của xe trước, chừng 4 mét.  
+⚠️ Lỗi hay gặp: dừng sát đuôi cho gọn. Xe trước tụt dốc một chút là trúng, xe sau húc nhẹ là dồn toa.
+
+✍️ THẦY DẶN:  
+1. Dừng khi còn thấy bánh sau xe trước.  
+2. Đường dốc thì chừa xa hơn.  
+3. Liếc gương tới khi xe phía sau dừng hẳn.
+
+Ôn bài: ngồi trong xe bạn, thấy bánh sau xe trước là cách khoảng mấy mét? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: khoảng cách khi dừng chờ đèn  
+"Thầy ơi, dừng đèn đỏ thì đứng cách xe trước bao nhiêu là vừa?"  
+Thầy trả lời: còn thấy bánh sau xe trước là vừa.  
+✍️ Thầy dặn: Chừa chỗ để còn lách ra được.  
+Bạn hay dừng cách xe trước bao xa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: dừng đèn đỏ, cách xe trước bao xa? #Shorts  
+Mô tả: "Thầy ơi, dừng đèn đỏ thì đứng cách xe trước bao nhiêu là vừa?" Thầy trả lời: đứng sao cho em còn thấy bánh sau của xe trước, chừng 4 mét.  
+Thầy dặn: Chừa chỗ để còn lách ra được.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Mẹo này để ước lượng nhanh, không phải số trong luật. Xe cao, ghế cao thì khoảng cách thấy được bánh sẽ khác.
+
+---
+
+## Bài riêng 15: chạy cạnh xe container (nhóm C)
+
+### Facebook
+
+📘 Học luật lái xe: chuyển làn, điểm mù của xe lớn  
+"Thầy ơi, chạy song song xe container cho chắc, sao lại nguy?"
+
+👨‍🏫 Thầy trả lời: vì em nằm trong điểm mù của họ. Theo luật, chuyển làn phải đủ khoảng cách an toàn, nhưng tài xế không thấy thì không biết là có em ở đó.  
+⚠️ Lỗi hay gặp: thấy container xi nhan mà vẫn cố tăng tốc chen lên. Thùng dài, đang sang làn thì rất khó dừng lại.
+
+✍️ THẦY DẶN:  
+1. Không chạy song song với xe lớn.  
+2. Ở hẳn phía sau, giữ khoảng cách.  
+3. Vượt thì vượt một mạch, qua hẳn đầu xe mới thôi.
+
+Ôn bài: làm sao biết tài xế xe lớn có thấy bạn hay không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: chuyển làn, điểm mù của xe lớn  
+"Thầy ơi, chạy song song xe container cho chắc, sao lại nguy?"  
+Thầy trả lời: vì em đang ở trong điểm mù của họ.  
+✍️ Thầy dặn: Ở hẳn phía sau, hoặc vượt hẳn.  
+Làm sao biết tài xế xe lớn có thấy bạn không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: chạy cạnh xe container, sao nguy? #Shorts  
+Mô tả: "Thầy ơi, chạy song song xe container cho chắc, sao lại nguy?" Thầy trả lời: vì em nằm trong điểm mù của họ. Theo luật, chuyển làn phải đủ khoảng cách an toàn, nhưng tài xế không thấy thì không biết là có em ở đó.  
+Thầy dặn: Ở hẳn phía sau, hoặc vượt hẳn.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Đáp án ôn bài: nhìn gương của xe đó. Không thấy mặt tài xế trong gương thì họ cũng không thấy bạn.

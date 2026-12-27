@@ -1,16 +1,25 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (28/12/2026, lần 151): vẽ thêm hình trong app; video 55, 60, bài riêng 8, 9, 10 của Thầy Hiếu (dựng online)
+## Mới nhất (28/12/2026, lần 152): thêm 10 tình huống: video 63 – 67, bài riêng 11 – 15 của Thầy Hiếu (dựng online)
+- Người dùng (đêm 28/12): "có thể làm thêm 10 tình huống nữa cho tới sáng, phân tích kỹ càng và đừng để lỗi map và các biển báo". Kịch bản: `data/video_mau/KICH_BAN_BO_SUNG_28_12.md`.
+- **Kênh Chính**: 63 trú gầm cầu (la, va chạm cố ý `l2_m|l2_o`), 64 xe máy đi làn ô tô (tim, `r2|l2_o`), 65 đỗ sát ngã tư (hoe, `l1_a|l1_b`), 66 xe buýt ghé trạm (ngoc, `r2|l2_o`), 67 vượt sát xe đạp (dem, 0 va chạm). Bộ sinh `cong_cu_top6/v63.py` … `v67.py`.
+- **Thầy Hiếu**: 11 trước khi lùi (tim, 0 va chạm, dừng hình trước khi chạm em nhỏ), 12 chai nước kẹt phanh (hoe, `r1|l1_t`), 13 đổ đèo (son, `r1|l1_tk`), 14 dừng đèn đỏ (la, `r1|l1_t`, `r2|l2_s`), 15 chạy cạnh container (ngoc, `r2|l2_c`). Bộ sinh `thay_hieu/cong_cu/th11.py` … `th15.py`, hàm chung `thc.py`.
+- App: khung bàn đạp có chai nước và bàn phanh bị kẹt (`z.chai`, `z.ket`, `trongxe.js`). Bài cũ giống hệt ở các mốc đã so.
+- Các phép kiểm của skill đạt, xem ảnh nhiều mốc, đã xuất trọn MP4 cả mười bài trên máy online. Chưa có ai nghe bằng tai.
+- **Chưa đối chiếu chữ gốc**: Điều 18 phần gầm cầu vượt (video 63), Điều 14 (video 66, 67); mới đối chiếu qua thuvienphapluat.vn, VnExpress.
+- Bản trước: `history/app_v169.html`. **Bản kế tiếp lưu thành `history/app_v170.html`.**
+
+## Trước đó (28/12/2026, lần 151): vẽ thêm hình trong app; video 55, 60, bài riêng 8, 9, 10 của Thầy Hiếu (dựng online)
 - **App, hình mới trên map** (`matduong.js`): ổ gà (`oga`), đá dăm rơi vãi (`dadam`), vùng nước ngập (`ngap`, xe lội nước tự có sóng, chạy nhanh thì nước bắn lên đầu xe); người đi bộ kiểu `bong` (quả bóng lăn), `chau` (chậu hoa); tòa nhà kiểu `cauvuot` (mặt cầu vượt, thấy xe dưới gầm). Vẽ cho cả ba kiểu hình.
 - **App, khung nhìn trong xe** (`trongxe.js`): `z.nhin="khoang"` khoang xe nhìn từ trên (bé được mẹ bế, đứng sau, ngồi ghế trẻ em); `z.nhin="bandap"` bàn chân và hai bàn đạp.
 - Bài cũ không đổi: so từng điểm ảnh bài 23, 32, 46, 48, 49 ở cả hai kênh, giống hệt.
 - **Video 55** `video55_o_ga_truoc_mat.json` (`v55.py`), màu son, va chạm cố ý `r1|l1_o`. **Video 60** `video60_xe_do_kin_le.json` (`v60.py`), màu cham: hai trường hợp sai dừng hình trước khi chạm, xe không bao giờ chạm đứa trẻ, 0 va chạm; số mét là ước tính.
 - **Bài riêng 8** `thayhieu8_cho_con_nho_ngoi_ghe_nao.json` (màu hong), **9** `thayhieu9_duong_ngap.json` (màu ngoc, nhãn VẪN SAI, ĐÚNG CÁCH), **10** `thayhieu10_dap_nham_chan_ga.json` (màu dem, nhãn SAI CÁCH, ĐÚNG CÁCH, không gắn điều luật; xe húc chậu hoa `r1|l1_c3`).
 - Các phép kiểm của skill đạt, xem ảnh nhiều mốc, `quick_check.js` 0 lỗi JS, đã xuất trọn MP4 cả năm bài trên máy online. Chưa có ai nghe bằng tai.
-- Bản trước: `history/app_v168.html`. **Bản kế tiếp lưu thành `history/app_v169.html`.**
+- Bản trước: `history/app_v168.html`.
 
 ## Trước đó (28/12/2026, lần 150): video 61, 62 và bài riêng 6, 7 của Thầy Hiếu (dựng online)
-- **Video 61** `video61_hai_lon_bia_chay_cham.json` (`v61.py`), màu tim, phố buổi tối: TH1 phản xạ trễ, đâm đuôi (va chạm cố ý `r1|l1_t`); TH2 nghỉ nửa tiếng, chạy 25 km/h, xe trôi qua tim đường; TH3 để xe lại, gọi xe về. 41,4 giây kể cả tựa đề.
+- **Video 61** `video61_hai_lon_bia_chay_cham.json` (`v61.py`), màu tim, phố buổi tối: TH1 phản xạ trễ, đâm đuôi (va chạm cố ý `r1|l1_t`); TH2 nghỉ nửa tiếng, chạy 25 km/h, xe trôi qua tim đường; TH3 để xe lại, gọi xe về. 42,1 giây kể cả tựa đề.
 - **Video 62** `video62_va_quet_nhe.json` (`v62.py`), màu dem: TH1 đứng cãi giữa làn, xe sau đâm đuôi (cố ý `r1|l1_s`, không chạm người); TH2 bỏ đi, bị đuổi theo ép đầu; TH3 đèn khẩn cấp, biển W.233, chụp ảnh, vào lề, báo công an. 44,4 giây kể cả tựa đề. Viết theo Điều 80 hiện hành.
 - **Bài riêng 6** `thay_hieu/thayhieu6_chuyen_hai_lan_mot_luc.json` (`th6.py`), màu son: phố 3 làn mỗi chiều; TH1 cắt chéo hai làn; TH2 nhìn gương một lần, quệt xe trong điểm mù (cố ý `r2|l2_p`); TH3 từng làn một, gương phải, rồi rẽ phải ở ngã tư. 44,3 giây kể cả tựa đề.
 - **Bài riêng 7** `thay_hieu/thayhieu7_ban_dem_bat_pha.json` (`th7.py`), màu la, ban đêm: TH1 để pha trong phố; TH2 pha trả lại, suýt đối đầu; TH3 vắng thì pha, có xe thì hạ. 37,1 giây kể cả tựa đề, 0 va chạm.

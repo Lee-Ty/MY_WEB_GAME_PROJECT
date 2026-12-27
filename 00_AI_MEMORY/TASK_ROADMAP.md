@@ -7,7 +7,8 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 - [ ] (28/12/2026) Duyệt lần 150: video 61, 62, bài riêng 6, 7 của Thầy Hiếu.
 - [ ] (28/12/2026) Duyệt lần 149: video 58, 59, bài riêng 5 của Thầy Hiếu (dựng online, đã xuất thử MP4, chưa ai nghe).
 - [x] (28/12/2026) Dựng đủ 12 bài còn lại: kênh Chính 53 – 62, Thầy Hiếu 1 – 10.
-- [ ] (28/12/2026) Thêm 10 tình huống mới (người dùng, đêm 28/12): đang làm.
+- [x] (28/12/2026) Thêm 10 tình huống mới (người dùng, đêm 28/12): video 63 – 67, bài riêng 11 – 15.
+- [ ] (28/12/2026) Duyệt lần 152: 10 bài thêm. Trước khi đăng video 63, 66, 67 phải đối chiếu chữ gốc Điều 14, Điều 18 khoản 4.
 - [ ] (28/12/2026) Duyệt lần 148: video 56, bài riêng 4 của Thầy Hiếu.
 - [ ] (28/12/2026) Duyệt lần 147: video 57, bài riêng 2 của Thầy Hiếu.
 - [ ] (27/12/2026) Duyệt lần 146: video 54, bài riêng 1 của Thầy Hiếu.

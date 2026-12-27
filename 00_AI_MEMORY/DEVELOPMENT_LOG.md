@@ -15,6 +15,12 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 152): thêm 10 tình huống: video 63 – 67, bài riêng 11 – 15 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v169.html`)
+- Xe đỗ rồi lùi ra: nếu điểm thứ hai nằm phía đuôi ngay từ đầu thì app tưởng đó là hướng đầu xe, xe quay ngược và chạy tới. Phải nhích tới nửa mét trước (`lui()` trong `th11.py`).
+- Xe đứng chờ rồi bẻ lái ra ngay: tách hai bản nối tiếp cùng chỗ (`r3`, `r3b` trong `th14.py`), không thì xe chéo ngay lúc còn đứng.
+- `P(x, y, v)`: v là tốc độ của chặng đi TỚI điểm đó; tốc độ điểm đầu tiên không tính.
+- Người và xe chỉ cần chạm mép là app báo va chạm: khách bước xuống xe buýt phải xuất phát ngoài thân xe.
+
 ## 28/12/2026 (lần 151): vẽ thêm hình trong app; video 55, 60, bài riêng 8, 9, 10 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v168.html`)
 - Dừng hình giữa cảnh: `dong_bang()` trong `v60.py` lấy vị trí đúng giây đó (`vitri.py`), ẩn xe đang chạy (`hideAt`), thay bằng bản sao đứng yên. Không cần sửa app.
 - Muốn xe húc vào vật mà vẫn có hiệu ứng va chạm: vật phải là một "xe" trong danh sách (chậu hoa là người đi bộ kiểu `chau`), vì app chỉ xét va chạm giữa các xe.
