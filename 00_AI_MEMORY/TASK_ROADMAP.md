@@ -3,6 +3,13 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (28/12/2026, người dùng giao, không cần hỏi lại) Dựng nốt 12 bài: kênh Chính 55, 58 – 62; Thầy Hiếu 5 – 10. `v58.py` đang dở (ghi chú ở đầu file). Video 55, 60 và bài riêng 8, 9, 10 phải vẽ thêm hình trong app cho cả hai kênh.
+- [ ] (28/12/2026) Duyệt lần 148: video 56, bài riêng 4 của Thầy Hiếu.
+- [ ] (28/12/2026) Duyệt lần 147: video 57, bài riêng 2 của Thầy Hiếu.
+- [ ] (27/12/2026) Duyệt lần 146: video 54, bài riêng 1 của Thầy Hiếu.
+- [ ] (27/12/2026) Duyệt lần 145: video 53 và bài riêng 3 của Thầy Hiếu; số bài riêng `thayhieuN_`.
+- [ ] (27/12/2026) Chọn bài dựng tiếp: kênh Chính 55, 58 – 62, Thầy Hiếu 5 – 10. Video 55, 60 và bài riêng 8, 9, 10 phải vẽ thêm hình trong app.
+- [ ] (27/12/2026) Duyệt bài 51 bản `_3` (khe quay đầu nét đứt, miệng hẻm không vạch); quyết có sửa miệng hẻm bài 30, 50 theo không.
 - [ ] (23/12/2026) Duyệt lần 144: bài 49 bản `_2` (biển W.224, góc nhìn người lái xe máy).
 - [ ] (22/12/2026) Duyệt lần 140 – 143: bài 48 bản `_4` (đầu Mỹ 40 feet trắng, góc nhìn ghế tài xế, bóng x-ray).
 - [ ] (22/12/2026) Duyệt bài 47 bản 3 (đèn theo mẫu, dấu ✗); bài 7, 40, 50, 51 bản mới (xe không cán lề).

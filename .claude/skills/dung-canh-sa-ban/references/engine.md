@@ -9,13 +9,13 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 - Nửa bề rộng đường `hw` = số làn × 3,5 + 0,4 (+ medW/2).
 - Ngã tư hai đường 2 làn: vạch dừng chiều đi lên ở khoảng y = 13,2.
 - Sông, cầu (app từ lần 103): `obj('river', x, y, r, w=dài dọc dòng, len=bề rộng sông, bank=3, flow=.6)` và `obj('bridge', x, y, r, w=rộng mặt cầu, len=dài cầu, shadow=2.4)`; cả hai vẽ dưới mặt đường. Đặt cầu dài hơn bề rộng sông vài mét, rộng hơn mặt đường 2–3 m (lề bộ hành, lan can). Mẫu: `cong_cu_top6/v32.py`.
-- Hẻm, ngõ nhỏ: vẽ bằng dải `ramp` (rộng 3–4,5 m, `verge='side'`), KHÔNG dùng `road` loại `h`: đường giao nhau tự kẻ vạch đi bộ hai bên và cắt tim đường chính, trông thành ngã ba lớn (người dùng chê ở bài 30). Mẫu: `cong_cu_top6/v30.py`.
+- Hẻm, ngõ nhỏ: vẽ bằng dải `ramp` (rộng 3–4,5 m, `verge='side'`), KHÔNG dùng `road` loại `h`: đường giao nhau tự kẻ vạch đi bộ hai bên và cắt tim đường chính, trông thành ngã ba lớn (người dùng chê ở bài 30). Mẫu: `cong_cu_top6/v30.py`. **Miệng hẻm không có vạch** (người dùng, 27/12/2026, bài 51): app kẻ vạch mép trắng của đường lớn chạy ngang miệng hẻm, nên phủ thêm một `ramp` nhựa w=1, dài bằng bề rộng hẻm, tim ở `hw - .35`, đứng SAU vật hẻm. Mẫu: `cong_cu_top6/va51.py`.
 - Lối ra cao tốc: vạch mép phải (liền) của cao tốc không được kéo qua đoạn vát và làn giảm tốc, nếu không xe rẽ ra sẽ đè nét liền (người dùng chê ở bài 33). Xe sang làn giảm tốc trong đoạn vát. Mẫu: `cong_cu_top6/v33.py`.
 - Làn xe máy hẹp: `road` của app chia làn đều 3,5 m, nên dùng `lanes=2, lane='solid'` rồi đặt mỗi bên một `ramp` w=2,3 m ở x=±4,75 (`verge='side', vergeSide='right', vergeW=1.75`, bên trái `r=180`) phủ lề lên phần thừa; tim làn xe máy là x=±4,65. `ramp` đứng trước chữ, mũi tên trong danh sách vật. Mẫu: `cong_cu_top6/v31b.py`.
 - Chữ ngang cho tài xế đọc (`r=0`, chiều ngược `r=180`): từ dài xếp dọc bằng `\n`, từ trước ở trên (`'XE\nMÁY'`, cỡ 0,74 vừa làn 2,3 m).
 - Vật có `tOn` dùng biển tự vẽ: đặt thêm một tấm cùng mã ngoài khung, không hẹn giờ, để app nạp sẵn ảnh.
 - Đoạn vát của lối ra: làn khẩn cấp phải nối liền bằng mặt nhựa nở dần tới hộ lan (`ramp` có `w`, `w1`), không thì lộ nền lề màu be (người dùng báo lỗi ở bài 33, 18/12/2026). Mẫu: `cong_cu_top6/va33.py`. Soi thêm ảnh cỡ lớn ngay tại đoạn vát.
-- Chỗ quay đầu ở khe mở dải phân cách (`medOpen`): vạch vàng hai bên khe phải là NÉT ĐỨT (người dùng, 19/12/2026, bài 39). App vẫn kẻ liền qua khe, nên phủ `ramp` nhựa rồi kẻ lại bằng `chevron` vàng hẹp. Mẫu: `cong_cu_top6/va39.py`.
+- Chỗ quay đầu ở khe mở dải phân cách (`medOpen`): vạch vàng hai bên khe phải là NÉT ĐỨT (người dùng, 19/12/2026, bài 39). App vẫn kẻ liền qua khe, nên phủ `ramp` nhựa (tim đặt đúng tim vạch, không thì sót sợi vàng mảnh ở mép) rồi kẻ lại từng nét. Làm cho MỌI khe trong `medOpen`; bài 51 lại sót lỗi này. Mẫu: `cong_cu_top6/va51.py` (nét dày đúng bằng vạch app; `va39.py` là cách cũ, nét dày hơn).
 - **Màu vạch (người dùng chốt, 19/12/2026): TRẮNG phân làn cùng chiều, VÀNG phân hai chiều xe chạy.** Áp cho mọi vạch liền, đứt, đơn, kép; vạch mép đường vẫn trắng. `road` của app tự kẻ đúng. Khi ghép tim đường bằng `ramp` mảnh (w=.02, cao tốc, cầu, đèo, quốc lộ) thì PHẢI thêm `edgeCol='yellow'` (app từ lần 116; mặc định trắng), ví dụ tim liền kép: `ramp(-.17, ..., w=.02, edgeL='solid', edgeR='none', edgeW=.14, edgeCol='yellow')` và một dải nữa ở `.17`. Đường một chiều, hoặc hai chiều có dải phân cách giữa, thì các vạch giữa làn đều trắng. `kiem_tra.py` báo LỖI nếu vạch trắng nằm giữa hai dòng xe ngược chiều.
 - Vạch phân làn xe buýt phải màu TRẮNG (người dùng, 19/12/2026, bài 39); app chỉ kẻ vàng, nên phủ `ramp` có `edgeL` trắng lên. Mẫu: `cong_cu_top6/va39b.py`. Chữ trong cảnh đừng gọi là "vạch vàng".
 - Chữ trên làn dọc (`roadtext`): đặt `r=-90`, `w` = chiều dài chữ dọc theo làn, để chữ chạy theo làn và không lấn ra ngoài.
@@ -24,6 +24,7 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 
 ## 2. Lịch trình `pts`
 - `P(x, y, v, wait, sig, go)`: `v` là km/h trên chặng **đi tới** điểm đó; `sig` 'L' 'R' 'H' (khẩn cấp) có hiệu lực từ điểm đó; `wait` giây đứng lại; `go` giờ tuyệt đối mới được đi tiếp.
+- Cảnh có va chạm: đặt `S['crash']['vol']` khoảng .4 – .45 (`tron_am` để .65, cộng tiếng còi hoặc tiếng xe ngã thì chạm trần; đo ở video 54 và bài riêng 4 của Thầy Hiếu, 28/12/2026).
 - `end='stop'` đứng lại ở điểm cuối, nhưng xe bắt đầu giảm tốc từ rất xa (khoảng 4 m/s²). Muốn giữ tốc độ rồi phanh gấp thì dùng `end='hide'` với chặng cuối 0 km/h. `wait` và `go` cũng làm xe giảm tốc sớm như vậy.
 - `keep=True` giữ khoảng cách với xe trước, nhưng coi cả xe sát bên là "phía trước" nên dễ kẹt. Xe chính và xe ưu tiên để `keep=False`.
 - App bo góc và làm mượt đường đi: góc lớn cần thêm điểm trung gian. Khi đổi làn, để 15–20 m ở 80 km/h.

@@ -1,4 +1,4 @@
-# Caption tổng hợp video 12 – 52 (một file duy nhất, 19/12/2026, thêm bài 47 – 52 ngày 22/12/2026)
+# Caption tổng hợp video 12 – 57 (một file duy nhất, 19/12/2026, thêm bài 47 – 52 ngày 22/12/2026, bài 53, 54 ngày 27/12/2026, bài 56, 57 ngày 28/12/2026)
 
 Mọi caption đã đưa về **đúng mẫu người dùng gửi 19/12/2026**:
 - Facebook: dòng 1 `LUẬT: câu hỏi?` (không emoji), dòng 2 `🚦 bối cảnh`, mỗi trường hợp một dòng, `👀 Tua lại ...`, cách một dòng, `✅ Theo luật, ...`, `💡 ...`, câu hỏi mời bình luận kèm `👇`, cách một dòng, hashtag.
@@ -1366,3 +1366,151 @@ Mô tả: Theo luật, trời mưa, đường trơn phải giảm tốc độ v�
 ### Bình luận ghim
 
 Các con số 5, 12, 24 mét là ví dụ trong clip, luật không ghi sẵn số mét cho tốc độ này. Đường càng trơn thì càng phải cách xa hơn.
+
+---
+
+## Video 53: đèn đỏ còn 3 giây (nhóm A)
+
+### Facebook
+
+LUẬT: đèn đỏ còn 3 giây, đi luôn được chưa?  
+🚦 Đồng hồ đếm 3, 2, 1 là cả hàng xe đã rồ ga.  
+Trường hợp 1 vọt đi sớm, gặp ô tô đường ngang đang chạy vét đèn vàng.  
+Trường hợp 2 không đi, chỉ nhích lên một chút, vẫn sai.  
+Trường hợp 3 đứng sau vạch, xanh rồi còn nhìn thêm một nhịp.  
+👀 Tua lại trường hợp 1, nhìn đèn của đường ngang lúc xe máy vọt đi.
+
+✅ Theo luật, đèn đỏ là cấm đi, còn 1 giây cũng là đỏ. Phải dừng trước vạch dừng.  
+💡 Đèn vừa xanh thì nhìn trái, nhìn phải rồi hãy đi. Một giây đó tránh được người vượt đèn đỏ.  
+Đèn còn 3 giây, xe sau bấm còi giục, bạn đi hay đứng? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT đèn đỏ: còn 3 giây, đi luôn được chưa? 🚦  
+Trường hợp 2 chỉ nhích lên một chút mà vẫn sai 👀  
+Theo luật, đèn đỏ là cấm đi, còn 1 giây cũng là đỏ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật đèn đỏ: còn 3 giây, đi luôn được chưa? #Shorts  
+Mô tả: Theo luật, đèn đỏ là cấm đi, còn 1 giây cũng là đỏ. Phải dừng trước vạch dừng, chừa vạch cho người đi bộ.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Ba giây cuối của đèn đỏ bên mình thường là đèn vàng của đường ngang, đúng lúc xe bên kia chạy vét. Đứng sau vạch dừng, xanh hẳn rồi hãy đi.
+
+---
+
+## Video 54: xi nhan rồi rẽ luôn (nhóm B)
+
+### Facebook
+
+LUẬT: bật xi nhan rồi, rẽ luôn được chưa?  
+🚦 Xe máy chạy sát lề phải, hẻm nhà ở bên trái đường.  
+Trường hợp 1 vừa bật xi nhan vừa cắt ngang, ô tô phía sau không kịp phanh.  
+Trường hợp 2 xi nhan trước 3 giây, vẫn bị quệt.  
+Trường hợp 3 báo, nhìn gương, sang dần rồi mới rẽ.  
+👀 Tua lại trường hợp 2, nhìn phía sau bên trái lúc xi nhan đang nháy.
+
+✅ Theo luật, trước khi rẽ phải quan sát, giữ khoảng cách với xe phía sau, giảm tốc và có tín hiệu báo rẽ.  
+💡 Xi nhan chỉ báo ý định, không mở đường cho bạn. Nhìn gương, ngoái đầu, thấy trống rồi hãy sang.  
+Bạn hay nhìn gương trước hay bật xi nhan trước? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT chuyển hướng: bật xi nhan rồi, rẽ luôn được chưa? 🚦  
+Trường hợp 2 xi nhan sớm mà vẫn bị quệt 👀  
+Theo luật, phải quan sát rồi mới được rẽ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật chuyển hướng: xi nhan rồi, rẽ luôn được chưa? #Shorts  
+Mô tả: Theo luật, trước khi rẽ phải quan sát, giữ khoảng cách với xe phía sau, giảm tốc và có tín hiệu báo rẽ.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Bốn bước rẽ trái: bật xi nhan sớm, nhìn gương và ngoái đầu, sang dần về phía tim đường, chờ xe ngược chiều qua rồi mới rẽ. Đủ bốn bước chỉ mất vài giây.
+
+---
+
+## Video 56: bản đồ chỉ xe máy vào đường cấm (nhóm C)
+
+### Facebook
+
+LUẬT: biển cấm xe máy mà bản đồ bảo đi thẳng, nghe ai?  
+🚦 Chỗ tách nhánh: đi thẳng là lên cao tốc, nhánh phải là đường gom cho xe máy.  
+Trường hợp 1 nghe bản đồ đi thẳng, xe tải 80 km/h lướt sát bên.  
+Trường hợp 2 biết mình nhầm, quay đầu chạy ngược ra.  
+Trường hợp 3 đọc biển từ xa, rẽ sang đường gom.  
+👀 Tua lại trường hợp 1, biển cấm xe máy hiện ra lúc nào.
+
+✅ Theo luật, xe máy không được đi trên đường cao tốc, và không được quay đầu xe trên đường cao tốc.  
+💡 Trước khi đi, mở bản đồ chọn chế độ xe máy. Tới chỗ tách nhánh thì tin biển trước, tin bản đồ sau.  
+Bạn đã bao giờ bị bản đồ chỉ nhầm đường chưa? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT biển cấm xe máy: bản đồ bảo đi thẳng, nghe ai? 🚦  
+Trường hợp 2 sửa sai mà còn nguy hiểm hơn 👀  
+Theo luật, xe máy không được đi trên đường cao tốc.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật biển cấm xe máy: bản đồ bảo đi thẳng, nghe ai? #Shorts  
+Mô tả: Theo luật, xe máy không được đi trên đường cao tốc, và không được quay đầu xe trên đường cao tốc.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Bản đồ trên điện thoại thường để sẵn chế độ ô tô. Đổi sang chế độ xe máy trước khi đi, và luôn đọc biển ở chỗ tách nhánh.
+
+---
+
+## Video 57: lách qua ô tô đang quay đầu (nhóm B)
+
+### Facebook
+
+LUẬT: ô tô đang quay đầu, xe máy lách qua được không?  
+🚦 Ô tô quay một lần không hết đường, phải lùi lại một nhịp.  
+Trường hợp 1 lách trước mũi, bị mũi xe quét trúng.  
+Trường hợp 2 thấy đuôi xe trống nên luồn qua, đúng lúc ô tô lùi.  
+Trường hợp 3 dừng cách ô tô chừng 5 mét, chờ quay xong rồi đi.  
+👀 Tua lại trường hợp 2, nhìn đèn lùi sáng lúc nào.
+
+✅ Theo luật, xe phía trước báo xin đường thì xe phía sau phải quan sát, giảm tốc hoặc dừng lại. Người quay đầu cũng phải nhường đường.  
+💡 Sát mũi và sát đuôi ô tô là chỗ tài xế khó thấy bạn nhất. Dừng xa một chút thì hai bên đều nhìn thấy nhau.  
+Gặp ô tô đang quay đầu, bạn lách trước, lách sau hay dừng? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT nhường đường: ô tô đang quay đầu, lách qua được không? 🚦  
+Trường hợp 2 đuôi xe đang trống mà vẫn bị đụng 👀  
+Theo luật, xe trước báo xin đường thì xe sau phải giảm tốc.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật nhường đường: ô tô quay đầu, lách qua được không? #Shorts  
+Mô tả: Theo luật, xe phía trước báo xin đường thì xe phía sau phải quan sát, giảm tốc hoặc dừng lại. Người quay đầu cũng phải nhường đường.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Đường hẹp thì ô tô thường phải tiến, lùi vài nhịp mới quay xong. Thấy đuôi xe trống đừng vội luồn qua: nhìn đèn lùi trước đã.

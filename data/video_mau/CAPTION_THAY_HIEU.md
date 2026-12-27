@@ -1,4 +1,4 @@
-# Caption Thầy Hiếu, bài 1 – 52
+# Caption Thầy Hiếu: video 1 – 52 và các bài riêng
 
 Bản riêng cho trang **Thầy Hiếu Đào Tạo Lái Xe** (viết lại 20/12/2026). App đọc file này cho nút chép caption khi ở kênh Thầy Hiếu. Không dùng chung khuôn với kênh Lái Cứng (`CAPTION_TONG_HOP.md`).
 
@@ -7,6 +7,8 @@ Bản riêng cho trang **Thầy Hiếu Đào Tạo Lái Xe** (viết lại 20/12
 - **Hashtag**: `#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong` + 1 tag chủ đề.
 - Không ghi mức phạt. Nội dung luật là tóm tắt theo thẻ trong video, nên đối chiếu văn bản hiện hành trước khi đăng.
 - Soát: `python .claude/skills/dung-canh-sa-ban/scripts/soat_caption.py data/video_mau/CAPTION_THAY_HIEU.md`.
+
+**Hai cách đánh số** (27/12/2026): `## Video N` là cảnh dùng chung với kênh Chính (file `videoN_….json`). `## Bài riêng N` là bài của riêng kênh này, đánh số từ 1 (file `thay_hieu/thayhieuN_….json`, kịch bản `thay_hieu/KICH_BAN.md`). Hai dãy số không liên quan nhau.
 
 Nhóm người xem: **A** mới học lái, sắp thi · **B** chạy hằng ngày trong phố · **C** đường dài, cao tốc.
 
@@ -2245,3 +2247,175 @@ Thầy dặn: Mưa thì giảm tốc trước, rồi mới tính khoảng cách.
 ### Bình luận ghim
 
 Các con số 5, 12, 24 mét là ví dụ trong clip, luật không ghi sẵn số mét cho tốc độ này. Đường càng trơn thì càng phải cách xa hơn.
+
+---
+
+## Bài riêng 1: liếc điện thoại 3 giây (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: dùng điện thoại khi đang lái  
+"Thầy ơi, em liếc điện thoại có ba giây thôi mà?"
+
+👨‍🏫 Thầy trả lời: theo luật, xe đang chạy thì không được cầm tay và dùng điện thoại. Ở 50 km/h, ba giây là xe đi 42 mét mà không có ai nhìn đường.  
+⚠️ Lỗi hay gặp: kẹt xe, vừa nhích vừa trả lời tin nhắn. Xe còn lăn bánh là còn đang lái.
+
+✍️ THẦY DẶN:  
+1. Cài chỉ đường, bật nhạc xong rồi mới lăn bánh.  
+2. Có cuộc gọi thì xi nhan, tấp vào chỗ được phép dừng, dừng hẳn rồi nghe.  
+3. Kẹt xe thì nhìn đèn phanh xe trước, đừng nhìn xuống.
+
+Đố bạn: chạy 60 km/h, liếc hai giây thì xe đi bao nhiêu mét? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: dùng điện thoại khi đang lái  
+"Thầy ơi, em liếc điện thoại có ba giây thôi mà?"  
+Thầy trả lời: ở 50 km/h, ba giây là 42 mét không ai lái.  
+✍️ Thầy dặn: Tấp vào chỗ được dừng, dừng hẳn rồi hãy nghe.  
+Chạy 60 km/h, liếc hai giây thì xe đi bao nhiêu mét? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: liếc điện thoại 3 giây đi bao xa? #Shorts  
+Mô tả: "Thầy ơi, em liếc điện thoại có ba giây thôi mà?" Thầy trả lời: theo luật, xe đang chạy thì không được cầm tay và dùng điện thoại. Ở 50 km/h, ba giây là xe đi 42 mét mà không có ai nhìn đường.  
+Thầy dặn: Tấp vào chỗ được dừng, dừng hẳn rồi hãy nghe.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Đáp án câu đố: khoảng 33 mét. Cách tính nhanh: lấy tốc độ chia 3,6 ra số mét mỗi giây, rồi nhân với số giây không nhìn đường.
+
+---
+
+## Bài riêng 2: mưa to, bật đèn khẩn cấp chạy (nhóm C)
+
+### Facebook
+
+📘 Học luật lái xe: dùng đèn gì khi trời mưa to  
+"Thầy ơi, mưa to ai cũng bật đèn khẩn cấp, em bật theo đúng không?"
+
+👨‍🏫 Thầy trả lời: không nên. Hai đèn cùng nháy thì xe sau không biết em sắp sang bên nào. Theo luật, trời mưa hạn chế tầm nhìn phải bật đèn chiếu sáng phía trước, còn chuyển làn thì phải có tín hiệu báo trước.  
+⚠️ Lỗi hay gặp: thấy đường rõ nên không bật đèn. Mình thấy đường, nhưng người khác không thấy mình.
+
+✍️ THẦY DẶN:  
+1. Mưa to: bật đèn chiếu gần, giảm tốc, cách xe trước xa ra.  
+2. Muốn sang làn: nhìn gương, xi nhan một bên, rồi mới sang.  
+3. Mưa quá to thì tìm chỗ an toàn dừng lại, lúc đó mới bật đèn khẩn cấp.
+
+Mưa lớn bạn hay bật đèn nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: dùng đèn gì khi trời mưa to  
+"Thầy ơi, mưa to ai cũng bật đèn khẩn cấp, em bật theo đúng không?"  
+Thầy trả lời: không nên. Hai đèn cùng nháy thì mất xi nhan.  
+✍️ Thầy dặn: Bật đèn chiếu gần, chậm lại, cách xa ra.  
+Mưa lớn bạn hay bật đèn nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: mưa to có nên bật đèn khẩn cấp? #Shorts  
+Mô tả: "Thầy ơi, mưa to ai cũng bật đèn khẩn cấp, em bật theo đúng không?" Thầy trả lời: không nên. Theo luật, trời mưa hạn chế tầm nhìn phải bật đèn chiếu sáng phía trước, còn chuyển làn thì phải có tín hiệu báo trước.  
+Thầy dặn: Bật đèn chiếu gần, chậm lại, cách xa ra.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Luật không có câu nào cấm bật đèn khẩn cấp khi đang chạy. Cái nguy là lúc chuyển làn: hai bên cùng nháy thì xe sau không đọc được hướng của bạn.
+
+---
+
+## Bài riêng 3: kẹt xe, có được đi làn khẩn cấp không (nhóm C)
+
+### Facebook
+
+📘 Học luật lái xe: làn dừng khẩn cấp dành cho ai?  
+"Thầy ơi, kẹt xe cứng ngắc mà làn khẩn cấp trống trơn, sao mình không đi?"
+
+👨‍🏫 Thầy trả lời: theo luật, không được chạy xe ở làn dừng khẩn cấp. Làn đó để cho xe hỏng dừng tạm và để xe cứu thương tới kịp.  
+⚠️ Lỗi hay gặp: chờ xe cứu thương chạy qua rồi bám theo sau. Phía sau có thể còn một xe cứu thương nữa, và bạn đang chặn đường xe đó.
+
+✍️ THẦY DẶN:  
+1. Kẹt xe thì giữ làn, giữ khoảng cách, đừng lạng qua lạng lại.  
+2. Nghe còi hú thì chừa trống làn khẩn cấp cho xe đi.  
+3. Chỉ tấp vào đó khi xe hỏng hoặc bất khả kháng, và bật đèn khẩn cấp.
+
+Bạn từng gặp ai chạy làn khẩn cấp lúc kẹt xe chưa? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: làn dừng khẩn cấp dành cho ai?  
+"Thầy ơi, kẹt xe cứng ngắc mà làn khẩn cấp trống trơn, sao mình không đi?"  
+Thầy trả lời: làn đó để cho xe hỏng và xe cứu thương, không phải để chạy.  
+✍️ Thầy dặn: Kẹt xe thì giữ làn, chừa đường cho xe cứu thương.  
+Bạn từng gặp ai chạy làn khẩn cấp lúc kẹt xe chưa? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: làn dừng khẩn cấp dành cho ai? #Shorts  
+Mô tả: "Thầy ơi, kẹt xe cứng ngắc mà làn khẩn cấp trống trơn, sao mình không đi?" Thầy trả lời: theo luật, không được chạy xe ở làn dừng khẩn cấp. Làn đó để cho xe hỏng dừng tạm và để xe cứu thương tới kịp.  
+Thầy dặn: Kẹt xe thì giữ làn, chừa đường cho xe cứu thương.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Bám theo sau xe cứu thương cho nhanh vẫn là chạy vào làn khẩn cấp. Mình đi thêm vài trăm mét, nhưng xe cứu thương phía sau có thể bị chặn lại.
+
+---
+
+## Bài riêng 4: ngã tư không đèn, ai đi trước (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: nhường đường ở nơi giao nhau không có đèn  
+"Thầy ơi, ngã tư không đèn, không biển, em đi thẳng thì em đi trước chứ?"
+
+👨‍🏫 Thầy trả lời: không. Theo luật, nơi giao nhau không có vòng xuyến thì phải nhường đường cho xe đi đến từ bên phải.  
+⚠️ Lỗi hay gặp: nháy đèn pha rồi đi luôn. Người kia có khi lại hiểu là mình đang nhường, thế là cả hai cùng đi.
+
+✍️ THẦY DẶN:  
+1. Tới nơi giao nhau thì giảm tốc, nhìn bên phải trước.  
+2. Bên phải có xe thì nhường, hết xe mới tới lượt mình.  
+3. Có biển đường ưu tiên thì theo biển. Vào vòng xuyến thì ngược lại, nhường xe từ bên trái.
+
+Đố bạn: ba xe tới cùng lúc từ ba hướng, xe nào đi trước? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: nhường đường ở nơi giao nhau không có đèn  
+"Thầy ơi, ngã tư không đèn, không biển, em đi thẳng thì em đi trước chứ?"  
+Thầy trả lời: không. Nhìn bên phải, có xe thì nhường.  
+✍️ Thầy dặn: Nháy đèn pha không đổi được quyền đi trước.  
+Ba xe tới cùng lúc từ ba hướng, xe nào đi trước? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: ngã tư không đèn, ai đi trước? #Shorts  
+Mô tả: "Thầy ơi, ngã tư không đèn, không biển, em đi thẳng thì em đi trước chứ?" Thầy trả lời: theo luật, nơi giao nhau không có vòng xuyến thì phải nhường đường cho xe đi đến từ bên phải.  
+Thầy dặn: Nháy đèn pha không đổi được quyền đi trước.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Đáp án câu đố: xe nào bên phải không có xe thì đi trước. Đi xong thì tới lượt xe đang chờ xe đó, cứ thế lần lượt.

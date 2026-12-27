@@ -15,6 +15,34 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 148): video 56, bài riêng 4 (bản trước lưu `history/app_v165.html`)
+- Chỗ tách nhánh dùng lại nguyên phần dựng lối ra của `v33.py` (`exec` phần trước "đường đi của hàng chờ"), chỉ đổi chữ và biển. Bảng hướng đi tự vẽ: `bang_huong` trong `v56.py`, dùng `chu_vua` để chữ không sát mép.
+- Giá long môn đặt được biển có sẵn của app cạnh bảng tự vẽ: thêm một ô `sid='P.104'` vào danh sách `panels`.
+- App luôn kẻ vạch dừng và vạch đi bộ ở ngã tư: xe dừng nhường phải có tâm cách tâm ngã tư ít nhất 11,6 m (đường 1 làn mỗi chiều), gần hơn là đè vạch đi bộ.
+
+## 28/12/2026 (lần 147): video 57, bài riêng 2 (bản trước lưu `history/app_v164.html`)
+- Quay đầu ba nhịp bằng `pts`: app làm mượt đường đi và tính hướng xe theo cầu trước, nên đặt điểm bằng tay thì lúc lùi bánh lệch 20 – 80°. Dò bằng `cong_cu_top6/do_duong_quay_dau.py`, kết quả nằm ở `QD` trong `v57.py`; dùng lại thì dời cả bộ điểm, đừng sửa lẻ.
+- `kiem_tra.py` báo bánh lái lệch đúng một khung hình lúc đổi chiều: xê giờ đạp phanh 0,03 giây (`doi` của `quay_dau`).
+- Cảnh mưa: đặt `env` `slow=False` để tốc độ, mốc giờ đúng như lịch trình; `time='dusk'` thì thấy rõ ai bật đèn, ai không. Xe không bật đèn: `lights='off'`.
+- Bám camera mà không để xe ở giữa khung: cho camera bám một xe khác chạy cùng tốc độ ở làn trái, chỉnh `S.camera.offY` (âm = xe được bám nằm trên tâm khung).
+
+## 27/12/2026 (lần 146): video 54, bài riêng 1 (bản trước lưu `history/app_v163.html`)
+- Thước đo quãng xe ĐANG CHẠY đã đi: gắn `domet` vào xe chính, `to` là một ô tô đỗ sát lề bên kia quay mặt xuống (đuôi ở đúng chỗ bắt đầu đo), `need=999` để thước luôn đỏ, `off` âm để dời thước sang cạnh xe chính. Mẫu `thay_hieu/cong_cu/th1.py`.
+- Bề ngang mỗi chiều 7 m: ô tô ở x = 1,7 và 5,25, xe máy ở 3,5 và 6,75 thì không chạm nhau; có ô tô đỗ sát lề thì làn ngoài chỉ cho xe máy ở 4,45 – 4,65.
+- Xe máy ngã sau va chạm sinh thêm cặp `nga:<id>`: khai vào `--va` của `kiem_tra.py`. Hai tiếng va chạm cũng phát cùng lúc, `S.crash.vol` .65 thì vỡ tiếng; đặt .4.
+
+## 27/12/2026 (lần 145): số bài riêng cho Thầy Hiếu, video 53, bài riêng 3 (bản trước lưu `history/app_v162.html`)
+- `S.baiTH` đi kèm `S.bai`: thiếu nó thì bài riêng 3 sẽ chép nhầm caption video 3. Khoá caption riêng là `rN`.
+- Xe máy đứng yên tăng tốc khoảng 3 m/s²: từ vạch dừng tới làn ngoài của đường ngang mất 2,4 giây, tới làn trong gần 3 giây. Cảnh "3 giây cuối" phải cho gặp nhau ở làn ngoài (y khoảng 5).
+- Khung phóng to đèn có đếm số: nhắm cao hơn tâm cột đèn 1 m, phóng 1,75 lần thì thấy cả con số.
+- Camera bám xe luôn đặt xe ở giữa khung. Cao tốc có xe chính ở làn phải thì dùng cue `point` có `trans` dài, tâm x khoảng 2 – 3,5, để không trống ruộng một phần ba khung.
+- Còi xe ưu tiên mặc định `S.siren.vol` .45: hai xe cùng hú to gấp 2–3 lần mọi tiếng khác. Cảnh có xe cứu thương hú lâu thì đặt khoảng .17.
+- Bẫy: vòng `while` xếp hàng xe có quãng trống phải nhảy qua hẳn quãng đó cộng khoảng đệm, không thì chạy mãi.
+
+## 27/12/2026: bài 51 bản 3, vạch ở khe quay đầu và miệng hẻm (không sửa app)
+- Bẫy: `road` kẻ vạch vàng sát dải phân cách liền qua `medOpen`, và kẻ vạch mép trắng ngang qua hẻm ghép bằng `ramp`. `kiem_tra.py` không bắt hai lỗi này, phải nhìn ảnh.
+- Bẫy: miếng phủ nhựa có mép trùng mép vạch thì khử răng cưa để sót một sợi màu mảnh; đặt tim miếng phủ đúng tim vạch.
+
 ## 22/12/2026: bài 47 bản 3, soát xe cán lề, dấu ✓ ✗ lệch (không sửa app)
 - Bẫy: `kiem_tra.py` chỉ bắt va chạm, không bắt xe cán góc lề ngã tư. Thêm `soat_le.py` (bốn góc thân xe so với mặt đường thật).
 - Bẫy: `drawMarks` né cụm đèn bằng `dodgeLamps`, nên dấu ✓ ✗ rời khỏi xe khi xe ở gần đèn. Thêm `soat_dau.py` để đo.

@@ -271,14 +271,14 @@ sub("field('Kéo dài (giây)',f,'dur','number','min=\"0.2\" step=\"0.1\"',x=>{f
 sub("$('#bPlay').onclick=()=>{audioInit();","$('#bPlay').onclick=()=>{scrubFinish();audioInit();")
 # ---- caption từng bài (caption.js): đọc từ data/video_mau/CAPTION_*.md, chép hai file này vào thư mục dựng ----
 def captions(fn):
-    """## Video N: … > ### Facebook | TikTok | YouTube → {N:{fb,tt,yt}}; bỏ dấu xuống dòng '  ' cuối dòng và vạch ---"""
+    """## Video N: … (số chung) hoặc ## Bài riêng N: … (số riêng của kênh Thầy Hiếu, khoá 'rN') > ### Facebook | TikTok | YouTube → {N:{fb,tt,yt}}; bỏ dấu xuống dòng '  ' cuối dòng và vạch ---"""
     try: t=read(fn)
     except FileNotFoundError: sys.exit(f'Thiếu {fn}: hãy chép data/video_mau/CAPTION_TONG_HOP.md và CAPTION_THAY_HIEU.md vào thư mục dựng')
     KEY={'Facebook':'fb','TikTok':'tt','YouTube':'yt','Bình luận ghim':None}; out={}
     for bai in re.split(r'(?m)^## ',t)[1:]:
-        m=re.match(r'Video (\d+)\b',bai)
+        m=re.match(r'(Video|Bài riêng) (\d+)\b',bai)
         if not m: sys.exit(f'{fn}: mục không có số bài: ## {bai.splitlines()[0]}')
-        n=int(m[1])
+        n=int(m[2]) if m[1]=='Video' else 'r'+m[2]
         if n in out: sys.exit(f'{fn}: bài {n} có hai mục')
         out[n]=o={}
         for muc in re.split(r'(?m)^### ',bai)[1:]:

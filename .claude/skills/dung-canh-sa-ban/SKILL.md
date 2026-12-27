@@ -5,7 +5,7 @@ description: Dựng cảnh giao thông (file JSON) cho app Sa Bàn Giao Thông t
 
 # Dựng cảnh Sa Bàn Giao Thông từ kịch bản
 
-Đầu vào: kịch bản tiếng Việt, thường là 3 trường hợp (sai, vẫn sai, đúng). Đầu ra: `data/video_mau/videoN_<ten_khong_dau>.json`, mở được trong app bằng 📂 Mở file, kèm caption cho Facebook, TikTok, YouTube.
+Đầu vào: kịch bản tiếng Việt, thường là 3 trường hợp (sai, vẫn sai, đúng). Đầu ra: `data/video_mau/videoN_<ten_khong_dau>.json`, (bài riêng của kênh Thầy Hiếu: `data/video_mau/thay_hieu/thayhieuN_<ten>.json`, số riêng từ 1, kịch bản ở `thay_hieu/KICH_BAN.md`), mở được trong app bằng 📂 Mở file, kèm caption cho Facebook, TikTok, YouTube.
 
 **Mục tiêu kênh**: đưa kiến thức lái xe an toàn (luật, tình huống nguy hiểm, cách xử lý đúng, cho ô tô và xe máy) tới người cần nó. Nền tảng từng xếp trang vào nhóm "Du lịch & Khám phá" vì hình toàn đường xá. Vì vậy mọi cảnh và caption phải cho **nhãn popup SAI LUẬT / ĐÚNG LUẬT, popup cuối "Theo luật, ...", chữ LUẬT đứng ở dòng đầu caption, dùng hashtag học luật, không dùng hashtag địa danh**, và clip nhắm 30–45 giây, dưới 55 giây thì không cần sửa. Chi tiết: `references/kenh.md`. Trả lời người dùng bằng tiếng Việt, ngắn, kèm bảng mốc giờ.
 
@@ -66,6 +66,10 @@ TW=270 python chup_luoi.py canh.json anh.png 1.5,4,7.2,9 4 [canh_co_nha.json]
 python nghe_canh.py canh.json                   # liệt kê mọi tiếng, bắt tiếng vọt lên, sát nhau, quãng im
 python xuat_thu.py canh.json thu.mp4 5 10
 python nghe_mp4.py thu.mp4                      # độ dài, đỉnh, quãng im của file đã xuất
+python chup_th.py canh.json anh.png 1.5,4 2       # như chup_luoi.py nhưng ở kênh Thầy Hiếu
+bash chup3.sh chup_luoi.py canh.json 1,2,3 9,10,11 20,22,24   # chụp ba nhóm giây song song, ghép vào a.png
+python xuat_th.py canh.json thu.mp4 0 5          # như xuat_thu.py (từ giây, TỚI giây) nhưng ở kênh Thầy Hiếu
+python do_am.py thu.mp4                          # đo âm không cần numpy: đỉnh, mẫu chạm trần, độ to từng giây
 python chup_tua_de.py canh.json tua.png "Ô VÀNG: DỪNG Ở ĐÂU?"   # tựa đề mở đầu, so nhiều tiêu đề
 python soat_caption.py data/video_mau/CAPTION_VIDEO47.md   # dòng đầu LUẬT, hashtag đúng bộ, không tag địa danh
 python rut_ngan.py canh.json ra.json --toi 44   # cảnh đã dựng: cắt đầu trường hợp + rút khoảng đệm (bớt được khoảng 1–6 giây, không đổi nội dung)
@@ -98,6 +102,14 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 | Phố thật đông xe, hàng xe kẹt sau xe dừng sai, xe sau nhập làn xen kẽ đi qua; đổi xe nền của cảnh có sẵn mà giữ xe chính | `cong_cu_top6/va34.py` |
 | Ngã tư đèn đỏ rất đông xe máy, biển phụ rẽ phải, đèn hình xe 2 bánh tự vẽ | `cong_cu_top6/v47c.py` |
 | Xe máy là xe chính trong phố đông (container rẽ, vạch đi bộ, ra khỏi hẻm, ngược chiều, mưa); hàm chung `chung_xe_may.py` | `cong_cu_top6/v48.py` … `v52.py` |
+| Ngã tư đèn đếm lùi, đèn hai đường ghép đúng pha, chạy vét đèn vàng, vượt đèn đỏ, người đi bộ phải vòng ra | `cong_cu_top6/v53.py` |
+| Xe máy rẽ trái từ sát lề vào hẻm bên trái, xe sau đâm, gương xe máy, sang dần rồi chờ xe ngược chiều | `cong_cu_top6/v54.py` |
+| Thước chạy theo xe đang đi ("không nhìn đường 42 m"), kẹt xe trong phố nhích từng chút, tấp vào chỗ đỗ rồi ra lại | `thay_hieu/cong_cu/th1.py` |
+| Ô tô quay đầu ba nhịp có lùi (điểm đã dò sẵn), xe máy chờ phía sau | `cong_cu_top6/v57.py`, dò đường: `do_duong_quay_dau.py` |
+| Mưa to, xẩm tối, đèn khẩn cấp, xe không bật đèn, chuyển làn có gương | `thay_hieu/cong_cu/th2.py` |
+| Chỗ tách nhánh cao tốc / đường gom, biển cấm xe máy trên giá long môn, chạy ngược chiều | `cong_cu_top6/v56.py` |
+| Ngã tư nhỏ không đèn, nhường bên phải, nháy pha | `thay_hieu/cong_cu/th4.py` |
+| Cao tốc kẹt cứng (hàng xe nhích), làn khẩn cấp, xe cứu thương, hiện trường tai nạn | `thay_hieu/cong_cu/th3.py` |
 | Hẻm hẹp, lùi xe có người xi nhan, xe máy ngã | `cong_cu_top6/v21.py` |
 | Mở cửa xe, cửa dừng ở nấc hé, tài xế xuống xe | `cong_cu_top6/v22.py` |
 
@@ -117,6 +129,7 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 - **Dấu ✓ ✗ phải nằm trên xe** (người dùng, 22/12/2026): gần cụm đèn thì app đẩy dấu sang bên (`dodgeLamps`). Chạy `soat_dau.py`; lệch thì cho dấu hiện muộn hơn hoặc dời đèn.
 - **Đèn cho xe 2 bánh rẽ phải là MỘT mặt đèn** đổi màu đỏ/xanh, vẽ đúng ảnh người dùng gửi (`den_xe_may` trong `v47c.py`), đặt sát bên phải đèn chính; biển phụ xe 02 bánh đặt ngay dưới đèn chính (22/12/2026).
 - Người dùng gửi ảnh mẫu thì lấy hình, vị trí ngay từ ảnh, đừng tự nghĩ ra hình khác.
+- **Khe mở dải phân cách (chỗ quay đầu) kẻ vạch vàng NÉT ĐỨT; miệng hẻm KHÔNG có vạch mép trắng chạy ngang** (người dùng, 19/12 và 27/12/2026, bài 39, 51). App tự kẻ liền ở cả hai chỗ, phải vá trong cảnh: `cong_cu_top6/va51.py`.
 - Màu vạch đường (19/12/2026): **trắng phân làn cùng chiều, vàng phân hai chiều xe chạy**. Tim đường ghép bằng `ramp` phải có `edgeCol='yellow'` (engine.md mục toạ độ, vật). Lời trong cảnh, caption nếu nhắc màu vạch thì nói đúng như vậy.
 - **Mọi xe đi bằng Lịch trình (`pts`)**, kể cả lùi và quay đầu, không dùng bản ghi lái tay `rec`. Nhờ vậy họ kéo từng điểm trong app được.
 - **Biển R.420 / R.421 (khu đông dân cư) tự vẽ nền xanh lam chuẩn** bằng `bien_khu_dan_cu(het)` trong `bien.py`, không dùng biểu tượng nhỏ của app (người dùng, 17/12/2026).

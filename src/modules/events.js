@@ -188,7 +188,7 @@ let seen=0;setInterval(()=>{if(events.length!=seen){seen=events.length;if(tab=='
 function luuFile(){download(new Blob([JSON.stringify(S)],{type:'application/json'}),'sa-ban.json')}
 function chonFile(){if(exporting||recording){say('Đang xuất hoặc quay video, xong rồi hãy mở file');return}tmMo().then(f=>f?moFile(f):f===null&&$('#fin').click())}
 function moFile(f){return f.text().then(x=>{try{const d=JSON.parse(x);if(!Array.isArray(d.roads)||!Array.isArray(d.vehicles)||!Array.isArray(d.objs)||!d.lights)throw 0;
-  const old=S,bai=soBai(f.name);S=d;if(bai)S.bai=bai;thumbCache.clear();signUI.pick=null;try{migrate();loadAudio();stop();changed();render();say('Đã mở file'+(baiNay()?', bài '+baiNay():''))}catch(err){console.error(err);S=old;changed();throw err}}catch(err){say('File không hợp lệ')}})}
+  const old=S,bai=soBai(f.name);S=d;if(bai){S.bai=bai;S.baiTH=laBaiTH(f.name)}thumbCache.clear();signUI.pick=null;try{migrate();loadAudio();stop();changed();render();say('Đã mở file'+(baiNay()?', bài '+baiTen():''))}catch(err){console.error(err);S=old;changed();throw err}}catch(err){say('File không hợp lệ')}})}
 $('#fin').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)moFile(f)}; // xoá value để mở lại được đúng file vừa mở
 $('#bOpen').onclick=()=>{$('#bOpen').blur();chonFile()};$('#bSave').onclick=()=>{$('#bSave').blur();luuFile()};$('#bExport').onclick=()=>{$('#bExport').blur();exportNut()};
 $('#bUndo').onclick=()=>{undo();$('#bUndo').blur()};$('#bRedo').onclick=()=>{redo_();$('#bRedo').blur()};

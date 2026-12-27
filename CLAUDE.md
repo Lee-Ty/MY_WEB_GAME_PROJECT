@@ -29,6 +29,7 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 - Cảnh vật kênh Thầy Hiếu: kiểu "Sa bàn ngọc trai" (19/12/2026, `style_ngoctrai.js`), không nét mực, không logo trên cảnh vật. Thêm vật mới trên map thì vẽ cho cả kiểu này.
 - Kênh Thầy Hiếu (người dùng chốt 19/12/2026): không hiện camera phạt nguội; logo luôn đủ chữ HIEUPHAN; số điện thoại 0945 614 614 (`SDT_TH`) có ở nhãn góc video (mẫu 1 "Dải số đỏ", đã chốt) và tựa đề mở đầu, không ghi lên xe (20/12/2026); chân thẻ mẹo là "Follow Thầy Hiếu để lái xe an toàn"; tựa đề mở đầu là mẫu "Đèn tín hiệu" (mặc định, đã chốt), còn mẫu phụ Vành logo, phong cách ít màu, chữ lớn, không viền vàng.
 - Nút chép caption (19/12/2026, `caption.js`, nhóm `#bCap` cạnh nút kênh): caption sinh lúc dựng từ `data/video_mau/CAPTION_TONG_HOP.md` (Chính) và `CAPTION_THAY_HIEU.md` (Thầy Hiếu). Kênh Thầy Hiếu có khuôn riêng "Thầy ơi / Thầy trả lời / THẦY DẶN" (`kenh.md` mục 6b), không dùng khuôn kênh Chính. Sửa hay thêm caption thì sửa hai file này rồi dựng lại và giao bản mới. Số bài lấy từ tên file `videoN_...` lúc mở, nhớ ở `S.bai`. Thiếu caption thì báo, không lấy của kênh hay bài khác.
+- Số bài riêng của Thầy Hiếu (27/12/2026, người dùng yêu cầu): bài viết riêng cho kênh này đánh số từ 1, không nối vào số video chung. File `data/video_mau/thay_hieu/thayhieuN_<ten>.json`, kịch bản `thay_hieu/KICH_BAN.md`, caption `## Bài riêng N: ...` trong `CAPTION_THAY_HIEU.md` (`S.baiTH`, khoá `rN`). `videoN_` là của kênh Chính (video 1 – 52 dùng chung cảnh).
 - Xe chính luôn ưu tiên mẫu trắng "Sóng chàm" (mẫu 6, `skin.js`), người dùng vẫn tự đổi được. Xe chính là xe máy cũng mặc mẫu này (14/12/2026).
 - Xe chính có quầng sáng xanh lam nhạt (`quang.js`, `S.view.quang`), vẽ trên mặt đường, dưới mọi xe và vật để không che gì; bật mặc định. Kênh Thầy Hiếu: không có quầng sáng; nền thẻ tốc độ trên đầu xe trong còn 50%, số giữ rõ (`theMo`, `thayhieu.js`); chuyển cảnh không hiện thẻ "TRƯỜNG HỢP n" giữa màn tối; vệt gió là mẫu 1 "Gạch gió rời" (`windGach`, `wind.js`, người dùng chọn 20/12/2026): vài gạch ngắn trôi về sau rồi tan, không đứng yên, không chạm đuôi xe, rõ dần theo tốc độ, chạy chậm gần như không thấy (người dùng chốt 19/12/2026).
 - Khung nhìn ra sau như gương thật (`guong.js`, `z.nhin` trong `S.zooms`): gương cửa trái, phải, gương trong xe, camera lùi; chỉ dùng khi tài xế đang quan sát, mỗi trường hợp tối đa một khung, giữ tới khi xe phía sau qua hẳn; ảnh trong khung lật ngang (`S.view.guongLat`), góc nhìn cố định. Chùm nhìn (`look`, `f.kieu`): nhìn gương thì từ chiếc gương, đứng yên; chỉ nhìn phía trước mới quét.
@@ -46,6 +47,6 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v162).
+1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v166).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

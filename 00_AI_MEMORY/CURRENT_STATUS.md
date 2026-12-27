@@ -1,6 +1,39 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (23/12/2026): bài 50 bản `_3`, hẻm nhỏ và khuất tầm nhìn (không sửa app)
+## Mới nhất (28/12/2026, lần 148): video 56 và bài riêng 4 của Thầy Hiếu
+- **Video 56** `video56_lo_vao_cao_toc.json` (`cong_cu_top6/v56.py`), màu la: chỗ tách nhánh có giá long môn CAO TỐC / biển cấm xe máy P.104 / ĐƯỜNG GOM XE MÁY. TH1 nghe bản đồ đi thẳng, xe tải 80 km/h lướt sát; TH2 quay đầu chạy ngược ra, ô tô phanh gấp; TH3 đọc biển, vào đường gom. 45,2 giây kể cả tựa đề, 0 va chạm.
+- **Bài riêng 4** `thay_hieu/thayhieu4_nga_tu_khong_den.json` (`thay_hieu/cong_cu/th4.py`), màu hoe: ngã tư không đèn, nhường xe từ bên phải (Điều 22). TH1 đụng góc (va chạm cố ý `r1|l1_p`), TH2 hai xe cùng nháy pha rồi cùng đi, TH3 nhường bên phải, xe bên trái nhường lại. 41,1 giây kể cả tựa đề.
+- App: chỉ thêm caption hai bài. Kiểm tra `kiem_tra.py`, `soat_caption.py` đạt; ảnh nhiều mốc. Xuất trọn MP4 cả hai bài; bài riêng 4 sau đó hạ tiếng va chạm còn .45, chỉ xuất lại đoạn va chạm để kiểm. Chưa có ai nghe bằng tai.
+- Bản trước: `history/app_v165.html`. **Bản kế tiếp lưu thành `history/app_v166.html`.**
+
+## Trước đó (28/12/2026, lần 147): video 57 và bài riêng 2 của Thầy Hiếu
+- **Video 57** `video57_lach_qua_o_to_quay_dau.json` (`cong_cu_top6/v57.py`), màu son: TH1 lách trước mũi ô tô, TH2 luồn sau đuôi đúng lúc ô tô lùi, TH3 dừng cách 5 m chờ. Ô tô quay đầu ba nhịp thật (ngang đường, lùi thẳng 5 m, vòng xuống). 44,8 giây kể cả tựa đề. Va chạm cố ý: `r1|l1_q`, `nga:r1|l1_q`, `r2|l2_q`.
+- **Bài riêng 2** `thay_hieu/thayhieu2_mua_to_den_khan_cap.json` (`thay_hieu/cong_cu/th2.py`), màu dem: cao tốc, mưa to, xẩm tối. TH1 bật khẩn cấp rồi chuyển làn, TH2 không bật đèn, TH3 chiếu gần, giãn khoảng cách, xi nhan. 41,2 giây kể cả tựa đề, 0 va chạm. Luật không cấm bật khẩn cấp khi đang chạy: lời và caption nói đúng như vậy.
+- App: chỉ thêm caption hai bài. Kiểm tra `kiem_tra.py`, `soat_caption.py` đạt; ảnh nhiều mốc. Xuất trọn MP4 cả hai bài, tiếng không chạm trần; chưa có ai nghe bằng tai. Bài riêng 2 xuất lâu hơn (cảnh mưa).
+- Bản trước: `history/app_v164.html`.
+
+## Trước đó (27/12/2026, lần 146): video 54 và bài riêng 1 của Thầy Hiếu
+- **Video 54** `video54_xi_nhan_roi_re_luon.json` (`cong_cu_top6/v54.py`), màu hong: TH1 vừa xi nhan vừa cắt ngang, ô tô phía sau đâm; TH2 xi nhan sớm 3 giây, không nhìn gương, xe máy đang vượt quệt vào; TH3 báo, nhìn gương, ngoái đầu, sang dần, chờ xe ngược chiều rồi rẽ. 44,7 giây kể cả tựa đề. Va chạm cố ý: `r1|l1_o`, `r2|l2_m` (và xe ngã `nga:r1|l1_o`, `nga:l2_m|r2`).
+- **Bài riêng 1** `thay_hieu/thayhieu1_liec_dien_thoai_3_giay.json` (`thay_hieu/cong_cu/th1.py`), màu tim: TH1 đọc tin nhắn ở 50 km/h, thước chạy 0 → 42 m rồi đâm đuôi; TH2 kẹt xe vừa nhích vừa nhắn; TH3 tấp vào chỗ có biển I.408 rồi mới nghe. 40,8 giây kể cả tựa đề. Va chạm cố ý: `r1|l1_t`, `r2|l2_t`.
+- App: chỉ thêm caption hai bài (chinh 39 bài, thayhieu 54 mục). Kiểm tra `kiem_tra.py`, `soat_le.py`, `soat_caption.py` đạt; ảnh nhiều mốc. Xuất trọn MP4 cả hai bài; video 54 sau đó hạ tiếng va chạm còn .4 (trước đó vỡ tiếng), chỉ xuất lại hai đoạn va chạm để kiểm. Chưa có ai nghe bằng tai.
+- Bản trước: `history/app_v163.html`.
+
+## Trước đó (27/12/2026, lần 145): Thầy Hiếu có số bài riêng; dựng bài 53 và bài riêng 3
+- **Tách bộ Thầy Hiếu**: thư mục `data/video_mau/thay_hieu/`, số bài riêng từ 1. Kịch bản `thay_hieu/KICH_BAN.md` (bài 1 – 10, chỉ ô tô); file cảnh `thayhieuN_<ten>.json`; bộ sinh `thay_hieu/cong_cu/thN.py`; caption ở `CAPTION_THAY_HIEU.md`, mục `## Bài riêng N: ...`. Kênh Chính giữ dãy `videoN_`, kịch bản 53 – 62 ở `KICH_BAN_VIDEO53_62_KENH_CHINH.md`. Video 1 – 52 vẫn là cảnh dùng chung, số không đổi.
+- App (`caption.js`, `events.js`, `patch.py`): tên file `thayhieuN_` cho `S.bai=N`, `S.baiTH=true`; nút chép caption lấy khoá `rN` của kênh Thầy Hiếu, ở kênh Chính thì báo là bài của Thầy Hiếu.
+- **Video 53** `video53_den_do_con_3_giay.json` (`cong_cu_top6/v53.py`), màu cham: TH1 vọt đi khi còn 3 giây, TH2 nhích đè vạch đi bộ, TH3 xanh rồi nhìn một nhịp. Đèn hai đường ghép đúng pha (3 giây cuối đỏ = 3 giây vàng của đường ngang). 40,3 giây kể cả tựa đề, 0 va chạm.
+- **Bài riêng 3** `thay_hieu/thayhieu3_ket_xe_lan_khan_cap.json` (`thay_hieu/cong_cu/th3.py`), màu la: TH1 chạy làn khẩn cấp đâm xe hỏng (va chạm cố ý `r1|l1_h`), TH2 bám xe cứu thương và chặn xe thứ hai, TH3 giữ làn. 43,5 giây kể cả tựa đề.
+- Kiểm tra: `kiem_tra.py`, `soat_le.py`, `soat_dau.py`, `soat_caption.py` đạt; ảnh nhiều mốc (53 kênh Chính, bài riêng 3 kênh Thầy Hiếu); `quick_check.js` 0 lỗi JS. Xuất trọn MP4 cả hai bài (video 53 kênh Chính, bài riêng 3 kênh Thầy Hiếu), tiếng không chạm trần. Chưa có ai nghe bằng tai.
+- `nghe_mp4.py` của skill cần numpy, máy hiện không có; lần này đo âm bằng cách giải mã trong Chromium.
+- Kịch bản còn lại cần vẽ thêm trong app: video 55 (ổ gà), 60 (quả bóng); bài riêng 8 (khoang xe), 9 (nước ngập), 10 (bàn đạp).
+- Bản trước: `history/app_v162.html`.
+
+## Trước đó (27/12/2026): bài 51 bản `_3`, sửa vạch đường (không sửa app)
+- `video51_di_nguoc_chieu_50_met_3.json` (vá bằng `cong_cu_top6/va51.py` từ bản `_2`): hai khe mở dải phân cách (y = -44 và 52) kẻ vạch vàng nét đứt; miệng hẻm bỏ vạch mép trắng chạy ngang. Xe, giờ, popup, caption giữ nguyên.
+- Kiểm tra: `kiem_tra.py`, `soat_le.py`, `soat_dau.py` đạt; so 16 mốc với bản `_2` chỉ khác ở chỗ vạch; xem ảnh hai kênh; xuất thử MP4 hai đoạn 1,2 giây, chưa xuất trọn. Bản đầu chuyển vào `old/`.
+- Bài 30 `_4` và bài 50 `_4` còn vạch trắng ngang miệng hẻm, chưa sửa, chờ người dùng.
+
+## Trước đó (23/12/2026): bài 50 bản `_3`, hẻm nhỏ và khuất tầm nhìn (không sửa app)
 - `video50_tu_hem_ra_duong_lon_3.json` (`cong_cu_top6/v50c.py`): hẻm 4,4 m còn 2,3 m, nhà xây sát hai vách và sát vỉa hè, cây ở miệng hẻm. Bỏ xe máy đi vào hẻm (không đủ chỗ tránh nhau). TH2, TH3 dừng ở x = 8,75: vừa qua khỏi tường mới nhìn thấy đường. Biển W.208 dời ra vỉa hè. Nhịp, popup, caption giữ nguyên.
 - Kiểm tra: `kiem_tra.py`, `soat_le.py`, `soat_dau.py` đạt; xem ảnh hai kênh; mới xuất thử MP4 4 giây, chưa xuất trọn. Bản đầu chuyển vào `old/`.
 
