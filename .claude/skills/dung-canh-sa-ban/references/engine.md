@@ -46,6 +46,9 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
 - Biển tự vẽ: `bien.py` (`bang`, `bang_loi_ra`, `KhoBien`). Khi người dùng gửi ảnh mẫu, phóng ảnh lên xem từng chi tiết rồi vẽ lại, chụp riêng tấm biển để so.
 - Mép phải khung hình cách xe chính khoảng 11 m khi camera zoom 48, khoảng 10 m khi zoom 44. Tâm biển + nửa cỡ phải nằm trong đó.
 
+- Mặt đường hỏng, nước ngập (app từ lần 151): `obj('oga', x, y, w=1.7, len=2, da=34, vang=1)`, `obj('dadam', x, y, w=2.6, len=6, day=8)`, `obj('ngap', 0, y, w=14.7, len=34, sau=.75)` (rộng bằng mặt đường; xe lội nước tự có sóng). Mẫu: `v55.py`, `thay_hieu/cong_cu/th9.py`.
+- Quả bóng lăn: `bo(id, pts, t0, 'bong', màu)`. Chậu hoa để xe húc: `veh(..., 'ped', ..., style='chau')`. Mẫu: `v60.py`, `th10.py`.
+
 ## 5. Camera và khung phóng to
 - `cue(t, x, y, zoom, trans, mode, vid)`: `mode='follow'` bám xe `vid`; `zoom` càng LỚN càng GẦN: khung thấy khoảng 1920/zoom mét theo chiều cao, 1080/zoom mét theo chiều ngang (48 → 40×22 m; 18,5 → 104×58 m). Muốn thấy xa phía trước xe chính (70 m trở lên) thì bám một xe làn bên chạy cùng tốc độ, đi trước xe chính nửa quãng đó (`DC` trong `v19.py`). Mỗi trường hợp cần một cue riêng vì xe chính là xe khác.
 - Popup chiếm khoảng 35–40% phía trên: lúc popup hiện, xe chính phải ở nửa dưới. `S['camera']['offY']=3` cho cảnh bám xe; cảnh va chạm thì đổi sang cue `point` ngay sau cú đâm.
@@ -56,6 +59,9 @@ Mục lục: 1 Toạ độ · 2 Lịch trình · 3 Phanh, đâm, lùi, quay đ�
   - Hình vẽ theo vị trí thật nên xe cần chú ý phải nằm đúng phía sau, phía bên đó. `kiem_tra.py` báo LỖI khi chỉ thấy xe dưới 50% thời gian: dời giờ sớm hơn hoặc đổi loại gương.
   - Trong gương vẽ mọi xe trong 75 m, mờ dần ở xa. Xe chạy vào tầm gương phải xuất phát trước đó từ xa trên 60 m. Không vẽ: nút nhập cao tốc `merge`, vòng xuyến, biển báo, đèn tín hiệu. Xe máy làm xe chính thì tự thành gương tròn của xe máy; xe tải, xe buýt không có gương trong nên tự đổi sang gương cửa trái.
   - Vị trí khung: mặc định bên trái phía trên; cảnh lùi trong hẻm đặt `px=25, py=60`. Đừng che xe chính, khoảng đường phía sau xe, bong bóng thoại.
+
+- Khung nhìn trong xe (app từ lần 151), để ở nửa dưới (`px=50, py=79`), xe chính ở nửa trên: `z.update(nhin='khoang', be='me'|'dung'|'ghe', ph=<giây phanh>, chu2=...)` là khoang xe nhìn từ trên; `z.update(nhin='bandap', moc=[[giây, 'phanh'|'ga'|'nhac'|'lech'|'hai', mức 0–1], ...], chu2=..., t2=...)` là bàn chân và bàn đạp. `target` là xe đang nói tới. Mẫu: `th8.py`, `th10.py`.
+- Dừng hình giữa cảnh: `dong_bang()` trong `v60.py`.
 
 ## 6. Chuyển cảnh và đi đường dài
 - `cut(id, t, nhãn)` xoá mọi xe xuất phát trước mốc: xe nền phải tạo lại cho từng trường hợp. Hai mốc không xoá xe: mốc đầu (0,35 s) và "LUẬT NÓI GÌ?" (`clear=False`).

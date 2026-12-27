@@ -15,6 +15,12 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 151): vẽ thêm hình trong app; video 55, 60, bài riêng 8, 9, 10 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v168.html`)
+- Dừng hình giữa cảnh: `dong_bang()` trong `v60.py` lấy vị trí đúng giây đó (`vitri.py`), ẩn xe đang chạy (`hideAt`), thay bằng bản sao đứng yên. Không cần sửa app.
+- Muốn xe húc vào vật mà vẫn có hiệu ứng va chạm: vật phải là một "xe" trong danh sách (chậu hoa là người đi bộ kiểu `chau`), vì app chỉ xét va chạm giữa các xe.
+- `nhinCo` (guong.js) chỉ nhận kiểu gương; kiểu khung mới thì thêm vào danh sách loại trừ ở đó và ở `kiem_tra.py`.
+- Vật mới bọc `drawArea`, `drawVehicle` phải nạp sau `style_*.js`.
+
 ## 28/12/2026 (lần 150): video 61, 62 và bài riêng 6, 7 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v167.html`)
 - Cảnh đêm có một đoạn ngoài phố: sinh nhà cây xong thì bỏ vật `gen` ở đoạn đó (`loc()` trong `th7.py`), không thì đường tối vẫn có nhà và đèn đường.
 - Bật pha: `fx("flash", mode="on")`; `bright="high"` trong phố có đèn đường thì cháy trắng cả khung, dùng `mid`.

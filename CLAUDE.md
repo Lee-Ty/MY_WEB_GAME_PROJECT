@@ -35,6 +35,7 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 - Khung nhìn ra sau như gương thật (`guong.js`, `z.nhin` trong `S.zooms`): gương cửa trái, phải, gương trong xe, camera lùi; chỉ dùng khi tài xế đang quan sát, mỗi trường hợp tối đa một khung, giữ tới khi xe phía sau qua hẳn; ảnh trong khung lật ngang (`S.view.guongLat`), góc nhìn cố định. Chùm nhìn (`look`, `f.kieu`): nhìn gương thì từ chiếc gương, đứng yên; chỉ nhìn phía trước mới quét.
 - Góc nhìn từ ghế tài xế (22/12/2026, `ghelai.js`, `z.nhin='ghe'`): khung lớn vẽ kiểu thật từ mắt tài xế xe lớn; capô che theo hình học, xe chính trong điểm mù hiện thành bóng x-ray, cỡ 70% (`z.xs`, người dùng chọn 23/12/2026). Hai bàn tay và vô lăng vẽ 2D, mẫu 2 "Phẳng, không viền" (`taylai.js`, người dùng chọn 23/12/2026, không dùng khối 3D). Bài 48 trường hợp 2 dùng; container bài này là đầu Mỹ trắng, thùng 40 feet (người dùng chốt).
 - Góc nhìn của người lái xe máy (23/12/2026, cùng `z.nhin='ghe'`, `z.target` là xe máy): người đi bộ trong `z.them` bị xe lớn che thì hiện bóng x-ray, ló ra tới đâu bóng tan tới đó; bài 49 trường hợp 1 dùng. Biển ở vạch đi bộ bài 49 là W.224 (người dùng chốt).
+- Hình thêm ngày 28/12/2026 (người dùng đồng ý vẽ): ổ gà, đá dăm, vùng ngập, quả bóng, chậu hoa, cầu vượt ở `matduong.js`; khung khoang xe và bàn đạp (`z.nhin='khoang'`, `'bandap'`) ở `trongxe.js`. Vẽ cho cả ba kiểu hình; bài không dùng thì hình không đổi. Không để xe chạm trẻ em: dùng dừng hình (`dong_bang` trong `v60.py`).
 - Vùng quét của container (`fx path`, `area`) là MỘT vùng gộp đầu kéo và rơ-moóc, không tách hai dải (`quetGop`, `scenefx.js`, người dùng chốt 22/12/2026).
 - Dựng cảnh JSON từ kịch bản: dùng skill `dung-canh-sa-ban` (`.claude/skills/dung-canh-sa-ban/SKILL.md`). Mọi xe trong cảnh đi bằng Lịch trình (`pts`), không dùng `rec`.
 - Mọi bài (22/12/2026): xe không cán lề, leo vỉa hè nếu kịch bản không yêu cầu; người đi bộ qua đường đi trong vạch kẻ; dấu ✓ ✗ nằm trên xe. Soát bằng `soat_le.py`, `soat_dau.py` của skill trước khi giao.
@@ -47,6 +48,6 @@ Web app offline trong **một file HTML**: dựng cảnh giao thông Việt Nam 
 
 ## Sau mỗi lần thay đổi
 Giao bản mới:
-1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v168).
+1. Lưu bản cũ thành `history/app_vN.html` (dùng số trống kế tiếp trong `history/`; bản kế tiếp là v169).
 2. Copy bản dựng vào `app/` và `deliverables/`.
 3. Cập nhật `00_AI_MEMORY/CURRENT_STATUS.md`, `DEVELOPMENT_LOG.md`, `TASK_ROADMAP.md`.

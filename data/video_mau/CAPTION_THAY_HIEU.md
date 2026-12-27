@@ -2548,3 +2548,132 @@ Thầy dặn: Vắng thì pha, có người thì hạ.
 ### Bình luận ghim
 
 Đáp án ôn bài: bật đèn từ 18 giờ tới 6 giờ sáng hôm sau, và khi sương mù, khói, bụi, trời mưa làm hạn chế tầm nhìn.
+
+---
+
+## Bài riêng 8: chở con nhỏ ngồi ghế nào (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: chỗ ngồi và thiết bị an toàn cho trẻ trên ô tô  
+"Thầy ơi, con em ngồi ghế trước, có mẹ bế, vậy được chưa?"
+
+👨‍🏫 Thầy trả lời: chưa. Theo luật, trẻ dưới 10 tuổi và cao dưới 1,35 mét không được ngồi cùng hàng ghế với người lái, và người lái phải dùng thiết bị an toàn phù hợp cho trẻ.  
+⚠️ Lỗi hay gặp: cho con ngồi hàng sau rồi thôi, không có ghế trẻ em. Xe phanh gấp thì không có gì giữ con lại.
+
+✍️ THẦY DẶN:  
+1. Con nhỏ ngồi hàng ghế sau.  
+2. Dùng ghế trẻ em đúng cỡ, cài dây đủ.  
+3. Cả nhà cài dây xong mới lăn bánh.
+
+Ôn bài: con bạn mấy tuổi, cao bao nhiêu, đang ngồi ghế nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: chỗ ngồi và thiết bị an toàn cho trẻ trên ô tô  
+"Thầy ơi, con em ngồi ghế trước, có mẹ bế, vậy được chưa?"  
+Thầy trả lời: chưa. Con nhỏ ngồi sau, có ghế trẻ em.  
+✍️ Thầy dặn: Cả nhà cài dây xong mới lăn bánh.  
+Con bạn đang ngồi ghế nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: chở con nhỏ, ngồi ghế nào? #Shorts  
+Mô tả: "Thầy ơi, con em ngồi ghế trước, có mẹ bế, vậy được chưa?" Thầy trả lời: chưa. Theo luật, trẻ dưới 10 tuổi và cao dưới 1,35 mét không được ngồi cùng hàng ghế với người lái, và người lái phải dùng thiết bị an toàn phù hợp cho trẻ.  
+Thầy dặn: Cả nhà cài dây xong mới lăn bánh.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Quy định này áp dụng từ ngày 1/7/2026. Xe chỉ có một hàng ghế và xe kinh doanh chở khách có quy định riêng.
+
+---
+
+## Bài riêng 9: đường ngập, qua hay quay lại (nhóm B)
+
+### Facebook
+
+📘 Học luật lái xe: giảm tốc độ khi mưa, đường ngập nước  
+"Thầy ơi, xe trước qua được thì em qua được chứ?"
+
+👨‍🏫 Thầy trả lời: chưa chắc. Xe trước gầm cao, xe em gầm thấp. Theo luật, tốc độ phải phù hợp với đường và thời tiết, thấy không an toàn thì dừng lại.  
+⚠️ Lỗi hay gặp: chết máy giữa vùng ngập rồi cố đề lại. Nước đã vào máy, đề nữa có thể cong tay biên.
+
+✍️ THẦY DẶN:  
+1. Dừng trước mép nước, xem xe khác đi qua.  
+2. Nước tới nửa bánh xe thì quay lại, đi đường khác.  
+3. Lỡ chết máy thì đừng đề lại, gọi cứu hộ.
+
+Chỗ bạn ở, mưa to là đường nào ngập? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: giảm tốc độ khi mưa, đường ngập nước  
+"Thầy ơi, xe trước qua được thì em qua được chứ?"  
+Thầy trả lời: chưa chắc. Xe đó gầm cao hơn xe em.  
+✍️ Thầy dặn: Ngập tới nửa bánh thì quay lại.  
+Chỗ bạn ở, mưa to là đường nào ngập? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đường ngập, qua hay quay lại? #Shorts  
+Mô tả: "Thầy ơi, xe trước qua được thì em qua được chứ?" Thầy trả lời: chưa chắc. Xe trước gầm cao, xe em gầm thấp. Theo luật, tốc độ phải phù hợp với đường và thời tiết, thấy không an toàn thì dừng lại.  
+Thầy dặn: Ngập tới nửa bánh thì quay lại.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Mốc nửa bánh xe là lời khuyên chung cho xe gầm thấp, không phải số trong luật. Mỗi xe một mức, nên xem sách hướng dẫn đi theo xe.
+
+---
+
+## Bài riêng 10: đạp nhầm chân ga (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: kỹ năng đặt chân phanh, chân ga  
+"Thầy ơi, sao có người đang đỗ xe lại đạp ga lao đi?"
+
+👨‍🏫 Thầy trả lời: vì gót chân rời chỗ. Hoảng lên lại đạp mạnh hơn, mà cứ tưởng đang đạp phanh.  
+⚠️ Lỗi hay gặp: xe số tự động mà lái bằng hai chân, giật mình là đạp cả hai bàn đạp.
+
+✍️ THẦY DẶN:  
+1. Gót chân đặt thẳng bàn phanh, chỉ xoay mũi chân sang ga.  
+2. Vào chỗ đỗ thì rà phanh cho xe tự bò, không cần ga.  
+3. Dừng xong về P, kéo phanh tay, rồi mới quay người.
+
+Ngay lúc này, gót chân phải của bạn đang đặt ở đâu? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: kỹ năng đặt chân phanh, chân ga  
+"Thầy ơi, sao có người đang đỗ xe lại đạp ga lao đi?"  
+Thầy trả lời: vì gót chân rời chỗ, tưởng phanh mà đang đạp ga.  
+✍️ Thầy dặn: Gót ở phanh, mũi xoay sang ga.  
+Gót chân phải của bạn hay đặt ở đâu? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đạp nhầm chân ga, tránh sao? #Shorts  
+Mô tả: "Thầy ơi, sao có người đang đỗ xe lại đạp ga lao đi?" Thầy trả lời: vì gót chân rời chỗ. Hoảng lên lại đạp mạnh hơn, mà cứ tưởng đang đạp phanh.  
+Thầy dặn: Gót ở phanh, mũi xoay sang ga.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Tập lúc xe tắt máy: gót giữ yên, xoay mũi chân qua lại giữa phanh và ga hai mươi lần. Quen chân rồi thì lúc hoảng vẫn đúng chỗ.

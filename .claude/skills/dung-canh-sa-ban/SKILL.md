@@ -110,6 +110,18 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 | Chỗ tách nhánh cao tốc / đường gom, biển cấm xe máy trên giá long môn, chạy ngược chiều | `cong_cu_top6/v56.py` |
 | Ngã tư nhỏ không đèn, nhường bên phải, nháy pha | `thay_hieu/cong_cu/th4.py` |
 | Cao tốc kẹt cứng (hàng xe nhích), làn khẩn cấp, xe cứu thương, hiện trường tai nạn | `thay_hieu/cong_cu/th3.py` |
+| Dàn hàng ngang, tay lái chạm nhau, học sinh, xe tải tránh | `cong_cu_top6/v58.py` |
+| Cổng trường, xe đỗ kín lề, dừng hàng hai, dắt con lên xe phía vỉa hè | `cong_cu_top6/v59.py` |
+| Ổ gà, đá dăm, xe máy trượt ngã | `cong_cu_top6/v55.py` |
+| Trẻ chạy theo bóng, dừng hình trước khi chạm, thước quãng phanh | `cong_cu_top6/v60.py` |
+| Phố buổi tối, xe trôi làn, gọi xe về | `cong_cu_top6/v61.py` |
+| Va quẹt, đứng cãi giữa đường, đuổi theo ép đầu, đặt biển cảnh báo trong phố | `cong_cu_top6/v62.py` |
+| Rẽ phải ở ngã tư, nép lề, gương phải, nhường người đi bộ | `thay_hieu/cong_cu/th5.py` |
+| Phố 3 làn mỗi chiều, sang từng làn, điểm mù | `thay_hieu/cong_cu/th6.py` |
+| Ban đêm, đèn pha, đường tối ngoài phố | `thay_hieu/cong_cu/th7.py` |
+| Khoang xe nhìn từ trên, bé ngồi ghế nào | `thay_hieu/cong_cu/th8.py` |
+| Đường ngập, sóng nước, quay đầu một nhịp | `thay_hieu/cong_cu/th9.py` |
+| Vào chỗ đỗ trước cửa hàng, bàn chân và bàn đạp | `thay_hieu/cong_cu/th10.py` |
 | Hẻm hẹp, lùi xe có người xi nhan, xe máy ngã | `cong_cu_top6/v21.py` |
 | Mở cửa xe, cửa dừng ở nấc hé, tài xế xuống xe | `cong_cu_top6/v22.py` |
 

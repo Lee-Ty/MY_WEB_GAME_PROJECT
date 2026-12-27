@@ -1662,3 +1662,77 @@ Mô tả: Theo luật, xảy ra va chạm thì phải dừng xe ngay, cảnh bá
 ### Bình luận ghim
 
 Để sẵn biển tam giác trong cốp. Va chạm rồi thì bật đèn khẩn cấp trước, đặt biển phía sau, rồi mới chụp ảnh và nói chuyện.
+
+---
+
+## Video 55: tránh ổ gà khi đi xe máy (nhóm B)
+
+### Facebook
+
+LUẬT: gặp ổ gà thì lách thế nào cho đúng?  
+🚦 Ổ gà to nằm giữa làn, quanh miệng có đá dăm rơi vãi.  
+Trường hợp 1 tới sát mới thấy, giật tay lái sang trái, chạm ô tô làn bên.  
+Trường hợp 2 vẫn chạy nhanh, bóp phanh trước ngay trên đá dăm, xe ngã.  
+Trường hợp 3 nhìn xa, nhả ga sớm, nhìn gương, xi nhan rồi mới lách nhẹ.  
+👀 Tua lại trường hợp 1, trước lúc giật lái một giây, ô tô đã ở ngay bên trái.
+
+✅ Theo luật, có chướng ngại vật trên đường thì phải quan sát, giảm tốc độ. Muốn sang làn khác thì phải báo trước và đủ khoảng cách an toàn.  
+💡 Bên trái đang có xe thì đi thật chậm, giữ thẳng tay lái mà lăn qua, đừng lách.  
+Đoạn đường bạn hay đi có ổ gà nào ai cũng né không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT giảm tốc độ: gặp ổ gà thì lách hay đi thẳng? 🚦  
+Trường hợp 2 ngã mà không ai đụng vào 👀  
+Theo luật, có chướng ngại vật thì phải quan sát, giảm tốc độ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật giảm tốc độ: gặp ổ gà, xe máy lách sao cho đúng? #Shorts  
+Mô tả: Theo luật, có chướng ngại vật trên đường thì phải quan sát, giảm tốc độ. Muốn sang làn khác thì phải báo trước và đủ khoảng cách an toàn.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Trên đá dăm, cát thì đừng bóp mạnh phanh trước. Nhả ga sớm từ xa, tới nơi xe đã chậm sẵn.
+
+---
+
+## Video 60: xe đỗ kín lề, chạy bao nhiêu (nhóm B)
+
+### Facebook
+
+LUẬT: tầm nhìn bị che, phải chạy bao nhiêu?  
+🚦 Đường khu dân cư, xe đỗ kín hai bên, một quả bóng lăn ra.  
+Trường hợp 1 chạy 50 vì đường vắng: cần khoảng 28 mét mới dừng, chỉ còn 15.  
+Trường hợp 2 giảm còn 40 nhưng bấm còi thay vì phanh, vẫn không kịp.  
+Trường hợp 3 chạy 30, chân đặt sẵn trên phanh, dừng kịp.  
+👀 Tua lại trường hợp 1, quả bóng lăn ra trước đứa trẻ khoảng một giây.
+
+✅ Theo luật, chỗ tầm nhìn bị che, khu đông dân cư, gần trường học thì phải giảm tốc độ.  
+💡 Thấy bóng lăn ra là phanh ngay, đừng chờ thấy người. Số mét ở đây là ước tính cho đường khô.  
+Đường trước nhà bạn, xe hay chạy bao nhiêu? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+LUẬT giảm tốc độ: xe đỗ kín lề, chạy bao nhiêu là vừa? 🚦  
+Trường hợp 2 bấm còi mà vẫn không kịp 👀  
+Theo luật, tầm nhìn bị che khuất thì phải giảm tốc độ.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Luật giảm tốc độ: xe đỗ kín lề, chạy bao nhiêu? #Shorts  
+Mô tả: Theo luật, chỗ tầm nhìn bị che, khu đông dân cư, gần trường học thì phải giảm tốc độ.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Biển cho 50 là mức cao nhất, không phải mức nên chạy. Hai bên kín xe đỗ thì đi chậm lại, chân để sẵn trên phanh.

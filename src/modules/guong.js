@@ -137,7 +137,7 @@ function thay(z,o){const L=loai(z,o),E=mat(L,o),R=xeThay(o,E),b=L=='trong'?.4:.5
 const hien=(z,o)=>xeThay(o,mat(loai(z,o),o)).map(r=>({id:r.q.v.id,u:r.u,v:r.v,dd:r.dd,al:r.al}));
 return{khung,thay,loai,hien}})();
 const nhinXe=()=>sim.find(o=>o.visible&&!o.gone&&laXeChinh(o.v));
-const nhinCo=z=>!!(z.nhin&&z.nhin!='ghe'&&NHINK[z.nhin]&&z.target&&z.target!='point');
+const nhinCo=z=>!!(z.nhin&&!['ghe','khoang','bandap'].includes(z.nhin)&&NHINK[z.nhin]&&z.target&&z.target!='point');
 function nhinThay(z){const o=nhinXe();return!!o&&nhinCo(z)&&GUONG.thay(z,o)}
 // đoán loại khung hợp cảnh tại giây đang xem: lùi → camera; xe lệch hẳn sang một bên, hoặc cửa xe sắp mở → gương cửa bên đó; còn lại → gương trong xe
 function nhinGoi(z){const o=nhinXe(),q=sim.find(q=>q.v.id==z.target);if(!o||!q)return'trong';if(revOn(o)||o.revT!=null&&T-o.revT<5)return'cam'; // kể cả lúc đang lùi thì dừng lại nhường

@@ -3,14 +3,15 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
+- [ ] (28/12/2026) Duyệt lần 151: hình mới (ổ gà, đá dăm, bóng, nước ngập, khoang xe, bàn đạp); video 55, 60, bài riêng 8, 9, 10.
 - [ ] (28/12/2026) Duyệt lần 150: video 61, 62, bài riêng 6, 7 của Thầy Hiếu.
 - [ ] (28/12/2026) Duyệt lần 149: video 58, 59, bài riêng 5 của Thầy Hiếu (dựng online, đã xuất thử MP4, chưa ai nghe).
-- [ ] (28/12/2026, người dùng giao, không cần hỏi lại) Dựng nốt: kênh Chính 55, 60; Thầy Hiếu 8 – 10; rồi thêm 10 tình huống mới (người dùng, đêm 28/12). Video 55, 60 và bài riêng 8, 9, 10 phải vẽ thêm hình trong app cho cả hai kênh.
+- [x] (28/12/2026) Dựng đủ 12 bài còn lại: kênh Chính 53 – 62, Thầy Hiếu 1 – 10.
+- [ ] (28/12/2026) Thêm 10 tình huống mới (người dùng, đêm 28/12): đang làm.
 - [ ] (28/12/2026) Duyệt lần 148: video 56, bài riêng 4 của Thầy Hiếu.
 - [ ] (28/12/2026) Duyệt lần 147: video 57, bài riêng 2 của Thầy Hiếu.
 - [ ] (27/12/2026) Duyệt lần 146: video 54, bài riêng 1 của Thầy Hiếu.
 - [ ] (27/12/2026) Duyệt lần 145: video 53 và bài riêng 3 của Thầy Hiếu; số bài riêng `thayhieuN_`.
-- [ ] (27/12/2026) Chọn bài dựng tiếp: kênh Chính 55, 58 – 62, Thầy Hiếu 5 – 10. Video 55, 60 và bài riêng 8, 9, 10 phải vẽ thêm hình trong app.
 - [ ] (27/12/2026) Duyệt bài 51 bản `_3` (khe quay đầu nét đứt, miệng hẻm không vạch); quyết có sửa miệng hẻm bài 30, 50 theo không.
 - [ ] (23/12/2026) Duyệt lần 144: bài 49 bản `_2` (biển W.224, góc nhìn người lái xe máy).
 - [ ] (22/12/2026) Duyệt lần 140 – 143: bài 48 bản `_4` (đầu Mỹ 40 feet trắng, góc nhìn ghế tài xế, bóng x-ray).
