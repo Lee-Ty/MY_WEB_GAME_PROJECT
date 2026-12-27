@@ -88,6 +88,57 @@ def khung_nguy(id, t, dai, dich, chu, x=0, y=0, mag=1.9, px=22, py=21):
     return z
 
 
+def nhin(t, dai, kieu='guong', ben='left'):
+    """Tài xế nhìn (fx 'look'). 'guong': chùm nhìn từ chính chiếc gương bên đó, đứng yên. 'ngoai': ngoái lại nhìn điểm mù, từ ghế lái, đứng yên.
+    'truoc': nhìn phía trước, có quét. Chỉ nhìn phía trước mới quét (người dùng chốt 15/12/2026). ben: 'left' | 'right' | 'both'."""
+    a0, a1, wide, far = {'guong': (14, 14, 28, 14), 'ngoai': (50, 50, 50, 9), 'truoc': (115, 165, 34, 12)}[kieu]
+    return fx('look', t, round(dai, 2), side=ben, kieu=kieu, a0=a0, a1=a1, wide=wide, far=far)
+
+
+# ---------- nhìn ra phía sau như thật (cần app từ lần 97) ----------
+NHIN = {'lui': 'cam',                                                     # đang lùi: màn hình camera lùi
+        'mo_cua': 'trai', 'chuyen_trai': 'trai', 're_trai': 'trai', 'ra_le': 'trai',   # gương cửa trái
+        'mo_cua_phai': 'phai', 'chuyen_phai': 'phai', 're_phai': 'phai', 'tap_le': 'phai',
+        'bam_duoi': 'trong', 'phanh': 'trong'}                             # xe ngay sau lưng: gương trong xe
+TEN_NHIN = {'cam': 'CAMERA LÙI', 'trai': 'GƯƠNG TRÁI', 'phai': 'GƯƠNG PHẢI', 'trong': 'GƯƠNG GIỮA'}
+
+
+def nhin_sau(id, t, dai, xe, canh, chu='CÓ XE MÁY', px=None, py=None, nguy=False):
+    """Khung gương hoặc camera lùi đúng ngữ cảnh, nhìn từ xe chính. xe: id xe cần chú ý; canh: khoá trong NHIN.
+    CHỈ dùng khi tài xế thật sự đang nhìn (cùng lúc fx 'look', đang lùi, sắp mở cửa, sắp chuyển làn). Tài xế không quan sát thì dùng khung_nguy.
+    GIỮ KHUNG tới khi xe cần chú ý qua hẳn xe chính (xe máy qua mặt thì khung mới tắt); nhiều xe nối nhau thì `xe` là danh sách id theo thứ tự tới, ví dụ ['m3', 'm3b']; khung tự nhấn từng chiếc.
+    Xe nào chạy vào gương cũng phải xuất phát trước đó, từ xa trên 60 m hoặc ngoài khung, để không hiện ra đột ngột.
+    nguy=True: viền đỏ, tiếng báo nguy. Để ít nhất 2 giây; mỗi trường hợp tối đa một khung."""
+    ds = [xe] if isinstance(xe, str) else list(xe)
+    k = NHIN[canh]
+    x, y = {'trong': (50, 17), 'phai': (75, 33)}.get(k, (25, 33))
+    z = zoom(id, round(t, 2), dai, 0, 0, caption=f'{TEN_NHIN[k]}: {chu}', color='#ff4d4f' if nguy else '#2fd17a', px=px or x, py=py or y, size=34, target=ds[-1])
+    z['nhin'] = k
+    if len(ds) > 1:
+        z['them'] = ds[:-1]
+    if nguy:
+        z['tieng'] = 'canh'
+    return z
+
+
+def ghe_lai(id, t, dai, xe, chu, chu2='', nhan='', xr=1.5, px=50, py=28):
+    """Góc nhìn từ ghế tài xế của xe lớn `xe` (app từ lần 140, ghelai.js). Xe chính lọt dưới nắp capô thì tự khuất, sau `xr` giây hiện thành bóng x-ray.
+    chu: chữ lúc đầu; chu2: chữ khi bóng hiện; nhan: nhãn cạnh bóng. Khung rộng gần hết video, cao 820: dời camera để xe lớn nằm nửa dưới. Để từ 4 giây.
+    kiem_tra.py báo LỖI nếu xe chính vẫn lộ ra trong kính lái (chưa đứng đủ sát mũi xe)."""
+    z = zoom(id, round(t, 2), dai, 0, 0, caption=chu, color='#ffd21f', px=px, py=py, size=34, target=xe)
+    z.update(nhin='ghe', chu2=chu2, chuXe=nhan, xr=xr, tieng='canh')
+    return z
+
+
+def ghe_xe_may(id, t, dai, xe, che, chu, chu2='', chu3='', nhan='NGƯỜI ĐI BỘ', xr=1.0, px=50, py=28):
+    """Góc nhìn của người lái xe máy `xe` (app từ lần 144): chạy đúng tốc độ, phanh thì chúi, ngã thì đổ nghiêng. che: danh sách id người đi bộ bị xe lớn (buýt, tải) che,
+    hiện bóng x-ray sau `xr` giây, tan dần khi ló ra. chu: lúc đầu; chu2: khi hiện bóng; chu3: khi người ló ra. Nên mở khoảng 3 – 4 giây trước lúc phanh, giữ tới lúc ngã.
+    kiem_tra.py báo LỖI nếu lúc hiện bóng người chưa bị che, hoặc khung tắt trước khi họ ló ra."""
+    z = ghe_lai(id, t, dai, xe, chu, chu2, nhan, xr, px, py)
+    z.update(them=list(che), chu3=chu3)
+    return z
+
+
 def bam(t, z, vid, tr=0):
     """Camera bám xe. Khung thấy cao 1920/z mét, ngang 1080/z mét (z càng lớn càng gần)."""
     return cue(round(t, 2), 0, 0, z, tr, mode='follow', vid=vid)

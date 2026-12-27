@@ -1,0 +1,12 @@
+// 5 mẫu nhãn góc video kênh Thầy Hiếu (20/12/2026). Mỗi mẫu: {n: tên, w, h, ve(g)} vẽ từ gốc (0,0), đơn vị điểm ảnh khung 1080.
+window.MAU_NHAN=(()=>{const {box,ell,fill,edge}=STK,FO='"Segoe UI",Arial,sans-serif',DO='#bf1a2b',SO='0945 614 614',TEL=new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
+ const t=(g,s,x,y,z,w,c,ls=0,al='left')=>{g.font=`${w} ${z}px ${FO}`;g.letterSpacing=ls+'px';g.textAlign=al;g.textBaseline='alphabetic';g.fillStyle=c;g.fillText(s,x,y);g.letterSpacing='0px'};
+ const tel=(g,x,y,z,c)=>{g.save();g.translate(x,y);g.scale(z/24,z/24);g.fillStyle=c;g.fill(TEL);g.restore()};
+ const bong=(g,p,f)=>{g.save();g.shadowColor='#00000066';g.shadowBlur=14;g.shadowOffsetY=4;g.fillStyle=f;g.fill(p);g.restore()};
+ const tron=(g,x,y,r)=>{fill(g,ell(x,y,r),'#ffffff');logoTH(g,x,y,r*1.66)};
+ return[
+ {n:'Mẫu 1 · Dải số đỏ',w:430,h:150,ve(g){const p=box(0,0,430,150,24);bong(g,p,'#101218');g.save();g.clip(p);fill(g,box(0,94,430,56,0),DO);g.restore();tron(g,54,47,39);t(g,'THẦY HIẾU',108,49,42,800,'#fff');t(g,'DẠY LÁI XE',110,79,21,600,'#c9ced6',4.2);tel(g,58,105,34,'#fff');t(g,SO,104,136,40,800,'#fff',1)}},
+ {n:'Mẫu 2 · Một hàng ngang',w:716,h:108,ve(g){bong(g,box(0,0,716,108,54),'#101218');tron(g,54,54,46);t(g,'THẦY HIẾU',116,54,40,800,'#fff');t(g,'DẠY LÁI XE',118,84,21,600,'#c9ced6',4);fill(g,box(360,26,2,56,1),'#ffffff40');fill(g,ell(408,54,25),DO);tel(g,394,40,28,'#fff');t(g,SO,446,68,38,800,'#fff')}},
+ {n:'Mẫu 3 · Thẻ trắng',w:470,h:150,ve(g){bong(g,box(0,0,470,150,24),'#ffffff');logoTH(g,74,75,112);fill(g,box(144,26,3,98,1),'#d9dce1');t(g,'THẦY HIẾU',166,52,39,800,'#15161a');t(g,'DẠY LÁI XE',168,81,20,700,'#5c626c',4);tel(g,164,94,34,DO);t(g,SO,204,125,39,800,DO)}},
+ {n:'Mẫu 4 · Ba dòng thoáng',w:470,h:150,ve(g){bong(g,box(0,0,470,150,24),'#101218');fill(g,box(12,12,126,126,16),'#fff');logoTH(g,75,75,106);t(g,'THẦY HIẾU',162,50,40,800,'#fff');t(g,'DẠY LÁI XE',164,79,21,600,'#c9ced6',4.2);tel(g,160,94,34,'#ff5a66');t(g,SO,200,125,39,800,'#fff')}},
+ {n:'Mẫu 5 · Số điện thoại là chính',w:480,h:120,ve(g){bong(g,box(0,0,480,120,24),'#101218');fill(g,box(0,0,480,120,24),'#101218');tron(g,62,60,48);t(g,'THẦY HIẾU DẠY LÁI XE',128,44,25,700,'#e3e6eb',1);t(g,SO,126,95,50,800,'#fff',.5)}}]})();

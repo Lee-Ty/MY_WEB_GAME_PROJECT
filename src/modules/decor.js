@@ -11,7 +11,7 @@ AREA.field={n:'Ruộng lúa',g:'build',d:{w:12,len:11,rows:'h',shade:0,dike:.4},
 AREA.lamp.d.arms='one';AREA.lamp.f=[['Số cần đèn','arms',{one:'Một cần',two:'Hai cần (giữa dải phân cách)'}]];
 function drawRail(g,o){const L=Math.max(1,+o.len||30),pg=Math.max(.8,+o.post||2);
  g.fillStyle='#00000022';g.fillRect(-.12+.12,-L/2+.1,.34,L);                 // bóng
- for(let y=-L/2+.3;y<=L/2-.2;y+=pg){g.fillStyle='#5d6269';g.fillRect(-.13,y-.09,.26,.18)}   // cột
+ const [ya,yb]=docThay(g);for(let y=-L/2+.3;y<=L/2-.2;y+=pg){if(y<ya||y>yb)continue;g.fillStyle='#5d6269';g.fillRect(-.13,y-.09,.26,.18)}   // cột
  g.fillStyle='#c9ced3';g.fillRect(-.09,-L/2,.18,L);g.fillStyle='#eef1f4';g.fillRect(-.09,-L/2,.06,L);  // tấm tôn
  g.strokeStyle='#7d838a';g.lineWidth=.03;g.strokeRect(-.09,-L/2,.18,L)}
 function drawField(g,o){const w=Math.max(1,+o.w||12),L=Math.max(1,+o.len||11),dk=clamp(+o.dike||.4,0,2),sh=+o.shade==1;

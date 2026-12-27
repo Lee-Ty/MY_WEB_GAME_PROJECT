@@ -114,6 +114,26 @@ def bien_cu_ly(t):
     return ma_hoa(im, (w, h), 64)
 
 
+def bien_nhap_lan(cach=''):
+    """Bảng xanh NHẬP LÀN / MERGE LANE như bảng `xnhaplan` người dùng dùng ở bài 13. cach='200 m': thêm dòng cự ly, chỉ ghi khi bảng đặt cách chỗ nhập đúng chừng đó."""
+    k, w, h = 3, 328, 545 if cach else 467
+    im = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
+    X, D = '#0f7050', '#2148d8'
+    g.rounded_rectangle((0, 0, w * k - 1, h * k - 1), 10 * k, fill=X); g.rounded_rectangle((6 * k, 6 * k, (w - 7) * k, (h - 7) * k), 7 * k, outline='white', width=3 * k)
+    Q = lambda P: [(x * k, y * k) for x, y in P]
+    g.polygon(Q([(48, 50), (174, 50), (184, 88), (282, 190), (282, 280), (175, 165), (175, 285), (48, 285)]), fill=D)
+    for P in ([(48, 50), (48, 285)], [(174, 50), (184, 88), (282, 190)], [(282, 280), (175, 165), (175, 285)]):
+        g.line(Q(P), fill='white', width=3 * k, joint='curve')
+    for y in range(52, 285, 26):
+        g.line(Q([(110, y), (110, min(285, y + 15))]), fill='white', width=3 * k)
+    for x in (80, 142):
+        g.polygon(Q([(x, 197), (x + 24, 230), (x + 7, 230), (x + 7, 285), (x - 7, 285), (x - 7, 230), (x - 24, 230)]), fill='#e6e6e6')
+    g.line(Q([(262, 212), (212, 168)]), fill='#e8852a', width=14 * k); g.polygon(Q([(196, 154), (228, 160), (203, 187)]), fill='#e8852a')
+    for t, co, y in (('NHẬP LÀN', 54, 341), ('MERGE LANE', 37, 402)) + (((cach, 76, 480),) if cach else ()):
+        g.text((w * k / 2, y * k), t, font=chu_vua(g, t, co * k, 272 * k), fill='white', anchor='mm')
+    return ma_hoa(im, (w * 2, h * 2), 96)
+
+
 def bien_cao_toc(so="CT.01", ten="CẦU GIẼ - NINH BÌNH", huong="NINH BÌNH"):
     """Bảng trên giá long môn: số hiệu CT.01, tên cao tốc, hướng đi."""
     k, w, h = 2, 1100, 550
@@ -167,3 +187,32 @@ def bang_ghep(B, id, ten, im, x, rong, gx):
 def gia_long_mon(x_trai, x_phai, y, o, huong='up'):
     """Một giá bắc từ x_trai tới x_phai. o: danh sách ô, thường là bang_ghep(..., gx=(x_trai + x_phai) / 2)."""
     return obj('gantry', (x_trai + x_phai) / 2, y, 0, dir=huong, span=round(x_phai - x_trai, 2), alpha=1, arch=True, stopBack=0, ctrl=False, panels=o)
+
+
+XANH_LAM = '#0058a8'          # xanh lam của biển chỉ dẫn (R.4xx, I.4xx)
+
+
+def bien_khu_dan_cu(het=False, anh=False):
+    """R.420 Bắt đầu khu đông dân cư (het=False) / R.421 Hết khu đông dân cư (het=True): nền xanh lam, viền trắng,
+    hình dãy nhà trắng; R.421 thêm vạch đỏ chéo từ góc dưới trái lên góc trên phải. anh=True trả về ảnh PIL để xem thử."""
+    k, w, h = 2, 640, 440
+    im = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); g = ImageDraw.Draw(im)
+    g.rounded_rectangle((0, 0, w * k - 1, h * k - 1), 30 * k, fill=XANH_LAM)
+    g.rounded_rectangle((14 * k, 14 * k, (w - 14) * k, (h - 14) * k), 22 * k, outline='white', width=10 * k)
+    T = 'white'; d = lambda *p: [(x * k, y * k) for x, y in p]
+    nen = 340                                                    # mặt đất
+    g.polygon(d((92, nen), (92, 150), (196, 150), (196, nen)), fill=T)                       # nhà cao tầng bên trái
+    for r in range(4):
+        for c in range(3):
+            x, y = 108 + c * 30, 168 + r * 40
+            g.rectangle((x * k, y * k, (x + 16) * k, (y + 22) * k), fill=XANH_LAM)
+    g.polygon(d((214, nen), (214, 222), (300, 150), (386, 222), (386, nen)), fill=T)           # nhà mái dốc ở giữa
+    g.polygon(d((346, 186), (346, 140), (368, 140), (368, 204)), fill=T)                      # ống khói
+    g.rectangle((282 * k, 268 * k, 318 * k, nen * k), fill=XANH_LAM)                          # cửa
+    g.rectangle((236 * k, 240 * k, 266 * k, 268 * k), fill=XANH_LAM); g.rectangle((334 * k, 240 * k, 364 * k, 268 * k), fill=XANH_LAM)
+    g.polygon(d((404, nen), (404, 236), (476, 180), (548, 236), (548, nen)), fill=T)           # nhà nhỏ bên phải
+    g.rectangle((458 * k, 276 * k, 494 * k, nen * k), fill=XANH_LAM)
+    g.rectangle((70 * k, nen * k, 570 * k, (nen + 14) * k), fill=T)                           # vạch mặt đất
+    if het:
+        g.line(d((60, 392), (580, 48)), fill='#d71920', width=40 * k)
+    return im if anh else ma_hoa(im, (w, h), 64)

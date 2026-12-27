@@ -7,7 +7,7 @@ Mọi mục dưới đây đều **có trong bản hiện tại** (`app/sa-ban-g
 - **Map**: canvas `#cv`, nhìn từ trên xuống, đơn vị mét.
 - **Thanh thời gian**: canvas `#tl`, cao 104 px, có thể ẩn (localStorage `sabanTl`).
 - **Bảng điều khiển** bên phải (bên dưới khi màn hình ≤ 760 px), 7 tab (`TABS`): **Xe · Map · Đèn · Mẹo · Camera · Âm thanh · File/Video**.
-- **Phím tắt**: Space chạy/dừng (trừ khi đang tự lái); Ctrl+Z hoàn tác; Ctrl+Y hoặc Ctrl+Shift+Z làm lại.
+- **Phím tắt**: Space chạy/dừng (trừ khi đang tự lái hoặc đang gõ chữ); hết timeline thì tự về giây 0 và dừng; Ctrl+Z hoàn tác; Ctrl+Y hoặc Ctrl+Shift+Z làm lại.
 - **Tự lái** (`KM`): mũi tên hoặc WASD; Q/E xi nhan trái/phải; X đèn khẩn cấp; H bóp còi. Nút cảm ứng (`#pad`): ◀ ▶ ⇦💡 💡⇨ ⚠ 📢 Phanh Ga.
 
 ## Loại xe (`TYPES`, kích thước dài × rộng, mét)

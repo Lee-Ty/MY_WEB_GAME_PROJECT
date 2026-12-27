@@ -37,7 +37,7 @@ Ngôn ngữ làm việc với chủ dự án: **tiếng Việt**. Toàn bộ ch�
 
 ## Dựng lại file app từ mã nguồn (đã kiểm chứng giống từng byte)
 ```bash
-mkdir build && cp src/base/app_v5.html src/build/patch.py src/modules/*.js build/
+mkdir build && cp src/base/app_v5.html src/build/patch.py src/modules/*.js data/video_mau/CAPTION_T{ONG_HOP,HAY_HIEU}.md build/
 cd build && python3 patch.py      # tạo app.html và combined.js
 node --check combined.js           # kiểm tra cú pháp
 # app.html phải giống hệt app/sa-ban-giao-thong.html

@@ -9,7 +9,7 @@
 1. Nếu người dùng gửi kèm file `sa-ban-giao-thong.html`, đó là nguồn chuẩn. Đối chiếu với `app/` trong gói này (giống hệt nếu họ chưa sửa).
 2. Dựng môi trường:
    ```bash
-   mkdir build && cp src/base/app_v5.html src/build/patch.py src/modules/*.js tests/*.py tests/helpers/* build/
+   mkdir build && cp src/base/app_v5.html src/build/patch.py src/modules/*.js data/video_mau/CAPTION_T{ONG_HOP,HAY_HIEU}.md tests/*.py tests/helpers/* build/
    cd build && python3 patch.py && node --check combined.js
    ```
 3. Sửa trong `src/modules/*.js` (hoặc thêm `sub()` vào patch.py khi cần sửa phần nền), dựng lại, rồi chạy kiểm thử: `python3 smoke.py`, `uit.py`, `beh.py`, `t7.py`, `t11.py`, `t12.py`, và `exp.py priority 0 6 60 out.mp4` nếu đụng tới video.

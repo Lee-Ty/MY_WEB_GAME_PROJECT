@@ -3,6 +3,7 @@
  v.revLamp = 'auto' (mặc định: sáng khi lùi) | 'on' (luôn sáng) | 'off'
  v.revTag  = 'on' (mặc định: chữ LÙI sau đuôi xe khi đèn sáng) | 'off'
  v.revBeep = 'off' (mặc định) | 'on': tiếng bíp lùi, đi qua playBuf nên có trong video xuất ra
+ v.revVol  = độ to tiếng bíp (1 = như cũ, nên .3 để ngang các tiếng khác). Bảng tổng kết cuối hiện lên thì thôi bíp, cùng lúc tắt tiếng máy.
  Không có trường nào thì dùng mặc định, nên file JSON cũ mở bình thường (chỉ khác: xe lùi giờ có đèn). */
 const REVDEF={revLamp:'auto',revTag:'on',revBeep:'off'};
 const revCfg=v=>({revLamp:v.revLamp||REVDEF.revLamp,revTag:v.revTag||REVDEF.revTag,revBeep:v.revBeep||REVDEF.revBeep});
@@ -11,7 +12,8 @@ function revOn(o){if(!o||!o.visible||o.gone||!fourWheel(o.v))return false;const 
 // sau mỗi bước mô phỏng: xe dịch ngược hướng đầu xe hơn 0,08 m/s thì ghi lại lúc đang lùi
 function revStep(before){for(const o of sim){const p=before.get(o);if(!p||!o.visible||o.crashed||o.fallT!=null)continue;
   const d=(o.x-p[0])*Math.cos(o.h)+(o.y-p[1])*Math.sin(o.h);if(d<-.08*DT){o.revT=T;
-   if(!seeking&&AC&&revCfg(o.v).revBeep=='on'&&(o.revBeepT==null||T-o.revBeepT>=.75)){o.revBeepT=T;playBuf(revSound(),{vol:.45})}}}}
+   if(!seeking&&AC&&revCfg(o.v).revBeep=='on'&&(o.revBeepT==null||T-o.revBeepT>=.75)){o.revBeepT=T;if(!mayHet())playBuf(revSound(),{vol:.45*(v_rev(o.v))})}}}}
+const v_rev=v=>v.revVol==null||v.revVol===''?1:clamp(+v.revVol||0,0,2);
 let revBeepBuf=null;
 function revSound(){if(revBeepBuf)return revBeepBuf;const sr=AC.sampleRate,dur=.32,b=AC.createBuffer(1,Math.round(sr*dur),sr),d=b.getChannelData(0);
  for(let i=0;i<d.length;i++){const t=i/sr,env=Math.min(1,t/.01)*Math.min(1,Math.max(0,(.28-t)/.03));d[i]=(Math.sin(2*Math.PI*1180*t)*.55+Math.sin(2*Math.PI*2360*t)*.12)*env}
@@ -38,4 +40,4 @@ function drawRevTags(g,W,H,c,k){for(const o of sim){if(!revOn(o)||revCfg(o.v).re
 {const ui0=doorFallUI;doorFallUI=function(v){return ui0(v)+revUI(v)}}
 function revUI(v){if(!fourWheel(v))return'';for(const k in REVDEF)if(!v[k])v[k]=REVDEF[k];
  return'<h4>Đèn lùi</h4>'+select('Đèn lùi',v,'revLamp',{auto:'Tự sáng khi xe chạy lùi',on:'Luôn sáng',off:'Tắt'},soft)
-  +select('Chữ "LÙI" sau đuôi xe',v,'revTag',{on:'Hiện khi đèn lùi sáng',off:'Ẩn'},soft)+select('Tiếng bíp lùi',v,'revBeep',{off:'Tắt',on:'Bật'},soft)}
+  +select('Chữ "LÙI" sau đuôi xe',v,'revTag',{on:'Hiện khi đèn lùi sáng',off:'Ẩn'},soft)+select('Tiếng bíp lùi',v,'revBeep',{off:'Tắt',on:'Bật'},soft)+(v.revBeep=='on'?field('Độ to tiếng bíp (1 = chuẩn)',v,'revVol','number','min="0" max="2" step="0.1" placeholder="1"',soft):'')}

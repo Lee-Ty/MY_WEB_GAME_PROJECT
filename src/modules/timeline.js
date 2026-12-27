@@ -2,8 +2,15 @@
 const tlC=$('#tl'),tlG=tlC.getContext('2d');let tlItems=[],tlDrag=null,tlSeekT=null,tlLenV=30;
 const TLROWS=['Camera','Mẹo','Hiệu ứng','Âm thanh'],TLCOL={focus:'#e8ecf2',x:'#ff4d57',v:'#36d56a',horn:'#ffd23a',hazard:'#ff9b1f',cam:'#35e0c8',siren:'#4f7dff'};
 const tlLabelW=62,tlRuler=16;
-function tlLen(){let m=20;const R=recCfg();for(const v of S.vehicles)for(const f of v.fx||[])m=Math.max(m,+f.t+ +f.dur);for(const p of S.popups||[])if(!p.atEnd)m=Math.max(m,+p.t+(+p.dur||4));if(popEnd!=null)m=Math.max(m,popEnd+6);
- for(const q of camCfg().cues)m=Math.max(m,+q.t);for(const tr of S.tracks||[])m=Math.max(m,+tr.t+2);for(const q of S.cuts||[])m=Math.max(m,+q.t+2);m=Math.max(m,+R.to,+R.from,T)+3;return Math.ceil(m/5)*5}
+// điểm cuối timeline theo nội dung cảnh (không tính kim đang chạy, nếu tính thì kim không bao giờ tới cuối)
+function tlCuoi(){let m=20;const R=recCfg();for(const v of S.vehicles)for(const f of v.fx||[])m=Math.max(m,+f.t+ +f.dur);for(const p of S.popups||[]){const s=popStart(p);if(s!=null)m=Math.max(m,s+(+p.dur||4))}if(popEnd!=null)m=Math.max(m,popEnd+6);for(const z of S.zooms||[])m=Math.max(m,+z.t+(+z.dur||3));
+ for(const q of camCfg().cues)m=Math.max(m,+q.t);for(const tr of S.tracks||[])m=Math.max(m,+tr.t+2);for(const q of S.cuts||[])m=Math.max(m,+q.t+2);m=Math.max(m,+R.to||0,+R.from||0)+3;return Math.ceil(m/5)*5}
+// xe còn chạy thì timeline dài thêm theo kim (tối đa 150 giây như lúc xuất video)
+function tlConChay(){if(T>=150)return false;const m=mainSim();return m?popEnd==null&&!m.crashed:sim.some(o=>o.visible&&!o.done)}
+function tlLen(){const c=tlCuoi();return T<=c?c:Math.ceil((T+3)/5)*5}
+// hết timeline: kim vừa đi qua mốc kết thúc video (nếu có đặt), hoặc tới cuối thanh. t0 = giây trước khi bước;
+// chủ động tua qua mốc kết thúc rồi bấm chạy thì vẫn xem tiếp được tới cuối thanh
+function tlHet(t0=T){if(mode=='drive')return false;const R=recCfg(),e=+R.to;if(e>0&&e>+R.from&&t0<=e+DT/2&&T>=e-DT/2)return true;return T>=tlCuoi()-DT/2&&!tlConChay()}
 const tlX=t=>tlLabelW+t/tlLenV*(tlC.clientWidth-tlLabelW-10),tlT=x=>clamp((x-tlLabelW)/(tlC.clientWidth-tlLabelW-10)*tlLenV,0,tlLenV);
 function tlDraw(){if(document.body.classList.contains('tloff'))return;const d=Math.min(2,devicePixelRatio||1),W=tlC.clientWidth,H=tlC.clientHeight;if(!W)return;if(tlC.width!=Math.round(W*d)||tlC.height!=Math.round(H*d)){tlC.width=Math.round(W*d);tlC.height=Math.round(H*d)}
  if(!tlDrag)tlLenV=tlLen();const g=tlG;g.setTransform(d,0,0,d,0,0);g.fillStyle='#181b22';g.fillRect(0,0,W,H);const rowH=(H-tlRuler)/TLROWS.length;

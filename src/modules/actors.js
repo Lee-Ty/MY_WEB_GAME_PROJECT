@@ -30,7 +30,8 @@ const blinkLit=(v,t)=>(t*blinkRate(v))%1<.5;
 const BRAKE_HOLD=.6;
 // v.stopLamp (mặc định bật): xe đứng yên thì đèn phanh sáng liên tục (trừ xe tự lái đang ở số P)
 const stopLampOn=o=>o.v.stopLamp!==false&&o.v.type!='ped'&&o.sp<.05&&!(o.manual&&o.gear=='P');
-function brakeStep(){for(const o of sim){if(o.psp!=null&&(o.psp-o.sp)/DT>1.2)o.brkT=T;o.brkLit=(o.brkT!=null&&T-o.brkT<BRAKE_HOLD)||stopLampOn(o)}}
+// v.nhaGa: giảm tốc bằng nhả ga nên đèn phanh không sáng, trừ khi phanh gấp theo giờ (brakeAt) hoặc va chạm
+function brakeStep(){for(const o of sim){if(o.psp!=null&&(o.psp-o.sp)/DT>1.2&&(!o.v.nhaGa||brakeHold(o.v)||o.crashed))o.brkT=T;o.brkLit=(o.brkT!=null&&T-o.brkT<BRAKE_HOLD)||stopLampOn(o)}}
 const brakingOf=o=>!!o.brkLit;
 // một đèn xi nhan đang sáng ở điểm x,y (toạ độ vẽ của xe); sx −1 trái, 1 phải; k cỡ quầng. Kiểu hình có thể thay (STYLE_HOOKS)
 function drawBlinkLamp(g,o,sx,x,y,k,narrow){g.fillStyle='#ffaa0055';g.beginPath();g.arc(x,y,(narrow?.2:.42)*k,0,7);g.fill();g.fillStyle=narrow?'#ff9a00':'#ffb814';g.beginPath();g.arc(x,y,(narrow?.09:.17)*Math.sqrt(k),0,7);g.fill()}

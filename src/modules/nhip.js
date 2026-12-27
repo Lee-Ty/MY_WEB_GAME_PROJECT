@@ -32,7 +32,7 @@ function nhipStep(t0){const r=nhipRT,hit=t=>+t>=t0-1e-9&&+t<T-1e-9,c=nhipCfg();i
  for(const {p} of moi){if(p.tieng=='off')continue;nhipVut('vutto',.85);if(p.tieng=='vut')continue;const sai=p.theme=='chSai',id=p.tieng=='canh'?'canh':sai?'go':'tingting';cho.push([T+.17,id,id=='tingting'?.75:.8])}
  for(const z of S.zooms||[])if(z.on&&z.tieng!='off'&&hit(z.t)){const i=r.n++%3,nguy=z.tieng=='canh'||!z.tieng&&nhipDo(z.color);nhipVut('vut:'+i,.7);if(z.tieng!='vut')cho.push([T+.15,nguy?'canh':'ting:'+i,nguy?.75:.6])}
  if(c.thuoc){for(const v of S.vehicles)for(const f of v.fx||[])if(f.type=='gap'&&hit(f.t)&&!vGone(v))nhipPhat('bop:'+(+f.len>0?1:0),.8);
-  const q=S.score;if(q&&q.on)(q.items||[]).forEach((it,i)=>{if(hit(+q.t+i*.5))nhipPhat(it.ok?'chipok':'chipsai',.8)})}
+  const q=S.score;if(q&&q.on&&!kqAn())(q.items||[]).forEach((it,i)=>{if(hit(+q.t+i*.5))nhipPhat(it.ok?'chipok':'chipsai',.8)})}
  for(let i=cho.length-1;i>=0;i--)if(T>=cho[i][0]-1e-9){const [,id,v]=cho.splice(i,1)[0];nhipTing(id,v)}}
 {const step0=step;step=function(){const t0=T;step0();nhipStep(t0)}}
 {const mig0=migrate;migrate=function(){const r=mig0.apply(this,arguments);nhipCfg();return r}}

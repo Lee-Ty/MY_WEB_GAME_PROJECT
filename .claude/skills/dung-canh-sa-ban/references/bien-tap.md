@@ -7,16 +7,18 @@ Mục lục: 1 Một lúc một ý · 2 Không che điều cần thấy · 3 Pha
 ## 1. Một lúc một ý, đủ giờ để hiểu
 - Mỗi thông tin mới (biển, vạch, thước, popup) đứng riêng khoảng 2 giây rồi mới tới cái sau. Biển trên đường đặt cách nhau chừng 2 giây chạy (100 km/h là 56 m).
 - Số liệu thật hiện trước, mốc phải có hiện sau khoảng 2 giây, cả hai ở lại thêm ít nhất 3 giây.
-- Popup 4,4–4,6 giây, tiêu đề dưới khoảng 30 ký tự để không xuống dòng, thân tối đa 2 câu. Bảng luật 5 dòng khoảng 8,6 giây; bảng KẾT QUẢ khi đó đặt `S['score']['pos']='bottom'`.
+- Popup trường hợp 3,3–4 giây (trước đây 4,4–4,6; đã rút để clip vừa 30–45 giây), tiêu đề dưới khoảng 30 ký tự để không xuống dòng, thân tối đa 2 câu. Bảng luật 2–3 dòng khoảng 5 giây (5 dòng thì khoảng 8,6 giây, chỉ dùng khi người dùng muốn); bảng KẾT QUẢ khi đó đặt `S['score']['pos']='bottom'`.
 - Cùng một khung hình, cùng một cỡ zoom cho cả ba trường hợp thì người xem tự so được.
 - Trường hợp đúng không kết thúc bằng xe đứng im: quan sát, xi nhan, rồi đi tiếp tới hết video.
-- 60–80 giây là chấp nhận được khi người dùng ưu tiên dễ hiểu; dài hơn 60 thì nói rõ và chỉ chỗ cắt được.
+- Video xuất ra nhắm 30–45 giây; dưới 55 giây thì không cần sửa (`kenh.md` mục 5). Ngắn lại bằng cách bớt ý và bớt đoạn chạy không, không nhồi nhiều ý vào một lúc.
 
 ## 2. Không che điều cần thấy
 - Phần đường giữa hai xe, đèn phanh, vệt bánh, vật chắn luôn để trống. Nhãn, số, thước nằm bên cạnh, ngoài lề.
 - Khung phóng to không đè lên chính vật nó phóng to, không đè xe chính. Camera bám gần thì đặt khung ở dưới (`px=50, py=79`); nếu đường nối cắt ngang xe thì `z['line']=False`.
 - Mũi tên, vạch gióng, bảng số không chạm nhau. Phóng ảnh thật 1080 (`TW=1080`) và cắt từng góc ra soi, ảnh lưới nhỏ không thấy được lỗi này.
 - Vẽ biển theo ảnh người dùng gửi thì phóng ảnh lên đọc kỹ: mấy bảng, mấy giá, màu gì, thứ tự nào.
+
+- Gương, camera lùi là góc nhìn của tài xế: hiện lúc tài xế nhìn thì người xem hiểu "đã quan sát". Hiện ở trường hợp không quan sát là kể sai chuyện.
 
 ## 3. Phanh gấp phải có lý do nhìn thấy được
 - Xe trước gặp sự cố: `fx('hazard', ...)` + `khung_nguy(..., 'XE TRƯỚC GẶP SỰ CỐ!')`.
@@ -40,7 +42,7 @@ Mục lục: 1 Một lúc một ý · 2 Không che điều cần thấy · 3 Pha
 ## 6. Tự chấm như người xem khó tính, rồi sửa
 Đây là bộ câu hỏi cho việc dựng cảnh; quy trình chung cho mọi việc ở `SKILL.md`, mục "Tự đánh giá sau mỗi việc". Xem ảnh ở 16–24 mốc (nhiều mốc quanh lúc phanh, đâm, đổi camera) và trả lời thật lòng. Mọi câu đều phải trả lời được "có"; câu nào "không" thì sửa rồi chụp lại, tối thiểu hai vòng.
 
-1. Tắt tiếng, 3 giây đầu có hiểu video nói về gì không? Tựa đề 1 giây có đọc kịp hết không?
+1. Tắt tiếng, 3 giây đầu có hiểu video hỏi chuyện gì không (tiêu đề, khung phóng to biển hoặc vạch)? Tựa đề 1 giây có đọc kịp hết không?
 2. Nhìn ra ngay ai làm gì, vì sao xe trước phanh không?
 3. Mỗi chữ có đủ giờ đọc hết, đọc xong còn kịp nhìn xe không?
 4. Mọi thứ trên hình đều cần thiết, không lặp, không đè nhau, không bị cắt mép?
