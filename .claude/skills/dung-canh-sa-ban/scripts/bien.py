@@ -7,6 +7,7 @@ Dùng khi danh mục biển của app chưa có. Kiểm tra trước: grep mã b
     S['custom'], S['signImg'] = B.custom, B.img
 """
 import base64, io, math
+import pathlib
 from PIL import Image, ImageDraw, ImageFont
 from gen_common import obj
 
@@ -30,7 +31,10 @@ def chu(co, dam=True):
         f.set_variation_by_name('SemiBold' if dam else 'Regular')
         return f
     except Exception:
-        return ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', int(co))
+        for f in ('C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf'):   # dòng sau: máy cloud
+            if pathlib.Path(f).exists():
+                return ImageFont.truetype(f, int(co))
+        return ImageFont.truetype('DejaVuSans-Bold.ttf', int(co))
 
 
 def chu_vua(g, t, co, rong):

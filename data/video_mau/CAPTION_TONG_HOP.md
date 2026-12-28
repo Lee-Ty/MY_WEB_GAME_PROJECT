@@ -1449,8 +1449,8 @@ Bốn bước rẽ trái: bật xi nhan sớm, nhìn gương và ngoái đầu, 
 
 LUẬT: biển cấm xe máy mà bản đồ bảo đi thẳng, nghe ai?  
 🚦 Chỗ tách nhánh: đi thẳng là lên cao tốc, nhánh phải là đường gom cho xe máy.  
-Trường hợp 1 nghe bản đồ đi thẳng, xe tải 80 km/h lướt sát bên.  
-Trường hợp 2 biết mình nhầm, quay đầu chạy ngược ra.  
+Trường hợp 1 nghe bản đồ đi thẳng lên cao tốc, xe tải 80 km/h lướt sát bên.  
+Trường hợp 2 đã ở trên cao tốc mới biết nhầm, quay đầu chạy ngược chiều, ô tô phanh gấp trước mặt.  
 Trường hợp 3 đọc biển từ xa, rẽ sang đường gom.  
 👀 Tua lại trường hợp 1, biển cấm xe máy hiện ra lúc nào.
 

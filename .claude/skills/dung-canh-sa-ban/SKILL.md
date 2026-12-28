@@ -107,7 +107,7 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 | Thước chạy theo xe đang đi ("không nhìn đường 42 m"), kẹt xe trong phố nhích từng chút, tấp vào chỗ đỗ rồi ra lại | `thay_hieu/cong_cu/th1.py` |
 | Ô tô quay đầu ba nhịp có lùi (điểm đã dò sẵn), xe máy chờ phía sau | `cong_cu_top6/v57.py`, dò đường: `do_duong_quay_dau.py` |
 | Mưa to, xẩm tối, đèn khẩn cấp, xe không bật đèn, chuyển làn có gương | `thay_hieu/cong_cu/th2.py` |
-| Chỗ tách nhánh cao tốc / đường gom, biển cấm xe máy trên giá long môn, chạy ngược chiều | `cong_cu_top6/v56.py` |
+| Chỗ tách nhánh cao tốc / đường gom, biển cấm xe máy trên giá long môn, quay đầu rồi chạy ngược chiều trên cao tốc | `cong_cu_top6/v56b.py` |
 | Ngã tư nhỏ không đèn, nhường bên phải, nháy pha | `thay_hieu/cong_cu/th4.py` |
 | Cao tốc kẹt cứng (hàng xe nhích), làn khẩn cấp, xe cứu thương, hiện trường tai nạn | `thay_hieu/cong_cu/th3.py` |
 | Dàn hàng ngang, tay lái chạm nhau, học sinh, xe tải tránh | `cong_cu_top6/v58.py` |

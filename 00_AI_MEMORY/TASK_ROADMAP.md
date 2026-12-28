@@ -3,7 +3,7 @@
 Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, chạy test và người dùng đã nhận. Đề xuất phải hỏi người dùng trước khi làm.
 
 ## A. Đang chờ người dùng
-- [ ] (28/12/2026, người dùng giao, không cần hỏi lại) **Bài 56 trường hợp 2**: "chưa hợp lý việc sắp xếp lắm, trường hợp 2 xe quay đầu không đúng". Xe máy đang quay đầu ngay mũi tách nhánh, quay sang phải rồi chạy ngược trên làn đường gom. Phải cho xe đã ở hẳn trên cao tốc (qua khỏi mũi tách nhánh), tấp vào làn khẩn cấp, quay đầu sang TRÁI, chạy ngược chiều ở làn phải, ô tô cao tốc phanh gấp trước mặt. Sắp xếp lại biển: hai biển cao tốc và cấm xe máy đang nằm giữa dải phân cách, đưa sang bên phải, ở mũi tách nhánh. Lưu bản `_2`, bản cũ vào `old/`.
+- [ ] (28/12/2026) Duyệt lần 153: video 56 bản `_2` (quay đầu sang trái ở trên cao tốc, biển dời sang phải).
 - [ ] (28/12/2026, người dùng giao) Thêm 10 tình huống nữa, dựng ở cloud: kênh Chính từ video 68, Thầy Hiếu từ bài riêng 16.
 - [ ] (28/12/2026) Duyệt lần 151: hình mới (ổ gà, đá dăm, bóng, nước ngập, khoang xe, bàn đạp); video 55, 60, bài riêng 8, 9, 10.
 - [ ] (28/12/2026) Duyệt lần 150: video 61, 62, bài riêng 6, 7 của Thầy Hiếu.

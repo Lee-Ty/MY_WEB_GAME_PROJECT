@@ -15,6 +15,10 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 153): video 56 bản 2, trường hợp 2 quay đầu trên cao tốc (dựng online) (bản trước lưu `history/app_v170.html`)
+- `bien.py` dùng được trên máy cloud: thiếu phông Windows thì lấy Inter. Muốn đúng nét biển thì chép `signImg` từ file cũ (mẫu cuối `v56b.py`).
+- Quay đầu xe máy trên cao tốc: tấp x 10,35, vòng trái tới x 6,1 rồi về 7,25; năm điểm vòng ở `r2` của `v56b.py`.
+
 ## 28/12/2026 (lần 152): thêm 10 tình huống: video 63 – 67, bài riêng 11 – 15 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v169.html`)
 - Xe đỗ rồi lùi ra: nếu điểm thứ hai nằm phía đuôi ngay từ đầu thì app tưởng đó là hướng đầu xe, xe quay ngược và chạy tới. Phải nhích tới nửa mét trước (`lui()` trong `th11.py`).
 - Xe đứng chờ rồi bẻ lái ra ngay: tách hai bản nối tiếp cùng chỗ (`r3`, `r3b` trong `th14.py`), không thì xe chéo ngay lúc còn đứng.
