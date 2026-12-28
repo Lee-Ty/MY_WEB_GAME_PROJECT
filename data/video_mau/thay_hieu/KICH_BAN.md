@@ -4,6 +4,8 @@ Viết ngày 27/12/2026. Mười bài đều lấy ô tô làm xe chính, không
 
 Bài 11 – 15 (viết và dựng đêm 28/12/2026): xem `../KICH_BAN_BO_SUNG_28_12.md`.
 
+Bài 16 – 20 (viết và dựng 28/12/2026): xem `../KICH_BAN_BO_SUNG_29_12.md`.
+
 **Đánh số riêng:** bộ này có số thứ tự của riêng kênh Thầy Hiếu, bắt đầu từ 1, không nối vào số video của kênh Chính.
 - File cảnh: `data/video_mau/thay_hieu/thayhieuN_<ten>.json` (N là số bài ở đây).
 - Caption: `data/video_mau/CAPTION_THAY_HIEU.md`, mục `## Bài riêng N: ...`.

@@ -15,6 +15,11 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 155): bài riêng 16 – 20 của Thầy Hiếu (dựng online) (bản trước lưu `history/app_v172.html`)
+- Xe tự trôi dốc: `revLamp="off"`, `revTag="off"` để không sáng đèn lùi; xe đỗ và xe trôi là hai bản nối tiếp cùng chỗ (`troi` trong `th16.py`).
+- Đèn vàng nhấp nháy: đặt `main.mode="flash"` cho cả bốn hướng của `light()` (`th20.py`).
+- Camera bám xe đang vượt thì xe bị cắt đầu dễ ra khỏi khung: đổi sang cue `point` đi theo cả hai (`th19.py`).
+
 ## 28/12/2026 (lần 154): video 68 – 72 của kênh Chính (dựng online) (bản trước lưu `history/app_v171.html`)
 - Dòng xe kẹt: mọi xe cùng tốc độ 5 km/h thì không chạm nhau; có một xe dừng vì va chạm thì cả dòng phải dừng theo (`dung_` của `ket_xe` trong `v69.py`).
 - Xe máy của app luôn có người ngồi, chưa vẽ được cảnh dắt bộ: chọn chuyện khác.

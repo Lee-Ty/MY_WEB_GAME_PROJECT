@@ -1,11 +1,17 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (28/12/2026, lần 154): video 68 – 72 của kênh Chính (dựng online)
+## Mới nhất (28/12/2026, lần 155): bài riêng 16 – 20 của Thầy Hiếu (dựng online)
+- 16 đỗ xe trên dốc (tim, `r1b|l1_d2`), 17 đi chậm ở làn trái (cham, 0 va chạm), 18 bấm còi khi nào (hoe, 0 va chạm, không chạm người đi bộ), 19 vượt xong khi nào về làn (la, 0 va chạm), 20 đèn vàng nhấp nháy ban đêm (son, `r1|l1_p`). Bộ sinh `thay_hieu/cong_cu/th16.py` … `th20.py`. Dài 41,2 – 47,8 giây kể cả tựa đề.
+- App: chỉ thêm caption. Các phép kiểm của skill đạt, đã xem ảnh nhiều mốc ở kênh Thầy Hiếu, đã xuất trọn MP4 cả năm bài. Chưa có ai nghe bằng tai.
+- **Chưa đối chiếu chữ gốc**: chèn bánh trên dốc, còi 22 giờ – 5 giờ, đèn vàng nhấp nháy, "đi chậm hơn thì đi về bên phải". Trong cảnh chỉ ghi "Luật TTATGTĐB 2024" (bài 17 ghi Điều 13).
+- Bản trước: `history/app_v172.html`. **Bản kế tiếp lưu thành `history/app_v173.html`.**
+
+## Trước đó (28/12/2026, lần 154): video 68 – 72 của kênh Chính (dựng online)
 - Người dùng: "tiếp tục tạo cho tôi thêm 10 tình huống ở cloud nữa". Kịch bản cả 10 bài: `data/video_mau/KICH_BAN_BO_SUNG_29_12.md`.
 - 68 quên tắt xi nhan (cham, `r1|l1_b,r2|l2_o`, bài kỹ năng SAI CÁCH / ĐÚNG CÁCH), 69 kẹt xe leo vỉa hè (la, `r2|l2_m`, xe lên vỉa hè cố ý `r1,r2`), 70 xe hết xăng đẩy chân (son, `l2_b|l2_o`), 71 đeo tai nghe (hong, 0 va chạm), 72 chập tối bật đèn (dem, `r1|l1_o`). Bộ sinh `cong_cu_top6/v68.py` … `v72.py`. Dài 39 – 41,4 giây kể cả tựa đề.
 - App: chỉ thêm caption. Các phép kiểm của skill đạt, đã xem ảnh nhiều mốc, đã xuất trọn MP4 cả năm bài. Chưa có ai nghe bằng tai.
 - **Chưa đối chiếu chữ gốc**: vỉa hè, kéo đẩy xe khác, tai nghe (Điều 33); mới qua báo và trang tư vấn luật.
-- Bản trước: `history/app_v171.html`. **Bản kế tiếp lưu thành `history/app_v172.html`.**
+- Bản trước: `history/app_v171.html`.
 
 ## Trước đó (28/12/2026, lần 153): video 56 bản 2, trường hợp 2 quay đầu trên cao tốc (dựng online)
 - Người dùng: "bài 56 chưa hợp lý việc sắp xếp lắm, trường hợp 2 xe quay đầu không đúng".

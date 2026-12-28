@@ -2892,3 +2892,218 @@ Thầy dặn: Ở hẳn phía sau, hoặc vượt hẳn.
 ### Bình luận ghim
 
 Đáp án ôn bài: nhìn gương của xe đó. Không thấy mặt tài xế trong gương thì họ cũng không thấy bạn.
+
+---
+
+## Bài riêng 16: đỗ xe trên dốc cần những gì (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: dừng đỗ xe trên dốc  
+"Thầy ơi, đỗ trên dốc em kéo phanh tay là đủ rồi chứ?"
+
+👨‍🏫 Thầy trả lời: chưa đủ. Theo luật, đỗ xe trên đoạn đường dốc thì phải chèn bánh. Phanh tay nhả dần là xe trôi.  
+⚠️ Lỗi hay gặp: tắt máy rồi xuống xe, quên luôn phanh tay. Xe nặng hơn một tấn, đã trôi thì không ai giữ nổi.
+
+✍️ THẦY DẶN:  
+1. Kéo phanh tay trước, rồi về P hoặc cài số.  
+2. Đánh lái cho bánh trước hướng vào lề.  
+3. Chèn bánh ở phía xuôi dốc rồi mới đi.
+
+Trong cốp xe bạn có sẵn cục chèn bánh không? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
+
+### TikTok
+
+📘 Học luật lái xe: dừng đỗ xe trên dốc  
+"Thầy ơi, đỗ trên dốc em kéo phanh tay là đủ rồi chứ?"  
+Thầy trả lời: chưa đủ, đỗ trên dốc phải chèn bánh.  
+✍️ Thầy dặn: Phanh tay, đánh lái vào lề, chèn bánh.  
+Trong cốp xe bạn có cục chèn bánh không? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đỗ xe trên dốc cần những gì? #Shorts  
+Mô tả: "Thầy ơi, đỗ trên dốc em kéo phanh tay là đủ rồi chứ?" Thầy trả lời: chưa đủ. Theo luật, đỗ xe trên đoạn đường dốc thì phải chèn bánh. Phanh tay nhả dần là xe trôi.  
+Thầy dặn: Phanh tay, đánh lái vào lề, chèn bánh.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #DungDoXe
+
+### Bình luận ghim
+
+Không có cục chèn thì hòn gạch, khúc gỗ chắc cũng được. Lúc đi nhớ dọn ra khỏi lòng đường.
+
+---
+
+## Bài riêng 17: đi chậm ở làn trái (nhóm C)
+
+### Facebook
+
+📘 Học luật lái xe: chọn làn theo tốc độ  
+"Thầy ơi, em chạy chậm ở làn trái cho an toàn được không?"
+
+👨‍🏫 Thầy trả lời: không nên. Theo luật, xe đi chậm hơn thì đi về bên phải. Ở mãi làn trái là cả hàng xe dồn sau lưng em.  
+⚠️ Lỗi hay gặp: thấy xe sau nháy đèn thì tạt sang phải ngay mà không nhìn. Nhường xe sau lại cắt đầu xe bên cạnh.
+
+✍️ THẦY DẶN:  
+1. Đi chậm thì đi làn bên phải.  
+2. Muốn sang phải: nhìn gương, xi nhan, chờ trống.  
+3. Vượt xong thì về lại làn phải.
+
+Đi cao tốc, bạn hay giữ làn nào? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: chọn làn theo tốc độ  
+"Thầy ơi, em chạy chậm ở làn trái cho an toàn được không?"  
+Thầy trả lời: không nên. Đi chậm thì đi về bên phải.  
+✍️ Thầy dặn: Nhìn gương, xi nhan rồi về làn phải.  
+Đi cao tốc bạn hay giữ làn nào? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đi chậm, ở làn trái được không? #Shorts  
+Mô tả: "Thầy ơi, em chạy chậm ở làn trái cho an toàn được không?" Thầy trả lời: không nên. Theo luật, xe đi chậm hơn thì đi về bên phải. Ở mãi làn trái là cả hàng xe dồn sau lưng em.  
+Thầy dặn: Nhìn gương, xi nhan rồi về làn phải.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Xe sau vượt bên phải rất dễ gặp xe khác đang chạy làn phải. Trả lại làn trái là giúp cả hàng xe đi êm.
+
+---
+
+## Bài riêng 18: bấm còi khi nào thì được (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: dùng còi đúng cách  
+"Thầy ơi, xe trước đi chậm, em bấm còi cho họ tránh được không?"
+
+👨‍🏫 Thầy trả lời: một tiếng ngắn báo sắp vượt thì được. Theo luật, còi để báo khi có thể mất an toàn hoặc khi chuẩn bị vượt, không bấm liên tục.  
+⚠️ Lỗi hay gặp: bấm còi thay cho đạp phanh. Người đi bộ nghe còi thường đứng khựng lại ngay trước đầu xe.
+
+✍️ THẦY DẶN:  
+1. Thấy người qua đường thì phanh trước.  
+2. Cần báo thì một tiếng ngắn, từ xa.  
+3. 22 giờ tới 5 giờ, không bấm còi trong khu dân cư.
+
+Ngày hôm nay bạn bấm còi mấy lần? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### TikTok
+
+📘 Học luật lái xe: dùng còi đúng cách  
+"Thầy ơi, xe trước đi chậm, em bấm còi cho họ tránh được không?"  
+Thầy trả lời: một tiếng ngắn khi cần báo, đừng bấm liên tục.  
+✍️ Thầy dặn: Chân phanh trước, còi sau.  
+Hôm nay bạn bấm còi mấy lần? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: bấm còi khi nào thì được? #Shorts  
+Mô tả: "Thầy ơi, xe trước đi chậm, em bấm còi cho họ tránh được không?" Thầy trả lời: một tiếng ngắn báo sắp vượt thì được. Theo luật, còi để báo khi có thể mất an toàn hoặc khi chuẩn bị vượt, không bấm liên tục.  
+Thầy dặn: Chân phanh trước, còi sau.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #MeoThiBangLai
+
+### Bình luận ghim
+
+Bệnh viện, phòng khám ban đêm cũng không được bấm còi. Xe ưu tiên đang làm nhiệm vụ là trường hợp riêng.
+
+---
+
+## Bài riêng 19: vượt xong khi nào về làn (nhóm C)
+
+### Facebook
+
+📘 Học luật lái xe: vượt xe an toàn  
+"Thầy ơi, vượt qua đầu xe tải rồi thì em về làn luôn được chưa?"
+
+👨‍🏫 Thầy trả lời: chưa. Chờ khi thấy trọn đầu xe tải trong gương giữa rồi mới xi nhan phải, về làn.  
+⚠️ Lỗi hay gặp: vượt xong cứ chạy tiếp ở làn trái. Đường hai chiều mà gặp xe đối diện là hai xe lao thẳng vào nhau.
+
+✍️ THẦY DẶN:  
+1. Phía trước không có xe ngược chiều mới vượt.  
+2. Thấy trọn đầu xe bị vượt trong gương giữa mới về.  
+3. Về làn từ từ, đừng phanh trước đầu xe người ta.
+
+Bạn về làn theo gương nào: gương giữa hay gương phải? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### TikTok
+
+📘 Học luật lái xe: vượt xe an toàn  
+"Thầy ơi, vượt qua đầu xe tải rồi thì em về làn luôn được chưa?"  
+Thầy trả lời: chưa. Thấy trọn đầu xe trong gương giữa đã.  
+✍️ Thầy dặn: Xi nhan phải, về làn từ từ.  
+Vượt xong bạn nhìn gương nào để về làn? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: vượt xong, khi nào về làn? #Shorts  
+Mô tả: "Thầy ơi, vượt qua đầu xe tải rồi thì em về làn luôn được chưa?" Thầy trả lời: chưa. Chờ khi thấy trọn đầu xe tải trong gương giữa rồi mới xi nhan phải, về làn.  
+Thầy dặn: Xi nhan phải, về làn từ từ.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #KhoangCachAnToan
+
+### Bình luận ghim
+
+Thấy trọn đầu xe trong gương giữa là mẹo ước lượng khoảng cách, không phải số trong luật. Nhớ liếc thêm gương phải.
+
+---
+
+## Bài riêng 20: đèn vàng nhấp nháy đi thế nào (nhóm A)
+
+### Facebook
+
+📘 Học luật lái xe: tín hiệu đèn vàng nhấp nháy  
+"Thầy ơi, khuya đèn chỉ nháy vàng, em chạy thẳng luôn được không?"
+
+👨‍🏫 Thầy trả lời: được đi, nhưng theo luật phải giảm tốc độ, quan sát và nhường người đi bộ. Bên kia cũng đang nháy vàng như em.  
+⚠️ Lỗi hay gặp: vào tới giữa ngã tư mới dừng lại để nhìn. Đứng ở đó là chắn đường, xe sau không kịp phanh.
+
+✍️ THẦY DẶN:  
+1. Thấy nháy vàng thì nhả ga từ xa.  
+2. Nhìn hai bên trước khi vào ngã tư.  
+3. Có người đi bộ thì dừng trước vạch.
+
+Đố bạn: hai xe cùng tới ngã tư nháy vàng, xe nào nhường? 👇
+
+🚗 Thầy Hiếu Đào Tạo Lái Xe · hạng A1 – A – B – C · bổ túc tay lái  
+📞 0945 614 614  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### TikTok
+
+📘 Học luật lái xe: tín hiệu đèn vàng nhấp nháy  
+"Thầy ơi, khuya đèn chỉ nháy vàng, em chạy thẳng luôn được không?"  
+Thầy trả lời: được đi, nhưng phải giảm tốc và quan sát.  
+✍️ Thầy dặn: Nhìn từ trước, đừng dừng giữa ngã tư.  
+Hai xe cùng tới ngã tư nháy vàng, xe nào nhường? 👇  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### YouTube
+
+Tiêu đề: Học luật lái xe: đèn vàng nhấp nháy, đi sao cho đúng? #Shorts  
+Mô tả: "Thầy ơi, khuya đèn chỉ nháy vàng, em chạy thẳng luôn được không?" Thầy trả lời: được đi, nhưng theo luật phải giảm tốc độ, quan sát và nhường người đi bộ. Bên kia cũng đang nháy vàng như em.  
+Thầy dặn: Nhìn từ trước, đừng dừng giữa ngã tư.  
+#ThayHieuDayLaiXe #HocLaiXe #LaiXeAnToan #LuatGiaoThong #NhuongDuong
+
+### Bình luận ghim
+
+Đáp án: không có biển ưu tiên thì nhường xe đi đến từ bên phải.
