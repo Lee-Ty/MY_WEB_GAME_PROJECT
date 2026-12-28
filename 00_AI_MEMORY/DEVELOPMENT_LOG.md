@@ -15,6 +15,11 @@ Theo tài liệu gốc, giai đoạn 0–7 đều diễn ra ngày 29/11/2026 (gi
 | 7 | v8 → bản hiện tại | Tiêu đề, mẹo và khung phóng to nằm trên cùng; xi nhan xe máy nhỏ lại; quầng xi nhan đêm 70%; hoàn tác/làm lại; Space chạy/dừng; khung phóng to | extra2 |
 | — | (phiên tiếp quản) | Lập `00_AI_MEMORY/` và `CLAUDE.md`. **Không đổi mã game.** | — |
 
+## 28/12/2026 (lần 154): video 68 – 72 của kênh Chính (dựng online) (bản trước lưu `history/app_v171.html`)
+- Dòng xe kẹt: mọi xe cùng tốc độ 5 km/h thì không chạm nhau; có một xe dừng vì va chạm thì cả dòng phải dừng theo (`dung_` của `ket_xe` trong `v69.py`).
+- Xe máy của app luôn có người ngồi, chưa vẽ được cảnh dắt bộ: chọn chuyện khác.
+- Ba xe trở lên phanh cùng lúc: đặt `squeal="off"` cho xe nền.
+
 ## 28/12/2026 (lần 153): video 56 bản 2, trường hợp 2 quay đầu trên cao tốc (dựng online) (bản trước lưu `history/app_v170.html`)
 - `bien.py` dùng được trên máy cloud: thiếu phông Windows thì lấy Inter. Muốn đúng nét biển thì chép `signImg` từ file cũ (mẫu cuối `v56b.py`).
 - Quay đầu xe máy trên cao tốc: tấp x 10,35, vòng trái tới x 6,1 rồi về 7,25; năm điểm vòng ở `r2` của `v56b.py`.

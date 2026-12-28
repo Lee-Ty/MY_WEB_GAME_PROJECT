@@ -1,10 +1,17 @@
 # CURRENT STATUS (17/12/2026)
 
-## Mới nhất (28/12/2026, lần 153): video 56 bản 2, trường hợp 2 quay đầu trên cao tốc (dựng online)
+## Mới nhất (28/12/2026, lần 154): video 68 – 72 của kênh Chính (dựng online)
+- Người dùng: "tiếp tục tạo cho tôi thêm 10 tình huống ở cloud nữa". Kịch bản cả 10 bài: `data/video_mau/KICH_BAN_BO_SUNG_29_12.md`.
+- 68 quên tắt xi nhan (cham, `r1|l1_b,r2|l2_o`, bài kỹ năng SAI CÁCH / ĐÚNG CÁCH), 69 kẹt xe leo vỉa hè (la, `r2|l2_m`, xe lên vỉa hè cố ý `r1,r2`), 70 xe hết xăng đẩy chân (son, `l2_b|l2_o`), 71 đeo tai nghe (hong, 0 va chạm), 72 chập tối bật đèn (dem, `r1|l1_o`). Bộ sinh `cong_cu_top6/v68.py` … `v72.py`. Dài 39 – 41,4 giây kể cả tựa đề.
+- App: chỉ thêm caption. Các phép kiểm của skill đạt, đã xem ảnh nhiều mốc, đã xuất trọn MP4 cả năm bài. Chưa có ai nghe bằng tai.
+- **Chưa đối chiếu chữ gốc**: vỉa hè, kéo đẩy xe khác, tai nghe (Điều 33); mới qua báo và trang tư vấn luật.
+- Bản trước: `history/app_v171.html`. **Bản kế tiếp lưu thành `history/app_v172.html`.**
+
+## Trước đó (28/12/2026, lần 153): video 56 bản 2, trường hợp 2 quay đầu trên cao tốc (dựng online)
 - Người dùng: "bài 56 chưa hợp lý việc sắp xếp lắm, trường hợp 2 xe quay đầu không đúng".
 - **Video 56 bản 2** `video56_lo_vao_cao_toc_2.json` (`cong_cu_top6/v56b.py`): TH2 xe đã ở hẳn trên cao tốc (y -130 trở đi), tấp làn khẩn cấp, quay đầu sang TRÁI, chạy ngược chiều ở làn phải, ô tô 80 km/h phanh gấp, dừng cách nhau khoảng 4 m. Biển I.437, P.104 đứng ở đảo tách nhánh và nhắc lại bên phải cao tốc; chữ CAO TỐC, ĐƯỜNG GOM trên mặt đường. TH1 xe tải lướt sát ở đoạn đã qua mũi tách nhánh; TH3 camera đi theo tới lúc thấy rõ hai ngả. 47,4 giây kể cả tựa đề, 0 va chạm. Bản cũ ở `data/video_mau/old/`.
 - Ảnh bảng xanh lấy lại từ bản cũ. App: chỉ đổi caption bài 56. Các phép kiểm của skill đạt, đã xem ảnh nhiều mốc, đã xuất trọn MP4. Chưa có ai nghe bằng tai.
-- Bản trước: `history/app_v170.html`. **Bản kế tiếp lưu thành `history/app_v171.html`.**
+- Bản trước: `history/app_v170.html`.
 
 ## Trước đó (28/12/2026, lần 152): thêm 10 tình huống: video 63 – 67, bài riêng 11 – 15 của Thầy Hiếu (dựng online)
 - Người dùng (đêm 28/12): "có thể làm thêm 10 tình huống nữa cho tới sáng, phân tích kỹ càng và đừng để lỗi map và các biển báo". Kịch bản: `data/video_mau/KICH_BAN_BO_SUNG_28_12.md`.

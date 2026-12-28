@@ -4,6 +4,7 @@ Quy tắc: chỉ chuyển một mục sang "đã làm" khi đã dựng lại, ch
 
 ## A. Đang chờ người dùng
 - [ ] (28/12/2026) Duyệt lần 153: video 56 bản `_2` (quay đầu sang trái ở trên cao tốc, biển dời sang phải).
+- [ ] (28/12/2026) Duyệt lần 154: video 68 – 72. Trước khi đăng 69, 70, 71 phải đối chiếu chữ gốc Điều 33.
 - [ ] (28/12/2026, người dùng giao) Thêm 10 tình huống nữa, dựng ở cloud: kênh Chính từ video 68, Thầy Hiếu từ bài riêng 16.
 - [ ] (28/12/2026) Duyệt lần 151: hình mới (ổ gà, đá dăm, bóng, nước ngập, khoang xe, bàn đạp); video 55, 60, bài riêng 8, 9, 10.
 - [ ] (28/12/2026) Duyệt lần 150: video 61, 62, bài riêng 6, 7 của Thầy Hiếu.

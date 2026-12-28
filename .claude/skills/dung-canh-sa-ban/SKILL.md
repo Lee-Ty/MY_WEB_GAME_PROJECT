@@ -131,6 +131,11 @@ Tham số cuối của `chup_luoi.py` tự sinh nhà, cây hai bên phố và l�
 | Đường đèo thẳng có rừng, xuống dốc, bàn phanh theo nhịp | `thay_hieu/cong_cu/th13.py` |
 | Dừng đèn đỏ sát nhau, xe tụt dốc, lách ra sau xe hỏng | `thay_hieu/cong_cu/th14.py` |
 | Cao tốc, chạy cạnh xe container, điểm mù | `thay_hieu/cong_cu/th15.py` |
+| Hẻm bên phải, xe từ hẻm ra, xi nhan sai | `cong_cu_top6/v68.py` |
+| Dòng xe kẹt nhích đều, chạy trên vỉa hè | `cong_cu_top6/v69.py` |
+| Hai xe máy đi sát nhau, đậu lề rồi đi tiếp | `cong_cu_top6/v70.py` |
+| Xe cứu thương bị chắn, nép phải nhường | `cong_cu_top6/v71.py` |
+| Chập tối, xe không bật đèn, ô tô rẽ trái cắt mặt | `cong_cu_top6/v72.py` |
 | Hẻm hẹp, lùi xe có người xi nhan, xe máy ngã | `cong_cu_top6/v21.py` |
 | Mở cửa xe, cửa dừng ở nấc hé, tài xế xuống xe | `cong_cu_top6/v22.py` |
 

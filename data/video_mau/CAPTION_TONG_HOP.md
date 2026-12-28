@@ -1921,3 +1921,188 @@ Mô tả: Theo luật, chỉ được vượt khi phía trước không có xe �
 ### Bình luận ghim
 
 Xe đạp nhẹ, người lớn tuổi phản ứng chậm. Chờ thêm vài giây thì cả hai cùng yên tâm.
+
+---
+
+## Video 68: quên tắt xi nhan (nhóm B)
+
+### Facebook
+
+LUẬT: xi nhan để báo hướng rẽ, quên tắt thì sao?  
+🚦 Sang làn xong, xe máy chạy thẳng mà đèn xi nhan vẫn còn nháy.  
+Trường hợp 1 xi nhan phải còn nháy, xe máy ở hẻm tưởng bạn rẽ vào nên chạy ra.  
+Trường hợp 2 xi nhan trái còn nháy, ô tô phía sau vượt bên phải đúng lúc bạn dạt phải.  
+Trường hợp 3 sang làn xong tắt ngay, xe ở hẻm đứng chờ.  
+👀 Tua lại trường hợp 1, đứng ở vị trí xe máy trong hẻm thì bạn hiểu thế nào.
+
+✅ Theo luật, xi nhan là để báo hướng rẽ và báo chuyển làn.  
+💡 Xe máy thường không tự tắt xi nhan như ô tô. Rẽ xong, sang làn xong thì gạt tắt ngay.  
+Bạn có từng chạy cả đoạn dài mới biết quên tắt xi nhan không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT xi nhan: quên tắt thì có sao đâu? 🚦  
+Trường hợp 2 xi nhan sai còn tệ hơn không bật 👀  
+Theo luật, xi nhan là để báo hướng rẽ, chuyển làn.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật xi nhan: quên tắt xi nhan nguy ở đâu? #Shorts  
+Mô tả: Theo luật, xi nhan là để báo hướng rẽ và báo chuyển làn.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Đứng chờ ở hẻm thì đừng tin mỗi cái đèn. Thấy xe kia giảm tốc hẳn, bắt đầu rẽ rồi hãy ra.
+
+---
+
+## Video 69: kẹt xe, chạy lên vỉa hè (nhóm B)
+
+### Facebook
+
+LUẬT: kẹt xe thì chạy lên vỉa hè được không?  
+🚦 Cả đường nhích từng chút, vỉa hè bên cạnh trống trơn.  
+Trường hợp 1 chạy trên vỉa hè, người đi bộ từ trong nhà bước ra.  
+Trường hợp 2 đi một đoạn rồi lao xuống lại, cắt đầu xe máy đang nhích.  
+Trường hợp 3 ở lại làn, nhích theo dòng xe.  
+👀 Tua lại trường hợp 1, người đi bộ ra tới vỉa hè lúc nào.
+
+✅ Theo luật, không được chạy xe trên vỉa hè, chỉ được đi qua vỉa hè để vào nhà, cơ quan.  
+💡 Băng qua vỉa hè để vào nhà thì đi thật chậm, nhường người đi bộ trước.  
+Đường nhà bạn giờ tan tầm, xe máy có hay leo vỉa hè không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT vỉa hè: kẹt xe, xe máy chạy lên được không? 🚦  
+Trường hợp 2 leo xuống lại mới là lúc dễ đụng nhất 👀  
+Theo luật, không được chạy xe trên vỉa hè.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật vỉa hè: kẹt xe thì chạy lên vỉa hè được không? #Shorts  
+Mô tả: Theo luật, không được chạy xe trên vỉa hè, chỉ được đi qua vỉa hè để vào nhà, cơ quan.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Người đi bộ mất vỉa hè thì phải bước xuống lòng đường, đứng ngay giữa dòng xe.
+
+---
+
+## Video 70: xe hết xăng, đẩy bằng chân (nhóm B)
+
+### Facebook
+
+LUẬT: xe bạn hết xăng, đẩy bằng chân được không?  
+🚦 Đang đi cùng nhau thì xe bạn hết xăng, cây xăng còn một đoạn.  
+Trường hợp 1 đạp chân đẩy từ phía sau, vướng tay lái, cả hai cùng ngã.  
+Trường hợp 2 nắm tay kéo đi, xe trước dừng, xe bạn không phanh kịp.  
+Trường hợp 3 để xe bạn sát lề, một người đợi, một người đi mua xăng.  
+👀 Tua lại trường hợp 2, một người phanh thì người kia đi đâu.
+
+✅ Theo luật, xe máy không được kéo, đẩy xe khác.  
+💡 Xe tắt máy vẫn còn phanh, nhưng tay đang bị kéo thì khó bóp phanh kịp.  
+Xe bạn từng hết xăng giữa đường chưa, lúc đó xử lý sao? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT xe máy: xe bạn hết xăng, đẩy chân được không? 🚦  
+Trường hợp 2 nắm tay kéo, ai là người phanh? 👀  
+Theo luật, xe máy không được kéo, đẩy xe khác.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật xe máy: xe hết xăng, đẩy bằng chân được không? #Shorts  
+Mô tả: Theo luật, xe máy không được kéo, đẩy xe khác.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Đồng hồ xăng gần vạch đỏ thì đổ luôn. Đổ sớm năm phút đỡ phải đứng lề đường cả buổi.
+
+---
+
+## Video 71: đi xe máy đeo tai nghe (nhóm B)
+
+### Facebook
+
+LUẬT: đi xe máy đeo tai nghe được không?  
+🚦 Chạy một mình buồn quá, đeo tai nghe bật nhạc cho vui.  
+Trường hợp 1 đeo hai bên, xe tải bấm còi mà không biết, dạt ngay trước đầu xe tải.  
+Trường hợp 2 đeo một bên, xe cứu thương hú còi sau lưng vẫn không nghe.  
+Trường hợp 3 cất tai nghe, nghe còi từ xa, xi nhan rồi nép phải.  
+👀 Tua lại trường hợp 1, xe tải bấm còi mấy lần.
+
+✅ Theo luật, người lái xe máy không được dùng thiết bị âm thanh, trừ thiết bị trợ thính.  
+💡 Cần chỉ đường thì gắn điện thoại lên giá, xem trước đường đi rồi hãy chạy.  
+Bạn thấy người chạy xe đeo tai nghe có nhiều không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT xe máy: đeo tai nghe khi lái được không? 🚦  
+Trường hợp 2 đeo một bên cũng không được 👀  
+Theo luật, lái xe máy không được dùng thiết bị âm thanh.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật xe máy: đeo tai nghe khi lái được không? #Shorts  
+Mô tả: Theo luật, người lái xe máy không được dùng thiết bị âm thanh, trừ thiết bị trợ thính.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Đeo một bên hay hai bên đều như nhau. Chỉ trừ máy trợ thính của người nghe kém.
+
+---
+
+## Video 72: chập tối, mấy giờ phải bật đèn (nhóm A)
+
+### Facebook
+
+LUẬT: mấy giờ thì phải bật đèn xe?  
+🚦 Trời chập tối, mắt vẫn còn nhìn thấy đường.  
+Trường hợp 1 không bật đèn, ô tô từ hẻm ra không thấy xe máy.  
+Trường hợp 2 ỷ có đèn đường, ô tô ngược chiều rẽ trái cắt ngay trước mặt.  
+Trường hợp 3 18 giờ là bật đèn, ô tô ở hẻm thấy từ xa nên đứng chờ.  
+👀 Tua lại trường hợp 1, tìm thử xem xe máy đang ở đâu.
+
+✅ Theo luật, phải bật đèn từ 18 giờ hôm trước tới 6 giờ hôm sau, và khi có sương mù, khói bụi, trời mưa.  
+💡 Bật đèn không chỉ để mình thấy đường, mà để người khác thấy mình.  
+Khu bạn ở, chập tối có nhiều xe quên bật đèn không? 👇
+
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### TikTok
+
+LUẬT đèn xe: chập tối, mấy giờ phải bật? 🚦  
+Trường hợp 2 có đèn đường vẫn chưa đủ 👀  
+Theo luật, phải bật đèn từ 18 giờ tới 6 giờ sáng hôm sau.  
+Bạn chọn trường hợp mấy? 👇  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### YouTube
+
+Tiêu đề: Luật đèn xe: mấy giờ phải bật đèn? #Shorts  
+Mô tả: Theo luật, phải bật đèn từ 18 giờ hôm trước tới 6 giờ hôm sau, và khi có sương mù, khói bụi, trời mưa.  
+#LaiCung #LaiXeAnToan #HocLuatLaiXe #LuatGiaoThong #XeMayAnToan
+
+### Bình luận ghim
+
+Trong khu dân cư có đèn đường thì dùng đèn chiếu gần, đừng để pha làm chói người đi ngược chiều.
